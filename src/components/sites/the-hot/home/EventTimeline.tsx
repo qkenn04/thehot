@@ -53,7 +53,7 @@ export function EventTimeline() {
     track("event_view", { event_id: event.id });
   };
   const events = filterEvents(homeEvents, active, now);
-  const byPoster = new Map(homeEvents.map(event => [event.poster, event]));
+  const byPoster = new Map(events.map(event => [event.poster, event]));
   if (selected) byPoster.set(selected.poster, selected);
   const posters = [...byPoster.values()];
   const images = posters.map(event => ({ src: event.poster, alt: event.posterAlt, title: event.title, caption: `${event.illustrative ? "Chương trình minh hoạ · " : ""}${event.subtitle}` }));
@@ -119,7 +119,7 @@ export function EventTimeline() {
                             <span className={styles.photoExpand} aria-hidden><Maximize2 size={16} strokeWidth={1.5} /></span>
                           </button>
                           <div className={styles.eventBody}>
-                            <div className={styles.eventTicketMeta} aria-hidden="true"><span>The Hot / Good times</span><span>No. {String(homeEvents.indexOf(event) + 1).padStart(3, "0")}</span></div>
+                            <div className={styles.eventTicketMeta} aria-hidden="true"><span>The Hot / Good times</span><span>No. {String(index + 1).padStart(3, "0")}</span></div>
                             <div className={styles.eventBadges}>
                               <span className={cx(styles.eventStatus, status === "live" && styles.statusLive, status === "upcoming" && styles.statusUpcoming)}>
                                 <span aria-hidden />{status ? eventStatusLabels[status] : "Thông báo sự kiện"}

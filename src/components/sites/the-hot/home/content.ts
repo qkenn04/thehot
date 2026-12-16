@@ -65,6 +65,24 @@ export const homeEvents: HomeEvent[] = [
     tags: [],
     timing: { kind: "scheduled", dateOnly: true, startsAt: "2026-12-31T00:00:00+07:00", endsAt: "2027-01-01T00:00:00+07:00" },
   },
+  {
+    id: "biet-doi-sieu-hot",
+    title: "Biệt đội siêu hot",
+    subtitle: "Performance Pia House",
+    poster: hotImage("events-2026-12-12.jpg"),
+    posterAlt: "Poster Biệt đội siêu hot ngày 12/12",
+    tags: [],
+    timing: { kind: "scheduled", dateOnly: true, startsAt: "2026-12-12T00:00:00+07:00", endsAt: "2026-12-13T00:00:00+07:00" },
+  },
+  {
+    id: "hoties-mua-hoi",
+    title: "Hoties mùa hội",
+    subtitle: "Performance Bạch Quệ",
+    poster: hotImage("events-2026-12-05.jpg"),
+    posterAlt: "Poster Hoties mùa hội ngày 05/12",
+    tags: [],
+    timing: { kind: "scheduled", dateOnly: true, startsAt: "2026-12-05T00:00:00+07:00", endsAt: "2026-12-06T00:00:00+07:00" },
+  },
 ];
 
 export const recentEventsHref = "https://www.facebook.com/photo/?fbid=122135768073172686&set=a.122093104983172686";

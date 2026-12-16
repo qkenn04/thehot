@@ -77,7 +77,11 @@ export function filterEvents(events: HomeEvent[], filter: EventFilter, now: numb
     .toSorted((a, b) => {
       if (a.timing.kind !== "scheduled") return b.timing.kind === "scheduled" ? 1 : 0;
       if (b.timing.kind !== "scheduled") return -1;
+      if (now === null) return 0;
+      const aPast = getEventStatus(a, now) === "past";
+      const bPast = getEventStatus(b, now) === "past";
+      if (aPast !== bPast) return aPast ? 1 : -1;
       const delta = Date.parse(a.timing.startsAt) - Date.parse(b.timing.startsAt);
-      return filter === "upcoming" ? delta : -delta;
+      return aPast ? -delta : delta;
     });
 }

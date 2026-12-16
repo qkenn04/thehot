@@ -123,7 +123,7 @@ Hai module mô tả cùng một menu giấy (bất biến I-07). Ảnh trang men
 | `sourceHref` | chuỗi, tuỳ chọn | Link nguồn (bài đăng) |
 | `illustrative` | boolean, tuỳ chọn | `true` = chương trình minh hoạ, chưa có lịch thật; UI ghi "Chương trình minh hoạ" |
 
-Tính tới 2026-12-16 có 4 sự kiện tháng 12 (`dateOnly: true`, dùng chung poster lịch tháng 12).
+Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 sự kiện sắp diễn ra dùng chung poster lịch tháng 12 và 2 sự kiện đã diễn ra với poster riêng).
 
 ### 5.4 Ảnh và video
 
