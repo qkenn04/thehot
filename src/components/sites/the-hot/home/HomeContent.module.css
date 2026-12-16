@@ -597,14 +597,6 @@
   background: var(--color-background);
 }
 
-.eventPoster img {
-  transition: transform 0.65s var(--ease-cinema);
-}
-
-.eventPoster:is(:hover, :focus-visible) img {
-  transform: scale(1.04);
-}
-
 .eventBody {
   position: relative;
   display: flex;
@@ -962,10 +954,6 @@
     border-bottom: 0;
   }
 
-  .eventPoster img {
-    object-fit: contain;
-  }
-
   .eventBody {
     padding: 1.75rem;
   }
@@ -1154,8 +1142,7 @@
 
 @media (hover: none) {
   .galleryFrame .galleryPhoto:is(:hover, :focus-visible),
-  .galleryPhoto:is(:hover, :focus-visible) .galleryImage,
-  .eventPoster:is(:hover, :focus-visible) img {
+  .galleryPhoto:is(:hover, :focus-visible) .galleryImage {
     transform: none;
   }
 }
@@ -1164,7 +1151,6 @@
   .galleryPhoto,
   .galleryImage,
   .eventCard,
-  .eventPoster img,
   .iconButton,
   .textLink,
   .textLink svg,
@@ -1176,7 +1162,6 @@
 
   .galleryFrame .galleryPhoto:is(:hover, :focus-visible),
   .galleryPhoto:is(:hover, :focus-visible) .galleryImage,
-  .eventPoster:is(:hover, :focus-visible) img,
   .textLink:hover svg,
   .closingButton:focus-visible,
   .closingButton:is(:hover, :focus-visible) svg {
