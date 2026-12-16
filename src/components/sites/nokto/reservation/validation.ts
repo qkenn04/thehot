@@ -9,7 +9,6 @@ export type ReservationData = {
   email: string;
   phone: string;
   notes: string;
-  policyAccepted: boolean;
 };
 
 export type ReservationField = keyof ReservationData;
@@ -24,7 +23,6 @@ export const initialReservation: ReservationData = {
   email: "",
   phone: "",
   notes: "",
-  policyAccepted: false,
 };
 
 const { errors } = reservation;
@@ -32,12 +30,8 @@ const { errors } = reservation;
 const EMAIL_PATTERN = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/;
 const PHONE_PATTERN = /^[+0-9()\-\s.]{6,}$/;
 
-/** Today in the visitor's local time, as an `<input type="date">` value. */
 export function minimumReservationDate() {
-  const date = new Date();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${date.getFullYear()}-${month}-${day}`;
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
 }
 
 /** Step 1: date (from today), a listed time slot, and 1–8 guests. */
@@ -52,21 +46,16 @@ export function validateWhen({ date, time, guests }: ReservationData): FieldErro
   return result;
 }
 
-/** Step 2: names are required; contact details and notes are optional. */
 export function validateWho({ firstName, lastName, email, phone, notes }: ReservationData): FieldErrors {
   const result: FieldErrors = {};
-  if (!firstName.trim()) result.firstName = errors.required;
-  if (!lastName.trim()) result.lastName = errors.required;
+  if (!firstName.trim() || firstName.length > reservation.nameMaxLength) result.firstName = errors.required;
+  if (!lastName.trim() || lastName.length > reservation.nameMaxLength) result.lastName = errors.required;
   const trimmedEmail = email.trim();
   if (trimmedEmail && !EMAIL_PATTERN.test(trimmedEmail)) result.email = errors.emailFormat;
-  if (phone !== "" && !PHONE_PATTERN.test(phone.trim())) result.phone = errors.phoneFormat;
+  if (!phone.trim()) result.phone = errors.required;
+  else if (!PHONE_PATTERN.test(phone.trim())) result.phone = errors.phoneFormat;
   if (notes.length > reservation.notesMaxLength) result.notes = errors.notesLength;
   return result;
-}
-
-/** Step 3: direct restaurant confirmation must be acknowledged. */
-export function validateConfirm({ policyAccepted }: ReservationData): FieldErrors {
-  return policyAccepted ? {} : { policyAccepted: errors.policy };
 }
 
 export function hasErrors(fieldErrors: FieldErrors) {
@@ -76,13 +65,6 @@ export function hasErrors(fieldErrors: FieldErrors) {
 /** Vietnamese date for the summary. */
 export function formatReservationDate(value: string) {
   if (!value) return "—";
-  const [year, month, day] = value.split("-").map(Number);
-  if (!year || !month || !day) return value;
-  return new Intl.DateTimeFormat("vi-VN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(year, month - 1, day)));
+  const day = new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: "UTC" }).format(new Date(value));
+  return `${day}, ${value.split("-").reverse().join("/")}`;
 }

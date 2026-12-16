@@ -1,6 +1,6 @@
 # Mô hình dữ liệu nội dung
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-11-07 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
 
 Site không có cơ sở dữ liệu. "Dữ liệu" là các module TypeScript, file JSON và file trong `public/` mà trang, metadata, JSON-LD và sitemap cùng đọc. Nguồn sự thật là chính các file đó (kiểu TypeScript là schema); file này giải thích điều code không nói: ai đọc gì, bất biến nào không được phá, và đổi dữ liệu thế nào. Tính tới 2026-10-14.
 
@@ -155,9 +155,9 @@ Tính tới 2026-10-14 có 5 mục: 1 sự kiện có ngày thật ("Sạc pin �
 | `pageMeta[path]` | `title`, `description` của 6 trang con |
 | `pageMetadata(path)` | Tạo metadata trang con: title, description, canonical, Open Graph kèm ảnh chia sẻ chung `/opengraph-image.png` (1200×630) |
 
-### 5.7 Form đặt bàn (chỉ trong trình duyệt)
+### 5.7 Form đặt bàn
 
-Trạng thái form nằm trong state React của `ReservationForm.tsx`: ngày, giờ (khung 16:30–21:00), số khách (1–8), tên, họ, email và điện thoại (không bắt buộc), ghi chú (tối đa 500 ký tự), xác nhận chính sách. Không có bản lưu nào ngoài bộ nhớ của tab (bất biến I-08).
+`ReservationForm.tsx` giữ dữ liệu trong React tới khi khách gửi yêu cầu. API kiểm các trường theo [đặc tả](../product/spec.md) và gửi tới hộp thư của quán. Bộ đếm theo IP ở bộ nhớ máy chủ hết hạn sau một giờ.
 
 ## 6. Trường dẫn xuất
 
@@ -180,7 +180,7 @@ Trạng thái form nằm trong state React của `ReservationForm.tsx`: ngày, g
 | I-05 | Sitemap ảnh chỉ có ảnh thật của quán: không ảnh nền template, SVG trang trí, icon, logo hay ảnh OG; mỗi ảnh một lần mỗi trang, dùng file gốc (không `/_next/image`) | Quy tắc trong `src/seo/sitemap-images.ts` | Review; smoke test kiểm kiểu `image/*` |
 | I-06 | Sự kiện có `illustrative: true` luôn có nhãn minh hoạ trên UI và không bao giờ vào JSON-LD `Event` | `EventTimeline.tsx` | Review |
 | I-07 | Giá và tên món trong `menu/data.ts` khớp ảnh menu trong `menuPages.ts` (trừ lỗi in đã sửa có chủ đích, ghi ở mục 5.2); nhóm trong `data.ts` và cuốn trong `menuPages.ts` cùng `id`, cùng thứ tự | `menuBooks` dựng từ `menuGroups` | Kiểm tay mỗi lần đổi menu |
-| I-08 | Dữ liệu form đặt bàn không rời trình duyệt và không được ghi vào storage | `ReservationForm.tsx` chỉ dùng state React | AC-06 ở [đặc tả](../product/spec.md#7-tiêu-chí-nghiệm-thu-cấp-sản-phẩm) |
+| I-08 | Chỉ gửi dữ liệu liên hệ qua API đặt bàn và SMTP | Không ghi vào storage trình duyệt, log hay analytics | [AC-06](../product/spec.md) |
 | I-09 | Tiêu đề và mô tả cho tìm kiếm chỉ nằm ở `src/seo/page-meta.ts`; H1 và slogan hiển thị nằm ở module giao diện | Cấu trúc module | Review ([ADR 0005](../adr/0005-separate-search-titles-from-headings.md)) |
 
 ## 8. Vòng đời trạng thái: sự kiện

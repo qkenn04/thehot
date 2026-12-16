@@ -1,6 +1,6 @@
 # Đặc tả sản phẩm: The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-11-07 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
 
 ## 1. Tóm tắt một đoạn
 
@@ -48,7 +48,7 @@ Tính tới 2026-10-14:
 | # | Không làm | Vì sao | Nếu sau này cần |
 |---|---|---|---|
 | NG1 | Đặt món, giao hàng hay thanh toán trực tuyến | Quán phục vụ tại chỗ; thanh toán kéo theo dữ liệu thẻ, bảo mật và pháp lý | ADR mới và spec riêng |
-| NG2 | Form đặt bàn gửi dữ liệu đi (API, email, lưu cơ sở dữ liệu) | Form chỉ giúp khách chuẩn bị thông tin; bàn chỉ được xác nhận khi khách gọi hoặc nhắn quán. Không có hệ thống phía sau và không giữ dữ liệu cá nhân của khách | ADR mới, spec, cập nhật `/privacy` và [mô hình đe doạ](../security/threat-model.md) |
+| NG2 | Tự động chốt bàn, gửi thư cho khách hoặc lưu vào cơ sở dữ liệu | Quán nhận yêu cầu qua email rồi gọi khách để xác nhận |
 | NG3 | Tài khoản người dùng, đăng nhập, trang quản trị nội dung (CMS) | Nội dung ít đổi và đi qua PR; không có tài khoản thì không có bề mặt tấn công đăng nhập | ADR mới |
 | NG4 | Đăng lịch sự kiện bịa, hoặc dữ liệu cấu trúc (JSON-LD) không khớp nội dung hiển thị | Sai sự thật với khách; Google có thể phạt dữ liệu cấu trúc gây hiểu nhầm. Schema `Event` chỉ thêm khi có lịch thật | Có lịch thật từ chủ quán |
 
@@ -58,7 +58,7 @@ Tính tới 2026-10-14:
 |---|---|---|
 | Trang chủ | `/`: video hero, slogan, gallery ảnh quán, dòng sự kiện | [Mô hình dữ liệu](../architecture/data-model.md) |
 | Menu | `/menu` (sách lật, tab "Món ăn chơi" 10 trang và tab "Premium" 12 trang ảnh menu), `/menu/list` (bảng giá theo nhóm món, cùng hai tab; món Premium có tên tiếng Anh); `/the-hot/menu` chuyển hướng 308 về `/menu` | [Mô hình dữ liệu](../architecture/data-model.md#52-menu) |
-| Giới thiệu, đặt bàn | `/about`, `/reservation` (form 3 bước, không gửi dữ liệu), `/terms` ("Thông tin đặt bàn": địa chỉ, giờ, cách đặt), `/privacy` | NG2 |
+| Giới thiệu, đặt bàn | `/about`, `/reservation` (form 3 bước, gửi email cho quán), `/terms` ("Thông tin đặt bàn": địa chỉ, giờ, cách đặt), `/privacy` | NG2 |
 | Liên hệ | Nút liên hệ nổi và nút Đặt bàn trên mọi trang | G3 |
 | SEO | Sitemap tự động, tiêu đề và mô tả cho tìm kiếm, ảnh chia sẻ, JSON-LD `Restaurant` | Spec `001-sitemap-automation`, `002-onpage-seo` |
 | Hiệu năng | Core Web Vitals trên điện thoại, video hero | Spec `003-performance` |
@@ -71,6 +71,10 @@ Spec của từng tính năng:
 
 ## 7. Tiêu chí nghiệm thu cấp sản phẩm
 
+`POST /api/reservation` nhận JSON tối đa 4096 byte từ đúng Origin. `date` dạng YYYY-MM-DD từ hôm nay theo giờ Việt Nam, `time` theo khung nửa giờ từ 16:30 đến 21:00, `guests` là số nguyên 1–8. `firstName` và `lastName` tối đa 50 ký tự mỗi trường, `phone` bắt buộc. Có thể bỏ `email` và `notes` (tối đa 500 ký tự ghi chú).
+
+API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai, 413 khi vượt kích thước, 429 khi hết 5 lượt mỗi IP trong một giờ, 502 khi gửi lỗi hoặc quá 10 giây, 503 khi thiếu cấu hình.
+
 | # | Tiêu chí | Kiểm bằng |
 |---|---|---|
 | AC-01 | 7 trang (`/`, `/menu`, `/menu/list`, `/about`, `/reservation`, `/terms`, `/privacy`) và `/sitemap.xml` trả 200; đường dẫn lạ trả 404 | `ci/smoke-test.sh`, mỗi build trên Jenkins |
@@ -78,7 +82,7 @@ Spec của từng tính năng:
 | AC-03 | Không trang nào gửi `X-Robots-Tag: noindex`; thẻ robots là `index, follow`; canonical trỏ về `https://thehot.vn/...` | `curl -sI https://thehot.vn/` và xem nguồn trang; Search Console, URL Inspection |
 | AC-04 | Tên, địa chỉ, hotline, giờ mở cửa giống nhau ở footer, `/terms`, JSON-LD và Google Business Profile | Kiểm tay; https://search.google.com/test/rich-results |
 | AC-05 | Mọi trang có nút liên hệ nhanh (Messenger, Facebook, Zalo, Gọi) và nút Đặt bàn, không che nội dung chính trên điện thoại | Kiểm tay trên điện thoại thật |
-| AC-06 | Hoàn thành form đặt bàn không tạo request mạng nào chứa dữ liệu khách; màn hình cuối nói rõ thông tin chưa được gửi và hướng khách gọi hoặc nhắn | DevTools Network, kiểm tay; review `src/components/sites/nokto/reservation/ReservationForm.tsx` |
+| AC-06 | Chỉ khi khách bấm gửi và SMTP nhận yêu cầu thì hiện thành công. Quán nhận đủ thông tin trong một phút, lỗi gửi hiện hotline, cùng IP gửi lần thứ 6 trong một giờ bị chặn | Mailpit, `npm test`, kiểm hộp thư sau deploy |
 | AC-07 | Ngân sách PERF-01 đến PERF-03 đạt trên PageSpeed Mobile của trang chủ | [Số đo](../dev/perf.md) |
 
 ## 8. Definition of Done

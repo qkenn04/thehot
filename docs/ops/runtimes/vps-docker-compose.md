@@ -1,6 +1,6 @@
 # CI/CD runtime: VPS + Docker Compose
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-18 · Liên quan: [Chính sách CI/CD](../ci-cd-core.md), [Jenkins + Harbor](../providers/jenkins-registry.md), [Triển khai](../deployment.md), [Kiến trúc](../../architecture/ARCHITECTURE.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Chính sách CI/CD](../ci-cd-core.md), [Jenkins + Harbor](../providers/jenkins-registry.md), [Triển khai](../deployment.md), [Kiến trúc](../../architecture/ARCHITECTURE.md)
 
 Site chạy thành một container trên một VPS, quản lý bằng Docker Compose, sau nginx và Cloudflare. File này ghi cách runtime đó đáp ứng [chính sách CI/CD](../ci-cd-core.md). Compose stack, script deploy, cấu hình nginx và bố cục thư mục trên VPS nằm ở `qkenn04/infra-qkenn` (`stacks/`, `nginx/`), không ghi lại ở repo công khai này. Tính tới 2026-10-14.
 
@@ -44,7 +44,7 @@ Không build trên VPS, không dùng tag `latest`, không có migration.
 
 - Jenkins SSH bằng khoá chỉ chạy được lệnh deploy (forced command), chỉ dùng được từ mạng riêng; host key của VPS được ghim.
 - Lệnh deploy đăng nhập bằng `root` (thấy trong `Jenkinsfile`) nhưng bị giới hạn ở forced command. Cân nhắc user deploy riêng hoặc `PermitRootLogin forced-commands-only` ở repo infra.
-- Container không nhận bí mật nào.
+- Compose nạp cấu hình SMTP từ file riêng khi tạo container. Thiếu file vẫn chạy web, API gửi thư trả 503.
 
 ## 6. Sao lưu và khôi phục
 

@@ -1,6 +1,6 @@
 # Tài liệu The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-15 · Liên quan: [README repo](../README.md), [AGENTS.md](../AGENTS.md), [Đặc tả sản phẩm](product/spec.md), [Kiến trúc](architecture/ARCHITECTURE.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [README repo](../README.md), [AGENTS.md](../AGENTS.md), [Đặc tả sản phẩm](product/spec.md), [Kiến trúc](architecture/ARCHITECTURE.md)
 
 Bộ tài liệu của website https://thehot.vn, trang chính thức của quán The Hot Beer Garden Đà Lạt. Site là một ứng dụng Next.js 16 dựng từ bản clone template NOKTO, đã thay nội dung bằng nội dung thật của quán từ 2026-10-13. Tài liệu theo khung phân tầng của docs-template (hồ sơ STANDARD): mỗi thư mục trả lời một câu hỏi, mỗi loại thông tin có đúng một nơi là nguồn sự thật.
 
@@ -31,7 +31,7 @@ Bộ tài liệu của website https://thehot.vn, trang chính thức của quá
 | Code đi lên production thế nào, lùi lại thế nào? | [ops/deployment.md](ops/deployment.md); chính sách CI/CD: [ops/ci-cd-core.md](ops/ci-cd-core.md), [Jenkins + registry](ops/providers/jenkins-registry.md), [VPS + Docker Compose](ops/runtimes/vps-docker-compose.md) | T2 |
 | Xử lý sự cố thế nào? | [Runbook](ops/runbooks/README.md) (T2); [postmortem](ops/postmortems/README.md) sau mỗi sự cố P1/P2 (T1\*) | T2 |
 
-Tầng: **T1** bắt buộc · **T1\*** bắt buộc có điều kiện · **T2** nên có khi dự án có khía cạnh đó. Ô không dùng ở dự án này: `api/` (site không có API), `dev/design-system.md` (token nằm trong `src/app/globals.css`, chưa tách tài liệu), `design/` (RFC, T3).
+Tầng: **T1** bắt buộc · **T1\*** bắt buộc có điều kiện · **T2** nên có khi dự án có khía cạnh đó. Ô không dùng ở dự án này: `api/` (API đặt bàn ghi trong [đặc tả](product/spec.md)), `dev/design-system.md` (token nằm trong `src/app/globals.css`, chưa tách tài liệu), `design/` (RFC, T3).
 
 ### Kế hoạch và spec tính năng
 

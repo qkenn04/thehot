@@ -1,6 +1,6 @@
 # Kiến trúc The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-18 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
 
 Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ tầng ở mức đã thấy trong `Jenkinsfile`. Địa chỉ máy chủ, cổng nội bộ, đường dẫn trên máy chủ, cấu hình nginx và script deploy nằm ở repo riêng tư `qkenn04/infra-qkenn`.
 
@@ -12,7 +12,7 @@ Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ t�
 | Dữ liệu nằm ở đâu? | Không có cơ sở dữ liệu. Nội dung (tên, địa chỉ, giờ, menu, sự kiện, ảnh, video) nằm trong code và `public/`, được build vào image ([Mô hình dữ liệu nội dung](data-model.md)) |
 | Người dùng đi vào từ đâu? | `https://thehot.vn` qua Cloudflare. `www.thehot.vn`, `thehot.k2-tech.dev`, `nokto.qkenn.cloud` chuyển hướng 301 về `https://thehot.vn`, giữ đường dẫn ([ADR 0002](../adr/0002-use-thehot-vn-as-primary-domain.md)) |
 | Khi khách mở một trang thì sao? | Cloudflare chuyển request tới nginx, nginx tới container Next.js; HTML được render sẵn lúc build. Ảnh qua `/_next/image` được tối ưu lúc chạy; video và ảnh gốc phục vụ từ `public/` (luồng ở mục 4.1) |
-| Khách đặt bàn thì sao? | Form `/reservation` chỉ chạy trong trình duyệt, không gửi dữ liệu; khách gọi hoặc nhắn quán qua link `tel:`, Facebook, Messenger, Zalo (mục 4.3) |
+| Khách đặt bàn thì sao? | Khách gửi form qua API, quán nhận email rồi gọi xác nhận (mục 4.3) |
 | Hỏng thành phần nào thì khách thấy gì? | VPS hoặc container ngừng: Cloudflare trả trang lỗi 5xx. Cloudflare sự cố: site không vào được. Máy CI tắt: site vẫn chạy, chỉ không deploy được |
 | Deploy thế nào? | Merge vào `main` → Jenkins poll (tối đa 5 phút) → Sitemap dates → Check → Build → Smoke test → Push lên Harbor → Sitemap snapshot → Deploy qua SSH → Notify search engines ([Triển khai](../ops/deployment.md)) |
 
@@ -31,6 +31,7 @@ flowchart TB
   social["Điện thoại, Facebook, Messenger, Zalo<br/>[Hệ thống ngoài]<br/>Kênh chốt bàn"]
 
   guest -->|"HTTPS"| cf
+  site -->|"SMTP qua STARTTLS"| mailbox["Hộp thư của quán"]
   cf -->|"HTTPS, chuyển tiếp"| site
   google -->|"crawl sitemap, HTML, JSON-LD"| cf
   guest -->|"bấm gọi hoặc nhắn"| social
@@ -92,7 +93,7 @@ flowchart LR
 
 ### 3.1 Ranh giới giữa các phần
 
-- **Ứng dụng không gọi dịch vụ nào lúc chạy:** không cơ sở dữ liệu, không API, không gửi form. Liên hệ đều là link ra ngoài (`tel:`, `facebook.com`, `m.me`, `zalo.me`). Kiểm bằng review; AC-06 ở [đặc tả](../product/spec.md#7-tiêu-chí-nghiệm-thu-cấp-sản-phẩm).
+- Chỉ API đặt bàn gửi dữ liệu khách qua SMTP. Không có cơ sở dữ liệu đặt bàn. Xem [ADR 0012](../adr/0012-send-reservations-by-email.md).
 - **Số liệu truy cập đi thẳng từ trình duyệt khách tới Umami** (khi build có Website ID), không qua container. Sự kiện tự định nghĩa chỉ đi qua `track()` trong `src/lib/analytics.ts`, với danh sách thuộc tính cho phép; không bao giờ có dữ liệu khách nhập ([spec 004](../specs/004-analytics/spec.md)).
 - **Container chỉ nhận traffic từ nginx;** nginx chỉ nhận traffic từ Cloudflare. Cấu hình và kiểm ở `qkenn04/infra-qkenn`.
 - **Jenkins không có quyền shell trên VPS:** khoá deploy chỉ chạy được một lệnh deploy định sẵn, host key được ghim (`StrictHostKeyChecking=yes` trong `Jenkinsfile`). VPS tự kéo image từ Harbor.
@@ -152,15 +153,15 @@ Pipeline không chạy song song (`disableConcurrentBuilds`), timeout 30 phút. 
 ### 4.3 Khách đặt bàn
 
 1. Khách bấm "Đặt bàn" (nút nổi hoặc menu) → `/reservation`.
-2. Form 3 bước (ngày và giờ, tên và liên hệ, kiểm tra) chạy hoàn toàn trong trình duyệt; dữ liệu chỉ ở state React và mất khi tải lại trang.
-3. Bước cuối báo rõ thông tin chưa được gửi, đưa nút Gọi và Nhắn Facebook. Việc chốt bàn xảy ra ngoài hệ thống, giữa khách và quán.
+2. Khách nhập ngày, giờ, số khách và thông tin liên hệ. Đến bước 3, khách kiểm tra rồi bấm gửi.
+3. API kiểm Origin, hạn mức IP, kích thước và dữ liệu. SMTP nhận thư thì API trả 202, form chuyển sang màn chờ quán gọi. Nếu lỗi, khách có thể thử lại hoặc gọi hotline.
 
 ## 5. Dữ liệu (tóm tắt)
 
 - Nguồn sự thật của thông tin quán (tên, địa chỉ, hotline, giờ, link mạng xã hội) là `src/components/sites/nokto/site.ts`. JSON-LD, footer, trang `/terms` và mô tả trang đọc từ đó (còn vài chỗ gõ lại, xem bất biến I-01).
 - Nội dung trang nằm trong các module dữ liệu (`content.ts`, `menu/data.ts`, `menuPages.ts`, `videos.ts`); ảnh và video trong `public/`.
 - Danh sách trang của sitemap: `seo/sitemap-pages.json`; tiêu đề và mô tả cho tìm kiếm: `src/seo/page-meta.ts`.
-- Không có dữ liệu cần sao lưu ngoài git và image trong registry.
+- Yêu cầu đặt bàn nằm trong hộp thư của quán, ngoài vòng đời container web.
 
 Chi tiết và bất biến: [Mô hình dữ liệu nội dung](data-model.md).
 
@@ -180,7 +181,7 @@ Mỗi commit trên `main` được build một lần thành image gắn nhãn co
 
 ## 8. Bảo mật (tóm tắt)
 
-Site không có tài khoản, không nhận dữ liệu từ khách, không có bí mật lúc chạy. Bề mặt chính là đường giao hàng (Jenkins, Harbor, khoá deploy, khoá service account cho Search Console) và các script bên thứ ba chạy trên trang (beacon Cloudflare hiện tại; Umami và GA4 theo kế hoạch). Header bảo mật (HSTS, CSP, X-Frame-Options) còn thiếu. Chi tiết: [Mô hình đe doạ](../security/threat-model.md).
+API đặt bàn công khai nhận dữ liệu khách và cần mật khẩu SMTP lúc chạy. Bề mặt chính là đường giao hàng (Jenkins, Harbor, khoá deploy, khoá service account cho Search Console) và các script bên thứ ba chạy trên trang (beacon Cloudflare hiện tại; Umami và GA4 theo kế hoạch). Header bảo mật (HSTS, CSP, X-Frame-Options) còn thiếu. Chi tiết: [Mô hình đe doạ](../security/threat-model.md).
 
 ## 9. Cấu trúc thư mục repo
 
@@ -213,7 +214,7 @@ Cấu trúc bên trong `src/` và luật import: [Front-end](../dev/frontend.md)
 
 ## 11. Kiểm thử theo tầng
 
-Không có unit test. Lớp bảo vệ là lint, typecheck, guard sitemap (bước Check), build, và smoke test trên chính image sẽ deploy. Kiểm hiệu năng, SEO và giao diện là kiểm tay có ghi lại. Chi tiết và lệnh: [Kiểm thử](../dev/testing.md).
+Chạy `npm test` để kiểm form, API và email trước khi mở PR. Lớp bảo vệ trên CI là lint, typecheck, guard sitemap (bước Check), build, và smoke test trên chính image sẽ deploy. Kiểm hiệu năng, SEO và giao diện là kiểm tay có ghi lại. Chi tiết và lệnh: [Kiểm thử](../dev/testing.md).
 
 ## 12. Ràng buộc và đánh đổi đã biết
 

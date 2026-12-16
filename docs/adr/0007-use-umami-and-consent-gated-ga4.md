@@ -1,6 +1,6 @@
 # ADR 0007: Analytics bằng Umami tự cài (luôn chạy) và GA4 chỉ sau khi khách đồng ý
 
-> Trạng thái: Quyết định 2 và 3 bị thay bởi ADR 0011 (2026-10-28) · Cập nhật: 2026-10-28 · Liên quan: [Mô hình đe doạ](../security/threat-model.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Đặc tả sản phẩm](../product/spec.md)
+> Trạng thái: Quyết định 2 và 3 bị thay bởi ADR 0011 (2026-10-28) · Cập nhật: 2026-12-16 · Liên quan: [Mô hình đe doạ](../security/threat-model.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Đặc tả sản phẩm](../product/spec.md)
 
 ## Trạng thái
 
@@ -19,7 +19,7 @@ Chấp nhận (Umami đã triển khai 2026-10-15; GA4 chưa triển khai).
 - Cloudflare Web Analytics không đếm được sự kiện tuỳ biến (bấm liên hệ, hoàn thành form).
 - Luật Bảo vệ dữ liệu cá nhân của Việt Nam có hiệu lực từ 2026-01-01; cookie theo dõi nên chỉ đặt sau khi khách đồng ý (nhận định chung, không phải tư vấn pháp lý).
 - Có sẵn VPS để tự cài một dịch vụ nhỏ. Site có màn hình chờ tới 6 s nên script bên thứ ba cần tải sau, không tranh băng thông lúc đầu.
-- Form đặt bàn không gửi dữ liệu đi đâu, nên "đặt bàn thành công" trên site chỉ là ý định; việc chốt bàn nằm ở lượt bấm liên hệ ngay sau đó.
+- Từ [ADR 0012](0012-send-reservations-by-email.md), sự kiện hoàn tất đánh dấu lúc SMTP nhận yêu cầu. Quán gọi lại để xác nhận bàn.
 
 ## Các phương án đã cân nhắc
 

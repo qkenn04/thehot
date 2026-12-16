@@ -3,7 +3,7 @@
 import { useId, useSyncExternalStore } from "react";
 import { Heading, Stack, Text } from "../ui";
 import { reservation, type ReservationStep } from "./content";
-import { Checkbox, DateInput, Field, GuestStepper, TextArea, TextInput, TimeSlots } from "./fields";
+import { DateInput, Field, GuestStepper, TextArea, TextInput, TimeSlots } from "./fields";
 import {
   formatReservationDate,
   minimumReservationDate,
@@ -120,6 +120,7 @@ export function WhoStep({ data, errors, onUpdate }: StepProps) {
             id={firstNameId}
             name="firstName"
             type="text"
+            maxLength={reservation.nameMaxLength}
             autoComplete="given-name"
             value={data.firstName}
             invalid={Boolean(errors.firstName)}
@@ -132,11 +133,25 @@ export function WhoStep({ data, errors, onUpdate }: StepProps) {
             id={lastNameId}
             name="lastName"
             type="text"
+            maxLength={reservation.nameMaxLength}
             autoComplete="family-name"
             value={data.lastName}
             invalid={Boolean(errors.lastName)}
             aria-describedby={describedBy(lastNameId, errors.lastName)}
             onChange={(event) => onUpdate("lastName", event.target.value)}
+          />
+        </Field>
+        <Field id={phoneId} label={fields.phone.label} error={errors.phone}>
+          <TextInput
+            id={phoneId}
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            value={data.phone}
+            invalid={Boolean(errors.phone)}
+            aria-describedby={describedBy(phoneId, errors.phone)}
+            onChange={(event) => onUpdate("phone", event.target.value)}
           />
         </Field>
         <Field id={emailId} label={fields.email.label} error={errors.email}>
@@ -151,20 +166,6 @@ export function WhoStep({ data, errors, onUpdate }: StepProps) {
             invalid={Boolean(errors.email)}
             aria-describedby={describedBy(emailId, errors.email)}
             onChange={(event) => onUpdate("email", event.target.value)}
-          />
-        </Field>
-        <Field id={phoneId} label={fields.phone.label} hint={fields.phone.hint} error={errors.phone}>
-          <TextInput
-            id={phoneId}
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder={fields.phone.placeholder}
-            value={data.phone}
-            invalid={Boolean(errors.phone)}
-            aria-describedby={describedBy(phoneId, errors.phone)}
-            onChange={(event) => onUpdate("phone", event.target.value)}
           />
         </Field>
       </div>
@@ -217,7 +218,7 @@ export function ReservationSummary({ data }: { data: ReservationData }) {
             <Text as="dt" variant="label" tone="muted">
               {row.label}
             </Text>
-            <dd className="text-body text-foreground/90 sm:text-right">{row.value}</dd>
+            <dd className="text-body wrap-anywhere text-foreground/90 sm:text-right">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -225,18 +226,7 @@ export function ReservationSummary({ data }: { data: ReservationData }) {
   );
 }
 
-/** Step 3 — summary, cancellation terms and the required policy checkbox. */
-export function ConfirmStep({
-  data,
-  policyError,
-  onUpdate,
-}: {
-  data: ReservationData;
-  policyError?: string;
-  onUpdate: UpdateField;
-}) {
-  const policyId = useId();
-
+export function ConfirmStep({ data }: { data: ReservationData }) {
   return (
     <Stack gap={10}>
       <StepHeader step={steps[2]} />
@@ -251,22 +241,6 @@ export function ConfirmStep({
           </Text>
         </Stack>
       </div>
-      <Stack gap={2}>
-        <Checkbox
-          id={policyId}
-          name="policyAccepted"
-          checked={data.policyAccepted}
-          invalid={Boolean(policyError)}
-          aria-describedby={describedBy(policyId, policyError)}
-          onChange={(event) => onUpdate("policyAccepted", event.target.checked)}
-          label={fields.policy.label}
-        />
-        {policyError ? (
-          <Text variant="small" tone="error" leading="tight" id={`${policyId}-error`}>
-            {policyError}
-          </Text>
-        ) : null}
-      </Stack>
     </Stack>
   );
 }
