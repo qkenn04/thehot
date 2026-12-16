@@ -1,6 +1,6 @@
 # 004: Đo lường truy cập (Umami + GA4)
 
-> Trạng thái: Đề xuất · Cập nhật: 2026-10-19 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0007), [Lộ trình M4](../../plan/roadmap.md#m4-analytics)
+> Trạng thái: Đề xuất · Cập nhật: 2026-12-16 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0007), [Lộ trình M4](../../plan/roadmap.md#m4-analytics)
 
 Chủ quán cần biết bao nhiêu người vào web, họ đến từ đâu (Google, Maps, Facebook, Instagram, TikTok, QR tại quán) và bao nhiêu người bấm Gọi, Zalo, Messenger hay Đặt bàn. Quyết định ngày 2026-10-14 dùng hai công cụ:
 
@@ -139,12 +139,12 @@ Viết thường, không dấu, `-` thay khoảng trắng.
 
 ## 5. API
 
-Site không có API. Request ra ngoài: tracker và điểm nhận số liệu của Umami trên tên miền con của `thehot.vn` (URL là biến build, xem [plan.md](plan.md)); `gtag.js` và điểm nhận của Google chỉ sau khi đồng ý; beacon Cloudflare Web Analytics (do Cloudflare chèn).
+API đặt bàn tách riêng với analytics. Request ra ngoài: tracker và điểm nhận số liệu của Umami trên tên miền con của `thehot.vn` (URL là biến build, xem [plan.md](plan.md)); `gtag.js` và điểm nhận của Google chỉ sau khi đồng ý; beacon Cloudflare Web Analytics (do Cloudflare chèn).
 
 ## 6. Quy tắc và kiểm tra
 
 1. **Không bao giờ** gửi tên, số điện thoại, email hay nội dung khách nhập. Không đưa dữ liệu cá nhân lên URL (query được lưu). Form đặt bàn hiện không đổi URL giữa các bước.
-2. Form đặt bàn không gửi dữ liệu đi đâu; bước thành công hướng khách gọi hoặc nhắn. `reservation_complete` nghĩa là *ý định* đặt bàn; đặt thật đo bằng `contact_click` ngay sau đó.
+2. `reservation_complete` chỉ ghi số khách sau khi SMTP nhận thư. Việc xác nhận bàn qua điện thoại diễn ra ngoài website.
 3. GA4 chỉ nhận thuộc tính trong danh sách cho phép: `method`, `location`, `mode`, `tab`, `event_id`, `network`, `party_size`.
 4. Không xếp hàng sự kiện xảy ra trước khi đồng ý để gửi sau.
 5. Mọi sự kiện đi qua một hàm `track()`; analytics hỏng không được làm hỏng nút bấm.

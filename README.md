@@ -65,7 +65,7 @@ To add or remove a page, update `seo/sitemap-pages.json` (the build fails if it 
 
 ## Reservation form
 
-The form reproduces the source's three steps, validation, and confirmation screen, but **sends nothing**: submission is simulated locally and the confirmation screen says so. The source posts to its own API and email provider.
+The three-step form posts to `/api/reservation`. The site emails the request to the restaurant, which calls the guest to confirm. Only SMTP acceptance opens the success screen. For local delivery and automated tests, see [configuration](docs/dev/configuration.md) and [testing](docs/dev/testing.md).
 
 ## Notes
 

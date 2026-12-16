@@ -1,8 +1,8 @@
 # Front-end: cấu trúc và quy ước
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-15 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Kiểm thử](testing.md), [Số đo hiệu năng](perf.md), [AGENTS.md](../../AGENTS.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Kiểm thử](testing.md), [Số đo hiệu năng](perf.md), [AGENTS.md](../../AGENTS.md)
 
-Site là một ứng dụng Next.js 16 (App Router, React 19, TypeScript strict, Tailwind CSS 4) không có API, không có state phía server. File này trả lời: file mới đặt ở đâu, module nào được import module nào, và các quy tắc đã rút ra từ những lần sửa trước. Mẫu front-end lớn của docs-template (React có API, state) không áp dụng cho site này. Tính tới 2026-10-15.
+Site là một ứng dụng Next.js 16 (App Router, React 19, TypeScript strict, Tailwind CSS 4) có API đặt bàn và bộ đếm lượt gửi phía server. File này trả lời: file mới đặt ở đâu, module nào được import module nào, và các quy tắc đã rút ra từ những lần sửa trước. Mẫu front-end lớn của docs-template (React có API, state) không áp dụng cho site này. Tính tới 2026-10-15.
 
 **Next.js 16 khác nhiều so với bản cũ.** Trước khi viết code, đọc hướng dẫn trong `node_modules/next/dist/docs/` như [AGENTS.md](../../AGENTS.md) yêu cầu.
 
@@ -55,7 +55,7 @@ Chưa có lint rule nào chặn các luật trên; giữ bằng review. Quy tắ
 5. **Hiệu ứng:** tôn trọng `prefers-reduced-motion` (`useReducedMotion` của `motion/react`; với video dùng `useMediaQuery` của `FixedVideo`, theo dõi liên tục). Hiệu ứng ở màn hình đầu ưu tiên CSS để chạy ngay từ lần vẽ đầu; trên điện thoại hydrate có thể đến chậm vài giây.
 6. **Thời gian hiện tại** không đọc lúc render phía server: dùng `useSyncExternalStore` với snapshot server là `null` (như `EventTimeline.tsx`), tránh lệch hydrate.
 7. **File trong `public/`:** đổi nội dung thì đổi tên file, để cache trình duyệt và Cloudflare không giữ bản cũ. Ví dụ: video hero `main.mp4` thành `main.v2.av1.mp4` và `main.v2.720.mp4` (PR #16).
-8. **Không gửi dữ liệu khách đi đâu:** form đặt bàn chỉ dùng state React ([Đặc tả, NG2](../product/spec.md#5-không-làm)); thêm bất kỳ request mạng nào chứa dữ liệu khách cần ADR mới.
+8. Form chỉ gửi thông tin tới `POST /api/reservation`. Logic SMTP nằm ở `src/lib/booking/`, chỉ import từ server. [ADR 0012](../adr/0012-send-reservations-by-email.md).
 9. **Sự kiện analytics** ([spec 004](../specs/004-analytics/spec.md)): link và nút gắn `{...trackAttrs("tên", { … })}` (dùng được trong Server Component, `ClickTracker` gửi khi bấm); sự kiện trạng thái (form xong, mở poster, đổi tab menu) gọi `track()` trong Client Component. Không dùng `data-umami-event` (tracker Umami chặn click rồi tự chuyển trang, làm trang tải lại và màn hình chờ chạy lại). Khoá thuộc tính ngoài danh sách cho phép bị bỏ trước khi gửi; thêm khoá hay sự kiện thì sửa spec 004 và `src/lib/analytics.ts` cùng PR.
 10. **Video:** HTML từ server không có nguồn video (`<video preload="none">` không `src`, không `<source>`); poster `next/image` nằm dưới và hiện ngay. Phía trình duyệt mới gắn `<source>` (mẫu `FixedVideo`; `HeroVideo` còn chờ sự kiện `load`, màn hình chờ rời đi và lúc rảnh, rồi chọn AV1 hay H.264 bằng `navigator.mediaCapabilities`: máy tính chỉ cần giải mã mượt, điện thoại còn phải tiết kiệm điện), đặt `muted = true` trước `play()`, chỉ hiện lớp video khi `playing`. Gỡ nguồn rồi gọi `load()` khi unmount để huỷ tải. Thuộc tính `type` ghi đúng chuỗi codec lấy bằng `ffprobe`, kể cả codec âm thanh ([ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)).
 

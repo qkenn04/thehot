@@ -45,6 +45,7 @@ const report = (ok, line) => {
 };
 const checks = [
   ...["/", "/menu", "/menu/list", "/about", "/reservation", "/terms", "/privacy", "/sitemap.xml"].map((path) => [path, 200]),
+  ["/api/reservation", 405],
   ["/smoke-test-missing-page", 404],
 ];
 // NEXT_PUBLIC_UMAMI_* are baked in at build time too. next/script (afterInteractive) adds the <script>
@@ -70,7 +71,7 @@ const checkTracker = (path, rawHtml) => {
   for (const [path, expected] of checks) {
     const response = await fetch(base + path);
     report(response.status === expected, `${response.status} ${path}`);
-    if (path.endsWith(".xml")) await response.body?.cancel();
+    if (path.startsWith("/api/") || path.endsWith(".xml")) await response.body?.cancel();
     else checkTracker(path, await response.text());
   }
   // NEXT_PUBLIC_SITE_URL is baked in at build time; a missing build arg shows up here.

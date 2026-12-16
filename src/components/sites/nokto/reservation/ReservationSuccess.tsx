@@ -27,24 +27,25 @@ export function ReservationSuccess({ data, onReset }: { data: ReservationData; o
         </Text>
       </Stack>
       <ReservationSummary data={data} />
-      <Stack gap={4}>
-        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-8">
-          {success.ctas.map((cta) =>
-            cta.variant !== "ghost" ? (
-              <ButtonLink key={cta.label} href={cta.href} variant={cta.variant} {...trackAttrs("contact_click", { method: cta.method, location: "reservation" })}>
-                {cta.label}
-              </ButtonLink>
-            ) : (
-              <button key={cta.label} type="button" onClick={onReset} className={buttonClass(cta.variant)}>
-                {cta.label}
-              </button>
-            ),
-          )}
-        </div>
-        <Text variant="label" tone="subtle">
-          {success.demoNote}
-        </Text>
-      </Stack>
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-8">
+        {success.ctas.map((cta) =>
+          cta.href ? (
+            <ButtonLink
+              key={cta.label}
+              href={cta.href}
+              variant={cta.variant}
+              className={cta.method === "phone" ? "border border-border px-6 py-3" : undefined}
+              {...trackAttrs("contact_click", { method: cta.method, location: "reservation" })}
+            >
+              {cta.label}
+            </ButtonLink>
+          ) : (
+            <button key={cta.label} type="button" onClick={onReset} className={buttonClass(cta.variant)}>
+              {cta.label}
+            </button>
+          ),
+        )}
+      </div>
     </Stack>
   );
 }

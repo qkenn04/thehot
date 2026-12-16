@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CircleAlert, Minus, Plus } from "lucide-react";
+import { CircleAlert, Minus, Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   useCallback,
@@ -118,52 +118,6 @@ export function TextArea({
       className={`w-full resize-none border border-border bg-transparent px-4 py-3 text-body text-foreground transition-colors duration-[var(--duration-fast)] placeholder:text-subtle ${inputStates}`}
       {...rest}
     />
-  );
-}
-
-/** Square checkbox with an accent fill; the native input stays in the DOM for forms and focus. */
-export function Checkbox({
-  id,
-  label,
-  checked,
-  invalid = false,
-  ...rest
-}: Omit<ComponentPropsWithoutRef<"input">, "className" | "type"> & {
-  id: string;
-  label: ReactNode;
-  checked: boolean;
-  invalid?: boolean;
-}) {
-  return (
-    <label
-      htmlFor={id}
-      className="group flex cursor-pointer items-start gap-3 text-small leading-relaxed text-foreground/85"
-    >
-      <span className="relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
-        <input
-          id={id}
-          type="checkbox"
-          checked={checked}
-          data-checked={checked ? "true" : "false"}
-          data-error={invalid ? "true" : undefined}
-          aria-invalid={invalid || undefined}
-          className="peer sr-only"
-          {...rest}
-        />
-        <span
-          aria-hidden
-          className="block h-4 w-4 border border-border transition-colors duration-[var(--duration-fast)] group-hover:border-foreground/60 peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-data-[error=true]:border-error"
-        />
-        <Check
-          aria-hidden
-          strokeWidth={2}
-          className={`absolute h-3 w-3 text-accent-foreground transition-opacity duration-[var(--duration-fast)] ${
-            checked ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      </span>
-      <span>{label}</span>
-    </label>
   );
 }
 

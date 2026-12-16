@@ -1,6 +1,6 @@
 # Thuật ngữ
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-19 · Liên quan: [Đặc tả sản phẩm](spec.md), [Yêu cầu phi chức năng](nfr.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Đặc tả sản phẩm](spec.md), [Yêu cầu phi chức năng](nfr.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Tài liệu](../README.md)
 
 Chỉ gồm thuật ngữ dùng trong repo và tài liệu này. Dùng thuật ngữ nhất quán trong tài liệu và code; đổi tên thì đổi ở đây trước.
 
@@ -12,7 +12,7 @@ Mục lục: [Miền nghiệp vụ](#miền-nghiệp-vụ) · [Tìm kiếm và c
 |---|---|---|---|
 | **NAP** | Tên, địa chỉ, điện thoại | Name, Address, Phone: bộ thông tin nhận diện một địa điểm; phải giống hệt nhau ở mọi nơi để Google tin là một quán | `site` trong `src/components/sites/nokto/site.ts`; bất biến I-01 ở [mô hình dữ liệu](../architecture/data-model.md) |
 | **GBP** | Hồ sơ Google của quán | Google Business Profile: hồ sơ quán trên Google Search và Google Maps (giờ, ảnh, đánh giá) | Do chủ quán quản lý, ngoài repo; link website trên GBP dùng UTM |
-| **Đặt bàn** | Chốt bàn, chốt kèo | Trên site: khách điền form để chuẩn bị thông tin, rồi gọi hoặc nhắn quán. Bàn chỉ được xác nhận khi quán trả lời | `/reservation`; form không gửi dữ liệu ([Đặc tả, NG2](spec.md#5-không-làm)) |
+| **Đặt bàn** | Chốt bàn, chốt kèo | Khách gửi yêu cầu qua form, quán gọi lại xác nhận | `/reservation`, [AC-06](spec.md) |
 | **Liên hệ nhanh** | Nút nổi | Cụm nút Messenger, Facebook, Zalo, Gọi và nút Đặt bàn cố định ở góc màn hình trên mọi trang | `src/components/sites/the-hot/FloatingContact.tsx` |
 | **Menu sách lật** / **bảng giá** | Menu | Hai cách xem menu: lật trang ảnh menu (`/menu`) hoặc danh sách món kèm giá (`/menu/list`) | `menuPages.ts`, `MenuBook.tsx`; `menu/data.ts` |
 | **Món ăn chơi** / **Premium** | Hai tab menu | Hai phần của menu, mỗi phần một tab ở cả sách lật và bảng giá. "Món ăn chơi": mồi 39K–99K, salad, bia (bản PDF gọi là "Menu Luxury"). "Premium": combo, khai vị, mồi, mẹt, món heo, bò, gà, tôm, ếch, lẩu, canh, cơm, rau, rượu, vang, tháp | `MenuGroupId` `an_choi`, `premium` trong `menu/data.ts`; `menuBooks` trong `menuPages.ts`; `MenuTabs.tsx` |

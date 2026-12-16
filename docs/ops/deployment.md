@@ -1,8 +1,10 @@
 # Triển khai
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-18 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
 
 Code đi từ một PR tới https://thehot.vn thế nào, kiểm sau deploy ra sao, và lùi lại bằng cách nào. Repo công khai: file này mô tả ở mức `Jenkinsfile` đã thể hiện. Script deploy trên VPS, compose stack, cấu hình nginx, cài đặt Jenkins và Harbor, quy trình quản trị nằm ở repo riêng `qkenn04/infra-qkenn`. Tính tới 2026-10-14.
+
+Trước lần triển khai đặt bàn, cấu hình SMTP theo `stacks/thehot/README.md` trong repo hạ tầng. Sau deploy, gửi thử một yêu cầu, kiểm cả hộp thư đến và thư rác trong một phút. Healthcheck của web không kiểm SMTP.
 
 Ngày 2026-10-18, repo (`qkenn04/nokto-clone-v2` → `qkenn04/thehot`) và hạ tầng của site (project Harbor và image `thehot/web`, stack trên VPS, tài khoản robot mà Jenkins dùng để push) đổi tên từ `nokto` sang `thehot`; tên miền không đổi. Thư mục `src/components/sites/nokto/` và `public/sites/nokto/` cố ý giữ tên cũ vì là phần dựng từ template NOKTO.
 

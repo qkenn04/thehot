@@ -13,7 +13,6 @@ import { ConfirmStep, WhenStep, WhoStep, type UpdateField } from "./steps";
 import {
   hasErrors,
   initialReservation,
-  validateConfirm,
   validateWhen,
   validateWho,
   type FieldErrors,
@@ -22,7 +21,6 @@ import {
 
 type FormStep = StepNumber | "success";
 
-/** Prepare a local booking summary before contacting The Hot. */
 export function ReservationForm() {
   const reduce = useReducedMotion() ?? false;
   const [step, setStep] = useState<FormStep>(1);
@@ -30,6 +28,8 @@ export function ReservationForm() {
   const [data, setData] = useState<ReservationData>(initialReservation);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [showErrors, setShowErrors] = useState(false);
+  const [delivery, setDelivery] = useState<"idle" | "sending" | "error">("idle");
+  const sending = delivery === "sending";
   const formRef = useRef<HTMLFormElement>(null);
 
   const updateField = useCallback<UpdateField>((field, value) => {
@@ -52,6 +52,7 @@ export function ReservationForm() {
   }, []);
 
   const goTo = useCallback((next: FormStep, nextDirection: 1 | -1) => {
+    setDelivery("idle");
     setErrors({});
     setShowErrors(false);
     setDirection(nextDirection);
@@ -73,22 +74,33 @@ export function ReservationForm() {
   }, [goTo, step]);
 
   const submit = useCallback(
-    (event: FormEvent<HTMLFormElement>) => {
+    async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       if (step !== 3) {
         goForward();
         return;
       }
-      const found = { ...validateWhen(data), ...validateWho(data), ...validateConfirm(data) };
-      if (hasErrors(found)) {
-        reportErrors(found);
+      if (sending) return;
+      setDelivery("sending");
+      try {
+        const response = await fetch("/api/reservation", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (response.status !== 202) {
+          setDelivery("error");
+          return;
+        }
+      } catch {
+        setDelivery("error");
         return;
       }
       // Party size only: never names, phone numbers, emails or notes.
       track("reservation_complete", { party_size: data.guests });
       goTo("success", 1);
     },
-    [data, goForward, goTo, reportErrors, step],
+    [data, goForward, goTo, sending, step],
   );
 
   const reset = useCallback(() => {
@@ -138,9 +150,7 @@ export function ReservationForm() {
                   >
                     {step === 1 ? <WhenStep data={data} errors={visibleErrors} onUpdate={updateField} /> : null}
                     {step === 2 ? <WhoStep data={data} errors={visibleErrors} onUpdate={updateField} /> : null}
-                    {step === 3 ? (
-                      <ConfirmStep data={data} policyError={visibleErrors.policyAccepted} onUpdate={updateField} />
-                    ) : null}
+                    {step === 3 ? <ConfirmStep data={data} /> : null}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -148,10 +158,12 @@ export function ReservationForm() {
 
             {isSuccess ? null : (
               <div className="mt-12 border-t border-border-subtle pt-8">
+                {delivery === "error" && <p role="alert" className="mb-4 text-error">{reservation.errors.send}</p>}
                 <div className="flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                   {step > 1 ? (
                     <button
                       type="button"
+                      disabled={sending}
                       onClick={goBack}
                       aria-label={reservation.actions.back}
                       className={buttonClass("ghost")}
@@ -169,10 +181,12 @@ export function ReservationForm() {
                     </button>
                   ) : (
                     <button
+                      key="submit"
                       type="submit"
+                      disabled={sending}
                       className={buttonClass("primary")}
                     >
-                      <span>{reservation.actions.submit}</span>
+                      <span>{sending ? reservation.actions.sending : reservation.actions.submit}</span>
                       <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={1.5} />
                     </button>
                   )}

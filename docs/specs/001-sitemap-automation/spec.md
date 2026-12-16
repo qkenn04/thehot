@@ -1,6 +1,6 @@
 # 001: Sitemap tự động
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-15 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
 
 `/sitemap.xml` của https://thehot.vn cho Google và Bing biết site có những trang nào, trang nào vừa đổi và mỗi trang có ảnh nào của quán. Trước spec này, sitemap là một mảng 5 URL gõ tay trong `src/app/sitemap.ts`, `lastmod` gõ cứng là `2026-10-12` và thiếu trang `/terms`. Spec này thay bằng sitemap sinh từ một file cấu hình duy nhất, ngày lấy từ lịch sử git, và có bước kiểm làm build thất bại khi cấu hình lệch với trang thật.
 
@@ -50,7 +50,7 @@ Site không có cơ sở dữ liệu. Nguồn dữ liệu của sitemap:
 
 ## 5. API
 
-Site không có API; chỉ có các route tĩnh ở mục 3. Jenkins gọi hai API ngoài sau deploy (mục 13): Search Console API `sitemaps.submit` và IndexNow.
+Sitemap chỉ liệt kê các trang tĩnh ở mục 3, loại API đặt bàn. Jenkins gọi hai API ngoài sau deploy (mục 13): Search Console API `sitemaps.submit` và IndexNow.
 
 ## 6. Quy tắc và kiểm tra
 

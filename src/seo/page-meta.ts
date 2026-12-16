@@ -28,7 +28,7 @@ export const pageMeta = {
   },
   "/reservation": {
     title: "Đặt Bàn Quán Nhậu Cho Hội Bạn",
-    description: `Đặt bàn cho hội bạn tại The Hot Beer Garden Đà Lạt: chọn ngày, giờ, số người rồi chốt qua hotline ${site.phone} hoặc Facebook. 28 Sương Nguyệt Ánh.`,
+    description: `Gửi biểu mẫu trên website, gọi ${site.phone} hoặc nhắn Facebook The Hot Beer Garden Đà Lạt.`,
   },
   "/terms": {
     title: "Giờ Mở Cửa & Địa Chỉ",

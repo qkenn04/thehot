@@ -1,15 +1,15 @@
 # Cấu hình
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-18 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
 
-Ứng dụng gần như không có cấu hình lúc chạy: nội dung nằm trong code, không có cơ sở dữ liệu, không có bí mật. Cấu hình quan trọng nhất là **build arg** `NEXT_PUBLIC_SITE_URL` và file ngày sitemap do CI sinh; hai build arg của Umami bật hoặc tắt thống kê truy cập. Tính tới 2026-10-15.
+Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ được đọc ở server khi xử lý yêu cầu đặt bàn.
 
 ## 1. Nguyên tắc
 
 1. Biến `NEXT_PUBLIC_*` được Next.js **đóng vào bản build** và gửi xuống trình duyệt: đổi giá trị phải build lại image, và **không bao giờ** dùng chúng cho bí mật.
-2. Giá trị cho production chỉ đặt ở `Jenkinsfile`. Không có biến thì build vẫn chạy với giá trị cho máy dev, nên dev, smoke test và image build thử không bao giờ trỏ nhầm vào số liệu hay URL thật.
-3. Ứng dụng không cần bí mật lúc chạy. Bí mật của đường giao hàng (đăng nhập registry, khoá deploy, webhook thông báo, khoá service account cho Search Console) nằm trong Jenkins Credentials; tên, nơi giữ và cách xoay vòng ghi ở repo riêng `qkenn04/infra-qkenn`, không ghi ở đây.
-4. Repo không có `.env.example` vì ứng dụng không đọc biến bí mật nào; biến dưới đây là toàn bộ danh sách.
+2. Giá trị build cho production chỉ đặt ở `Jenkinsfile`. Không có biến thì build vẫn chạy với giá trị cho máy dev, nên dev, smoke test và image build thử không bao giờ trỏ nhầm vào số liệu hay URL thật.
+3. Ứng dụng nhận mật khẩu SMTP qua biến môi trường lúc chạy. Bí mật của đường giao hàng (đăng nhập registry, khoá deploy, webhook thông báo, khoá service account cho Search Console) nằm trong Jenkins Credentials; tên, nơi giữ và cách xoay vòng ghi ở repo riêng `qkenn04/infra-qkenn`, không ghi ở đây.
+4. `.env.example` dành cho Mailpit trên máy dev. Không đưa mật khẩu thật vào repo.
 
 ## 2. Biến và đầu vào build
 
@@ -24,6 +24,10 @@
 | `NEXT_TELEMETRY_DISABLED` | không | `1` trong `Dockerfile` | `1` | không | Next.js CLI | Tắt telemetry ẩn danh của Next.js |
 
 ### 2.2 Lúc chạy (container)
+
+Server đọc địa chỉ SMTP, cổng, tài khoản, mật khẩu và hộp thư đích theo [mẫu](../../.env.example). Production bắt buộc STARTTLS và đủ cả năm biến, thiếu cấu hình gửi thư trả 503. Chỉ khi chạy dev với SMTP trên 127.0.0.1 mới có thể bỏ mật khẩu và dùng Mailpit không TLS.
+
+Chạy `docker run --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit`. Ở terminal khác, chạy `cp -n .env.example .env.local` nếu chưa có file riêng, rồi `npm run dev`. Mở http://localhost:3000/reservation và kiểm thư tại http://localhost:8025. Khi đổi địa chỉ web, đặt `NEXT_PUBLIC_SITE_URL` khớp Origin.
 
 | Biến | Bắt buộc | Mặc định | Ví dụ (vô hại) | Bí mật | Dùng ở | Ghi chú |
 |---|---|---|---|---|---|---|
@@ -94,7 +98,7 @@ Không vào image, không chạy trong CI ([ADR 0010](../adr/0010-check-rich-res
 
 ## 5. Bí mật: nơi giữ, xoay vòng, thu hồi
 
-Ứng dụng: không có bí mật.
+Ứng dụng dùng mật khẩu riêng cho SMTP. Thu hồi mật khẩu khi lộ, thay cấu hình riêng và tạo lại container. Xem repo hạ tầng.
 
 Đường giao hàng (Jenkins): có năm loại bí mật — thông tin đăng nhập để push image lên registry, khoá SSH deploy (chỉ chạy được lệnh deploy), file host key đã ghim của VPS, URL webhook Discord, khoá service account Google cho Search Console (không có quyền Google Cloud nào; chỉ là user của property `thehot.vn`, dùng để gửi lại sitemap). Tất cả giữ trong Jenkins Credentials và chỉ được bind trong stage cần dùng (`withCredentials` trong `Jenkinsfile`). Danh mục, chủ sở hữu và cách xoay vòng: `qkenn04/infra-qkenn`. Lộ một trong số đó: xoay ngay theo tài liệu của repo infra, rồi ghi vào [mô hình đe doạ](../security/threat-model.md) nếu cần thêm lớp bảo vệ. Khoá service account Google xoay vòng hằng năm; thu hồi bằng cách xoá khoá trong Google Cloud và gỡ service account khỏi user của property Search Console (các bước ở repo infra).
 
