@@ -58,6 +58,7 @@ Tính tới 2026-10-14:
 |---|---|---|
 | Trang chủ | `/`: video hero, slogan, gallery ảnh quán, dòng sự kiện | [Mô hình dữ liệu](../architecture/data-model.md) |
 | Menu | `/menu` (sách lật, tab "Món ăn chơi" 10 trang và tab "Premium" 12 trang ảnh menu), `/menu/list` (bảng giá theo nhóm món, cùng hai tab; món Premium có tên tiếng Anh); `/the-hot/menu` chuyển hướng 308 về `/menu` | [Mô hình dữ liệu](../architecture/data-model.md#52-menu) |
+| Quán nhậu Đà Lạt | `/quan-nhau-da-lat`: thông tin quán, đường đi, món và combo nổi bật, giá bia, sự kiện sắp tới, hỏi đáp và đặt bàn. Có liên kết ở chân trang | [Quy ước route](../dev/frontend.md) |
 | Giới thiệu, đặt bàn | `/about`, `/reservation` (form 3 bước, gửi email cho quán), `/terms` ("Thông tin đặt bàn": địa chỉ, giờ, cách đặt), `/privacy` | NG2 |
 | Liên hệ | Nút liên hệ nổi và nút Đặt bàn trên mọi trang | G3 |
 | SEO | Sitemap tự động, tiêu đề và mô tả cho tìm kiếm, ảnh chia sẻ, JSON-LD `Restaurant` | Spec `001-sitemap-automation`, `002-onpage-seo` |
@@ -77,7 +78,7 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 
 | # | Tiêu chí | Kiểm bằng |
 |---|---|---|
-| AC-01 | 7 trang (`/`, `/menu`, `/menu/list`, `/about`, `/reservation`, `/terms`, `/privacy`) và `/sitemap.xml` trả 200; đường dẫn lạ trả 404 | `ci/smoke-test.sh`, mỗi build trên Jenkins |
+| AC-01 | 8 trang (`/`, `/menu`, `/menu/list`, `/quan-nhau-da-lat`, `/about`, `/reservation`, `/terms`, `/privacy`) và `/sitemap.xml` trả 200; đường dẫn lạ trả 404 | `ci/smoke-test.sh`, mỗi build trên Jenkins |
 | AC-02 | `/sitemap.xml` liệt kê đúng các trang trong `seo/sitemap-pages.json`; mỗi URL có `<lastmod>`; mọi `<loc>` và `<image:loc>` trả 200 trên đúng domain | `npm run check:sitemap` (bước Check) và `ci/smoke-test.sh` |
 | AC-03 | Không trang nào gửi `X-Robots-Tag: noindex`; thẻ robots là `index, follow`; canonical trỏ về `https://thehot.vn/...` | `curl -sI https://thehot.vn/` và xem nguồn trang; Search Console, URL Inspection |
 | AC-04 | Tên, địa chỉ, hotline, giờ mở cửa giống nhau ở footer, `/terms`, JSON-LD và Google Business Profile | Kiểm tay; https://search.google.com/test/rich-results |

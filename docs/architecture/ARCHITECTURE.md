@@ -93,7 +93,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | Cloudflare | Dịch vụ ngoài | DNS, TLS phía khách, proxy, Always Use HTTPS, Web Analytics (beacon tự chèn) | Cloudflare | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0007](../adr/0007-use-umami-and-consent-gated-ga4.md) |
 | nginx | nginx | TLS với chứng chỉ Cloudflare Origin CA; 301 tên miền cũ và `www`; chuyển tiếp tới container | VPS | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0003](../adr/0003-allow-search-indexing.md) |
-| Ứng dụng web | Next.js 16.3.5, React 19, Node 24 (`node:24.14.1-slim`), user `node` | Phục vụ 7 trang, `sitemap.xml`, `robots.txt`, `/_next/image`, file tĩnh trong `public/`; có Docker `HEALTHCHECK` | Container trên VPS, chỉ nghe trong máy | Nội dung build sẵn trong image | [0004](../adr/0004-automate-sitemap-from-page-config-and-git.md), [0005](../adr/0005-separate-search-titles-from-headings.md), [0006](../adr/0006-prioritize-lcp-with-fetchpriority.md) |
+| Ứng dụng web | Next.js 16.3.5, React 19, Node 24 (`node:24.14.1-slim`), user `node` | Phục vụ 8 trang, `sitemap.xml`, `robots.txt`, `/_next/image`, file tĩnh trong `public/`; có Docker `HEALTHCHECK` | Container trên VPS, chỉ nghe trong máy | Nội dung build sẵn trong image | [0004](../adr/0004-automate-sitemap-from-page-config-and-git.md), [0005](../adr/0005-separate-search-titles-from-headings.md), [0006](../adr/0006-prioritize-lcp-with-fetchpriority.md) |
 | Worker sự kiện | Playwright 1.66.0, Docker, systemd user, rsync | Đọc Instagram hằng ngày và đồng bộ khi đọc thành công | Máy dev | Tập tin sự kiện trên VPS | [0013](../adr/0013-scrape-events-from-instagram.md) |
 | Script deploy | Shell, Docker Compose | Kéo image theo commit SHA, đợi healthcheck, tự quay về image trước khi lỗi; giữ 3 image gần nhất | VPS (nguồn ở `qkenn04/infra-qkenn`) | Image đã kéo | — |
 | Jenkins | Jenkins Pipeline, agent nhãn `docker` | Chạy `Jenkinsfile`: tính ngày sitemap, kiểm, build, smoke test, push, deploy; sau deploy báo máy tìm kiếm trang nào đổi ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)); báo kết quả lên Discord | Máy CI (nguồn ở `qkenn04/infra-qkenn`) | Lịch sử build | — |
@@ -198,7 +198,7 @@ API đặt bàn công khai nhận dữ liệu khách và cần mật khẩu SMTP
 
 ```text
 thehot/
-├── src/app/                 route Next.js: 7 trang, layout (metadata, JSON-LD, màn hình chờ), sitemap.ts, robots.ts, ảnh OG
+├── src/app/                 route Next.js: 8 trang, layout (metadata, JSON-LD, màn hình chờ), sitemap.ts, robots.ts, ảnh OG
 ├── src/components/sites/    giao diện và dữ liệu nội dung: nokto/ (khung dựng từ template) và the-hot/ (phần riêng của quán)
 ├── src/components/analytics/, src/lib/analytics.ts   tracker Umami, listener click, track() (spec 004)
 ├── src/seo/                 page-meta.ts (tiêu đề, mô tả), sitemap-images.ts (sitemap ảnh)

@@ -14,6 +14,7 @@ const hours = {
 const pageLinks = {
   menu: { label: "Thực đơn", href: "/menu" },
   menuList: { label: "Bảng giá món", href: "/menu/list" },
+  landing: { label: "Quán nhậu Đà Lạt", href: "/quan-nhau-da-lat" },
   about: { label: "Về The Hot", href: "/about" },
   reservation: { label: "Đặt bàn", href: "/reservation" },
   terms: { label: "Thông tin đặt bàn", href: "/terms" },
@@ -34,7 +35,7 @@ export const site = {
   tagline: "Đà Lạt Chill Zone",
   logo: { src: `${THE_HOT_ASSET_BASE}/images/logo.png`, width: 640, height: 479 },
   nav: [pageLinks.menu, pageLinks.about, pageLinks.reservation],
-  footerNav: [pageLinks.menu, pageLinks.menuList, pageLinks.about, pageLinks.reservation, pageLinks.terms, pageLinks.privacy],
+  footerNav: [pageLinks.menu, pageLinks.menuList, pageLinks.landing, pageLinks.about, pageLinks.reservation, pageLinks.terms, pageLinks.privacy],
   cta: { label: "Đặt bàn", href: "/reservation" },
   hours,
   address: { street: "28 Sương Nguyệt Ánh, P. Lâm Viên", city: "Đà Lạt", region: "Lâm Đồng", country: "VN", display: "28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt" },
