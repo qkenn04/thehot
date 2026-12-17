@@ -3,7 +3,7 @@ import { trackAttrs, type TrackAttrs } from "@/lib/analytics";
 import { site } from "../site";
 import { Stack, Text } from "../ui";
 
-const infoLinkClassName = "hover:text-accent focus-visible:outline focus-visible:outline-accent";
+const infoLinkClassName = "py-1 hover:text-accent focus-visible:outline focus-visible:outline-accent";
 
 /** Shared business detail in the footer and navigation. */
 export function InfoItem({ label, value, href, align = "left", tracking }: {

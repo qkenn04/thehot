@@ -706,6 +706,18 @@
   border-radius: 999px;
 }
 
+@media (40rem <= width < 64rem) {
+  .eventActions:has(.eventBook) {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-items: start;
+  }
+
+  .eventBook {
+    grid-column: 1 / -1;
+  }
+}
+
 .emptyState {
   display: flex;
   min-height: 21rem;

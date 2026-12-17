@@ -92,7 +92,7 @@ function LegalBar({ onClose }: { onClose: () => void }) {
             <Link
               href={item.href}
               onClick={onClose}
-              className="type-label text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="type-label py-1.5 text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               {item.label}
             </Link>
@@ -166,9 +166,8 @@ function SiteNavigation() {
           type="button"
           aria-expanded={open}
           aria-controls="primary-menu"
-          aria-label={open ? "Đóng điều hướng" : "Mở điều hướng"}
           onClick={() => setOpen((value) => !value)}
-          className="pointer-events-auto inline-flex items-center gap-3 text-small uppercase tracking-[var(--tracking-label)] text-foreground transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="pointer-events-auto inline-flex items-center gap-3 py-3 -my-3 text-small uppercase tracking-[var(--tracking-label)] text-foreground transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           {open ? (
             <>

@@ -12,7 +12,7 @@
   --color-surface: var(--color-zinc-900);
   --color-foreground: var(--color-stone-100);
   --color-muted: var(--color-zinc-400);
-  --color-subtle: var(--color-zinc-500);
+  --color-subtle: #82828c;
   --color-border: var(--color-zinc-800);
   --color-border-subtle: var(--color-zinc-900);
   --color-accent: var(--color-amber-200);
