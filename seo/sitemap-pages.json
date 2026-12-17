@@ -118,6 +118,54 @@
         "src/components/sites/nokto/legal",
         "public/sites/the-hot-beer-garden/images/night.jpg"
       ]
+    },
+    {
+      "path": "/blog",
+      "sources": [
+        "src/app/blog/page.tsx",
+        "src/content/blog",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "public/sites/the-hot-beer-garden/images/space.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/friends.jpg"
+      ]
+    },
+    {
+      "path": "/blog/dinner-with-friends-dalat",
+      "sources": [
+        "src/app/blog/dinner-with-friends-dalat/page.tsx",
+        "src/content/blog",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "public/sites/the-hot-beer-garden/images/space.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/friends.jpg"
+      ]
+    },
+    {
+      "path": "/blog/dalat-beer-guide",
+      "sources": [
+        "src/app/blog/dalat-beer-guide/page.tsx",
+        "src/content/blog",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "public/sites/the-hot-beer-garden/images/space.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/friends.jpg"
+      ]
+    },
+    {
+      "path": "/blog/dalat-group-dining-combos",
+      "sources": [
+        "src/app/blog/dalat-group-dining-combos/page.tsx",
+        "src/content/blog",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "public/sites/the-hot-beer-garden/images/space.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/friends.jpg"
+      ]
     }
   ]
 }

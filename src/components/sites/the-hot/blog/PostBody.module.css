@@ -1,0 +1,115 @@
+.body .heading {
+  margin-block: 3rem 1.25rem;
+}
+
+.body p {
+  margin-bottom: 1.25rem;
+}
+
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+.body a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tableFrame {
+  overflow-x: auto;
+  margin-block: 1.5rem;
+}
+
+.tableFrame table {
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.tableFrame :is(th, td) {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tableFrame :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.tableFrame :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tableFrame th {
+  font-size: max(12px, var(--text-label));
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+.tableFrame table:not(:has(.quantityHeader)) {
+  min-width: max(100%, 35rem);
+}
+
+.tableFrame table:has(.quantityHeader) :is(th, td) {
+  white-space: nowrap;
+}
+
+.tableFrame table:has(.quantityHeader) :is(th, td):not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableFrame table:has(.quantityHeader) tbody tr:last-child {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  margin-top: 3rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.reviews .heading {
+  margin-block: 0 0.75rem;
+}
+
+.faq h3 {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  margin-bottom: 0.625rem;
+}
+
+.faq p {
+  padding-bottom: 1.25rem;
+  color: var(--color-muted);
+}
+
+.faq p:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (width < 40rem) {
+  .tableFrame table:has(.quantityHeader) :is(th, td):nth-child(n+2):nth-child(-n+3) {
+    display: none;
+  }
+}
+
+@media (width >= 40rem) {
+  .reviews {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}

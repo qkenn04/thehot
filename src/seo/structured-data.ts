@@ -1,3 +1,4 @@
+import type { BlogArticle } from "@/components/sites/the-hot/blog/posts";
 import { pendingFacts, site } from "@/components/sites/nokto/site";
 import { galleryPhotos } from "@/components/sites/the-hot/home/content";
 import type { HomeEvent } from "@/components/sites/the-hot/home/events";
@@ -154,12 +155,37 @@ export function homeEventsJsonLd(events: readonly HomeEvent[]): string | null {
   return nodes.length > 0 ? serialize(nodes) : null;
 }
 
-export function breadcrumbJsonLd(path: PagePath): string {
-  return serialize([{
+function breadcrumbNode(items: { name: string; item: string }[]): JsonLdNode {
+  return {
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Trang chủ", item: homeUrl },
-      { "@type": "ListItem", position: 2, name: pageMeta[path].title, item: absolute(path) },
-    ],
-  }]);
+    itemListElement: [{ name: "Trang chủ", item: homeUrl }, ...items].map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      ...entry,
+    })),
+  };
+}
+
+export function breadcrumbJsonLd(path: PagePath): string {
+  return serialize([breadcrumbNode([{ name: pageMeta[path].title, item: absolute(path) }])]);
+}
+
+export function blogPostJsonLd(post: BlogArticle): string {
+  const url = absolute(post.href);
+  return serialize([
+    breadcrumbNode([{ name: pageMeta["/blog"].title, item: absolute("/blog") }, { name: post.title, item: url }]),
+    {
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.description,
+      image: [absolute(post.image)],
+      datePublished: post.published,
+      dateModified: post.updated,
+      inLanguage: "vi-VN",
+      url,
+      mainEntityOfPage: url,
+      publisher: { "@id": restaurantId },
+      author: { "@type": "Organization", name: site.name, url: homeUrl },
+    },
+  ]);
 }

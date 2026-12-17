@@ -1,0 +1,10 @@
+# Bài viết
+
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-18 · Liên quan: [Kiểm thử](testing.md), [Front-end](frontend.md)
+
+1. Thêm file Markdown vào [src/content/blog](../../src/content/blog/) với slug tiếng Anh. Front matter dùng mỗi dòng một trường, chuỗi có dấu ngoặc kép và ngày theo dạng `YYYY-MM-DD`. `people` là mảng chứa số người hoặc hai đầu của khoảng, `perPerson` là số tiền bằng đồng.
+2. Thêm slug và ảnh bìa vào [posts.ts](../../src/components/sites/the-hot/blog/posts.ts). Thêm `page.tsx` ở [src/app/blog](../../src/app/blog/) theo mẫu bài có sẵn. Giữ `dynamic = "error"` để Next.js dựng bài lúc build.
+3. Thêm route và nguồn vào [sitemap-pages.json](../../seo/sitemap-pages.json), rồi thêm route vào [smoke-test.sh](../../ci/smoke-test.sh).
+4. Với bài có bảng giá, thêm ca vào [posts.test.ts](../../src/components/sites/the-hot/blog/posts.test.ts). Kiểm giá từng món, tổng bảng và mức chi mỗi người với dữ liệu menu. Chạy `npm test` và `npm run check` trước khi mở PR.
+
+Dùng `python3 scripts/check-links.py . --exclude src/content/blog` để kiểm tài liệu. Link bắt đầu bằng `/` trong bài viết là route của app. Kiểm các link này bằng cách mở bài trên bản chạy ở máy.

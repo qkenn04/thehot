@@ -44,7 +44,7 @@ const report = (ok, line) => {
   if (!ok) failed = true;
 };
 const checks = [
-  ...["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/sitemap.xml"].map((path) => [path, 200]),
+  ...["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog", "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/sitemap.xml"].map((path) => [path, 200]),
   ["/api/reservation", 405],
   ["/api/event-image/missing-poster.jpg", 404],
   ["/smoke-test-missing-page", 404],
