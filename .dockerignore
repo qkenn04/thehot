@@ -38,13 +38,11 @@ CLAUDE.md
 # Docs / research (large, not needed at runtime)
 docs
 scripts/*
-!scripts/events-worker/
 temp
 events-data
 
 # Docker files themselves (no need to copy into image)
 Dockerfile
-Dockerfile.events
 docker-compose.yml
 .dockerignore
 
