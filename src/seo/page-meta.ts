@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/components/sites/nokto/site";
+import { landingIntro, landingTitle } from "@/components/sites/the-hot/landing/content";
 
 // Search-facing titles and descriptions for every page. They are tuned for search results, so they live here and not
 // in the page content: the visible headings (e.g. "Thông tin đặt bàn") and the slogan stay in the UI modules.
@@ -10,10 +11,13 @@ export const brandName = `${site.name} ${site.location}`;
 /** The home `<title>`. Home Open Graph/Twitter keep the slogan title (`site.rootTitle`), set in the root layout. */
 export const homeTitle = `${brandName} — Quán Nhậu Chill, Bia Lạnh`;
 
-/** `title` is the part before the layout's " — <brandName>" suffix. */
+/** `title` also names the breadcrumb. `absoluteTitle` overrides the layout template for search and sharing. */
+type PageMeta = { title: string; description: string; absoluteTitle?: string };
+
 export const pageMeta = {
   "/menu": {
     title: "Menu",
+    absoluteTitle: `Thực đơn quán nhậu ${site.location} | ${site.name}`,
     description:
       "Menu The Hot Beer Garden Đà Lạt: mồi từ 39K, combo cho 4 và 6 người kèm bia, lẩu, mẹt, rượu và tháp bia. Giá đã gồm VAT. Lật menu, chốt món rồi đặt bàn.",
   },
@@ -21,6 +25,11 @@ export const pageMeta = {
     title: "Bảng Giá Món Nhậu & Bia",
     description:
       "Bảng giá The Hot Đà Lạt: mồi từ 39.000₫, combo cho 4 và 6 người kèm bia Tiger, lẩu, mẹt, món heo, bò, gà, tôm, rượu và vang. Giá đã gồm VAT.",
+  },
+  "/beer-garden": {
+    title: landingTitle,
+    absoluteTitle: `${landingTitle} ngoài trời | ${site.name}`,
+    description: landingIntro,
   },
   "/about": {
     title: "Beer Garden Chill Cho Hội Bạn",
@@ -38,7 +47,7 @@ export const pageMeta = {
     title: "Bảo Mật Thông Tin",
     description: `Chính sách bảo mật của ${brandName}: thông tin trong biểu mẫu đặt bàn, cookie, thống kê truy cập và cách liên hệ hỗ trợ.`,
   },
-} as const satisfies Record<string, { title: string; description: string }>;
+} as const satisfies Record<string, PageMeta>;
 
 export type PagePath = keyof typeof pageMeta;
 
@@ -54,8 +63,7 @@ const shareImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt:
  * Graph, so the full title is spelled out there; Twitter copies both from Open Graph (see the root layout).
  */
 export function pageMetadata(path: PagePath): Metadata {
-  const { title, description } = pageMeta[path];
-  const absoluteTitle = path === "/menu" ? `Thực đơn quán nhậu ${site.location} | ${site.name}` : undefined;
+  const { title, description, absoluteTitle }: PageMeta = pageMeta[path];
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,

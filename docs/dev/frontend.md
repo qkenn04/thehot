@@ -1,6 +1,6 @@
 # Front-end: cấu trúc và quy ước
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Kiểm thử](testing.md), [Số đo hiệu năng](perf.md), [AGENTS.md](../../AGENTS.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Kiểm thử](testing.md), [Số đo hiệu năng](perf.md), [AGENTS.md](../../AGENTS.md)
 
 Site là một ứng dụng Next.js 16 (App Router, React 19, TypeScript strict, Tailwind CSS 4) có API đặt bàn và bộ đếm lượt gửi phía server. File này trả lời: file mới đặt ở đâu, module nào được import module nào, và các quy tắc đã rút ra từ những lần sửa trước. Mẫu front-end lớn của docs-template (React có API, state) không áp dụng cho site này. Tính tới 2026-10-15.
 
