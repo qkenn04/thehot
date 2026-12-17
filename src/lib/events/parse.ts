@@ -15,9 +15,14 @@ export function parseEventPost(post: RawPost): ParsedEvent | null {
   const title = post.caption.split("\n")[0].replace(/^[^\p{L}\p{N}]+/u, "").trim();
   if (!title || title.length > 120) return null;
 
+  const captionBody = post.caption.slice(match.index + match[0].length)
+    .replaceAll(new RegExp(HASHTAG, "gi"), "")
+    .trim();
+
   return {
     id: post.code,
     title,
+    ...(captionBody && { captionBody }),
     startsAt: `${year}-${month}-${day}T${hour ?? "00"}:${minute ?? "00"}:00+07:00`,
     dateOnly: hour === undefined,
     imageFile: post.imageFile,

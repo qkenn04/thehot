@@ -9,6 +9,7 @@ export type HomeEvent = {
   title: string;
   subtitle?: string;
   description?: string;
+  captionBody?: string;
   poster: string;
   posterAlt: string;
   tags: string[];

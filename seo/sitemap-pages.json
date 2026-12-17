@@ -89,7 +89,14 @@
         "src/components/sites/nokto/legal",
         "public/sites/the-hot-beer-garden/images/welcome.jpg"
       ]
+    },
+    {
+      "path": "/privacy",
+      "sources": [
+        "src/app/privacy",
+        "src/components/sites/nokto/legal",
+        "public/sites/the-hot-beer-garden/images/night.jpg"
+      ]
     }
-  ],
-  "exclude": ["/privacy"]
+  ]
 }

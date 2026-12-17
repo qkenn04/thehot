@@ -9,6 +9,7 @@ export type RawPost = { code: string; caption: string; imageFile: string };
 const eventSchema = z.strictObject({
   id: z.string().regex(postCodePattern),
   title: z.string().min(1).max(120),
+  captionBody: z.string().trim().min(1).optional(),
   startsAt: z.iso.datetime({ offset: true }).endsWith("+07:00"),
   dateOnly: z.boolean(),
   imageFile: z.string().regex(eventImagePattern),

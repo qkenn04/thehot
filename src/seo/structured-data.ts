@@ -1,6 +1,7 @@
 import { pendingFacts, site } from "@/components/sites/nokto/site";
 import { galleryPhotos } from "@/components/sites/the-hot/home/content";
 import type { HomeEvent } from "@/components/sites/the-hot/home/events";
+import { pageMeta, type PagePath } from "./page-meta";
 
 // schema.org JSON-LD for search engines, read from the same data modules the pages render (no hand-typed values), so
 // every value matches the visible text. Facts the owner has not confirmed (pendingFacts in site.ts) are left out.
@@ -109,6 +110,13 @@ function eventDates(event: HomeEvent): { startDate: string; endDate?: string } |
   return { startDate: localDate(start), endDate: localDate(end - 1) };
 }
 
+export function composeEventDescription(event: Pick<HomeEvent, "captionBody" | "description" | "subtitle" | "title">): string {
+  const caption = event.captionBody?.trim().replace(/\s+/gu, " ");
+  if (caption) return Array.from(caption).slice(0, 200).join("").trimEnd();
+  const detail = event.subtitle?.trim() || event.title.trim();
+  return event.description?.trim() || (detail ? `${detail} tại ${site.name}.` : site.name);
+}
+
 function eventNode(event: HomeEvent, dates: { startDate: string; endDate?: string }): JsonLdNode {
   return {
     "@type": "Event",
@@ -116,7 +124,8 @@ function eventNode(event: HomeEvent, dates: { startDate: string; endDate?: strin
     "@id": `${origin}/#event-${event.id}`,
     name: event.title,
     ...dates,
-    ...(event.description ? { description: event.description } : {}),
+    description: composeEventDescription(event),
+    url: "https://thehot.vn/#events",
     ...(event.performers?.length ? { performer: event.performers.map((name) => ({ "@type": "Person", name })) } : {}),
     image: [absolute(event.poster)],
     eventStatus: "https://schema.org/EventScheduled",
@@ -143,4 +152,14 @@ export function homeEventsJsonLd(events: readonly HomeEvent[]): string | null {
     return dates ? [eventNode(event, dates)] : [];
   });
   return nodes.length > 0 ? serialize(nodes) : null;
+}
+
+export function breadcrumbJsonLd(path: PagePath): string {
+  return serialize([{
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Trang chủ", item: homeUrl },
+      { "@type": "ListItem", position: 2, name: pageMeta[path].title, item: absolute(path) },
+    ],
+  }]);
 }

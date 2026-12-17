@@ -60,6 +60,14 @@ describe("getEvents", () => {
     });
   });
 
+  it("uses a stored Instagram caption in JSON-LD without populating the visible description", async () => {
+    await writeEvents([{ ...post, captionBody: "Nhạc sống tối nay." }]);
+
+    const events = await getEvents();
+    expect(events.at(-1)?.description).toBeUndefined();
+    expect(homeEventsJsonLd(events)).toContain('"description":"Nhạc sống tối nay.","url":"https://thehot.vn/#events"');
+  });
+
   it("keeps the latest duplicate ID and prefers the post over the manual event by local day and title", async () => {
     await writeEvents([post, {
       ...post,

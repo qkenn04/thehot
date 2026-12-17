@@ -21,6 +21,11 @@ describe("parseEventPost", () => {
     });
   });
 
+  it("extracts the caption body after the date and strips the event marker", () => {
+    expect(parse("Đêm nhạc\r\nDòng trước ngày\r\nNgày: 19/12/2026 20:00\r\n\r\nNhạc sống tối nay.\r\nMời bạn ghé quán!\r\n#SuKien"))
+      .toMatchObject({ captionBody: "Nhạc sống tối nay.\r\nMời bạn ghé quán!" });
+  });
+
   it("reads a date without a time and accepts mixed case in the hashtag", () => {
     expect(parse("Đêm nhạc\nNgày: 29/02/2028\n#SuKien")).toMatchObject({
       startsAt: "2028-02-29T00:00:00+07:00",
