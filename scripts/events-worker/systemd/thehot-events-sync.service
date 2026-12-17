@@ -1,0 +1,8 @@
+[Unit]
+Description=Sync The Hot events from Instagram
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/thehot-events/env
+ExecStart=/usr/bin/bash %h/.local/share/thehot-events/repo/scripts/events-worker/sync.sh
+TimeoutStartSec=300

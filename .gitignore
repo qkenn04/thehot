@@ -47,6 +47,7 @@ next-env.d.ts
 
 # Local temp files
 temp/
+/events-data/
 
 # Generated at CI time (ci/sitemap-lastmod.sh)
 src/generated/

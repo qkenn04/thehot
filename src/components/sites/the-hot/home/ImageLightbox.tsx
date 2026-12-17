@@ -75,7 +75,7 @@ export function ImageLightbox({ images, index, onIndexChange, onClose }: {
           <button type="button" className={styles.iconButton} aria-label="Ảnh trước" disabled={images.length < 2} onClick={() => move(-1)}>
             <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
           </button>
-          <p>{photo.caption ?? "The Hot Beer Garden · Đà Lạt"}</p>
+          <p>{photo.caption?.trim() || "The Hot Beer Garden · Đà Lạt"}</p>
           <button type="button" className={styles.iconButton} aria-label="Ảnh sau" disabled={images.length < 2} onClick={() => move(1)}>
             <ChevronRight aria-hidden size={20} strokeWidth={1.5} />
           </button>

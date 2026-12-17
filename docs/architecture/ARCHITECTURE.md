@@ -1,6 +1,6 @@
 # Kiến trúc The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
 
 Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ tầng ở mức đã thấy trong `Jenkinsfile`. Địa chỉ máy chủ, cổng nội bộ, đường dẫn trên máy chủ, cấu hình nginx và script deploy nằm ở repo riêng tư `qkenn04/infra-qkenn`.
 
@@ -9,12 +9,14 @@ Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ t�
 | Câu hỏi | Trả lời |
 |---|---|
 | Có mấy tiến trình chạy lâu phục vụ khách? | Một container Next.js 16 (bản standalone, `node server.js`) trên một VPS, phía trước là nginx trên cùng VPS và Cloudflare. Jenkins và Harbor chạy trên một máy CI riêng, không phục vụ khách |
-| Dữ liệu nằm ở đâu? | Không có cơ sở dữ liệu. Nội dung (tên, địa chỉ, giờ, menu, sự kiện, ảnh, video) nằm trong code và `public/`, được build vào image ([Mô hình dữ liệu nội dung](data-model.md)) |
+| Dữ liệu nằm ở đâu? | Không có cơ sở dữ liệu. Nội dung nhập tay nằm trong code và `public/`, được build vào image. Dữ liệu Instagram nằm trong volume riêng ([Mô hình dữ liệu nội dung](data-model.md)) |
 | Người dùng đi vào từ đâu? | `https://thehot.vn` qua Cloudflare. `www.thehot.vn`, `thehot.k2-tech.dev`, `nokto.qkenn.cloud` chuyển hướng 301 về `https://thehot.vn`, giữ đường dẫn ([ADR 0002](../adr/0002-use-thehot-vn-as-primary-domain.md)) |
 | Khi khách mở một trang thì sao? | Cloudflare chuyển request tới nginx, nginx tới container Next.js; HTML được render sẵn lúc build. Ảnh qua `/_next/image` được tối ưu lúc chạy; video và ảnh gốc phục vụ từ `public/` (luồng ở mục 4.1) |
 | Khách đặt bàn thì sao? | Khách gửi form qua API, quán nhận email rồi gọi xác nhận (mục 4.3) |
 | Hỏng thành phần nào thì khách thấy gì? | VPS hoặc container ngừng: Cloudflare trả trang lỗi 5xx. Cloudflare sự cố: site không vào được. Máy CI tắt: site vẫn chạy, chỉ không deploy được |
 | Deploy thế nào? | Merge vào `main` → Jenkins poll (tối đa 5 phút) → Sitemap dates → Check → Build → Smoke test → Push lên Harbor → Sitemap snapshot → Deploy qua SSH → Notify search engines ([Triển khai](../ops/deployment.md)) |
+
+Máy dev chạy worker sự kiện mỗi ngày bằng Docker Playwright theo lịch systemd user. Lượt đọc Instagram thành công đồng bộ JPEG và `events.json` qua rsync và SSH tới VPS. Web đọc volume đã gắn chỉ đọc để dựng JSON-LD trang chủ sau chu kỳ cache năm phút và để trả poster. Khi nguồn lỗi, lần lấy thành công trước vẫn phục vụ được. [ADR 0013](../adr/0013-scrape-events-from-instagram.md)
 
 ## 2. Sơ đồ ngữ cảnh (C4 mức 1)
 
@@ -61,8 +63,13 @@ flowchart LR
   subgraph VPS["VPS"]
     nginx["nginx<br/>[Container: reverse proxy]<br/>TLS Origin CA, 301 tên miền cũ và www"]
     web["Ứng dụng web<br/>[Container: Next.js 16 standalone, Node 24]<br/>HTML, ảnh tối ưu, sitemap, robots"]
+    events[("Thư mục sự kiện<br/>JPEG và events.json")]
     deploy["Script deploy<br/>[forced command SSH]<br/>Kéo image, healthcheck, tự rollback"]
   end
+  subgraph DEV["Máy dev"]
+    worker["Worker sự kiện<br/>Docker Playwright, systemd user"]
+  end
+  instagram["Instagram · thehot.dalat"]
   subgraph CI["Máy CI"]
     jenkins["Jenkins<br/>[Container: controller + agent docker]<br/>Chạy Jenkinsfile"]
     harbor[("Harbor<br/>[Container: registry]<br/>thehot/web:commit-sha")]
@@ -77,6 +84,9 @@ flowchart LR
   jenkins -->|"SSH: deploy commit-sha"| deploy
   deploy -->|"pull image theo commit-sha"| harbor
   deploy -->|"thay container"| web
+  instagram -->|"Bài công khai"| worker
+  worker -->|"rsync qua SSH"| events
+  events -->|"Gắn chỉ đọc"| web
 ```
 
 | Thành phần | Công nghệ | Trách nhiệm | Chạy ở đâu | Dữ liệu sở hữu | ADR |
@@ -84,6 +94,7 @@ flowchart LR
 | Cloudflare | Dịch vụ ngoài | DNS, TLS phía khách, proxy, Always Use HTTPS, Web Analytics (beacon tự chèn) | Cloudflare | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0007](../adr/0007-use-umami-and-consent-gated-ga4.md) |
 | nginx | nginx | TLS với chứng chỉ Cloudflare Origin CA; 301 tên miền cũ và `www`; chuyển tiếp tới container | VPS | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0003](../adr/0003-allow-search-indexing.md) |
 | Ứng dụng web | Next.js 16.3.5, React 19, Node 24 (`node:24.14.1-slim`), user `node` | Phục vụ 7 trang, `sitemap.xml`, `robots.txt`, `/_next/image`, file tĩnh trong `public/`; có Docker `HEALTHCHECK` | Container trên VPS, chỉ nghe trong máy | Nội dung build sẵn trong image | [0004](../adr/0004-automate-sitemap-from-page-config-and-git.md), [0005](../adr/0005-separate-search-titles-from-headings.md), [0006](../adr/0006-prioritize-lcp-with-fetchpriority.md) |
+| Worker sự kiện | Playwright 1.66.0, Docker, systemd user, rsync | Đọc Instagram hằng ngày và đồng bộ khi đọc thành công | Máy dev | Tập tin sự kiện trên VPS | [0013](../adr/0013-scrape-events-from-instagram.md) |
 | Script deploy | Shell, Docker Compose | Kéo image theo commit SHA, đợi healthcheck, tự quay về image trước khi lỗi; giữ 3 image gần nhất | VPS (nguồn ở `qkenn04/infra-qkenn`) | Image đã kéo | — |
 | Jenkins | Jenkins Pipeline, agent nhãn `docker` | Chạy `Jenkinsfile`: tính ngày sitemap, kiểm, build, smoke test, push, deploy; sau deploy báo máy tìm kiếm trang nào đổi ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)); báo kết quả lên Discord | Máy CI (nguồn ở `qkenn04/infra-qkenn`) | Lịch sử build | — |
 | Harbor | Harbor | Lưu image `thehot/web:<commit sha>` | Máy CI | Image | — |
