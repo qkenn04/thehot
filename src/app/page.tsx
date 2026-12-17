@@ -35,7 +35,7 @@ export default async function HomePage() {
       </div>
       <HomeIntro />
       <HomeGallery />
-      <EventTimeline />
+      <EventTimeline events={events} />
       <HomeReviews />
       <SiteFooter />
       {eventsJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventsJsonLd }} />}

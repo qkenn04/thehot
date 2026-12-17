@@ -946,6 +946,15 @@
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
 
+  .eventCard.eventCardNoPoster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eventCardNoPoster .eventBody::before,
+  .eventCardNoPoster .eventBody::after {
+    display: none;
+  }
+
   .eventPoster {
     height: 100%;
     min-height: 27rem;

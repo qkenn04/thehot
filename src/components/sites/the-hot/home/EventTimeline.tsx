@@ -8,7 +8,7 @@ import { track, trackAttrs } from "@/lib/analytics";
 import { EASE_CINEMA } from "../../nokto/motion";
 import { site } from "../../nokto/site";
 import { ButtonLink, Heading, Section, Text, cx } from "../../nokto/ui";
-import { homeEvents, recentEventsHref } from "./content";
+import { recentEventsHref } from "./content";
 import { eventStatusLabels, filterEvents, getEventDate, getEventStatus, getEventTimeRange, type EventFilter, type HomeEvent } from "./events";
 import { ImageLightbox } from "./ImageLightbox";
 import { revealOnScroll } from "./motion";
@@ -39,7 +39,7 @@ function subscribeToClock(notify: () => void) {
 const getClockSnapshot = () => Math.floor(Date.now() / 60_000);
 const getServerClockSnapshot = () => null;
 
-export function EventTimeline() {
+export function EventTimeline({ events }: { events: HomeEvent[] }) {
   const reduce = useReducedMotion() ?? false;
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 80%", "end 65%"] });
@@ -47,16 +47,21 @@ export function EventTimeline() {
   const now = minute === null ? null : minute * 60_000;
   const [active, setActive] = useState<EventFilter>("all");
   const [selected, setSelected] = useState<HomeEvent | null>(null);
+  const [brokenPosters, setBrokenPosters] = useState<Record<string, true>>({});
   // Counts opening a poster, not paging through others inside the lightbox.
   const openPoster = (event: HomeEvent) => {
     setSelected(event);
     track("event_view", { event_id: event.id });
   };
-  const events = filterEvents(homeEvents, active, now);
-  const byPoster = new Map(events.map(event => [event.poster, event]));
-  if (selected) byPoster.set(selected.poster, selected);
+  const visibleEvents = filterEvents(events, active, now);
+  const byPoster = new Map(visibleEvents.filter(event => !brokenPosters[event.poster]).map(event => [event.poster, event]));
+  if (selected && !brokenPosters[selected.poster]) byPoster.set(selected.poster, selected);
   const posters = [...byPoster.values()];
-  const images = posters.map(event => ({ src: event.poster, alt: event.posterAlt, title: event.title, caption: `${event.illustrative ? "Chương trình minh hoạ · " : ""}${event.subtitle}` }));
+  const images = posters.map(event => {
+    const subtitle = event.subtitle?.trim();
+    const caption = [event.illustrative ? "Chương trình minh hoạ" : "", subtitle].filter(Boolean).join(" · ") || undefined;
+    return { src: event.poster, alt: event.posterAlt, title: event.title, caption };
+  });
 
   return (
     <Section id="events" padY="lg-tight" tone="background" relative isolate className={cx(styles.contentSection, styles.eventsSection)} aria-labelledby="home-events-title">
@@ -82,7 +87,7 @@ export function EventTimeline() {
 
       <motion.nav {...revealOnScroll(reduce, 0.06)} className={styles.filters} aria-label="Lọc trạng thái sự kiện">
         {filters.map(filter => {
-          const count = filterEvents(homeEvents, filter.value, now).length;
+          const count = filterEvents(events, filter.value, now).length;
           return (
             <button key={filter.value} type="button" aria-pressed={active === filter.value} className={cx(styles.filter, active === filter.value && styles.filterActive)} onClick={() => setActive(filter.value)}>
               {active === filter.value && <motion.span layoutId="event-filter" className={styles.filterIndicator} transition={{ duration: reduce ? 0 : 0.28, ease: EASE_CINEMA }} />}
@@ -92,18 +97,20 @@ export function EventTimeline() {
         })}
       </motion.nav>
 
-      <div aria-live="polite" className="sr-only">{events.length} sự kiện trong mục {filters.find(filter => filter.value === active)?.label}.</div>
+      <div aria-live="polite" className="sr-only">{visibleEvents.length} sự kiện trong mục {filters.find(filter => filter.value === active)?.label}.</div>
       <div ref={timelineRef} className={styles.timelineScene}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.16 }}>
-            {events.length > 0 ? (
+            {visibleEvents.length > 0 ? (
               <>
                 <span className={styles.timelineRail} aria-hidden="true"><motion.span style={{ scaleY: reduce ? 1 : scrollYProgress }} className={styles.timelineProgress} /></span>
                 <ol className={styles.timeline}>
-                  {events.map((event, index) => {
+                  {visibleEvents.map((event, index) => {
                     const status = now === null ? null : getEventStatus(event, now);
                     const date = getEventDate(event);
                     const hours = getEventTimeRange(event);
+                    const subtitle = event.subtitle?.trim();
+                    const posterMissing = Boolean(brokenPosters[event.poster]);
                     return (
                       <motion.li key={event.id} {...revealOnScroll(reduce, 0.04, index % 2 === 0 ? 1 : -1)} className={styles.timelineItem}>
                         <div className={styles.timelineDate}>
@@ -113,11 +120,20 @@ export function EventTimeline() {
                             {date.year && <span>{date.year}</span>}
                           </span>
                         </div>
-                        <motion.article whileHover={reduce ? undefined : { y: -5 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className={styles.eventCard} aria-labelledby={`event-${event.id}`}>
-                          <button type="button" className={styles.eventPoster} onClick={() => openPoster(event)} aria-label={`${event.illustrative ? "Xem ảnh sự kiện" : "Xem poster"}: ${event.title}`} aria-haspopup="dialog">
-                            <Image src={event.poster} alt={event.posterAlt} fill sizes="(max-width: 639px) 80vw, (max-width: 1023px) 40vw, 320px" className="object-contain" />
-                            <span className={styles.photoExpand} aria-hidden><Maximize2 size={16} strokeWidth={1.5} /></span>
-                          </button>
+                        <motion.article whileHover={reduce ? undefined : { y: -5 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className={cx(styles.eventCard, posterMissing && styles.eventCardNoPoster)} aria-labelledby={`event-${event.id}`}>
+                          {!posterMissing && (
+                            <button type="button" className={styles.eventPoster} onClick={() => openPoster(event)} aria-label={`${event.illustrative ? "Xem ảnh sự kiện" : "Xem poster"}: ${event.title}`} aria-haspopup="dialog">
+                              <Image
+                                src={event.poster}
+                                alt={event.posterAlt}
+                                fill
+                                sizes="(max-width: 639px) 80vw, (max-width: 1023px) 40vw, 320px"
+                                className="object-contain"
+                                onError={() => setBrokenPosters(prev => (prev[event.poster] ? prev : { ...prev, [event.poster]: true }))}
+                              />
+                              <span className={styles.photoExpand} aria-hidden><Maximize2 size={16} strokeWidth={1.5} /></span>
+                            </button>
+                          )}
                           <div className={styles.eventBody}>
                             <div className={styles.eventTicketMeta} aria-hidden="true"><span>The Hot / Good times</span><span>No. {String(index + 1).padStart(3, "0")}</span></div>
                             <div className={styles.eventBadges}>
@@ -127,12 +143,12 @@ export function EventTimeline() {
                               {event.illustrative && <span className="type-label text-muted">Chương trình minh hoạ</span>}
                             </div>
                             <Heading as="h3" level="h2" id={`event-${event.id}`} className={styles.eventTitle}>{event.title}</Heading>
-                            <Text variant="label" tone="accent">{event.subtitle}</Text>
+                            {subtitle && <Text variant="label" tone="accent">{subtitle}</Text>}
                             {hours && <Text variant="small" tone="muted">{hours} · Giờ Đà Lạt</Text>}
                             {event.description && <Text tone="muted" className={styles.eventDescription}>{event.description}</Text>}
                             {event.tags.length > 0 && <ul className={styles.eventTags} aria-label="Trong chương trình">{event.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
                             <div className={styles.eventActions}>
-                              <button type="button" className={styles.textLink} onClick={() => openPoster(event)}>{event.illustrative ? "Xem ảnh" : "Xem poster"} <ArrowUpRight aria-hidden size={16} /></button>
+                              {!posterMissing && <button type="button" className={styles.textLink} onClick={() => openPoster(event)}>{event.illustrative ? "Xem ảnh" : "Xem poster"} <ArrowUpRight aria-hidden size={16} /></button>}
                               {event.sourceHref && <a href={event.sourceHref} target="_blank" rel="noreferrer" className={styles.textLink} {...trackAttrs("social_click", { network: "facebook" })}>Bài sự kiện <ArrowUpRight aria-hidden size={16} /></a>}
                               {(status === "live" || status === "upcoming") && <ButtonLink href={site.cta.href} className={styles.eventBook} {...trackAttrs("booking_cta_click", { location: "event" })}>Chốt bàn <ArrowUpRight aria-hidden size={16} /></ButtonLink>}
                             </div>
