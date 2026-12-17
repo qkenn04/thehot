@@ -28,7 +28,7 @@ export const pageMeta = {
   },
   "/reservation": {
     title: "Đặt Bàn Quán Nhậu Cho Hội Bạn",
-    description: `Gửi biểu mẫu trên website, gọi ${site.phone} hoặc nhắn Facebook The Hot Beer Garden Đà Lạt.`,
+    description: `Đặt bàn quán nhậu ${brandName}: chọn ngày, số khách, giờ rồi gửi, hoặc gọi ${site.phone} để chốt bàn cho hội bạn.`,
   },
   "/terms": {
     title: "Giờ Mở Cửa & Địa Chỉ",
@@ -36,7 +36,7 @@ export const pageMeta = {
   },
   "/privacy": {
     title: "Bảo Mật Thông Tin",
-    description: "Thông tin về biểu mẫu đặt bàn và các liên kết liên hệ trên website The Hot.",
+    description: `Chính sách bảo mật của ${brandName}: thông tin trong biểu mẫu đặt bàn, cookie, thống kê truy cập và cách liên hệ hỗ trợ.`,
   },
 } as const satisfies Record<string, { title: string; description: string }>;
 
@@ -55,10 +55,11 @@ const shareImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt:
  */
 export function pageMetadata(path: PagePath): Metadata {
   const { title, description } = pageMeta[path];
+  const absoluteTitle = path === "/menu" ? `Thực đơn quán nhậu ${site.location} | ${site.name}` : undefined;
   return {
-    title,
+    title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: `${title} — ${brandName}`, description, url: path, type: "website", images: [shareImage] },
+    openGraph: { title: absoluteTitle ?? `${title} — ${brandName}`, description, url: path, type: "website", images: [shareImage] },
   };
 }
