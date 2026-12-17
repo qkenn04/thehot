@@ -1,9 +1,11 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium, type Response } from "playwright-core";
+import type { Response } from "playwright-core";
 import { postCodePattern } from "../../src/lib/events/schema.ts";
 
 const instagram = "https://www.instagram.com";
+const profileUrl = new URL("/thehot.dalat/", instagram);
+const profileUsername = profileUrl.pathname.split("/")[1];
 const maxPosts = 12;
 const pageTimeout = 12_000;
 
@@ -23,7 +25,17 @@ type CaptionedPost = {
   loadImage: () => Promise<Buffer>;
 };
 
+function normalizeCaption(caption: string, username: string | null): string {
+  const text = caption.trimStart();
+  const [firstLine] = text.split("\n", 1);
+  if (username && firstLine.trim().toLowerCase() === username) {
+    return text.slice(firstLine.length).trimStart();
+  }
+  return text;
+}
+
 export async function* scrapePosts(signal: AbortSignal): AsyncGenerator<CaptionedPost> {
+  const { chromium } = await import("playwright-core");
   const browser = await chromium.launch({ args: ["--no-sandbox"], timeout: pageTimeout });
   const closeBrowser = () => { void browser.close().catch(() => {}); };
   signal.addEventListener("abort", closeBrowser, { once: true });
@@ -32,7 +44,7 @@ export async function* scrapePosts(signal: AbortSignal): AsyncGenerator<Captione
     signal.throwIfAborted();
     const page = await browser.newPage();
     page.setDefaultTimeout(pageTimeout);
-    const profile = await page.goto(`${instagram}/thehot.dalat/`, { waitUntil: "domcontentloaded" });
+    const profile = await page.goto(profileUrl.href, { waitUntil: "domcontentloaded" });
     checkInstagramPage(profile, "profile");
 
     const links = page.locator('a[href*="/p/"]');
@@ -50,12 +62,16 @@ export async function* scrapePosts(signal: AbortSignal): AsyncGenerator<Captione
       checkInstagramPage(embed, "embed");
 
       await page.waitForTimeout(2_000);
-      const caption = await page.locator(".Caption").innerText();
-      if (!caption.trim()) throw new Error("Instagram embed caption is empty");
+      const { caption, hasUsernameElement } = await page.locator(".Caption").evaluate((element: HTMLElement) => {
+        if (!element.innerText.trim()) throw new Error("Instagram embed caption is empty");
+        const username = element.querySelector(".CaptionUsername");
+        username?.remove();
+        return { caption: element.innerText, hasUsernameElement: username !== null };
+      });
 
       yield {
         code,
-        caption,
+        caption: normalizeCaption(caption, hasUsernameElement ? null : profileUsername),
         loadImage: async () => {
           const url = await page.locator("img.EmbeddedMediaImage").evaluate((image) => image instanceof HTMLImageElement ? image.currentSrc || image.src : "");
           if (!url) throw new Error("Instagram embed image is missing");
@@ -87,9 +103,10 @@ export async function* fixturePosts(dir: string, signal: AbortSignal): AsyncGene
     .slice(0, maxPosts);
 
   for (const code of codes) {
+    const caption = await readFile(join(dir, `${code}.txt`), { encoding: "utf8", signal });
     yield {
       code,
-      caption: await readFile(join(dir, `${code}.txt`), { encoding: "utf8", signal }),
+      caption: normalizeCaption(caption, profileUsername),
       loadImage: () => readFile(join(dir, `${code}.jpg`), { signal }),
     };
   }

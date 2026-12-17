@@ -111,7 +111,7 @@ systemctl --user stop thehot-events-sync.service
 
 Ba lệnh đầu lần lượt xem lịch, chạy tay và xem số bài đã đọc cùng số sự kiện hợp lệ. Hai lệnh cuối dùng khi muốn dừng lịch và lượt đang chạy.
 
-Để thử với dữ liệu cục bộ, đặt caption UTF-8 trong `<post-code>.txt` và JPEG tương ứng trong `<post-code>.jpg`. Dùng thư mục đích dành riêng cho lần thử.
+Để thử với dữ liệu cục bộ, đặt caption UTF-8 trong `<post-code>.txt` theo định dạng trang nhúng: tên tài khoản, một dòng trống, rồi nội dung bài. Xem [caption mẫu](scripts/events-worker/fixtures/DgzDgtzzgnn.txt) có dòng ngày và hashtag thêm riêng để thử. Đặt JPEG tương ứng trong `<post-code>.jpg` và dùng thư mục đích dành riêng cho lần thử.
 
 ```bash
 EVENTS_SYNC_HOST= EVENTS_SYNC_REMOTE_DIR="$(mktemp -d)" \

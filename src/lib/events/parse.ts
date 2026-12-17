@@ -12,7 +12,10 @@ export function parseEventPost(post: RawPost): ParsedEvent | null {
   const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
   if (date.getUTCDate() !== Number(day) || date.getUTCMonth() !== Number(month) - 1) return null;
 
-  const title = post.caption.split("\n")[0].replace(/^[^\p{L}\p{N}]+/u, "").trim();
+  const [titleLine] = post.caption.split("\n", 1);
+  if (match.index === 0 || titleLine.trim().toLowerCase() === "#sukien") return null;
+
+  const title = titleLine.replace(/^[^\p{L}\p{N}]+/u, "").trim();
   if (!title || title.length > 120) return null;
 
   const captionBody = post.caption.slice(match.index + match[0].length)
