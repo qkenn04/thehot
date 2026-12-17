@@ -1,6 +1,6 @@
 # Hiệu năng: số đo
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-15 · Liên quan: [Yêu cầu phi chức năng](../product/nfr.md), [Kiểm thử](testing.md), [ADR 0006](../adr/0006-prioritize-lcp-with-fetchpriority.md), [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Yêu cầu phi chức năng](../product/nfr.md), [Kiểm thử](testing.md), [ADR 0006](../adr/0006-prioritize-lcp-with-fetchpriority.md), [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)
 
 Chỉ chứa số **đã đo**, kèm cách đo. Ngân sách (mục tiêu) nằm ở [yêu cầu phi chức năng](../product/nfr.md#2-hiệu-năng-core-web-vitals-trên-điện-thoại). Kế hoạch tối ưu chi tiết thuộc spec `003-performance`.
 
@@ -34,6 +34,12 @@ Chỉ chứa số **đã đo**, kèm cách đo. Ngân sách (mục tiêu) nằm 
 | Chưa đo | | `/`, Desktop | | | | | | | Mốc Desktop chưa đo |
 | Chưa đo | | `/menu`, Mobile | | | | | | | Mốc `/menu` chưa đo |
 | Chưa đo | `6c246e1` (cache xong, deploy ở build #19) | `/`, Mobile | Chưa đo | Chưa đo | Chưa đo | Chưa đo | Chưa đo | Chưa đo | Lần đo sau cache (003 phần C): điền khi đo. Header cache đã kiểm ở mục 4.1 |
+
+### Đo cục bộ /beer-garden (PR #51)
+
+`tools/score` chạy Lighthouse toàn trang ba lần ở cỡ điện thoại trên bản build production cục bộ. Bản `b73b9e1` đo TBT 449,5 ms, LCP 1.580,556 ms và CLS 0. Sau khi hoãn WebGL, các trung vị lần lượt là 25 ms, 1.581,034 ms và 0.
+
+Trace Chrome chậm CPU 4× cho thấy hai lượt upload ảnh JPEG chiếm 78,1 ms và 83,1 ms trên main thread ở bản cũ. Bản sửa chỉ nạp renderer và khởi tạo WebGL khi carousel cách viewport tối đa 150 px. Sau khi cuộn đến carousel, tám ảnh được giải mã trước rồi upload mỗi ảnh ở một khung hình riêng. Phép đo mới ghi nhận mỗi lần upload mất 3,0 đến 5,9 ms.
 
 Cập nhật cột "Trạng thái" ở [yêu cầu phi chức năng](../product/nfr.md) sau mỗi lần đo.
 

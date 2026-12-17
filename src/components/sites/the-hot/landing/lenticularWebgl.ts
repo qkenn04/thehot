@@ -16,10 +16,8 @@ export type LenticularRenderState = {
 };
 
 type CardTextures = {
-  texA: WebGLTexture;
-  texB: WebGLTexture;
-  hasA: boolean;
-  hasB: boolean;
+  texA: WebGLTexture | null;
+  texB: WebGLTexture | null;
   aspectA: number;
   aspectB: number;
 };
@@ -208,17 +206,6 @@ void main() {
 }
 `;
 
-export function supportsWebGL2(): boolean {
-  if (typeof document === "undefined") return false;
-  try {
-    const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl2");
-    return gl !== null;
-  } catch {
-    return false;
-  }
-}
-
 function compileShader(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
   const shader = gl.createShader(type);
   if (!shader) return null;
@@ -275,17 +262,41 @@ function createPlaceholderTexture(gl: WebGL2RenderingContext): WebGLTexture {
 function uploadImageTexture(
   gl: WebGL2RenderingContext,
   texture: WebGLTexture,
-  image: HTMLImageElement,
+  source: HTMLImageElement | ImageBitmap,
+  width: number,
+  height: number,
 ): number {
   gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.generateMipmap(gl.TEXTURE_2D);
-  return image.naturalWidth / Math.max(1, image.naturalHeight);
+  return width / Math.max(1, height);
+}
+
+async function decodeTexture(url: string, targetWidth: number, signal: AbortSignal) {
+  if (typeof createImageBitmap === "function") {
+    try {
+      const response = await fetch(url, { signal });
+      if (response.ok) {
+        const source = await createImageBitmap(await response.blob(), {
+          resizeWidth: targetWidth,
+          resizeQuality: "medium",
+        });
+        return { source, width: source.width, height: source.height, close: () => source.close() };
+      }
+    } catch {
+      signal.throwIfAborted();
+    }
+  }
+
+  const source = new Image();
+  source.decoding = "async";
+  source.src = url;
+  await source.decode();
+  return { source, width: source.naturalWidth, height: source.naturalHeight, close: () => {} };
 }
 
 export class LenticularRenderer {
@@ -295,8 +306,10 @@ export class LenticularRenderer {
   private readonly vbo: WebGLBuffer;
   private readonly uniforms: UniformLocations;
   private readonly cardTextures: CardTextures[];
+  private readonly placeholder: WebGLTexture;
   private readonly defaults: LenticularDefaults;
   private readonly onTextureReady: () => void;
+  private readonly textureLoads = new AbortController();
   private destroyed = false;
   private viewportWidth = 1;
   private viewportHeight = 1;
@@ -350,11 +363,10 @@ export class LenticularRenderer {
       uPlaceholderColor: g.getUniformLocation(p, "uPlaceholderColor"),
     };
 
+    this.placeholder = createPlaceholderTexture(g);
     this.cardTextures = params.cards.map(() => ({
-      texA: createPlaceholderTexture(g),
-      texB: createPlaceholderTexture(g),
-      hasA: false,
-      hasB: false,
+      texA: null,
+      texB: null,
       aspectA: params.defaults.aspectRatio,
       aspectB: params.defaults.aspectRatio,
     }));
@@ -410,57 +422,60 @@ export class LenticularRenderer {
     });
   }
 
-  loadTextures(cards: readonly LenticularCardSource[], priorityIndex: number): void {
+  async loadTextures(cards: readonly LenticularCardSource[], priorityIndex: number): Promise<void> {
     const order = cards
-      .map((_, i) => i)
+      .map((_, index) => index)
       .sort((a, b) => Math.abs(a - priorityIndex) - Math.abs(b - priorityIndex));
+    const [first, ...rest] = order;
+    if (first === undefined) return;
+    const queue = [
+      { index: first, front: true, url: cards[first].src },
+      { index: first, front: false, url: cards[first].flipSrc },
+      ...rest.map((index) => ({ index, front: true, url: cards[index].src })),
+      ...rest.map((index) => ({ index, front: false, url: cards[index].flipSrc })),
+    ];
 
-    const queue: Array<{ cardIndex: number; face: "A" | "B"; url: string }> = [];
-    for (const index of order) {
-      const card = cards[index];
-      if (card) queue.push({ cardIndex: index, face: "A", url: card.src });
-    }
-    for (const index of order) {
-      const card = cards[index];
-      if (card) queue.push({ cardIndex: index, face: "B", url: card.flipSrc });
-    }
+    const targetWidth = Math.round(this.defaults.cardWidth * this.defaults.maxDpr);
+    for (const { index, front, url } of queue) {
+      if (this.destroyed) return;
 
-    const loadNext = (cursor: number) => {
-      if (this.destroyed || cursor >= queue.length) return;
-      const item = queue[cursor];
-      if (!item) return;
-      const img = new window.Image();
-      img.decoding = "async";
-      const commit = () => {
+      let decoded;
+      try {
+        decoded = await decodeTexture(url, targetWidth, this.textureLoads.signal);
+      } catch {
+        continue;
+      }
+      if (!this.destroyed) {
+        await new Promise<void>((resolve) => {
+          const signal = this.textureLoads.signal;
+          const frame = window.requestAnimationFrame(() => {
+            signal.removeEventListener("abort", cancel);
+            resolve();
+          });
+          const cancel = () => {
+            window.cancelAnimationFrame(frame);
+            resolve();
+          };
+          signal.addEventListener("abort", cancel, { once: true });
+        });
+      }
+
+      try {
         if (this.destroyed) return;
-        const entry = this.cardTextures[item.cardIndex];
-        if (entry) {
-          if (item.face === "A") {
-            entry.aspectA = uploadImageTexture(this.gl, entry.texA, img);
-            entry.hasA = true;
-          } else {
-            entry.aspectB = uploadImageTexture(this.gl, entry.texB, img);
-            entry.hasB = true;
-          }
-          this.onTextureReady();
-        }
-        window.requestAnimationFrame(() => loadNext(cursor + 1));
-      };
-      img.onload = () => {
-        if (typeof img.decode === "function") {
-          img.decode().then(commit, commit);
-        } else {
-          commit();
-        }
-      };
-      img.onerror = () => {
-        window.requestAnimationFrame(() => loadNext(cursor + 1));
-      };
-      img.src = item.url;
-    };
-
-    if (queue.length === 0) return;
-    loadNext(0);
+        const entry = this.cardTextures[index];
+        const { source, width, height } = decoded;
+        const texture = this.gl.createTexture();
+        if (!texture) continue;
+        if (front) entry.texA = texture;
+        else entry.texB = texture;
+        const aspect = uploadImageTexture(this.gl, texture, source, width, height);
+        if (front) entry.aspectA = aspect;
+        else entry.aspectB = aspect;
+        this.onTextureReady();
+      } finally {
+        decoded.close();
+      }
+    }
   }
 
   resize(cssWidth: number, cssHeight: number, dpr: number): void {
@@ -537,17 +552,17 @@ export class LenticularRenderer {
       gl.uniform1f(u.uTurn, cardTurn);
       gl.uniform1f(u.uHover, cardHover);
       gl.uniform1f(u.uDim, dim);
-      gl.uniform1f(u.uHasA, tex.hasA ? 1 : 0);
-      gl.uniform1f(u.uHasB, tex.hasB ? 1 : 0);
+      gl.uniform1f(u.uHasA, tex.texA ? 1 : 0);
+      gl.uniform1f(u.uHasB, tex.texB ? 1 : 0);
       gl.uniform1f(u.uAspectA, tex.aspectA);
       gl.uniform1f(u.uAspectB, tex.aspectB);
 
       gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, tex.texA);
+      gl.bindTexture(gl.TEXTURE_2D, tex.texA ?? this.placeholder);
       gl.uniform1i(u.uTexA, 0);
 
       gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, tex.texB);
+      gl.bindTexture(gl.TEXTURE_2D, tex.texB ?? this.placeholder);
       gl.uniform1i(u.uTexB, 1);
 
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -559,11 +574,13 @@ export class LenticularRenderer {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.textureLoads.abort();
     const gl = this.gl;
     for (const entry of this.cardTextures) {
       gl.deleteTexture(entry.texA);
       gl.deleteTexture(entry.texB);
     }
+    gl.deleteTexture(this.placeholder);
     gl.deleteBuffer(this.vbo);
     gl.deleteVertexArray(this.vao);
     gl.deleteProgram(this.program);

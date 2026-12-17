@@ -1,7 +1,6 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 import {
   useCallback,
@@ -26,12 +25,18 @@ import {
   snapIndexFromThrow,
   stepIndex,
 } from "./lenticularMath";
-import { LenticularRenderer, supportsWebGL2 } from "./lenticularWebgl";
+import type { LenticularRenderer } from "./lenticularWebgl";
 
-type GalleryMode = "pending" | "webgl" | "fallback";
-
-const emptySubscribe = () => () => {};
-const getServerWebGLSupport = () => null;
+type DragState = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  startScrollIndex: number;
+  lastX: number;
+  lastTime: number;
+  velocityX: number;
+  isDragging: boolean;
+};
 
 function subscribeReducedMotion(onStoreChange: () => void): () => void {
   if (typeof window === "undefined") return () => {};
@@ -49,43 +54,20 @@ function getReducedMotionServerSnapshot(): boolean {
   return false;
 }
 
-type DragState = {
-  pointerId: number;
-  startX: number;
-  startY: number;
-  startScrollIndex: number;
-  lastX: number;
-  lastTime: number;
-  velocityX: number;
-  isDragging: boolean;
-};
-
 export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) {
-  const motionReduced = useReducedMotion() ?? false;
-  const mediaReduced = useSyncExternalStore(
+  const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot,
   );
-  const prefersReducedMotion = motionReduced || mediaReduced;
-  const webglSupported = useSyncExternalStore(
-    emptySubscribe,
-    supportsWebGL2,
-    getServerWebGLSupport,
-  );
   const count = photos.length;
   const initialIndex = clampIndex(LENTICULAR_DEFAULTS.initialIndex, count);
 
-  const [contextFailed, setContextFailed] = useState(false);
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number>(initialIndex);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const mode: GalleryMode =
-    webglSupported === null
-      ? "pending"
-      : prefersReducedMotion || !webglSupported || contextFailed
-        ? "fallback"
-        : "webgl";
+  const isFallback = prefersReducedMotion || webglUnavailable;
 
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -94,7 +76,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
   const cardButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const fallbackCardRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rendererRef = useRef<LenticularRenderer | null>(null);
-  const texturesLoadedRef = useRef(false);
+  const scheduleFrameRef = useRef<() => void>(() => {});
 
   const animRef = useRef({
     scrollIndex: initialIndex,
@@ -107,7 +89,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
     pointerY: 0,
     targetPointerY: 0,
     isDragging: false,
-    needsRender: true,
+    needsRender: false,
   });
 
   const dragRef = useRef<DragState | null>(null);
@@ -123,100 +105,45 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
   }, [count]);
 
   useEffect(() => {
-    animRef.current.activeIndex = activeIndex;
-    animRef.current.needsRender = true;
-  }, [activeIndex]);
-
-  useEffect(() => {
-    if (mode !== "fallback") return;
+    if (!isFallback) return;
     const track = fallbackTrackRef.current;
     const card = fallbackCardRefs.current[activeIndex];
     if (!track || !card) return;
     const targetLeft = card.offsetLeft - (track.clientWidth - card.clientWidth) * 0.5;
     track.scrollTo({ left: Math.max(0, targetLeft), behavior: "auto" });
-  }, [mode, activeIndex]);
+  }, [isFallback, activeIndex]);
 
   useEffect(() => {
-    if (mode !== "webgl") {
-      if (rendererRef.current) {
-        rendererRef.current.destroy();
-        rendererRef.current = null;
-      }
-      texturesLoadedRef.current = false;
-      return;
-    }
+    if (isFallback) return;
 
     const canvas = canvasRef.current;
     const stage = stageRef.current;
     const section = sectionRef.current;
     if (!canvas || !stage || !section) return;
 
-    const renderer = LenticularRenderer.create({
-      canvas,
-      cards: photos,
-      onTextureReady: () => {
-        animRef.current.needsRender = true;
-      },
-    });
-    if (!renderer) {
-      const id = window.requestAnimationFrame(() => setContextFailed(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-    rendererRef.current = renderer;
-    texturesLoadedRef.current = false;
-
-    const syncSize = () => {
-      const rect = stage.getBoundingClientRect();
-      renderer.resize(rect.width, rect.height, window.devicePixelRatio || 1);
-      animRef.current.needsRender = true;
-    };
-    syncSize();
-
-    const resizeObserver = new ResizeObserver(syncSize);
-    resizeObserver.observe(stage);
-
-    const startTextureLoad = () => {
-      if (texturesLoadedRef.current) return;
-      texturesLoadedRef.current = true;
-      renderer.loadTextures(photos, animRef.current.activeIndex);
-    };
-
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          startTextureLoad();
-          intersectionObserver.disconnect();
-        }
-      },
-      { rootMargin: "320px" },
-    );
-    intersectionObserver.observe(section);
-
-    let loadFallbackTimer = 0;
-    const onWindowLoad = () => {
-      startTextureLoad();
-    };
-    if (document.readyState === "complete") {
-      loadFallbackTimer = window.setTimeout(startTextureLoad, 80);
-    } else {
-      window.addEventListener("load", onWindowLoad, { once: true });
-      loadFallbackTimer = window.setTimeout(startTextureLoad, 1500);
-    }
-
+    let destroyed = false;
     let rafId = 0;
-    let lastTime = performance.now();
+    let lastTime = 0;
+    let resizeObserver: ResizeObserver | null = null;
 
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    const renderStep = (now: number) => {
+      rafId = 0;
+      const renderer = rendererRef.current;
+      if (destroyed || !renderer) return;
+
+      const dt = lastTime === 0 ? 0.016 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
+
       const state = animRef.current;
       const rate = 1 - Math.exp(-dt * 12 * LENTICULAR_DEFAULTS.speed);
+      let stillAnimating = false;
 
       if (!state.isDragging) {
         const scrollDiff = state.activeIndex - state.scrollIndex;
         if (Math.abs(scrollDiff) > 0.0005) {
           state.scrollIndex += scrollDiff * rate;
           state.needsRender = true;
+          stillAnimating = true;
         } else if (state.scrollIndex !== state.activeIndex) {
           state.scrollIndex = state.activeIndex;
           state.needsRender = true;
@@ -227,6 +154,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
       if (Math.abs(hoverDiff) > 0.001) {
         state.hoverAmount += hoverDiff * rate;
         state.needsRender = true;
+        stillAnimating = true;
       } else if (state.hoverAmount !== state.targetHover) {
         state.hoverAmount = state.targetHover;
         state.needsRender = true;
@@ -236,6 +164,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
       if (Math.abs(turnDiff) > 0.001) {
         state.turn += turnDiff * rate;
         state.needsRender = true;
+        stillAnimating = true;
       } else if (state.turn !== state.targetTurn) {
         state.turn = state.targetTurn;
         state.needsRender = true;
@@ -245,6 +174,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
       if (Math.abs(pyDiff) > 0.001) {
         state.pointerY += pyDiff * rate;
         state.needsRender = true;
+        stillAnimating = true;
       } else if (state.pointerY !== state.targetPointerY) {
         state.pointerY = state.targetPointerY;
         state.needsRender = true;
@@ -263,26 +193,82 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
         });
       }
 
-      rafId = window.requestAnimationFrame(tick);
+      if (stillAnimating) {
+        scheduleFrame();
+      } else {
+        lastTime = 0;
+      }
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const scheduleFrame = () => {
+      if (destroyed || rafId !== 0 || !rendererRef.current) return;
+      rafId = window.requestAnimationFrame(renderStep);
+    };
+
+    scheduleFrameRef.current = scheduleFrame;
+
+    const activateWebGL = async () => {
+      try {
+        const { LenticularRenderer } = await import("./lenticularWebgl");
+        if (destroyed) return;
+
+        const renderer = LenticularRenderer.create({
+          canvas,
+          cards: photos,
+          onTextureReady: () => {
+            animRef.current.needsRender = true;
+            scheduleFrame();
+          },
+        });
+        if (!renderer) {
+          setWebglUnavailable(true);
+          return;
+        }
+        rendererRef.current = renderer;
+
+        resizeObserver = new ResizeObserver(([entry]) => {
+          if (!entry) return;
+          const { width, height } = entry.contentRect;
+          renderer.resize(width, height, window.devicePixelRatio || 1);
+          animRef.current.needsRender = true;
+          scheduleFrame();
+        });
+        resizeObserver.observe(stage);
+
+        await renderer.loadTextures(photos, animRef.current.activeIndex);
+      } catch {
+        if (!destroyed) setWebglUnavailable(true);
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        void activateWebGL();
+      },
+      { rootMargin: "150px" },
+    );
+    intersectionObserver.observe(section);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.clearTimeout(loadFallbackTimer);
-      window.removeEventListener("load", onWindowLoad);
+      destroyed = true;
+      scheduleFrameRef.current = () => {};
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
       intersectionObserver.disconnect();
-      resizeObserver.disconnect();
-      renderer.destroy();
+      resizeObserver?.disconnect();
+      rendererRef.current?.destroy();
       rendererRef.current = null;
     };
-  }, [mode, photos]);
+  }, [isFallback, photos]);
 
   const selectIndex = useCallback((nextIndex: number) => {
     const clamped = clampIndex(nextIndex, count);
+    if (animRef.current.activeIndex === clamped) return;
+    animRef.current.activeIndex = clamped;
     setActiveIndex(clamped);
     animRef.current.needsRender = true;
+    scheduleFrameRef.current();
   }, [count]);
 
   const handlePointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
@@ -335,6 +321,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
         });
         animRef.current.targetPointerY = pointerYNorm * 0.4;
         animRef.current.needsRender = true;
+        scheduleFrameRef.current();
         return;
       }
     }
@@ -362,13 +349,16 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
         travel: LENTICULAR_DEFAULTS.travel,
       });
       animRef.current.targetPointerY = pointerYNorm;
-    } else {
+      animRef.current.needsRender = true;
+      scheduleFrameRef.current();
+    } else if (animRef.current.hoveredCard !== null || animRef.current.targetHover !== 0) {
       animRef.current.hoveredCard = null;
       animRef.current.targetHover = 0;
       animRef.current.targetTurn = 0;
       animRef.current.targetPointerY = 0;
+      animRef.current.needsRender = true;
+      scheduleFrameRef.current();
     }
-    animRef.current.needsRender = true;
   };
 
   const finishDragOrTap = (event: PointerEvent<HTMLCanvasElement>, cancelled: boolean) => {
@@ -398,6 +388,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
         animRef.current.targetPointerY = 0;
       }
       animRef.current.needsRender = true;
+      scheduleFrameRef.current();
       return;
     }
 
@@ -424,11 +415,13 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
 
   const handlePointerLeave = () => {
     if (animRef.current.isDragging) return;
+    if (animRef.current.hoveredCard === null && animRef.current.targetHover === 0) return;
     animRef.current.hoveredCard = null;
     animRef.current.targetHover = 0;
     animRef.current.targetTurn = 0;
     animRef.current.targetPointerY = 0;
     animRef.current.needsRender = true;
+    scheduleFrameRef.current();
   };
 
   const handleCarouselKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -442,7 +435,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
     if (next === null) return;
     event.preventDefault();
     selectIndex(next);
-    const targetButton = mode === "fallback" ? fallbackCardRefs.current[next] : cardButtonRefs.current[next];
+    const targetButton = isFallback ? fallbackCardRefs.current[next] : cardButtonRefs.current[next];
     targetButton?.focus();
   };
 
@@ -463,7 +456,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
         onKeyDown={handleCarouselKeyDown}
         className="w-full overflow-hidden select-none"
       >
-        {mode === "fallback" ? (
+        {isFallback ? (
           <div
             ref={fallbackTrackRef}
             role="list"
@@ -502,18 +495,16 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
           </div>
         ) : (
           <div ref={stageRef} className="relative h-[430px] w-full">
-            {mode === "webgl" && (
-              <canvas
-                ref={canvasRef}
-                aria-hidden="true"
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={(event) => finishDragOrTap(event, false)}
-                onPointerCancel={(event) => finishDragOrTap(event, true)}
-                onPointerLeave={handlePointerLeave}
-                className="block h-full w-full touch-pan-y"
-              />
-            )}
+            <canvas
+              ref={canvasRef}
+              aria-hidden="true"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={(event) => finishDragOrTap(event, false)}
+              onPointerCancel={(event) => finishDragOrTap(event, true)}
+              onPointerLeave={handlePointerLeave}
+              className="block h-full w-full touch-pan-y"
+            />
           </div>
         )}
 
@@ -526,7 +517,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
               const next = stepIndex({ current: activeIndex, delta: -1, count, loop: false });
               selectIndex(next);
               if (next === 0) {
-                const target = mode === "fallback" ? fallbackCardRefs.current[0] : cardButtonRefs.current[0];
+                const target = isFallback ? fallbackCardRefs.current[0] : cardButtonRefs.current[0];
                 target?.focus();
               }
             }}
@@ -535,7 +526,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
             <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
           </button>
 
-          {mode === "fallback" ? (
+          {isFallback ? (
             <div aria-hidden="true" className="flex items-center gap-1.5">
               {photos.map((photo, index) => (
                 <span
@@ -587,7 +578,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
               const next = stepIndex({ current: activeIndex, delta: 1, count, loop: false });
               selectIndex(next);
               if (next === count - 1) {
-                const target = mode === "fallback" ? fallbackCardRefs.current[count - 1] : cardButtonRefs.current[count - 1];
+                const target = isFallback ? fallbackCardRefs.current[count - 1] : cardButtonRefs.current[count - 1];
                 target?.focus();
               }
             }}
