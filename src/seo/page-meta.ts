@@ -4,6 +4,7 @@ import { site } from "@/components/sites/nokto/site";
 // Search-facing titles and descriptions for every page. They are tuned for search results, so they live here and not
 // in the page content: the visible headings (e.g. "Thông tin đặt bàn") and the slogan stay in the UI modules.
 
+/** "The Hot Beer Garden Đà Lạt": the root layout appends " — <brandName>" to every inner-page title. */
 export const brandName = `${site.name} ${site.location}`;
 
 /** The home `<title>`. Home Open Graph/Twitter keep the slogan title (`site.rootTitle`), set in the root layout. */
