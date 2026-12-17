@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { BlogArticle } from "@/components/sites/the-hot/blog/posts";
 import { site } from "@/components/sites/nokto/site";
 import { landingIntro, landingTitle } from "@/components/sites/the-hot/landing/content";
 
@@ -15,6 +16,12 @@ export const homeTitle = `${brandName} — Quán Nhậu Chill, Bia Lạnh`;
 type PageMeta = { title: string; description: string; absoluteTitle?: string };
 
 export const pageMeta = {
+  "/blog": {
+    title: "Bài viết",
+    absoluteTitle: `Bài viết ăn uống Đà Lạt | ${site.name}`,
+    description:
+      "Gợi ý gọi món, giá và cách đặt bàn cho nhóm bạn ở The Hot Beer Garden Đà Lạt: ăn tối, quán bia, combo 4 và 6 người.",
+  },
   "/menu": {
     title: "Menu",
     absoluteTitle: `Thực đơn quán nhậu ${site.location} | ${site.name}`,
@@ -69,5 +76,15 @@ export function pageMetadata(path: PagePath): Metadata {
     description,
     alternates: { canonical: path },
     openGraph: { title: absoluteTitle ?? `${title} — ${brandName}`, description, url: path, type: "website", images: [shareImage] },
+  };
+}
+
+export function blogPostMetadata(post: BlogArticle): Metadata {
+  const { title, description, href, image, published, updated } = post;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: href },
+    openGraph: { title, description, url: href, type: "article", images: [image], publishedTime: published, modifiedTime: updated },
   };
 }

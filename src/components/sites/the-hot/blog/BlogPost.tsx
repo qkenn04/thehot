@@ -1,0 +1,59 @@
+import Image from "next/image";
+import { blogPostJsonLd } from "@/seo/structured-data";
+import { SiteFooter } from "../../nokto/chrome/SiteFooter";
+import { site } from "../../nokto/site";
+import { ButtonLink, Heading, Section } from "../../nokto/ui";
+import { BlogBreadcrumb, BlogCards, displayDate } from "./BlogCards";
+import { PostBody } from "./PostBody";
+import { getPost, type PostSlug } from "./posts";
+
+const currency = new Intl.NumberFormat("vi-VN");
+
+export function BlogPost({ slug }: { slug: PostSlug }) {
+  const post = getPost(slug);
+  const stats = [
+    ["Giờ mở cửa", `${site.hours.opens} - ${site.hours.closes}`],
+    ["Số người", `${post.people.join(" - ")} người`],
+    ["Mỗi người", `${post.people.length > 1 ? "từ " : ""}${currency.format(post.perPerson)} ₫`],
+  ];
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: blogPostJsonLd(post) }} />
+      <main id="main-content" className="relative bg-background pb-20">
+        <article>
+          <Section as="header" padY="none" relative isolate className="pt-[8.5rem] pb-12 sm:pt-[9.5rem] lg:max-xl:pt-44 lg:pb-20">
+            <Image src={post.image} alt="" fill sizes="100vw" fetchPriority="high" loading="eager" quality={55} className="-z-20 object-cover" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-background/60 via-background/75 to-background" />
+            <div className="max-w-[68ch] lg:mx-auto">
+              <BlogBreadcrumb title={post.title} />
+              <Heading as="h1" level="h1" balance={false} className="mb-4 max-w-[18ch] leading-display! tracking-tight!">{post.title}</Heading>
+              <time dateTime={post.updated} className="type-label text-xs! mb-8 block text-muted">Cập nhật {displayDate(post.updated)}</time>
+              <dl className="grid divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-5">
+                {stats.map(([label, value]) => (
+                  <div key={label} className="flex flex-col gap-1.5 py-5 sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                    <dt className="type-label text-xs! text-muted">{label}</dt>
+                    <dd className="font-display text-category-name font-bold leading-tight">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Section>
+          <div className="section-pad">
+            <div className="max-w-[68ch] lg:mx-auto">
+              <PostBody body={post.body} />
+              <ButtonLink href={site.cta.href} className="mt-10 min-h-11 rounded-full">{site.cta.label}</ButtonLink>
+            </div>
+          </div>
+        </article>
+        <Section padY="none" className="mt-[4.5rem]">
+          <div className="border-t border-border pt-12">
+            <Heading className="mb-7">Bài viết khác</Heading>
+            <BlogCards except={slug} />
+          </div>
+        </Section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

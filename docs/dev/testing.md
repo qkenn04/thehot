@@ -41,7 +41,7 @@ ci/smoke-test.sh thehot:local
 `ci/smoke-test.sh <image> [site-url] [umami-website-id]` (mặc định `https://thehot.vn`, không có Website ID) chạy image trong một container tạm, rồi gọi từ bên trong container (image slim không có `curl`):
 
 1. Đợi Docker `HEALTHCHECK` báo `healthy` (tối đa 30 lần × 2 s); không khoẻ thì in 50 dòng log cuối và dừng.
-2. `/`, `/menu`, `/menu/list`, `/beer-garden`, `/about`, `/reservation`, `/terms`, `/privacy`, `/sitemap.xml` trả 200; `/smoke-test-missing-page` trả 404. GET `/api/reservation` trả 405.
+2. `/`, `/menu`, `/menu/list`, `/beer-garden`, `/about`, `/reservation`, `/terms`, `/privacy`, `/blog`, `/blog/dinner-with-friends-dalat`, `/blog/dalat-beer-guide`, `/blog/dalat-group-dining-combos`, `/sitemap.xml` trả 200; `/smoke-test-missing-page` trả 404. GET `/api/reservation` trả 405.
 3. `robots.txt` chứa `<site-url>/sitemap.xml` (bắt lỗi quên build arg `NEXT_PUBLIC_SITE_URL`).
 4. `sitemap.xml` có ít nhất một `<url>` và số `<lastmod>` bằng số `<url>` (bắt lỗi build thiếu file ngày).
 5. Mọi `<loc>` và `<image:loc>` là URL tuyệt đối trên đúng origin của site, trả 200 khi gọi không theo chuyển hướng; ảnh có `content-type` bắt đầu bằng `image/`.
