@@ -1,11 +1,21 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium } from "playwright-core";
+import { chromium, type Response } from "playwright-core";
 import { postCodePattern } from "../../src/lib/events/schema.ts";
 
 const instagram = "https://www.instagram.com";
 const maxPosts = 12;
 const pageTimeout = 12_000;
+
+export class InstagramLoginRedirectError extends Error {}
+
+function checkInstagramPage(response: Response | null, pageType: "profile" | "embed") {
+  if (response && new URL(response.url()).pathname.startsWith("/accounts/login")) {
+    throw new InstagramLoginRedirectError("Instagram redirected to login");
+  }
+
+  if (!response?.ok()) throw new Error(`Instagram ${pageType} request failed`);
+}
 
 type CaptionedPost = {
   code: string;
@@ -23,7 +33,7 @@ export async function* scrapePosts(signal: AbortSignal): AsyncGenerator<Captione
     const page = await browser.newPage();
     page.setDefaultTimeout(pageTimeout);
     const profile = await page.goto(`${instagram}/thehot.dalat/`, { waitUntil: "domcontentloaded" });
-    if (!profile?.ok()) throw new Error("Instagram profile request failed");
+    checkInstagramPage(profile, "profile");
 
     const links = page.locator('a[href*="/p/"]');
     await links.first().waitFor({ state: "attached" });
@@ -37,7 +47,7 @@ export async function* scrapePosts(signal: AbortSignal): AsyncGenerator<Captione
     for (const code of codes) {
       signal.throwIfAborted();
       const embed = await page.goto(`${instagram}/p/${code}/embed/captioned/`, { waitUntil: "domcontentloaded" });
-      if (!embed?.ok()) throw new Error("Instagram embed request failed");
+      checkInstagramPage(embed, "embed");
 
       await page.waitForTimeout(2_000);
       const caption = await page.locator(".Caption").innerText();

@@ -1,11 +1,10 @@
 import { createHash } from "node:crypto";
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { setTimeout } from "node:timers/promises";
 import { getEventsDataDir } from "../../src/lib/events/config.ts";
 import { parseEventPost } from "../../src/lib/events/parse.ts";
 import { eventsFileSchema, type ParsedEvent } from "../../src/lib/events/schema.ts";
-import { fixturePosts, scrapePosts } from "./scrape.ts";
+import { fixturePosts, InstagramLoginRedirectError, scrapePosts } from "./scrape.ts";
 
 const dataDir = getEventsDataDir();
 if (!dataDir) {
@@ -14,7 +13,6 @@ if (!dataDir) {
 }
 
 const fixtureDir = process.env.EVENTS_FIXTURE_DIR?.trim();
-const hour = 60 * 60 * 1000;
 
 async function update(dir: string) {
   const started = performance.now();
@@ -55,17 +53,18 @@ async function update(dir: string) {
     await writeFile(tempFile, JSON.stringify(snapshot), { signal });
     signal.throwIfAborted();
     await rename(tempFile, join(dir, "events.json"));
-  } catch {
-    status = signal.aborted ? "timeout" : `failed while ${phase}`;
+  } catch (error) {
+    status = error instanceof InstagramLoginRedirectError ? error.message : signal.aborted ? "timeout" : `failed while ${phase}`;
   }
 
   const durationMs = Math.round(performance.now() - started);
   const summary = `[events-worker] status=${JSON.stringify(status)} postsRead=${postsRead} events=${events.size} durationMs=${durationMs}`;
-  if (status === "ok") console.info(summary);
-  else console.error(summary);
+  if (status === "ok") {
+    console.info(summary);
+    return 0;
+  }
+  console.error(summary);
+  return 1;
 }
 
-while (true) {
-  await update(dataDir);
-  await setTimeout(hour);
-}
+process.exitCode = await update(dataDir);
