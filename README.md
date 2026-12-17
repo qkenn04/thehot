@@ -52,7 +52,7 @@ flowchart LR
   vps -->|"Gắn chỉ đọc"| web["Next.js · trang chủ và poster"]
 ```
 
-Worker đọc tối đa 12 bài mỗi ngày. Caption sự kiện bắt đầu bằng tiêu đề, có `#sukien` và một dòng như `Ngày: 19/12/2026 20:00`. Giờ là tuỳ chọn. Đọc được bài nhưng không có sự kiện hợp lệ vẫn đồng bộ danh sách rỗng. Lỗi đọc hoặc không đọc được bài nào giữ nguyên bản trên VPS. Ảnh thừa được dọn sau khi bản JSON mới đã lên.
+Worker đọc tối đa 12 bài mỗi lượt chạy. Caption sự kiện bắt đầu bằng tiêu đề, có `#sukien` và một dòng như `Ngày: 19/12/2026 20:00`. Giờ là tuỳ chọn. Đọc được bài nhưng không có sự kiện hợp lệ vẫn đồng bộ danh sách rỗng. Lỗi đọc hoặc không đọc được bài nào giữ nguyên bản trên VPS. Ảnh thừa được dọn sau khi bản JSON mới đã lên.
 
 ### Cài trên máy dev
 
@@ -89,6 +89,16 @@ Cần Docker đã chạy và truy cập được từ user hiện tại, Bash, r
    systemctl --user enable --now thehot-events-sync.timer
    ```
 
+### Cập nhật trên máy dev
+
+Sau khi bản mới vào `main`, cập nhật checkout, chép lại hai unit và nạp lại cấu hình systemd.
+
+```bash
+git -C ~/.local/share/thehot-events/repo pull
+cp ~/.local/share/thehot-events/repo/scripts/events-worker/systemd/thehot-events-sync.{service,timer} ~/.config/systemd/user/
+systemctl --user daemon-reload
+```
+
 ### Kiểm và dừng
 
 ```bash
@@ -108,7 +118,11 @@ EVENTS_SYNC_HOST= EVENTS_SYNC_REMOTE_DIR="$(mktemp -d)" \
   EVENTS_FIXTURE_DIR=/path/to/fixtures scripts/events-worker/sync.sh
 ```
 
-Timer chạy lúc 20:00 theo giờ máy dev, trễ ngẫu nhiên thêm tối đa 10 phút. Nếu máy tắt lúc đến giờ, systemd chạy bù khi bật lại. Khi máy và mạng hoạt động, độ trễ thường khoảng một ngày cộng năm phút cache trang chủ, có thể thêm độ trễ của timer và thời gian đồng bộ. Trang chủ cập nhật khi có request sau mốc revalidation. Next.js cần quyền ghi thư mục `.next` của chính nó để lưu bản dựng lại.
+Timer chạy lúc 20:00 theo giờ máy dev, trễ ngẫu nhiên thêm tối đa 10 phút. Lần đầu bật timer, nếu chưa có mốc lưu, systemd chờ lịch kế tiếp. Sau đó, nếu máy tắt và lỡ lịch, `Persistent=true` cho chạy bù một lượt khi bật lại, vẫn áp dụng độ trễ ngẫu nhiên.
+
+Service có thể khởi chạy trước khi mạng sẵn sàng. Khi lỗi, systemd đợi 10 phút sau mỗi lần thất bại. Giới hạn 5 lượt khởi chạy trong 2 giờ tính cả lượt đầu, tức tối đa 4 lần thử lại. Chấp nhận dùng cùng giới hạn khi Instagram chuyển sang trang đăng nhập. Hết lượt thử, timer vẫn chạy theo lịch hằng ngày.
+
+Khi máy và mạng hoạt động, độ trễ thường khoảng một ngày cộng năm phút cache trang chủ, có thể thêm độ trễ của timer và thời gian đồng bộ. Trang chủ cập nhật khi có request sau mốc revalidation. Next.js cần quyền ghi thư mục `.next` của chính nó để lưu bản dựng lại.
 
 ## Routes
 

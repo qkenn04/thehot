@@ -1,8 +1,12 @@
 [Unit]
 Description=Sync The Hot events from Instagram
+StartLimitIntervalSec=2h
+StartLimitBurst=5
 
 [Service]
 Type=oneshot
 EnvironmentFile=%h/.config/thehot-events/env
 ExecStart=/usr/bin/bash %h/.local/share/thehot-events/repo/scripts/events-worker/sync.sh
 TimeoutStartSec=300
+Restart=on-failure
+RestartSec=10min
