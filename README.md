@@ -43,28 +43,72 @@ GitHub main ──poll 5 min──▶ Jenkins (qkenn-ci, WSL) ──push──�
   ci/smoke-test.sh thehot:local
   ```
 
-## Instagram events worker
+## Sự kiện tự động
 
-The worker reads up to 12 public posts from `thehot.dalat` every hour. An event caption starts with the title and contains `#sukien` and a line such as `Ngày: 19/12/2026 20:00`. The time is optional. The worker publishes a validated `events.json` and JPEGs to a shared directory.
-
-- Set `EVENTS_DATA_DIR` on both processes. Mount the directory writable for the worker and read-only for the web. Without it, the web uses the manual event list and the worker exits.
-- `EVENTS_FIXTURE_DIR` replaces Instagram with local files for a test run. Put a UTF-8 caption in `<post-code>.txt` and its JPEG in `<post-code>.jpg`.
-- Jenkins caches and publishes `thehot/events:<commit sha>` alongside the web image. The shared volume and worker deployment are configured separately in the infrastructure repo.
-
-Run a local check with a named Docker volume:
-
-```bash
-docker build -f Dockerfile.events -t thehot-events:local .
-docker run --rm -d --init --name thehot-events-local --memory 768m --network host \
-  --mount type=volume,source=thehot-events-local,target=/events-data \
-  -e EVENTS_DATA_DIR=/events-data thehot-events:local
-docker logs thehot-events-local
-docker inspect --format '{{.State.Health.Status}}' thehot-events-local
-docker exec thehot-events-local cat /events-data/events.json
-docker stop thehot-events-local
+```mermaid
+flowchart LR
+  instagram["Instagram · thehot.dalat"] -->|"Bài công khai"| dev["Máy dev · systemd và Docker Playwright"]
+  dev -->|"rsync qua SSH · ảnh trước, events.json sau"| vps["VPS · thư mục sự kiện"]
+  vps -->|"Gắn chỉ đọc"| web["Next.js · trang chủ và poster"]
 ```
 
-For a fixture test, mount the fixture directory read-only and pass `EVENTS_FIXTURE_DIR` pointing at that mount. The healthcheck passes when `events.json` is less than three hours old. A successful scrape without event captions writes an empty list. A failed scrape keeps the last snapshot. The homepage refreshes on a request after its five-minute revalidation interval. Next.js needs write access to its own `.next` directory for persistent regeneration.
+Worker đọc tối đa 12 bài mỗi ngày. Caption sự kiện bắt đầu bằng tiêu đề, có `#sukien` và một dòng như `Ngày: 19/12/2026 20:00`. Giờ là tuỳ chọn. Đọc được bài nhưng không có sự kiện hợp lệ vẫn đồng bộ danh sách rỗng. Lỗi đọc hoặc không đọc được bài nào giữ nguyên bản trên VPS. Ảnh thừa được dọn sau khi bản JSON mới đã lên.
+
+### Cài trên máy dev
+
+Cần Docker đã chạy và truy cập được từ user hiện tại, Bash, rsync, OpenSSH, util-linux (lệnh `flock`) và systemd user. Dùng checkout cố định và chạy các lệnh từ thư mục gốc của repo.
+
+1. Tạo khoá riêng cho đồng bộ tự động. Khoá không có passphrase để timer dùng được khi chưa đăng nhập. Chỉ chép file `.pub` lên VPS.
+
+   ```bash
+   mkdir -p -m 700 ~/.ssh
+   ssh-keygen -t ed25519 -N '' -f ~/.ssh/thehot-events
+   ```
+
+2. Trên VPS, dùng tài khoản chỉ dành cho đồng bộ, có quyền ghi vào thư mục dữ liệu sự kiện. Tìm đường dẫn chương trình bằng `command -v rrsync`. Gói `rsync` trên Ubuntu 26.04 của máy dev và Debian 12 cung cấp `/usr/bin/rrsync`. Chưa kiểm trên VPS. Thêm dòng sau vào `authorized_keys` của tài khoản đồng bộ, thay đường dẫn dữ liệu theo [repo hạ tầng](https://github.com/qkenn04/infra-qkenn) và chép nội dung khoá công khai vào cuối dòng. [Danh sách file gói rsync trên Debian 12](https://packages.debian.org/bookworm/amd64/rsync/filelist)
+
+   ```text
+   command="/usr/bin/rrsync -wo /path/to/events-data",restrict ssh-ed25519 <public-key>
+   ```
+
+   `rrsync -wo` chỉ cho ghi trong thư mục chỉ định. VPS gắn thư mục này chỉ đọc vào web và đặt `EVENTS_DATA_DIR` theo đường dẫn bên trong container web. Xác minh host key VPS rồi thêm vào `~/.ssh/known_hosts` trên máy dev để SSH chạy được ở chế độ tự động.
+
+3. Chép các unit và cấu hình. Sửa `~/.config/thehot-events/env`, điền user và host vào `EVENTS_SYNC_HOST`, đường dẫn tuyệt đối của khoá vào `EVENTS_SYNC_SSH_KEY`, giữ `EVENTS_SYNC_REMOTE_DIR=.` để rsync ghi vào thư mục gốc mà `rrsync` cho phép. Vùng tạm mặc định ở `~/.local/share/thehot-events`.
+
+   ```bash
+   mkdir -p ~/.config/systemd/user ~/.config/thehot-events ~/.local/share/thehot-events
+   ln -sT "$PWD" ~/.local/share/thehot-events/repo
+   cp scripts/events-worker/systemd/thehot-events-sync.{service,timer} ~/.config/systemd/user/
+   install -m 600 scripts/events-worker/env.example ~/.config/thehot-events/env
+   ```
+
+4. Bạn tự chạy `sudo loginctl enable-linger "$USER"` để systemd user khởi động cùng máy kể cả khi chưa đăng nhập. Sau đó bật timer.
+
+   ```bash
+   systemctl --user daemon-reload
+   systemctl --user enable --now thehot-events-sync.timer
+   ```
+
+### Kiểm và dừng
+
+```bash
+systemctl --user list-timers thehot-events-sync.timer
+systemctl --user start thehot-events-sync
+journalctl --user -u thehot-events-sync
+systemctl --user disable --now thehot-events-sync.timer
+systemctl --user stop thehot-events-sync.service
+```
+
+Ba lệnh đầu lần lượt xem lịch, chạy tay và xem số bài đã đọc cùng số sự kiện hợp lệ. Hai lệnh cuối dùng khi muốn dừng lịch và lượt đang chạy.
+
+Để thử với dữ liệu cục bộ, đặt caption UTF-8 trong `<post-code>.txt` và JPEG tương ứng trong `<post-code>.jpg`. Dùng thư mục đích dành riêng cho lần thử.
+
+```bash
+EVENTS_SYNC_HOST= EVENTS_SYNC_REMOTE_DIR="$(mktemp -d)" \
+  EVENTS_FIXTURE_DIR=/path/to/fixtures scripts/events-worker/sync.sh
+```
+
+Timer chạy lúc 20:00 theo giờ máy dev, trễ ngẫu nhiên thêm tối đa 10 phút. Nếu máy tắt lúc đến giờ, systemd chạy bù khi bật lại. Khi máy và mạng hoạt động, độ trễ thường khoảng một ngày cộng năm phút cache trang chủ, có thể thêm độ trễ của timer và thời gian đồng bộ. Trang chủ cập nhật khi có request sau mốc revalidation. Next.js cần quyền ghi thư mục `.next` của chính nó để lưu bản dựng lại.
 
 ## Routes
 

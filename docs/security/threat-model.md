@@ -1,6 +1,6 @@
 # Mô hình đe doạ
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Triển khai](../ops/deployment.md), [Runbook](../ops/runbooks/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Triển khai](../ops/deployment.md), [Runbook](../ops/runbooks/README.md)
 
 Bản ngắn (tầng T2) cho một site giới thiệu có API đặt bàn công khai. Repo công khai: file này không ghi địa chỉ, tên bí mật hay chi tiết khai thác được; cấu hình bảo vệ phía máy chủ nằm ở `qkenn04/infra-qkenn`. Tính tới 2026-10-15.
 
@@ -96,6 +96,7 @@ Ranh giới cần giữ:
 | T10 | Người khác dùng khoá IndexNow (công khai theo thiết kế) gửi URL của `thehot.vn` | A1 | Gửi nhiều có thể làm IndexNow tạm từ chối site (429); chỉ gửi được URL trên `thehot.vn` | Chấp nhận; đổi khoá bằng cách đổi tên file `public/<khoá>.txt` | Log stage Notify search engines | Rủi ro chấp nhận |
 | T11 | Lộ phiên đăng nhập Google trong profile Chrome của script Rich Results Test ([ADR 0010](../adr/0010-check-rich-results-with-signed-in-chrome.md)) | A2 → mã độc hoặc người khác trên máy dev; A4 → chép hoặc commit thư mục profile | Dùng được tài khoản Google đó như chủ của nó; nếu tài khoản có quyền Search Console hoặc Business Profile của quán thì mất TS3 | Profile riêng, không phải profile Chrome hằng ngày, nằm ngoài repo (`~/.local/share/thehot-rrt/`, quyền `0700`); script không đọc hay in cookie, trang kết quả được tải không kèm cookie; không chạy trong CI | `stat` thư mục profile; Google Account → Security → Your devices | Một phần: `[CẦN XÁC NHẬN: tài khoản đang đăng nhập trong profile có quyền gì với Search Console, Business Profile của quán]` |
 | T12 | Spam, sửa header hoặc lộ thông tin đặt bàn | A1, A2 | Mất uy tín mail, lộ dữ liệu khách | Origin, IP do proxy ghi đè, 5 lượt mỗi giờ, 4096 byte, kiểm dữ liệu, người nhận cố định, STARTTLS, log chỉ mã lỗi | `npm test`, Mailpit, kiểm IP sau deploy | Bộ đếm mất khi khởi động lại, IP dùng chung có thể hết lượt |
+| T13 | Lộ khoá đồng bộ sự kiện trên máy dev | A2 → file khoá SSH | Sửa hoặc xoá dữ liệu sự kiện | Khoá riêng với `rrsync -wo` và `restrict`, giới hạn trong thư mục dữ liệu. Web gắn thư mục chỉ đọc | [Cách cấu hình](../../README.md#sự-kiện-tự-động) | Chưa kiểm trên VPS |
 
 ## 4. Lớp bảo vệ
 

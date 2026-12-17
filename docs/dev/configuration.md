@@ -34,10 +34,21 @@ Chạy `docker run --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/ma
 | `NODE_ENV` | có | `production` trong image | `production` | không | Next.js | |
 | `PORT` | không | `3000` trong image | `3000` | không | `server.js` (standalone) | Cổng bên trong container; cổng phía máy chủ do cấu hình ở `qkenn04/infra-qkenn` quyết định |
 | `HOSTNAME` | không | `0.0.0.0` trong image | `0.0.0.0` | không | `server.js` | Nghe mọi interface bên trong container; container chỉ được nối ra máy chủ qua cấu hình compose riêng |
-| `EVENTS_DATA_DIR` | có cho worker | không | `/events-data` | không | Web, worker, healthcheck worker | Thư mục trao đổi. Worker cần ghi, web chỉ cần đọc. Thiếu cấu hình thì web dùng dữ liệu nhập tay |
-| `EVENTS_FIXTURE_DIR` | không | không | `/fixtures` | không | Worker | Dùng khi kiểm tại máy dev. Mỗi fixture gồm chú thích UTF-8 `<post-code>.txt` và ảnh `<post-code>.jpg` |
+| `EVENTS_DATA_DIR` | không | không | `/events-data` | không | Web | Thư mục dữ liệu được gắn chỉ đọc. Thiếu cấu hình thì web dùng danh sách nhập tay |
 
-### 2.3 Chạy bằng `docker-compose.yml` trên máy dev
+### 2.3 Worker sự kiện trên máy dev
+
+Các biến dưới đây đặt trong file cấu hình riêng của user. Xem [mẫu env](../../scripts/events-worker/env.example) và [cách cài](../../README.md#sự-kiện-tự-động). Script tự đặt `EVENTS_DATA_DIR` bên trong container.
+
+| Biến | Mặc định | Nghĩa |
+|---|---|---|
+| `EVENTS_SYNC_HOST` | trống | Tài khoản đích theo dạng `user@host`. Trống thì thử với thư mục cục bộ |
+| `EVENTS_SYNC_REMOTE_DIR` | bắt buộc | Thư mục đích. Dùng `.` để ghi vào gốc do `rrsync` giới hạn |
+| `EVENTS_SYNC_SSH_KEY` | bắt buộc khi đồng bộ SSH | Đường dẫn tuyệt đối tới file khoá riêng |
+| `EVENTS_STAGING_DIR` | `~/.local/share/thehot-events` | Thư mục chứa dữ liệu trung gian của lượt chạy |
+| `EVENTS_FIXTURE_DIR` | tắt | Thư mục caption `<post-code>.txt` và ảnh `<post-code>.jpg` để kiểm cục bộ |
+
+### 2.4 Chạy bằng `docker-compose.yml` trên máy dev
 
 | Biến | Mặc định | Nghĩa |
 |---|---|---|
