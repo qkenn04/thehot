@@ -1,6 +1,6 @@
 # 001: Sitemap tự động
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
 
 `/sitemap.xml` của https://thehot.vn cho Google và Bing biết site có những trang nào, trang nào vừa đổi và mỗi trang có ảnh nào của quán. Trước spec này, sitemap là một mảng 5 URL gõ tay trong `src/app/sitemap.ts`, `lastmod` gõ cứng là `2026-10-12` và thiếu trang `/terms`. Spec này thay bằng sitemap sinh từ một file cấu hình duy nhất, ngày lấy từ lịch sử git, và có bước kiểm làm build thất bại khi cấu hình lệch với trang thật.
 
@@ -8,7 +8,7 @@ Hiện thực: xong, PR #3 (merge `b8e2665`), chạy trên production từ Jenki
 
 ## 1. Mục tiêu
 
-1. Sitemap liệt kê đúng 6 trang muốn index: `/`, `/menu`, `/menu/list`, `/about`, `/reservation`, `/terms`. `/privacy` cố ý để ngoài.
+1. Sitemap liệt kê đúng 7 trang muốn index gồm `/`, `/menu`, `/menu/list`, `/about`, `/reservation`, `/terms` và `/privacy`.
 2. `lastmod` của mỗi trang là ngày thay đổi nội dung của trang đó vào nhánh `main`, không phải ngày build và không gõ tay.
 3. Thêm hoặc xoá trang mà quên khai báo thì build báo lỗi rõ ràng, không lặng lẽ sinh sitemap thiếu.
 4. Mỗi trang khai ảnh thật của quán mà trang đó hiển thị (sitemap ảnh), lấy từ chính dữ liệu trang.
@@ -18,7 +18,7 @@ Hiện thực: xong, PR #3 (merge `b8e2665`), chạy trên production từ Jenki
 
 | Điểm | Trước | Sau |
 |---|---|---|
-| Danh sách trang | 5 URL gõ tay, thiếu `/terms` | 6 URL từ `seo/sitemap-pages.json` |
+| Danh sách trang | 5 URL gõ tay, thiếu `/terms` | 7 URL từ `seo/sitemap-pages.json` |
 | `lastmod` | Gõ cứng `2026-10-12`, dù commit `d0a8e34` (14/10) đã sửa mọi trang | Ngày commit theo từng trang |
 | `changefreq`, `priority` | Có (Google bỏ qua) | Bỏ |
 | Ảnh | Không khai | 25 mục ảnh, 19 file khác nhau |
@@ -81,7 +81,7 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 
 | Mã | Cho (Given) | Khi (When) | Thì (Then) | Loại |
 |---|---|---|---|---|
-| 001-AC-01 | Image production đã build | `GET /sitemap.xml` | Có đúng 6 `<url>`: `/`, `/menu`, `/menu/list`, `/about`, `/reservation`, `/terms`; không có `/privacy` | I, E |
+| 001-AC-01 | Image production đã build | `GET /sitemap.xml` | Có đúng 7 `<url>` gồm `/`, `/menu`, `/menu/list`, `/about`, `/reservation`, `/terms` và `/privacy` | I, E |
 | 001-AC-02 | CI đã chạy `ci/sitemap-lastmod.sh` | `GET /sitemap.xml` | Mỗi `<url>` có `<lastmod>`; build lại cùng commit cho ra cùng ngày | I, M |
 | 001-AC-03 | Một commit chỉ sửa README, `docs/` hoặc CI | Chạy lại script | Không trang nào đổi `lastmod` | M |
 | 001-AC-04 | Một commit chỉ sửa nguồn của `/about` | Chạy lại script | Chỉ `/about` đổi ngày; sửa `site.ts`, `SiteFooter.tsx` hoặc `src/seo/page-meta.ts` thì mọi trang đổi | M |
@@ -89,7 +89,7 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 | 001-AC-06 | Workspace là clone nông | `bash ci/sitemap-lastmod.sh` | Thoát mã 1, không ghi file | M |
 | 001-AC-07 | Image production đã build | Smoke test đọc mọi `<loc>` và `<image:loc>` | Mọi URL nằm trên origin của site, trả 200, ảnh có `content-type` `image/*`, không chuyển hướng | I |
 | 001-AC-08 | Production | `GET /sitemap.xml` | Không có `hero-backdrop.jpg`, `.svg`, logo hay ảnh OG trong `<image:loc>` | E |
-| 001-AC-09 | Sitemap đã gửi trong Search Console | Google đọc lại sitemap | Mục Sitemaps báo *Success*, 6 trang được khám phá | E |
+| 001-AC-09 | Sitemap đã gửi trong Search Console | Google đọc lại sitemap | Mục Sitemaps báo *Success*, 7 trang được khám phá | E |
 | 001-AC-10 | Bản chụp sitemap trước deploy có một trang khác `lastmod` | Stage `Notify search engines` (hoặc `DRY_RUN=1`) | Chỉ trang đó nằm trong `urlList` gửi IndexNow; Google nhận `sitemaps.submit` (HTTP 2xx) | M, E |
 | 001-AC-11 | Không trang nào đổi `lastmod` (ví dụ PR chỉ sửa tài liệu) | Stage `Notify search engines` | Log "no page changed … nothing to send"; không request nào tới Google hay IndexNow | M |
 | 001-AC-12 | Thiếu khoá Google, khoá rỗng, API lỗi hoặc quá 5 phút | Stage `Notify search engines` | Stage `UNSTABLE`, build `SUCCESS`, Discord báo chưa báo được; thiếu khoá Google thì IndexNow vẫn được gửi | M |

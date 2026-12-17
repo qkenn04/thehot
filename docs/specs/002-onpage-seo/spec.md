@@ -1,6 +1,6 @@
 # 002: SEO trên trang
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-11-07 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0005), [Lộ trình M1, M2](../../plan/roadmap.md#m2-on-page-và-dữ-liệu-có-cấu-trúc)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0005), [Lộ trình M1, M2](../../plan/roadmap.md#m2-on-page-và-dữ-liệu-có-cấu-trúc)
 
 Những gì Google, Facebook và Zalo đọc được từ chính các trang của https://thehot.vn: tiêu đề và mô tả trong kết quả tìm kiếm, ảnh khi chia sẻ link, dữ liệu có cấu trúc (JSON-LD) về quán, chữ alt của ảnh và phần chữ giới thiệu trên trang. Mục tiêu là để người tìm "quán nhậu chill Đà Lạt", "beer garden Đà Lạt" hay tên quán thấy đúng trang, với thông tin khớp Google Business Profile.
 
@@ -76,7 +76,7 @@ Mọi trang có `og:image` là thẻ chia sẻ chung `/opengraph-image.png` (120
 | `@type` | `["Restaurant", "BarOrPub"]` | Đề xuất | Có |
 | `geo` | `GeoCoordinates` 11.950599, 108.456165 | Toạ độ Google Maps của quán | Có |
 | `sameAs` | Instagram `https://www.instagram.com/thehot.dalat/`; TikTok `https://www.tiktok.com/@thehot.dalat`; Facebook `https://www.facebook.com/thehot.dalat/` (cùng trang cũ `thehotbeergardendalat`, đổi tên; PR #8 sửa link trên site); Google `https://www.google.com/search?kgmid=/g/11yff9m3ws`; TripAdvisor `https://www.tripadvisor.com.vn/Attraction_Review-g293922-d33307586-Reviews-The_Hot_Beer_Garden-Da_Lat_Lam_Dong_Province.html` | Trang mạng xã hội của quán; Knowledge Graph ID của hồ sơ Google; trang TripAdvisor đã đối chiếu cùng địa chỉ, điện thoại, trang Facebook | Có |
-| `hasMap` | Link hồ sơ Google của quán (`https://share.google/GzxQd0SE6t7QogToT`) | Hồ sơ Google | Có |
+| `hasMap` | Link Google Maps tìm theo tên và địa chỉ của quán | `site.mapHref` | Có |
 | `logo` | Logo của quán (`/sites/the-hot-beer-garden/images/logo.png`; bản SVG nếu có) | `site.ts` | Có (PNG) |
 | `image` | 3–5 ảnh thật, ưu tiên ảnh ngang chất lượng cao | Chờ ảnh (001-T40) | Tạm: 5 ảnh gallery + ảnh chia sẻ |
 | `openingHoursSpecification` | Mọi ngày, mở 16:30, đóng 24:00 (ghi `00:00` trong JSON-LD); chủ quán xác nhận 2026-11-07 | Chủ quán | Có (`pendingFacts.openingHours`) |
@@ -88,6 +88,10 @@ Mọi trang có `og:image` là thẻ chia sẻ chung `/opengraph-image.png` (120
 | Nút `Event` | Chỉ cho sự kiện thật (không có `illustrative`). Chủ quán xác nhận hai sự kiện 16/10 (Friday on Fire, 19:00–00:30) và 17/10 (Hot Saturday, 19:30–00:30) là thật; PR #8 (2026-10-15) đã bỏ `illustrative` và nhãn "Chương trình minh hoạ" của hai sự kiện này. Chỉ xuất trên `/`, trang hiện dòng sự kiện | Dữ liệu sự kiện trên trang chủ | Có: 16/10, 17/10 và "Sạc pin đêm" 10/10 (chỉ có ngày); không có `offers` |
 
 Không dùng `FAQPage`: từ 2023 Google chỉ hiện kết quả hỏi đáp cho trang chính phủ và y tế.
+
+Mỗi `Event` trỏ tới `https://thehot.vn/#events`. Mô tả dùng tối đa 200 ký tự từ phần caption Instagram sau dòng ngày. Với sự kiện nhập tay hoặc caption trống, mô tả lấy phụ đề hoặc tiêu đề ghép với tên quán.
+
+Sáu trang con có một `BreadcrumbList` theo thứ tự Trang chủ, tên trang. Tên trang lấy từ `src/seo/page-meta.ts` và cả hai mục dùng URL tuyệt đối.
 
 ### Phần D: alt của ảnh (xong)
 

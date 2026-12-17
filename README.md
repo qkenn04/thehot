@@ -91,7 +91,7 @@ Cần Docker đã chạy và truy cập được từ user hiện tại, Bash, r
 
 ### Cập nhật trên máy dev
 
-Sau khi bản mới vào `main`, cập nhật checkout, chép lại hai unit và nạp lại cấu hình systemd.
+Sau khi bản mới vào `main`, cập nhật checkout, chép lại hai unit và nạp lại cấu hình systemd. Với bản thêm `captionBody`, đợi web chạy bản mới rồi cập nhật worker vì web cũ từ chối snapshot có trường này.
 
 ```bash
 git -C ~/.local/share/thehot-events/repo pull

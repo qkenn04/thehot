@@ -13,6 +13,7 @@ function toHomeEvent(event: ParsedEvent): HomeEvent {
   return {
     id: event.id,
     title: event.title,
+    ...(event.captionBody && { captionBody: event.captionBody }),
     poster: `/api/event-image/${event.imageFile}`,
     posterAlt: `Poster ${event.title}`,
     tags: [],

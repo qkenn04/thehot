@@ -116,8 +116,9 @@ Hai module mô tả cùng một menu giấy (bất biến I-07). Ảnh trang men
 |---|---|---|
 | `id` | chuỗi | Duy nhất trong danh sách |
 | `title` | chuỗi | Tên sự kiện |
-| `subtitle` | chuỗi, tuỳ chọn | Nguồn Instagram chỉ có tiêu đề |
-| `description` | chuỗi, tuỳ chọn | Hiển thị dưới phụ đề và vào JSON-LD khi có |
+| `subtitle` | chuỗi, tuỳ chọn | Phụ đề của sự kiện nhập tay |
+| `description` | chuỗi, tuỳ chọn | Hiển thị dưới phụ đề và có thể dùng trong JSON-LD |
+| `captionBody` | chuỗi, tuỳ chọn | Phần caption Instagram sau dòng ngày, dùng cho JSON-LD |
 | `poster`, `posterAlt` | chuỗi | Ảnh thật của quán. Sitemap ảnh của `/` lấy poster từ danh sách nhập tay |
 | `tags` | mảng chuỗi | |
 | `timing` | `{ kind: "scheduled", startsAt, endsAt?, dateOnly? }` hoặc `{ kind: "announcement", dateLabel }` | `dateOnly: true` khi chỉ biết ngày, không biết giờ diễn |
@@ -126,7 +127,7 @@ Hai module mô tả cùng một menu giấy (bất biến I-07). Ảnh trang men
 
 Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 sự kiện sắp diễn ra dùng chung poster lịch tháng 12 và 2 sự kiện đã diễn ra với poster riêng).
 
-`events.json` chứa `fetchedAt` (ISO 8601 UTC) và tối đa 50 sự kiện với `id`, `title`, `startsAt` (giờ Việt Nam), `dateOnly`, `imageFile` và `sourceUrl`. Worker và web dùng chung [schema](../../src/lib/events/schema.ts). File thiếu, hỏng hoặc sai schema thì web lấy `homeEvents`. Khi trùng tên (bỏ qua hoa thường) và cùng ngày ở Việt Nam, dữ liệu Instagram được ưu tiên. Poster Instagram đi qua `/api/event-image/{name}`.
+`events.json` chứa `fetchedAt` (ISO 8601 UTC) và tối đa 50 sự kiện với `id`, `title`, `startsAt` (giờ Việt Nam), `dateOnly`, `imageFile`, `sourceUrl` và `captionBody` (tuỳ chọn). Worker và web dùng chung [schema](../../src/lib/events/schema.ts). File thiếu, hỏng hoặc sai schema thì web lấy `homeEvents`. Khi trùng tên (bỏ qua hoa thường) và cùng ngày ở Việt Nam, dữ liệu Instagram được ưu tiên. Poster Instagram đi qua `/api/event-image/{name}`.
 
 ### 5.4 Ảnh và video
 
@@ -143,7 +144,7 @@ Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 s�
 |---|---|---|
 | `pages[]` | `{ path, sources[] }` | Trang có trong sitemap; `sources` là file và thư mục tạo nên nội dung nhìn thấy của trang (đầu vào cho `lastmod`) |
 | `shared[]` | mảng đường dẫn | File hiện trên mọi trang (`site.ts`, `SiteFooter.tsx`) và `src/seo/page-meta.ts` (tiêu đề, mô tả cho tìm kiếm của mọi trang nằm chung một file): đổi một trong các file này làm đổi `lastmod` của mọi trang |
-| `exclude[]` | mảng đường dẫn trang | Trang cố ý để ngoài sitemap (`/privacy`) |
+| `exclude[]` | mảng đường dẫn trang | Trang cố ý để ngoài sitemap (hiện trống) |
 | `dynamic[]` | mảng mẫu route, tuỳ chọn | Route động như `/su-kien/[slug]`, phải khai riêng (chưa có) |
 
 `src/generated/sitemap-lastmod.json` có dạng `{ "/": "2026-10-14T09:39:54+07:00", ... }`: với mỗi trang, ngày commit cuối trên `main` chạm vào `sources` hoặc `shared`. Thiếu file thì sitemap bỏ `<lastmod>` thay vì bịa ngày ([ADR 0004](../adr/0004-automate-sitemap-from-page-config-and-git.md)).
@@ -204,7 +205,7 @@ Sự kiện `dateOnly` không có trạng thái `live` (không biết giờ di�
 
 | Dữ liệu | Số lượng (2026-10-14) |
 |---|---|
-| Trang trong sitemap | 6 (`/`, `/menu`, `/menu/list`, `/about`, `/reservation`, `/terms`); `/privacy` để ngoài |
+| Trang trong sitemap | 7 (`/`, `/menu`, `/menu/list`, `/about`, `/reservation`, `/terms`, `/privacy`) |
 | Mục trong sitemap ảnh | 37 mục, 31 file ảnh khác nhau (PR #3; thêm 12 trang menu Premium 2026-10-15) |
 | Menu | 2 tab. Sách lật: 10 + 12 trang ảnh. Bảng giá: 8 + 15 nhóm, 34 + 104 = 138 món |
 | Gallery trang chủ | 5 ảnh |
