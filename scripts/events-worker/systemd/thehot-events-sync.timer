@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync The Hot events daily
+
+[Timer]
+OnCalendar=*-*-* 20:00:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target
