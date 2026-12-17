@@ -47,4 +47,4 @@ fi
 
 rsync "${rsync_args[@]}" -- "$run_dir/images/" "${destination}images/"
 rsync "${rsync_args[@]}" --ignore-times -- "$run_dir/events.json" "$destination"
-rsync "${rsync_args[@]}" --delete --include='/*.jpg' --exclude='*' -- "$run_dir/images/" "${destination}images/"
+rsync "${rsync_args[@]}" --delete --existing --ignore-existing --include='/*.jpg' --exclude='*' -- "$run_dir/images/" "${destination}images/"
