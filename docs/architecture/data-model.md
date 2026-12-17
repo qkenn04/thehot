@@ -115,14 +115,15 @@ Hai module mô tả cùng một menu giấy (bất biến I-07). Ảnh trang men
 | Trường | Kiểu | Ghi chú |
 |---|---|---|
 | `id` | chuỗi | Duy nhất trong danh sách |
-| `title`, `subtitle`, `description` | chuỗi | Hiển thị ở dòng sự kiện trang chủ |
+| `title`, `subtitle` | chuỗi | Hiển thị ở dòng sự kiện trang chủ |
+| `description` | chuỗi, tuỳ chọn | Hiển thị dưới phụ đề và vào JSON-LD khi có |
 | `poster`, `posterAlt` | chuỗi | Ảnh thật của quán; cũng vào sitemap ảnh của `/` |
 | `tags` | mảng chuỗi | |
 | `timing` | `{ kind: "scheduled", startsAt, endsAt, dateOnly? }` hoặc `{ kind: "announcement", dateLabel }` | `dateOnly: true` khi chỉ biết ngày, không biết giờ diễn |
 | `sourceHref` | chuỗi, tuỳ chọn | Link nguồn (bài đăng) |
 | `illustrative` | boolean, tuỳ chọn | `true` = chương trình minh hoạ, chưa có lịch thật; UI ghi "Chương trình minh hoạ" |
 
-Tính tới 2026-10-14 có 5 mục: 1 sự kiện có ngày thật ("Sạc pin đêm", 10/10/2026, `dateOnly`), 4 chương trình minh hoạ.
+Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 sự kiện sắp diễn ra dùng chung poster lịch tháng 12 và 2 sự kiện đã diễn ra với poster riêng).
 
 ### 5.4 Ảnh và video
 

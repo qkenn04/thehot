@@ -116,7 +116,7 @@ function eventNode(event: HomeEvent, dates: { startDate: string; endDate?: strin
     "@id": `${origin}/#event-${event.id}`,
     name: event.title,
     ...dates,
-    description: event.description,
+    ...(event.description ? { description: event.description } : {}),
     ...(event.performers?.length ? { performer: event.performers.map((name) => ({ "@type": "Person", name })) } : {}),
     image: [absolute(event.poster)],
     eventStatus: "https://schema.org/EventScheduled",
