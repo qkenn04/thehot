@@ -35,7 +35,3 @@ export const questions = [
   { question: "Mỗi khách thường chi bao nhiêu?", answer: `Khoảng ${pendingFacts.priceRange}.` },
   { question: "Quán có nhạc sống không?", answer: "Có. Xem lịch biểu diễn trên ", link: { label: "trang chủ", href: "/#events" } },
 ];
-
-export const approvedEventTitles = new Map([
-  ["Oh Hot! It's Christmas It's Time", "Oh Hot! It's Christmas"],
-]);

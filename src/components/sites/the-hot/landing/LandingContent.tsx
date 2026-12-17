@@ -4,7 +4,7 @@ import { menu } from "@/components/sites/nokto/menu/data";
 import { site } from "@/components/sites/nokto/site";
 import { ButtonLink, Heading, Stack, Text } from "@/components/sites/nokto/ui";
 import { getEventDate, type HomeEvent } from "@/components/sites/the-hot/home/events";
-import { approvedEventTitles, artists, directions, landingIntro, landingTitle, photos, questions, venueDetails } from "./content";
+import { artists, directions, landingIntro, landingTitle, photos, questions, venueDetails } from "./content";
 import { pickLandingItems } from "./menu";
 
 const card = "min-w-0 border border-border bg-surface p-3";
@@ -99,7 +99,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
                 const act = event.subtitle || event.performers?.join(", ");
                 return (
                   <Text as="li" className="py-2" key={event.id}>
-                    {getEventDate(event).label} · <strong>{approvedEventTitles.get(event.title) ?? event.title}</strong>
+                    {getEventDate(event).label} · <strong>{event.title}</strong>
                     {act && ` · ${act}`}
                   </Text>
                 );
