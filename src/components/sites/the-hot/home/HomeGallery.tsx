@@ -45,23 +45,31 @@ export function HomeGallery() {
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={category} className={cx(styles.galleryGrid, category !== "all" && styles.galleryFiltered)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.16 }}>
-          {photos.map((photo, index) => (
-            <motion.div key={photo.id} {...revealOnScroll(reduce, index * 0.07, index % 2 === 0 ? -3 : 3)} className={cx(styles.galleryFrame, category === "all" && index === 0 && styles.galleryFeatured)}>
-              <button type="button" onClick={() => setOpenIndex(index)} aria-label={`Xem ảnh: ${photo.title}`} aria-haspopup="dialog" className={styles.galleryPhoto}>
-                <span className={styles.photoWindow}>
-                  <Image src={photo.src} alt={photo.alt} fill sizes={category === "all" && index === 0 ? "(max-width: 1023px) 85vw, 50vw" : "(max-width: 1023px) 45vw, 33vw"} className={styles.galleryImage} />
-                  <span className={styles.photoShade} aria-hidden />
-                  <span className={styles.photoExpand} aria-hidden><Maximize2 size={16} strokeWidth={1.5} /></span>
-                  {category === "all" && index === 0 && <span className={styles.photoSticker} aria-hidden>Đêm nay<br />phải vui!</span>}
-                </span>
-                <span className={styles.photoCaption}>
-                  <span className={styles.photoCategory}>{galleryCategories.find(item => item.value === photo.category)?.label}</span>
-                  <span className={styles.photoTitle}>{photo.title}</span>
-                  <span className={styles.photoNumber} aria-hidden>{String(galleryPhotos.indexOf(photo) + 1).padStart(2, "0")}</span>
-                </span>
-              </button>
-            </motion.div>
-          ))}
+          {photos.map((photo, index) => {
+            const featured = category === "all" && index === 0;
+            const sticker = featured ? ["Đêm nay", "phải vui!"] : null;
+            const categoryLabel = galleryCategories.find(item => item.value === photo.category)?.label;
+            const photoNumber = String(galleryPhotos.indexOf(photo) + 1).padStart(2, "0");
+            const label = [...(sticker ?? []), categoryLabel, photo.title, photoNumber].join(" ");
+
+            return (
+              <motion.div key={photo.id} {...revealOnScroll(reduce, index * 0.07, index % 2 === 0 ? -3 : 3)} className={cx(styles.galleryFrame, featured && styles.galleryFeatured)}>
+                <button type="button" onClick={() => setOpenIndex(index)} aria-label={`Xem ảnh: ${label}`} aria-haspopup="dialog" className={styles.galleryPhoto}>
+                  <span className={styles.photoWindow}>
+                    <Image src={photo.src} alt={photo.alt} fill sizes={featured ? "(max-width: 1023px) 85vw, 50vw" : "(max-width: 1023px) 45vw, 33vw"} className={styles.galleryImage} />
+                    <span className={styles.photoShade} aria-hidden />
+                    <span className={styles.photoExpand} aria-hidden><Maximize2 size={16} strokeWidth={1.5} /></span>
+                    {sticker && <span className={styles.photoSticker} aria-hidden>{sticker[0]}<br />{sticker[1]}</span>}
+                  </span>
+                  <span className={styles.photoCaption}>
+                    <span className={styles.photoCategory}>{categoryLabel}</span>
+                    <span className={styles.photoTitle}>{photo.title}</span>
+                    <span className={styles.photoNumber} aria-hidden>{photoNumber}</span>
+                  </span>
+                </button>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </AnimatePresence>
       {/* <p className={styles.galleryNote} aria-live="polite">{photos.length} khoảnh khắc · Chạm vào ảnh để xem trọn khung hình</p> */}

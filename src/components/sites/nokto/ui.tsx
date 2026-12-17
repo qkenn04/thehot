@@ -334,7 +334,7 @@ const buttonVariants = {
   primary:
     "relative isolate overflow-hidden gap-3 px-6 py-3 bg-accent text-accent-foreground before:content-[''] before:absolute before:inset-0 before:-z-10 before:bg-foreground before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-cinema hover:before:scale-x-100",
   link: "relative gap-2 items-baseline border-b border-foreground/30 pb-1 hover:text-accent after:content-[''] after:absolute after:left-0 after:-bottom-px after:h-px after:w-full after:bg-accent after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:ease-cinema hover:after:scale-x-100",
-  ghost: "gap-2 text-foreground/80 hover:text-foreground",
+  ghost: "gap-2 py-3 -my-3 text-foreground/80 hover:text-foreground",
 } as const;
 
 export type ButtonVariant = keyof typeof buttonVariants;

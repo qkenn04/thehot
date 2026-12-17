@@ -5,7 +5,7 @@ import { Heading, Section, Stack, Text } from "../../nokto/ui";
 import styles from "./HomeContent.module.css";
 
 const inlineLink =
-  "text-accent underline decoration-1 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+  "py-[2px] text-accent underline decoration-1 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
 export function HomeIntro() {
   return (
