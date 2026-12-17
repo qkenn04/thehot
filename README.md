@@ -43,6 +43,29 @@ GitHub main ──poll 5 min──▶ Jenkins (qkenn-ci, WSL) ──push──�
   ci/smoke-test.sh thehot:local
   ```
 
+## Instagram events worker
+
+The worker reads up to 12 public posts from `thehot.dalat` every hour. An event caption starts with the title and contains `#sukien` and a line such as `Ngày: 19/12/2026 20:00`. The time is optional. The worker publishes a validated `events.json` and JPEGs to a shared directory.
+
+- Set `EVENTS_DATA_DIR` on both processes. Mount the directory writable for the worker and read-only for the web. Without it, the web uses the manual event list and the worker exits.
+- `EVENTS_FIXTURE_DIR` replaces Instagram with local files for a test run. Put a UTF-8 caption in `<post-code>.txt` and its JPEG in `<post-code>.jpg`.
+- Jenkins caches and publishes `thehot/events:<commit sha>` alongside the web image. The shared volume and worker deployment are configured separately in the infrastructure repo.
+
+Run a local check with a named Docker volume:
+
+```bash
+docker build -f Dockerfile.events -t thehot-events:local .
+docker run --rm -d --init --name thehot-events-local --memory 768m --network host \
+  --mount type=volume,source=thehot-events-local,target=/events-data \
+  -e EVENTS_DATA_DIR=/events-data thehot-events:local
+docker logs thehot-events-local
+docker inspect --format '{{.State.Health.Status}}' thehot-events-local
+docker exec thehot-events-local cat /events-data/events.json
+docker stop thehot-events-local
+```
+
+For a fixture test, mount the fixture directory read-only and pass `EVENTS_FIXTURE_DIR` pointing at that mount. The healthcheck passes when `events.json` is less than three hours old. A successful scrape without event captions writes an empty list. A failed scrape keeps the last snapshot. The homepage refreshes on a request after its five-minute revalidation interval. Next.js needs write access to its own `.next` directory for persistent regeneration.
+
 ## Routes
 
 | Source | Local |

@@ -1,6 +1,6 @@
 # Kiến trúc The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
 
 Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ tầng ở mức đã thấy trong `Jenkinsfile`. Địa chỉ máy chủ, cổng nội bộ, đường dẫn trên máy chủ, cấu hình nginx và script deploy nằm ở repo riêng tư `qkenn04/infra-qkenn`.
 
@@ -9,12 +9,14 @@ Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ t�
 | Câu hỏi | Trả lời |
 |---|---|
 | Có mấy tiến trình chạy lâu phục vụ khách? | Một container Next.js 16 (bản standalone, `node server.js`) trên một VPS, phía trước là nginx trên cùng VPS và Cloudflare. Jenkins và Harbor chạy trên một máy CI riêng, không phục vụ khách |
-| Dữ liệu nằm ở đâu? | Không có cơ sở dữ liệu. Nội dung (tên, địa chỉ, giờ, menu, sự kiện, ảnh, video) nằm trong code và `public/`, được build vào image ([Mô hình dữ liệu nội dung](data-model.md)) |
+| Dữ liệu nằm ở đâu? | Không có cơ sở dữ liệu. Nội dung nhập tay nằm trong code và `public/`, được build vào image. Dữ liệu Instagram nằm trong volume riêng ([Mô hình dữ liệu nội dung](data-model.md)) |
 | Người dùng đi vào từ đâu? | `https://thehot.vn` qua Cloudflare. `www.thehot.vn`, `thehot.k2-tech.dev`, `nokto.qkenn.cloud` chuyển hướng 301 về `https://thehot.vn`, giữ đường dẫn ([ADR 0002](../adr/0002-use-thehot-vn-as-primary-domain.md)) |
 | Khi khách mở một trang thì sao? | Cloudflare chuyển request tới nginx, nginx tới container Next.js; HTML được render sẵn lúc build. Ảnh qua `/_next/image` được tối ưu lúc chạy; video và ảnh gốc phục vụ từ `public/` (luồng ở mục 4.1) |
 | Khách đặt bàn thì sao? | Khách gửi form qua API, quán nhận email rồi gọi xác nhận (mục 4.3) |
 | Hỏng thành phần nào thì khách thấy gì? | VPS hoặc container ngừng: Cloudflare trả trang lỗi 5xx. Cloudflare sự cố: site không vào được. Máy CI tắt: site vẫn chạy, chỉ không deploy được |
 | Deploy thế nào? | Merge vào `main` → Jenkins poll (tối đa 5 phút) → Sitemap dates → Check → Build → Smoke test → Push lên Harbor → Sitemap snapshot → Deploy qua SSH → Notify search engines ([Triển khai](../ops/deployment.md)) |
+
+Worker sự kiện là image riêng. Khi được bật ở stack hạ tầng, worker đọc Instagram mỗi giờ và ghi JPEG cùng `events.json` vào volume. Web chỉ đọc volume này để dựng JSON-LD trang chủ sau chu kỳ cache năm phút và để trả poster. Khi nguồn lỗi, lần lấy thành công trước vẫn phục vụ được. [ADR 0013](../adr/0013-scrape-events-from-instagram.md)
 
 ## 2. Sơ đồ ngữ cảnh (C4 mức 1)
 

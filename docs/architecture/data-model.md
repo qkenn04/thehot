@@ -1,6 +1,6 @@
 # Mô hình dữ liệu nội dung
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
 
 Site không có cơ sở dữ liệu. "Dữ liệu" là các module TypeScript, file JSON và file trong `public/` mà trang, metadata, JSON-LD và sitemap cùng đọc. Nguồn sự thật là chính các file đó (kiểu TypeScript là schema); file này giải thích điều code không nói: ai đọc gì, bất biến nào không được phá, và đổi dữ liệu thế nào. Tính tới 2026-10-14.
 
@@ -115,15 +115,18 @@ Hai module mô tả cùng một menu giấy (bất biến I-07). Ảnh trang men
 | Trường | Kiểu | Ghi chú |
 |---|---|---|
 | `id` | chuỗi | Duy nhất trong danh sách |
-| `title`, `subtitle` | chuỗi | Hiển thị ở dòng sự kiện trang chủ |
+| `title` | chuỗi | Tên sự kiện |
+| `subtitle` | chuỗi, tuỳ chọn | Nguồn Instagram chỉ có tiêu đề |
 | `description` | chuỗi, tuỳ chọn | Hiển thị dưới phụ đề và vào JSON-LD khi có |
-| `poster`, `posterAlt` | chuỗi | Ảnh thật của quán; cũng vào sitemap ảnh của `/` |
+| `poster`, `posterAlt` | chuỗi | Ảnh thật của quán. Sitemap ảnh của `/` lấy poster từ danh sách nhập tay |
 | `tags` | mảng chuỗi | |
-| `timing` | `{ kind: "scheduled", startsAt, endsAt, dateOnly? }` hoặc `{ kind: "announcement", dateLabel }` | `dateOnly: true` khi chỉ biết ngày, không biết giờ diễn |
+| `timing` | `{ kind: "scheduled", startsAt, endsAt?, dateOnly? }` hoặc `{ kind: "announcement", dateLabel }` | `dateOnly: true` khi chỉ biết ngày, không biết giờ diễn |
 | `sourceHref` | chuỗi, tuỳ chọn | Link nguồn (bài đăng) |
 | `illustrative` | boolean, tuỳ chọn | `true` = chương trình minh hoạ, chưa có lịch thật; UI ghi "Chương trình minh hoạ" |
 
 Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 sự kiện sắp diễn ra dùng chung poster lịch tháng 12 và 2 sự kiện đã diễn ra với poster riêng).
+
+`events.json` chứa `fetchedAt` (ISO 8601 UTC) và tối đa 50 sự kiện với `id`, `title`, `startsAt` (giờ Việt Nam), `dateOnly`, `imageFile` và `sourceUrl`. Worker và web dùng chung [schema](../../src/lib/events/schema.ts). File thiếu, hỏng hoặc sai schema thì web lấy `homeEvents`. Khi trùng tên (bỏ qua hoa thường) và cùng ngày ở Việt Nam, dữ liệu Instagram được ưu tiên. Poster Instagram đi qua `/api/event-image/{name}`.
 
 ### 5.4 Ảnh và video
 
@@ -195,7 +198,7 @@ stateDiagram-v2
   past --> [*]
 ```
 
-Sự kiện `dateOnly` không có trạng thái `live` (không biết giờ diễn). Sự kiện đã qua vẫn hiện ở bộ lọc "Đã diễn ra" cho tới khi bị xoá khỏi `homeEvents`; xoá bằng PR khi chủ quán muốn.
+Sự kiện `dateOnly` không có trạng thái `live` (không biết giờ diễn). Sự kiện nhập tay đã qua vẫn hiện ở bộ lọc "Đã diễn ra" cho tới khi bị xoá khỏi `homeEvents`. Sự kiện Instagram nằm trong danh sách cho tới khi rời khỏi lần lấy thành công mới nhất.
 
 ## 9. Kích thước
 

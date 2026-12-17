@@ -1,6 +1,6 @@
 # Cấu hình
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
 
 Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ được đọc ở server khi xử lý yêu cầu đặt bàn.
 
@@ -34,6 +34,8 @@ Chạy `docker run --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/ma
 | `NODE_ENV` | có | `production` trong image | `production` | không | Next.js | |
 | `PORT` | không | `3000` trong image | `3000` | không | `server.js` (standalone) | Cổng bên trong container; cổng phía máy chủ do cấu hình ở `qkenn04/infra-qkenn` quyết định |
 | `HOSTNAME` | không | `0.0.0.0` trong image | `0.0.0.0` | không | `server.js` | Nghe mọi interface bên trong container; container chỉ được nối ra máy chủ qua cấu hình compose riêng |
+| `EVENTS_DATA_DIR` | có cho worker | không | `/events-data` | không | Web, worker, healthcheck worker | Thư mục trao đổi. Worker cần ghi, web chỉ cần đọc. Thiếu cấu hình thì web dùng dữ liệu nhập tay |
+| `EVENTS_FIXTURE_DIR` | không | không | `/fixtures` | không | Worker | Dùng khi kiểm tại máy dev. Mỗi fixture gồm chú thích UTF-8 `<post-code>.txt` và ảnh `<post-code>.jpg` |
 
 ### 2.3 Chạy bằng `docker-compose.yml` trên máy dev
 
