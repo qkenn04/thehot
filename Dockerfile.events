@@ -6,7 +6,7 @@ RUN test "$(node --version)" = "v26.15.0" \
     && install -d -o pwuser -g pwuser /events-data
 
 COPY scripts/events-worker/package.json scripts/events-worker/package-lock.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --no-audit --no-fund
+RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --prefer-offline --no-audit --no-fund
 
 COPY scripts/events-worker/run.ts scripts/events-worker/scrape.ts ./scripts/events-worker/
 COPY src/lib/events/config.ts src/lib/events/parse.ts src/lib/events/schema.ts ./src/lib/events/
