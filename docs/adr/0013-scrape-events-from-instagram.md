@@ -25,7 +25,9 @@ Lịch nhập tay cần sửa code và triển khai mỗi lần quán đăng s�
 
 ## Quyết định
 
-Máy dev chạy worker một lần mỗi ngày lúc 20:00 qua systemd user timer, có độ trễ ngẫu nhiên tối đa 10 phút và chạy bù khi bật lại. Docker Playwright 1.66.0 đọc tối đa 12 chú thích từ các trang nhúng. Bài có `#sukien` và một dòng `Ngày: dd/mm/yyyy` hợp lệ được đưa vào danh sách. Lần đọc thành công mới đồng bộ qua rsync và SSH. Ảnh lên trước, `events.json` lên sau, rồi dọn JPEG cũ. Web gắn thư mục chỉ đọc và dùng cùng schema. Lần đọc lỗi hoặc không đọc được bài nào giữ bản cũ trên VPS.
+Máy dev lên lịch chạy worker lúc 20:00 hằng ngày qua systemd user timer, có độ trễ ngẫu nhiên tối đa 10 phút, kể cả khi chạy bù một lịch đã lỡ sau lần bật timer đầu tiên. Nếu worker lỗi, systemd đợi 10 phút sau mỗi lần thất bại và cho tối đa 5 lượt khởi chạy trong 2 giờ, tính cả lượt đầu. Chính sách này áp dụng cho lỗi mạng và lỗi Instagram chuyển sang trang đăng nhập.
+
+Docker Playwright 1.66.0 đọc tối đa 12 chú thích từ các trang nhúng. Bài có `#sukien` và một dòng `Ngày: dd/mm/yyyy` hợp lệ được đưa vào danh sách. Lần đọc thành công mới đồng bộ qua rsync và SSH. Ảnh lên trước, `events.json` lên sau, rồi dọn JPEG cũ. Web gắn thư mục chỉ đọc và dùng cùng schema. Lần đọc lỗi hoặc không đọc được bài nào giữ bản cũ trên VPS.
 
 ## Hệ quả
 
