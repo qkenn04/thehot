@@ -26,7 +26,7 @@ export const pageMeta = {
     description:
       "Bảng giá The Hot Đà Lạt: mồi từ 39.000₫, combo cho 4 và 6 người kèm bia Tiger, lẩu, mẹt, món heo, bò, gà, tôm, rượu và vang. Giá đã gồm VAT.",
   },
-  "/quan-nhau-da-lat": {
+  "/beer-garden": {
     title: landingTitle,
     absoluteTitle: `${landingTitle} ngoài trời | ${site.name}`,
     description: landingIntro,

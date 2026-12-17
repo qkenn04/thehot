@@ -5,7 +5,7 @@ import { getEvents } from "@/lib/events/get-events";
 import { BreadcrumbJsonLd } from "@/seo/BreadcrumbJsonLd";
 import { pageMetadata } from "@/seo/page-meta";
 
-export const metadata = pageMetadata("/quan-nhau-da-lat");
+export const metadata = pageMetadata("/beer-garden");
 export const revalidate = 300;
 
 async function loadUpcomingEvents() {
@@ -17,7 +17,7 @@ export default async function LandingPage() {
 
   return (
     <>
-      <BreadcrumbJsonLd path="/quan-nhau-da-lat" />
+      <BreadcrumbJsonLd path="/beer-garden" />
       <main id="main-content">
         <LandingContent events={events} />
       </main>

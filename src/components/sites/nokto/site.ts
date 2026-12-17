@@ -14,7 +14,7 @@ const hours = {
 const pageLinks = {
   menu: { label: "Thực đơn", href: "/menu" },
   menuList: { label: "Bảng giá món", href: "/menu/list" },
-  landing: { label: "Quán nhậu Đà Lạt", href: "/quan-nhau-da-lat" },
+  landing: { label: "Quán nhậu Đà Lạt", href: "/beer-garden" },
   about: { label: "Về The Hot", href: "/about" },
   reservation: { label: "Đặt bàn", href: "/reservation" },
   terms: { label: "Thông tin đặt bàn", href: "/terms" },

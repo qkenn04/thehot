@@ -53,9 +53,9 @@
       ]
     },
     {
-      "path": "/quan-nhau-da-lat",
+      "path": "/beer-garden",
       "sources": [
-        "src/app/quan-nhau-da-lat",
+        "src/app/beer-garden",
         "src/components/sites/the-hot/landing",
         "src/components/sites/nokto/menu/data.ts",
         "src/components/sites/the-hot/home/content.ts",

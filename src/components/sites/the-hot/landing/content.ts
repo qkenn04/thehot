@@ -11,8 +11,11 @@ export const venueDetails = [
   { label: "Dịp phù hợp", value: "Tan làm · Sinh nhật · Họp mặt bạn bè", fullWidth: true },
 ];
 
-export const photos = [
-  { src: hotImage("space.jpg"), alt: "Sân khấu The Hot Beer Garden với màn hình LED" },
+export type LandingPhoto = { src: string; alt: string };
+
+export const heroPhoto = hotImage("space.jpg");
+
+export const photos: LandingPhoto[] = [
   { src: hotImage("friends.jpg"), alt: "Nhân viên bưng bia cho khách" },
   { src: hotImage("welcome.jpg"), alt: "Quầy pha chế ở The Hot Beer Garden" },
 ];
