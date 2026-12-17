@@ -7,12 +7,15 @@ import { HomeIntro } from "@/components/sites/the-hot/home/HomeIntro";
 import { EventTimeline } from "@/components/sites/the-hot/home/EventTimeline";
 import { HomeReviews } from "@/components/sites/the-hot/home/HomeReviews";
 import { heroVideo } from "@/components/sites/the-hot/videos";
+import { getEvents } from "@/lib/events/get-events";
 import { homeEventsJsonLd } from "@/seo/structured-data";
 
-const eventsJsonLd = homeEventsJsonLd();
+export const revalidate = 300;
 
 // Video fills the mobile hero; desktop uses the intro and video side by side.
-export default function HomePage() {
+export default async function HomePage() {
+  const events = await getEvents();
+  const eventsJsonLd = homeEventsJsonLd(events);
   return (
     <main id="main-content" className="relative w-full">
       <div className="relative isolate flex min-h-svh flex-col lg:h-dvh lg:min-h-[40rem] lg:flex-row">
@@ -35,7 +38,6 @@ export default function HomePage() {
       <EventTimeline />
       <HomeReviews />
       <SiteFooter />
-      {/* The events in <EventTimeline />; the restaurant and website are in the root layout's JSON-LD. */}
       {eventsJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventsJsonLd }} />}
     </main>
   );

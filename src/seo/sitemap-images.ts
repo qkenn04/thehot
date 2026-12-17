@@ -1,6 +1,6 @@
 import { about } from "@/components/sites/nokto/about/content";
 import { terms } from "@/components/sites/nokto/legal/content";
-import { galleryPhotos, homeEvents } from "@/components/sites/the-hot/home/content";
+import { galleryPhotos, homeEvents as manualEvents } from "@/components/sites/the-hot/home/content";
 import { menuBooks, menuPageSrc } from "@/components/sites/the-hot/menuPages";
 import { aboutVideo, heroVideo, kitchenVideo } from "@/components/sites/the-hot/videos";
 
@@ -9,7 +9,7 @@ import { aboutVideo, heroVideo, kitchenVideo } from "@/components/sites/the-hot/
 // Never the template backdrop (/sites/nokto/images/hero-backdrop.jpg), SVG decorations, icons,
 // the logo or OG images. Each image is listed once per page, as its original static file (not /_next/image?...).
 const imagesByPath = new Map<string, readonly string[]>([
-  ["/", [heroVideo.poster, ...galleryPhotos.map((photo) => photo.src), ...homeEvents.map((event) => event.poster)]],
+  ["/", [heroVideo.poster, ...galleryPhotos.map((photo) => photo.src), ...manualEvents.map((event) => event.poster)]],
   // Every page of both tabs ("Món ăn chơi", "Premium"), though the book renders one tab at a time.
   ["/menu", menuBooks.flatMap((book) => book.pages.map((page) => menuPageSrc(book, page)))],
   ["/menu/list", [kitchenVideo.poster]],

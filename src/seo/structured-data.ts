@@ -1,5 +1,5 @@
 import { pendingFacts, site } from "@/components/sites/nokto/site";
-import { galleryPhotos, homeEvents } from "@/components/sites/the-hot/home/content";
+import { galleryPhotos } from "@/components/sites/the-hot/home/content";
 import type { HomeEvent } from "@/components/sites/the-hot/home/events";
 
 // schema.org JSON-LD for search engines, read from the same data modules the pages render (no hand-typed values), so
@@ -137,13 +137,8 @@ export function siteJsonLd(): string {
   return serialize([restaurantNode(), websiteNode()]);
 }
 
-/**
- * The real programmes in the home page's event timeline (not the illustrative ones), or null when there are none.
- * Rendered by the home page only, where the events are shown. The page is static, so this is the list in
- * home/content.ts at build time: past events stay until they are removed there, and a new event needs a new build.
- */
-export function homeEventsJsonLd(): string | null {
-  const nodes = homeEvents.flatMap((event) => {
+export function homeEventsJsonLd(events: readonly HomeEvent[]): string | null {
+  const nodes = events.flatMap((event) => {
     const dates = event.illustrative ? null : eventDates(event);
     return dates ? [eventNode(event, dates)] : [];
   });

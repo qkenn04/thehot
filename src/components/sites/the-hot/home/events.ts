@@ -7,7 +7,7 @@ export type EventTiming =
 export type HomeEvent = {
   id: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   description?: string;
   poster: string;
   posterAlt: string;
