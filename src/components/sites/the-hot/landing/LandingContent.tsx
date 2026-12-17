@@ -72,25 +72,29 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
         </div>
       </section>
 
-      <Stack className="mx-auto w-full max-w-[61rem] px-4 pt-4 pb-12 sm:px-6 sm:pt-6" gap={10}>
-        <LandingReveal>
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-6 border-y border-border py-6 sm:grid-cols-6">
-            {primaryDetails.map(({ label, value }) => (
-              <div className="flex flex-col gap-1.5 sm:col-span-3" key={label}>
-                <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
-                <Heading as="dd" level="h2" family="display" balance={false} className="tabular-nums">{value}</Heading>
-              </div>
-            ))}
-            {secondaryDetails.map(({ label, value }) => (
-              <div className="flex flex-col gap-1 border-t border-border-subtle pt-4 sm:col-span-2 sm:pt-5" key={label}>
-                <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
-                <Text as="dd" variant="small" tone="faded">{value}</Text>
-              </div>
-            ))}
-          </dl>
-        </LandingReveal>
+      <div className="flex flex-col gap-10 pt-4 pb-12 sm:pt-6">
+        <div className="mx-auto w-full max-w-[61rem] px-4 sm:px-6">
+          <LandingReveal>
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-6 border-y border-border py-6 sm:grid-cols-6">
+              {primaryDetails.map(({ label, value }) => (
+                <div className="flex flex-col gap-1.5 sm:col-span-3" key={label}>
+                  <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
+                  <Heading as="dd" level="h2" family="display" balance={false} className="tabular-nums">{value}</Heading>
+                </div>
+              ))}
+              {secondaryDetails.map(({ label, value }) => (
+                <div className="flex flex-col gap-1 border-t border-border-subtle pt-4 sm:col-span-2 sm:pt-5" key={label}>
+                  <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
+                  <Text as="dd" variant="small" tone="faded">{value}</Text>
+                </div>
+              ))}
+            </dl>
+          </LandingReveal>
+        </div>
 
         <LandingGallery photos={photos} />
+
+        <Stack className="mx-auto w-full max-w-[61rem] px-4 sm:px-6" gap={10}>
 
         <LandingReveal as="section">
           <Stack gap={3}>
@@ -269,7 +273,8 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
             </div>
           </Stack>
         </LandingReveal>
-      </Stack>
+        </Stack>
+      </div>
     </div>
   );
 }

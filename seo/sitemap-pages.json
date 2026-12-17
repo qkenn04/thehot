@@ -63,7 +63,12 @@
         "src/lib/events",
         "public/sites/the-hot-beer-garden/images/space.jpg",
         "public/sites/the-hot-beer-garden/images/friends.jpg",
-        "public/sites/the-hot-beer-garden/images/welcome.jpg"
+        "public/sites/the-hot-beer-garden/images/welcome.jpg",
+        "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
+        "public/sites/the-hot-beer-garden/images/about-video-poster.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/kitchen.jpg",
+        "public/sites/the-hot-beer-garden/images/kitchen-video-poster.jpg"
       ]
     },
     {
