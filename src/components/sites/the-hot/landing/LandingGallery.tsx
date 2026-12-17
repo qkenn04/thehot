@@ -1,596 +1,185 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { animate, motion, useMotionValue } from "motion/react";
 import Image from "next/image";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type KeyboardEvent,
-  type MouseEvent,
-  type PointerEvent,
-} from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cx } from "@/components/sites/nokto/ui";
-import { ImageLightbox, type LightboxImage } from "@/components/sites/the-hot/home/ImageLightbox";
+import { ImageLightbox } from "@/components/sites/the-hot/home/ImageLightbox";
 import type { LandingPhoto } from "./content";
-import {
-  clamp,
-  clampIndex,
-  dragDeltaToTurnProgress,
-  hitTestCardSlot,
-  LENTICULAR_DEFAULTS,
-  pointerToTurnProgress,
-  snapIndexFromThrow,
-  stepIndex,
-} from "./lenticularMath";
-import type { LenticularRenderer } from "./lenticularWebgl";
+import { clampIndex, snapIndexFromThrow } from "./galleryCarousel";
+import styles from "./LandingGallery.module.css";
 
-type DragState = {
-  pointerId: number;
-  startX: number;
-  startY: number;
-  startScrollIndex: number;
-  lastX: number;
-  lastTime: number;
-  velocityX: number;
-  isDragging: boolean;
-};
+const cardWidth = 260;
+const cardGap = 26;
+const stepPx = cardWidth + cardGap;
+const arrowClass = "flex size-11 shrink-0 items-center justify-center rounded-full text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-35";
 
-function subscribeReducedMotion(onStoreChange: () => void): () => void {
-  if (typeof window === "undefined") return () => {};
-  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mq.addEventListener("change", onStoreChange);
-  return () => mq.removeEventListener("change", onStoreChange);
-}
-
-function getReducedMotionSnapshot(): boolean {
-  if (typeof window === "undefined") return false;
+function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function getReducedMotionServerSnapshot(): boolean {
-  return false;
+function tiltCard(event: PointerEvent<HTMLButtonElement>) {
+  if (event.pointerType !== "mouse" || event.buttons !== 0 || prefersReducedMotion()) return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+
+  card.style.setProperty("--tilt-x", `${(0.5 - y) * 28}deg`);
+  card.style.setProperty("--tilt-y", `${(x - 0.5) * 28}deg`);
+  card.style.setProperty("--foil-x", `${x * 100}%`);
+  card.style.setProperty("--foil-y", `${y * 100}%`);
+  card.dataset.tilt = "";
 }
 
 export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) {
-  const prefersReducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot,
-  );
   const count = photos.length;
-  const initialIndex = clampIndex(LENTICULAR_DEFAULTS.initialIndex, count);
-
-  const [webglUnavailable, setWebglUnavailable] = useState(false);
-  const [activeIndex, setActiveIndex] = useState<number>(initialIndex);
+  const initialIndex = clampIndex(2, count);
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const cards = useRef<Array<HTMLButtonElement | null>>([]);
+  const panOrigin = useRef<number | null>(null);
+  const suppressClick = useRef(false);
+  const x = useMotionValue(-initialIndex * stepPx);
 
-  const isFallback = prefersReducedMotion || webglUnavailable;
-
-  const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const fallbackTrackRef = useRef<HTMLDivElement>(null);
-  const cardButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const fallbackCardRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const rendererRef = useRef<LenticularRenderer | null>(null);
-  const scheduleFrameRef = useRef<() => void>(() => {});
-
-  const animRef = useRef({
-    scrollIndex: initialIndex,
-    activeIndex: initialIndex,
-    hoveredCard: null as number | null,
-    hoverAmount: 0,
-    targetHover: 0,
-    turn: 0,
-    targetTurn: 0,
-    pointerY: 0,
-    targetPointerY: 0,
-    isDragging: false,
-    needsRender: false,
-  });
-
-  const dragRef = useRef<DragState | null>(null);
-
-  const lightboxImages: LightboxImage[] = photos.flatMap((photo) => [
-    { src: photo.src, alt: photo.alt, title: photo.alt },
-    { src: photo.flipSrc, alt: photo.flipAlt, title: photo.flipAlt },
-  ]);
-
-  const openCardLightbox = useCallback((cardIndex: number, flipped: boolean) => {
-    const safeIndex = clampIndex(cardIndex, count);
-    setLightboxIndex(safeIndex * 2 + (flipped ? 1 : 0));
-  }, [count]);
-
-  useEffect(() => {
-    if (!isFallback) return;
-    const track = fallbackTrackRef.current;
-    const card = fallbackCardRefs.current[activeIndex];
-    if (!track || !card) return;
-    const targetLeft = card.offsetLeft - (track.clientWidth - card.clientWidth) * 0.5;
-    track.scrollTo({ left: Math.max(0, targetLeft), behavior: "auto" });
-  }, [isFallback, activeIndex]);
-
-  useEffect(() => {
-    if (isFallback) return;
-
-    const canvas = canvasRef.current;
-    const stage = stageRef.current;
-    const section = sectionRef.current;
-    if (!canvas || !stage || !section) return;
-
-    let destroyed = false;
-    let rafId = 0;
-    let lastTime = 0;
-    let resizeObserver: ResizeObserver | null = null;
-
-    const renderStep = (now: number) => {
-      rafId = 0;
-      const renderer = rendererRef.current;
-      if (destroyed || !renderer) return;
-
-      const dt = lastTime === 0 ? 0.016 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-
-      const state = animRef.current;
-      const rate = 1 - Math.exp(-dt * 12 * LENTICULAR_DEFAULTS.speed);
-      let stillAnimating = false;
-
-      if (!state.isDragging) {
-        const scrollDiff = state.activeIndex - state.scrollIndex;
-        if (Math.abs(scrollDiff) > 0.0005) {
-          state.scrollIndex += scrollDiff * rate;
-          state.needsRender = true;
-          stillAnimating = true;
-        } else if (state.scrollIndex !== state.activeIndex) {
-          state.scrollIndex = state.activeIndex;
-          state.needsRender = true;
-        }
-      }
-
-      const hoverDiff = state.targetHover - state.hoverAmount;
-      if (Math.abs(hoverDiff) > 0.001) {
-        state.hoverAmount += hoverDiff * rate;
-        state.needsRender = true;
-        stillAnimating = true;
-      } else if (state.hoverAmount !== state.targetHover) {
-        state.hoverAmount = state.targetHover;
-        state.needsRender = true;
-      }
-
-      const turnDiff = state.targetTurn - state.turn;
-      if (Math.abs(turnDiff) > 0.001) {
-        state.turn += turnDiff * rate;
-        state.needsRender = true;
-        stillAnimating = true;
-      } else if (state.turn !== state.targetTurn) {
-        state.turn = state.targetTurn;
-        state.needsRender = true;
-      }
-
-      const pyDiff = state.targetPointerY - state.pointerY;
-      if (Math.abs(pyDiff) > 0.001) {
-        state.pointerY += pyDiff * rate;
-        state.needsRender = true;
-        stillAnimating = true;
-      } else if (state.pointerY !== state.targetPointerY) {
-        state.pointerY = state.targetPointerY;
-        state.needsRender = true;
-      }
-
-      if (state.needsRender) {
-        state.needsRender = false;
-        renderer.render({
-          scrollIndex: state.scrollIndex,
-          activeIndex: state.hoveredCard ?? state.activeIndex,
-          hoverAmount: state.hoverAmount,
-          turn: state.turn,
-          pointerY: state.pointerY,
-          cardWidth: LENTICULAR_DEFAULTS.cardWidth,
-          gap: LENTICULAR_DEFAULTS.gap,
-        });
-      }
-
-      if (stillAnimating) {
-        scheduleFrame();
-      } else {
-        lastTime = 0;
-      }
-    };
-
-    const scheduleFrame = () => {
-      if (destroyed || rafId !== 0 || !rendererRef.current) return;
-      rafId = window.requestAnimationFrame(renderStep);
-    };
-
-    scheduleFrameRef.current = scheduleFrame;
-
-    const activateWebGL = async () => {
-      try {
-        const { LenticularRenderer } = await import("./lenticularWebgl");
-        if (destroyed) return;
-
-        const renderer = LenticularRenderer.create({
-          canvas,
-          cards: photos,
-          onTextureReady: () => {
-            animRef.current.needsRender = true;
-            scheduleFrame();
-          },
-        });
-        if (!renderer) {
-          setWebglUnavailable(true);
-          return;
-        }
-        rendererRef.current = renderer;
-
-        resizeObserver = new ResizeObserver(([entry]) => {
-          if (!entry) return;
-          const { width, height } = entry.contentRect;
-          renderer.resize(width, height, window.devicePixelRatio || 1);
-          animRef.current.needsRender = true;
-          scheduleFrame();
-        });
-        resizeObserver.observe(stage);
-
-        await renderer.loadTextures(photos, animRef.current.activeIndex);
-      } catch {
-        if (!destroyed) setWebglUnavailable(true);
-      }
-    };
-
-    const intersectionObserver = new IntersectionObserver(
-      (entries, observer) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        void activateWebGL();
-      },
-      { rootMargin: "150px" },
-    );
-    intersectionObserver.observe(section);
-
-    return () => {
-      destroyed = true;
-      scheduleFrameRef.current = () => {};
-      if (rafId !== 0) window.cancelAnimationFrame(rafId);
-      intersectionObserver.disconnect();
-      resizeObserver?.disconnect();
-      rendererRef.current?.destroy();
-      rendererRef.current = null;
-    };
-  }, [isFallback, photos]);
-
-  const selectIndex = useCallback((nextIndex: number) => {
-    const clamped = clampIndex(nextIndex, count);
-    if (animRef.current.activeIndex === clamped) return;
-    animRef.current.activeIndex = clamped;
-    setActiveIndex(clamped);
-    animRef.current.needsRender = true;
-    scheduleFrameRef.current();
-  }, [count]);
-
-  const handlePointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
-    if (!event.isPrimary || event.button > 0) return;
-    dragRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      startScrollIndex: animRef.current.scrollIndex,
-      lastX: event.clientX,
-      lastTime: performance.now(),
-      velocityX: 0,
-      isDragging: false,
-    };
-  };
-
-  const handlePointerMove = (event: PointerEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const pointerX = event.clientX - rect.left;
-    const pointerYNorm = clamp((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5, -0.5, 0.5);
-    const drag = dragRef.current;
-
-    if (drag && drag.pointerId === event.pointerId) {
-      const dx = event.clientX - drag.startX;
-      const dy = event.clientY - drag.startY;
-      if (!drag.isDragging && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) * 0.9) {
-        drag.isDragging = true;
-        animRef.current.isDragging = true;
-        canvas.setPointerCapture(event.pointerId);
-      }
-
-      if (drag.isDragging) {
-        const now = performance.now();
-        const dt = Math.max(4, now - drag.lastTime);
-        drag.velocityX = ((event.clientX - drag.lastX) / dt) * 1000;
-        drag.lastX = event.clientX;
-        drag.lastTime = now;
-
-        const stepPx = LENTICULAR_DEFAULTS.cardWidth + LENTICULAR_DEFAULTS.gap;
-        const rawScroll = drag.startScrollIndex - dx / stepPx;
-        animRef.current.scrollIndex = clamp(rawScroll, -0.35, count - 1 + 0.35);
-        animRef.current.hoveredCard = clampIndex(Math.round(animRef.current.scrollIndex), count);
-        animRef.current.targetHover = 0.85;
-        animRef.current.targetTurn = dragDeltaToTurnProgress({
-          deltaX: dx,
-          cardWidth: LENTICULAR_DEFAULTS.cardWidth,
-          travel: LENTICULAR_DEFAULTS.travel,
-        });
-        animRef.current.targetPointerY = pointerYNorm * 0.4;
-        animRef.current.needsRender = true;
-        scheduleFrameRef.current();
-        return;
-      }
-    }
-
-    if (event.pointerType === "touch") return;
-
-    const hit = hitTestCardSlot({
-      pointerX,
-      viewportWidth: rect.width,
-      scrollIndex: animRef.current.scrollIndex,
-      cardWidth: LENTICULAR_DEFAULTS.cardWidth,
-      gap: LENTICULAR_DEFAULTS.gap,
-      count,
-    });
-
-    if (hit !== null) {
-      const stepPx = LENTICULAR_DEFAULTS.cardWidth + LENTICULAR_DEFAULTS.gap;
-      const cardCenterX = rect.width * 0.5 + (hit - animRef.current.scrollIndex) * stepPx;
-      const localX = pointerX - cardCenterX;
-      animRef.current.hoveredCard = hit;
-      animRef.current.targetHover = 1;
-      animRef.current.targetTurn = pointerToTurnProgress({
-        localX,
-        cardWidth: LENTICULAR_DEFAULTS.cardWidth,
-        travel: LENTICULAR_DEFAULTS.travel,
-      });
-      animRef.current.targetPointerY = pointerYNorm;
-      animRef.current.needsRender = true;
-      scheduleFrameRef.current();
-    } else if (animRef.current.hoveredCard !== null || animRef.current.targetHover !== 0) {
-      animRef.current.hoveredCard = null;
-      animRef.current.targetHover = 0;
-      animRef.current.targetTurn = 0;
-      animRef.current.targetPointerY = 0;
-      animRef.current.needsRender = true;
-      scheduleFrameRef.current();
+  const selectIndex = (index: number) => {
+    setActiveIndex(index);
+    const target = -index * stepPx;
+    if (prefersReducedMotion()) {
+      x.jump(target);
+    } else {
+      void animate(x, target, { type: "spring", stiffness: 320, damping: 34 });
     }
   };
 
-  const finishDragOrTap = (event: PointerEvent<HTMLCanvasElement>, cancelled: boolean) => {
-    const drag = dragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    dragRef.current = null;
-
-    const canvas = canvasRef.current;
-    if (canvas && canvas.hasPointerCapture(event.pointerId)) {
-      canvas.releasePointerCapture(event.pointerId);
-    }
-
-    if (drag.isDragging) {
-      animRef.current.isDragging = false;
-      const stepPx = LENTICULAR_DEFAULTS.cardWidth + LENTICULAR_DEFAULTS.gap;
-      const next = snapIndexFromThrow({
-        scrollIndex: animRef.current.scrollIndex,
-        velocityPxPerSec: drag.velocityX,
-        stepPx,
-        count,
-      });
-      selectIndex(next);
-      if (event.pointerType === "touch" || cancelled) {
-        animRef.current.hoveredCard = null;
-        animRef.current.targetHover = 0;
-        animRef.current.targetTurn = 0;
-        animRef.current.targetPointerY = 0;
-      }
-      animRef.current.needsRender = true;
-      scheduleFrameRef.current();
-      return;
-    }
-
-    if (cancelled || !canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const pointerX = event.clientX - rect.left;
-    const hit = hitTestCardSlot({
-      pointerX,
-      viewportWidth: rect.width,
-      scrollIndex: animRef.current.scrollIndex,
-      cardWidth: LENTICULAR_DEFAULTS.cardWidth,
-      gap: LENTICULAR_DEFAULTS.gap,
-      count,
-    });
-
-    if (hit !== null) {
-      if (hit === activeIndex) {
-        openCardLightbox(hit, animRef.current.turn > 0.5);
-      } else {
-        selectIndex(hit);
-      }
-    }
-  };
-
-  const handlePointerLeave = () => {
-    if (animRef.current.isDragging) return;
-    if (animRef.current.hoveredCard === null && animRef.current.targetHover === 0) return;
-    animRef.current.hoveredCard = null;
-    animRef.current.targetHover = 0;
-    animRef.current.targetTurn = 0;
-    animRef.current.targetPointerY = 0;
-    animRef.current.needsRender = true;
-    scheduleFrameRef.current();
-  };
-
-  const handleCarouselKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    let next: number | null = null;
-    if (event.key === "ArrowLeft") next = stepIndex({ current: activeIndex, delta: -1, count, loop: false });
-    else if (event.key === "ArrowRight") next = stepIndex({ current: activeIndex, delta: 1, count, loop: false });
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = count - 1;
-
-    if (next === null) return;
-    event.preventDefault();
-    selectIndex(next);
-    const targetButton = isFallback ? fallbackCardRefs.current[next] : cardButtonRefs.current[next];
-    targetButton?.focus();
-  };
-
-  const handleCardButtonClick = (index: number, event: MouseEvent<HTMLButtonElement>) => {
-    if (event.detail === 0 || index === activeIndex) {
-      openCardLightbox(index, index === activeIndex && animRef.current.turn > 0.5);
-      return;
-    }
+  const selectAndFocus = (index: number) => {
     selectIndex(index);
+    cards.current[index]?.focus({ preventScroll: true });
   };
+
+  const step = (delta: number) => {
+    const index = clampIndex(activeIndex + delta, count);
+    if (index === 0 || index === count - 1) selectAndFocus(index);
+    else selectIndex(index);
+  };
+
+  const handleKey = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    let index: number;
+    switch (event.key) {
+      case "ArrowLeft": index = clampIndex(activeIndex - 1, count); break;
+      case "ArrowRight": index = clampIndex(activeIndex + 1, count); break;
+      case "Home": index = 0; break;
+      case "End": index = count - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectAndFocus(index);
+  };
+
+  if (count === 0) return null;
 
   return (
     <>
       <section
-        ref={sectionRef}
         aria-roledescription="carousel"
         aria-label="Ảnh The Hot Beer Garden"
-        onKeyDown={handleCarouselKeyDown}
-        className="w-full overflow-hidden select-none"
+        onKeyDown={handleKey}
+        className="w-full select-none"
       >
-        {isFallback ? (
-          <div
-            ref={fallbackTrackRef}
-            role="list"
-            className="flex snap-x snap-mandatory gap-[26px] overflow-x-auto px-4 py-10 sm:px-6 min-[1200px]:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        <motion.div
+          className={styles.stage}
+          onPointerDownCapture={() => { suppressClick.current = false; }}
+          onClickCapture={(event) => {
+            if (suppressClick.current && event.detail > 0) event.stopPropagation();
+          }}
+          onPan={(_, { offset }) => {
+            if (panOrigin.current === null) {
+              if (Math.abs(offset.x) < 6 || Math.abs(offset.x) <= Math.abs(offset.y)) return;
+              suppressClick.current = true;
+              x.stop();
+              panOrigin.current = x.get();
+            }
+            const position = Math.min(0, Math.max(-(count - 1) * stepPx, panOrigin.current + offset.x));
+            x.set(position);
+            const index = clampIndex(Math.round(-position / stepPx), count);
+            if (index !== activeIndex) setActiveIndex(index);
+          }}
+          onPanEnd={(event, { velocity }) => {
+            if (panOrigin.current === null) return;
+            panOrigin.current = null;
+            selectIndex(snapIndexFromThrow({
+              scrollIndex: -x.get() / stepPx,
+              velocityPxPerSec: event.type === "pointercancel" || prefersReducedMotion() ? 0 : velocity.x,
+              stepPx,
+              count,
+            }));
+          }}
+        >
+          <motion.div
+            className={styles.track}
+            style={{ x, gap: cardGap, left: `calc(50% - ${cardWidth / 2}px)` }}
           >
-            {photos.map((photo, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <div key={photo.src} role="listitem" className="shrink-0 snap-center">
-                  <button
-                    ref={(el) => {
-                      fallbackCardRefs.current[index] = el;
-                    }}
-                    type="button"
-                    aria-label={photo.alt}
-                    aria-current={isActive ? "true" : undefined}
-                    aria-haspopup="dialog"
-                    onFocus={() => selectIndex(index)}
-                    onClick={() => openCardLightbox(index, false)}
-                    className={cx(
-                      "relative block h-[347px] w-[260px] overflow-hidden rounded-[14px] border border-border bg-surface text-left transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
-                      isActive ? "opacity-100" : "opacity-65 hover:opacity-90",
-                    )}
-                  >
-                    <Image
-                      src={photo.src}
-                      alt=""
-                      fill
-                      sizes="260px"
-                      className="object-cover"
-                    />
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div ref={stageRef} className="relative h-[430px] w-full">
-            <canvas
-              ref={canvasRef}
-              aria-hidden="true"
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={(event) => finishDragOrTap(event, false)}
-              onPointerCancel={(event) => finishDragOrTap(event, true)}
-              onPointerLeave={handlePointerLeave}
-              className="block h-full w-full touch-pan-y"
-            />
-          </div>
-        )}
+            {photos.map((photo, index) => (
+              <button
+                key={photo.src}
+                ref={(element) => { cards.current[index] = element; }}
+                type="button"
+                tabIndex={index === activeIndex ? 0 : -1}
+                aria-current={index === activeIndex ? "true" : undefined}
+                aria-haspopup="dialog"
+                className={styles.card}
+                style={{ width: cardWidth }}
+                onPointerMove={tiltCard}
+                onPointerDown={(event) => { delete event.currentTarget.dataset.tilt; }}
+                onPointerLeave={(event) => { delete event.currentTarget.dataset.tilt; }}
+                onClick={(event) => {
+                  selectIndex(index);
+                  event.currentTarget.focus({ preventScroll: true });
+                  setLightboxIndex(index);
+                }}
+              >
+                <span className={styles.face}>
+                  <Image src={photo.src} alt={photo.alt} fill sizes={`${cardWidth}px`} draggable={false} className="object-cover" />
+                </span>
+              </button>
+            ))}
+          </motion.div>
+        </motion.div>
 
-        <div className="mx-auto flex w-fit items-center gap-2 px-4 pt-1">
-          <button
-            type="button"
-            aria-label="Ảnh trước"
-            disabled={activeIndex <= 0}
-            onClick={() => {
-              const next = stepIndex({ current: activeIndex, delta: -1, count, loop: false });
-              selectIndex(next);
-              if (next === 0) {
-                const target = isFallback ? fallbackCardRefs.current[0] : cardButtonRefs.current[0];
-                target?.focus();
-              }
-            }}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-35"
-          >
+        <div className="mx-auto flex w-fit max-w-full items-center gap-1 px-1 pt-1">
+          <button type="button" aria-label="Ảnh trước" className={arrowClass} disabled={activeIndex === 0} onClick={() => step(-1)}>
             <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
           </button>
 
-          {isFallback ? (
-            <div aria-hidden="true" className="flex items-center gap-1.5">
-              {photos.map((photo, index) => (
-                <span
-                  key={photo.src}
-                  className={cx(
-                    "block h-[3px] w-7 rounded-full transition-colors duration-300",
-                    index === activeIndex ? "bg-foreground" : "bg-zinc-700",
-                  )}
-                />
-              ))}
-            </div>
-          ) : (
-            <ul className="flex items-center gap-1">
-              {photos.map((photo, index) => {
-                const isActive = index === activeIndex;
-                return (
-                  <li key={photo.src}>
-                    <button
-                      ref={(el) => {
-                        cardButtonRefs.current[index] = el;
-                      }}
-                      type="button"
-                      aria-label={photo.alt}
-                      aria-current={isActive ? "true" : undefined}
-                      aria-haspopup="dialog"
-                      onFocus={() => selectIndex(index)}
-                      onClick={(event) => handleCardButtonClick(index, event)}
-                      className="group flex h-11 w-9 items-center justify-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-11"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={cx(
-                          "block h-[3px] w-7 rounded-full transition-colors duration-300",
-                          isActive ? "bg-foreground" : "bg-zinc-700 group-hover:bg-zinc-500",
-                        )}
-                      />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          <ul className="flex min-w-0 items-center">
+            {photos.map((photo, index) => (
+              <li key={photo.src} className="min-w-0">
+                <button
+                  type="button"
+                  aria-label={photo.alt}
+                  aria-current={index === activeIndex ? "true" : undefined}
+                  onClick={() => selectIndex(index)}
+                  className="group flex h-11 w-10 max-w-full items-center justify-center rounded-sm px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-11"
+                >
+                  <span aria-hidden="true" className={cx(
+                    "h-[3px] w-7 rounded-full",
+                    index === activeIndex ? "bg-foreground" : "bg-zinc-700 group-hover:bg-zinc-500",
+                  )} />
+                </button>
+              </li>
+            ))}
+          </ul>
 
-          <button
-            type="button"
-            aria-label="Ảnh sau"
-            disabled={activeIndex >= count - 1}
-            onClick={() => {
-              const next = stepIndex({ current: activeIndex, delta: 1, count, loop: false });
-              selectIndex(next);
-              if (next === count - 1) {
-                const target = isFallback ? fallbackCardRefs.current[count - 1] : cardButtonRefs.current[count - 1];
-                target?.focus();
-              }
-            }}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-35"
-          >
+          <button type="button" aria-label="Ảnh sau" className={arrowClass} disabled={activeIndex === count - 1} onClick={() => step(1)}>
             <ChevronRight aria-hidden size={20} strokeWidth={1.5} />
           </button>
         </div>
       </section>
 
       <ImageLightbox
-        images={lightboxImages}
+        images={photos.map((photo) => ({ ...photo, title: photo.alt }))}
         index={lightboxIndex}
         onIndexChange={setLightboxIndex}
         onClose={() => setLightboxIndex(null)}

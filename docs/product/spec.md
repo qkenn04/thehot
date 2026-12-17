@@ -58,7 +58,7 @@ Tính tới 2026-10-14:
 |---|---|---|
 | Trang chủ | `/`: video hero, slogan, gallery ảnh quán, dòng sự kiện | [Mô hình dữ liệu](../architecture/data-model.md) |
 | Menu | `/menu` (sách lật, tab "Món ăn chơi" 10 trang và tab "Premium" 12 trang ảnh menu), `/menu/list` (bảng giá theo nhóm món, cùng hai tab; món Premium có tên tiếng Anh); `/the-hot/menu` chuyển hướng 308 về `/menu` | [Mô hình dữ liệu](../architecture/data-model.md#52-menu) |
-| Quán nhậu Đà Lạt | `/beer-garden`: thông tin quán, đường đi, món và combo nổi bật, giá bia, sự kiện sắp tới, hỏi đáp và đặt bàn. Có liên kết ở chân trang | [Quy ước route](../dev/frontend.md) |
+| Quán nhậu Đà Lạt | `/beer-garden`: thông tin quán, gallery 7 ảnh, đường đi, món và combo nổi bật, giá bia, sự kiện sắp tới, hỏi đáp và đặt bàn. Có liên kết ở chân trang | [Quy ước route](../dev/frontend.md) |
 | Giới thiệu, đặt bàn | `/about`, `/reservation` (form 3 bước, gửi email cho quán), `/terms` ("Thông tin đặt bàn": địa chỉ, giờ, cách đặt), `/privacy` | NG2 |
 | Liên hệ | Nút liên hệ nổi và nút Đặt bàn trên mọi trang | G3 |
 | SEO | Sitemap tự động, tiêu đề và mô tả cho tìm kiếm, ảnh chia sẻ, JSON-LD `Restaurant` | Spec `001-sitemap-automation`, `002-onpage-seo` |
@@ -86,6 +86,7 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 | AC-06 | Chỉ khi khách bấm gửi và SMTP nhận yêu cầu thì hiện thành công. Quán nhận đủ thông tin trong một phút, lỗi gửi hiện hotline, cùng IP gửi lần thứ 6 trong một giờ bị chặn | Mailpit, `npm test`, kiểm hộp thư sau deploy |
 | AC-07 | Ngân sách PERF-01 đến PERF-03 đạt trên PageSpeed Mobile của trang chủ | [Số đo](../dev/perf.md) |
 | AC-08 | Sự kiện từ Instagram lấy tên từ dòng nội dung đầu tiên của bài đăng. Bài thiếu tên sự kiện bị bỏ qua. | `npm run test -- scripts/events-worker/scrape.test.ts` |
+| AC-09 | Gallery `/beer-garden` hiển thị 7 thẻ, mỗi thẻ một ảnh. Kéo ngang để đổi thẻ, vuốt dọc để cuộn trang. Có thể mở ảnh bằng Enter và đóng bằng Escape | Kiểm bằng Chrome với chuột, cảm ứng giả lập và bàn phím |
 
 ## 8. Definition of Done
 

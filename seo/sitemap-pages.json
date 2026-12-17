@@ -57,18 +57,20 @@
       "sources": [
         "src/app/beer-garden",
         "src/components/sites/the-hot/landing",
+        "src/components/sites/the-hot/home/ImageLightbox.tsx",
+        "src/components/sites/the-hot/home/HomeContent.module.css",
         "src/components/sites/nokto/menu/data.ts",
         "src/components/sites/the-hot/home/content.ts",
         "src/components/sites/the-hot/home/events.ts",
         "src/lib/events",
         "public/sites/the-hot-beer-garden/images/space.jpg",
-        "public/sites/the-hot-beer-garden/images/friends.jpg",
-        "public/sites/the-hot-beer-garden/images/welcome.jpg",
         "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
         "public/sites/the-hot-beer-garden/images/about-video-poster.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/friends.jpg",
         "public/sites/the-hot-beer-garden/images/kitchen.jpg",
-        "public/sites/the-hot-beer-garden/images/kitchen-video-poster.jpg"
+        "public/sites/the-hot-beer-garden/images/kitchen-video-poster.jpg",
+        "public/sites/the-hot-beer-garden/images/welcome.jpg"
       ]
     },
     {

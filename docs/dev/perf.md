@@ -41,6 +41,10 @@ Chỉ chứa số **đã đo**, kèm cách đo. Ngân sách (mục tiêu) nằm 
 
 Trace Chrome chậm CPU 4× cho thấy hai lượt upload ảnh JPEG chiếm 78,1 ms và 83,1 ms trên main thread ở bản cũ. Bản sửa chỉ nạp renderer và khởi tạo WebGL khi carousel cách viewport tối đa 150 px. Sau khi cuộn đến carousel, tám ảnh được giải mã trước rồi upload mỗi ảnh ở một khung hình riêng. Phép đo mới ghi nhận mỗi lần upload mất 3,0 đến 5,9 ms.
 
+### Gallery một ảnh trên mỗi thẻ (2026-12-17)
+
+Carousel `/beer-garden` dùng DOM và `next/image`. Trình duyệt tải ảnh theo vị trí cuộn và giữ chỗ theo tỷ lệ 3/4. Motion xử lý kéo ngang và đưa thẻ về giữa. Đo lại bằng `tools/score` toàn trang, trung vị 3 lần ở cỡ điện thoại trên bản build production cục bộ: TBT 22 ms, LCP 1.581,182 ms, CLS 0.
+
 Cập nhật cột "Trạng thái" ở [yêu cầu phi chức năng](../product/nfr.md) sau mỗi lần đo.
 
 ## 4. Điểm nóng đã biết

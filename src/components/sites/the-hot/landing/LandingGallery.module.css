@@ -1,0 +1,70 @@
+.stage {
+  overflow: clip;
+  touch-action: pan-y;
+  padding-block: 36px 28px;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  width: max-content;
+}
+
+.card {
+  position: relative;
+  flex: none;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  opacity: 0.55;
+  transform: scale(0.9);
+  cursor: pointer;
+  transition: transform 240ms ease, opacity 240ms ease;
+}
+
+.card[aria-current="true"] {
+  opacity: 1;
+  transform: translateY(-12px) scale(1);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: inherit;
+  background: var(--color-surface);
+  pointer-events: none;
+  transition: transform 220ms ease;
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card[data-tilt]:hover .face {
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition-duration: 90ms;
+  }
+
+  .card[data-tilt]:hover .face::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: radial-gradient(
+      ellipse at var(--foil-x) var(--foil-y),
+      rgb(255 245 212 / 28%),
+      rgb(112 230 255 / 13%) 34%,
+      rgb(243 151 255 / 9%) 48%,
+      transparent 72%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .face {
+    transition: none;
+  }
+}
