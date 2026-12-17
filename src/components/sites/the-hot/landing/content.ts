@@ -11,13 +11,40 @@ export const venueDetails = [
   { label: "Dịp phù hợp", value: "Tan làm · Sinh nhật · Họp mặt bạn bè", fullWidth: true },
 ];
 
-export type LandingPhoto = { src: string; alt: string };
+export type LandingPhoto = {
+  src: string;
+  alt: string;
+  flipSrc: string;
+  flipAlt: string;
+};
 
 export const heroPhoto = hotImage("space.jpg");
 
-export const photos: LandingPhoto[] = [
-  { src: hotImage("friends.jpg"), alt: "Nhân viên bưng bia cho khách" },
-  { src: hotImage("welcome.jpg"), alt: "Quầy pha chế ở The Hot Beer Garden" },
+export const photos: readonly LandingPhoto[] = [
+  {
+    src: hotImage("hero-video-poster.jpg"),
+    alt: "Toàn cảnh The Hot Beer Garden với bàn ghế ngoài trời",
+    flipSrc: hotImage("about-video-poster.jpg"),
+    flipAlt: "Bảng tên The Hot Beer Garden buổi tối",
+  },
+  {
+    src: hotImage("night.jpg"),
+    alt: "Không khí buổi tối tại sân khấu The Hot Beer Garden",
+    flipSrc: hotImage("friends.jpg"),
+    flipAlt: "Nhân viên bưng bia cho khách",
+  },
+  {
+    src: hotImage("kitchen.jpg"),
+    alt: "Món ăn được phục vụ tại The Hot Beer Garden",
+    flipSrc: hotImage("kitchen-video-poster.jpg"),
+    flipAlt: "Đầu bếp The Hot đang nấu",
+  },
+  {
+    src: hotImage("welcome.jpg"),
+    alt: "Quầy pha chế ở The Hot Beer Garden",
+    flipSrc: hotImage("space.jpg"),
+    flipAlt: "Sân khấu The Hot Beer Garden với màn hình LED",
+  },
 ];
 
 export const directions = [
