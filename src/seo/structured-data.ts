@@ -90,7 +90,7 @@ function localDate(time: number): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
-const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/;
+const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?([+-]\d{2}:\d{2}|Z)$/;
 
 /** ISO 8601 start and end, or null when the event has no valid schedule (same rule as getEventStatus). */
 function eventDates(event: HomeEvent): { startDate: string; endDate?: string } | null {

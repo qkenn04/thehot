@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { homeEvents } from "@/components/sites/the-hot/home/content";
+import { homeEventsJsonLd } from "@/seo/structured-data";
 import { getEvents } from "./get-events";
 import type { ParsedEvent } from "./schema";
 
@@ -42,6 +43,7 @@ describe("getEvents", () => {
 
     const events = await getEvents();
     expect(events.slice(0, -1)).toEqual(homeEvents);
+    expect(homeEventsJsonLd(events)).toContain('"startDate":"2026-12-19","endDate":"2026-12-19"');
     expect(events.at(-1)).toEqual({
       id: post.id,
       title: post.title,
