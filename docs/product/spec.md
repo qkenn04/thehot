@@ -1,6 +1,6 @@
 # Đặc tả sản phẩm: The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
 
 ## 1. Tóm tắt một đoạn
 
@@ -84,6 +84,7 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 | AC-05 | Mọi trang có nút liên hệ nhanh (Messenger, Facebook, Zalo, Gọi) và nút Đặt bàn, không che nội dung chính trên điện thoại | Kiểm tay trên điện thoại thật |
 | AC-06 | Chỉ khi khách bấm gửi và SMTP nhận yêu cầu thì hiện thành công. Quán nhận đủ thông tin trong một phút, lỗi gửi hiện hotline, cùng IP gửi lần thứ 6 trong một giờ bị chặn | Mailpit, `npm test`, kiểm hộp thư sau deploy |
 | AC-07 | Ngân sách PERF-01 đến PERF-03 đạt trên PageSpeed Mobile của trang chủ | [Số đo](../dev/perf.md) |
+| AC-08 | Sự kiện từ Instagram lấy tên từ dòng nội dung đầu tiên của bài đăng. Bài thiếu tên sự kiện bị bỏ qua. | `npm run test -- scripts/events-worker/scrape.test.ts` |
 
 ## 8. Definition of Done
 
