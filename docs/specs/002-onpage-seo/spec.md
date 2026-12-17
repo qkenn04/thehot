@@ -9,7 +9,7 @@ Hiện thực: phần A (tiêu đề, mô tả) và phần B (ảnh chia sẻ) c
 ## 1. Mục tiêu
 
 1. Mỗi trang có `<title>` chứa cụm từ người ta thật sự tìm, kèm tên quán; trang chủ không tốn nửa tiêu đề cho slogan.
-2. Mỗi trang (trừ trang chủ và `/privacy`, giữ nguyên theo chủ quán) có mô tả khoảng 120–155 ký tự, có từ khoá chính, một thông tin thật (địa chỉ, giờ, giá) và lời kêu gọi.
+2. Các trang giới thiệu quán, thực đơn, đặt bàn và điều khoản có mô tả khoảng 120–155 ký tự, có từ khoá chính, một thông tin thật (địa chỉ, giờ, giá) và lời kêu gọi. Mô tả `/privacy` tóm tắt các mục trong chính sách bảo mật.
 3. Link của mọi trang khi chia sẻ lên Facebook, Messenger, Zalo đều có ảnh.
 4. JSON-LD mô tả quán đầy đủ và đúng, qua Rich Results Test không lỗi; chỉ chứa thông tin đã được chủ quán xác nhận.
 5. Ảnh có nội dung có alt mô tả; trang chủ có chữ giới thiệu và phần hỏi đáp hiển thị thật.
@@ -42,17 +42,17 @@ Chỉ nhắm từ khoá đúng với quán: "nhạc sống", "view đẹp", "bì
 
 ### Phần A: tiêu đề và mô tả (xong)
 
-Trang con có tiêu đề dạng `<tiêu đề> — The Hot Beer Garden Đà Lạt`. Giá trị đã được chủ quán duyệt ngày 2026-10-14:
+Trang con dùng hậu tố thương hiệu chung. Riêng `/menu` dùng cùng tiêu đề đã duyệt cho `<title>`, `og:title` và `twitter:title`.
 
 | Trang | `<title>` | Mô tả |
 |---|---|---|
 | `/` | The Hot Beer Garden Đà Lạt — Quán Nhậu Chill, Bia Lạnh | Giữ nguyên mô tả cũ (slogan + địa chỉ + giờ mở cửa + hotline). Thẻ chia sẻ (Open Graph, Twitter) giữ tiêu đề slogan "The Hot Beer Garden Đà Lạt — Đà Lạt lên đèn, The Hot lên mood." |
-| `/menu` | Menu — The Hot Beer Garden Đà Lạt | Menu nhậu The Hot Beer Garden Đà Lạt: món ăn từ 39K, giá đã gồm VAT. Bia ưu đãi từ 19K, Chủ nhật đến thứ Năm. Lật menu, chốt món rồi đặt bàn. |
+| `/menu` | Thực đơn quán nhậu Đà Lạt \| The Hot Beer Garden | Menu nhậu The Hot Beer Garden Đà Lạt: món ăn từ 39K, giá đã gồm VAT. Bia ưu đãi từ 19K, Chủ nhật đến thứ Năm. Lật menu, chốt món rồi đặt bàn. |
 | `/menu/list` | Bảng Giá Món Nhậu & Bia — The Hot Beer Garden Đà Lạt | Bảng giá món nhậu The Hot Đà Lạt: món ăn chơi, salad, gà, mực, heo, bò từ 39.000₫, giá đã gồm VAT. Bia ưu đãi Chủ nhật đến thứ Năm. |
 | `/about` | Beer Garden Chill Cho Hội Bạn — The Hot Beer Garden Đà Lạt | The Hot là beer garden cho hội bạn ở Đà Lạt: chỗ ngồi ngoài trời, mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ 16:30. |
-| `/reservation` | Đặt Bàn Quán Nhậu Cho Hội Bạn — The Hot Beer Garden Đà Lạt | Đặt bàn cho hội bạn tại The Hot Beer Garden Đà Lạt: chọn ngày, giờ, số người rồi chốt qua hotline 0967 539 939 hoặc Facebook. 28 Sương Nguyệt Ánh. |
+| `/reservation` | Đặt Bàn Quán Nhậu Cho Hội Bạn — The Hot Beer Garden Đà Lạt | Đặt bàn quán nhậu The Hot Beer Garden Đà Lạt: chọn ngày, số khách, giờ rồi gửi, hoặc gọi 0967 539 939 để chốt bàn cho hội bạn. |
 | `/terms` | Giờ Mở Cửa & Địa Chỉ — The Hot Beer Garden Đà Lạt | The Hot Beer Garden Đà Lạt mở cửa từ 16:30 tại 28 Sương Nguyệt Ánh, P. Lâm Viên. Cách đặt bàn, nhóm đông, giá và ưu đãi bia. Hotline 0967 539 939. |
-| `/privacy` | Bảo Mật Thông Tin — The Hot Beer Garden Đà Lạt | Giữ nguyên |
+| `/privacy` | Bảo Mật Thông Tin — The Hot Beer Garden Đà Lạt | Chính sách bảo mật của The Hot Beer Garden Đà Lạt: thông tin trong biểu mẫu đặt bàn, cookie, thống kê truy cập và cách liên hệ hỗ trợ. |
 
 H1 và slogan trên giao diện không đổi.
 
@@ -151,8 +151,8 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 
 | Mã | Cho (Given) | Khi (When) | Thì (Then) | Loại |
 |---|---|---|---|---|
-| 002-AC-01 | Production | Đọc `<title>` của 7 trang | Đúng chuỗi ở bảng phần A | E |
-| 002-AC-02 | Production | Đọc `<meta name="description">` của 5 trang con có mô tả mới | Đúng chuỗi ở bảng phần A, dài 120–155 ký tự | E |
+| 002-AC-01 | Production | Đọc `<title>` của 7 trang và `og:title`, `twitter:title` của `/menu` | Đúng chuỗi ở bảng phần A | E |
+| 002-AC-02 | Production | Đọc `<meta name="description">` của 6 trang con và `og:description`, `twitter:description` của `/reservation` và `/privacy` | Đúng chuỗi ở phần A, dài 120–155 ký tự | E |
 | 002-AC-03 | Production | Đọc `og:image` của 7 trang | URL tuyệt đối, có width/height, ảnh trả 200 `image/png` | E |
 | 002-AC-04 | Đã deploy phần C | Rich Results Test và validator.schema.org cho `https://thehot.vn/` | Không lỗi; nhận Local business (và Event nếu có) | E |
 | 002-AC-05 | Đã deploy phần C | Đối chiếu từng trường JSON-LD | Mỗi giá trị có nguồn ở `site.ts` hoặc câu trả lời đã ghi của chủ quán | M |
