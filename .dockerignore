@@ -1,5 +1,5 @@
 # Dependencies (reinstalled inside Docker)
-node_modules
+**/node_modules
 pnpm-debug.log*
 npm-debug.log*
 yarn-debug.log*
@@ -37,10 +37,14 @@ CLAUDE.md
 
 # Docs / research (large, not needed at runtime)
 docs
-scripts
+scripts/*
+!scripts/events-worker/
+temp
+events-data
 
 # Docker files themselves (no need to copy into image)
 Dockerfile
+Dockerfile.events
 docker-compose.yml
 .dockerignore
 

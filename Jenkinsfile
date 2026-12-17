@@ -47,6 +47,7 @@ pipeline {
     // Harbor on the machine running this Jenkins: qkenn-ci, or the standby CI while qkenn-ci is down (set by JCasC).
     REGISTRY = "${env.QKENN_HARBOR_REGISTRY}"
     IMAGE = "${REGISTRY}/thehot/web"
+    EVENTS_IMAGE = "${REGISTRY}/thehot/events"
     SITE_URL = 'https://thehot.vn'
     // Umami analytics (docs/specs/004-analytics). Public values that end up in every page's HTML, not secrets;
     // changing one needs a new build. Empty ID = no tracker and no Umami section on /privacy.
@@ -142,6 +143,28 @@ pipeline {
       }
     }
 
+    stage('Build and push events') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'thehot-harbor-robot-push',
+                                          usernameVariable: 'HARBOR_USER', passwordVariable: 'HARBOR_TOKEN')]) {
+          sh '''
+            echo "$HARBOR_TOKEN" | docker login "$REGISTRY" --username "$HARBOR_USER" --password-stdin
+            if docker pull -q "$EVENTS_IMAGE:$GIT_COMMIT" >/dev/null; then
+              exit 0
+            fi
+            docker build --file Dockerfile.events --pull --progress=plain \
+              --label org.opencontainers.image.revision="$GIT_COMMIT" \
+              --label org.opencontainers.image.source=https://github.com/qkenn04/thehot \
+              --tag "$EVENTS_IMAGE:$GIT_COMMIT" .
+            docker push "$EVENTS_IMAGE:$GIT_COMMIT"
+          '''
+        }
+      }
+      post {
+        always { sh 'docker logout "$REGISTRY" >/dev/null || true' }
+      }
+    }
+
     // The live sitemap's pages and <lastmod> dates before this deploy, for the "Notify search engines" stage. Never
     // fails: without a snapshot, every page counts as changed.
     stage('Sitemap snapshot') {
@@ -216,7 +239,7 @@ pipeline {
     cleanup {
       // The tag is in Harbor now; keep the dind disk bounded (build cache stays for fast rebuilds).
       sh '''
-        docker rmi "$IMAGE:$GIT_COMMIT" >/dev/null 2>&1 || true
+        docker rmi "$IMAGE:$GIT_COMMIT" "$EVENTS_IMAGE:$GIT_COMMIT" >/dev/null 2>&1 || true
         docker builder prune -f --filter until=168h >/dev/null 2>&1 || true
       '''
     }

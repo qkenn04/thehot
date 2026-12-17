@@ -46,6 +46,7 @@ const report = (ok, line) => {
 const checks = [
   ...["/", "/menu", "/menu/list", "/about", "/reservation", "/terms", "/privacy", "/sitemap.xml"].map((path) => [path, 200]),
   ["/api/reservation", 405],
+  ["/api/event-image/missing-poster.jpg", 404],
   ["/smoke-test-missing-page", 404],
 ];
 // NEXT_PUBLIC_UMAMI_* are baked in at build time too. next/script (afterInteractive) adds the <script>
