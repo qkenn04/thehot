@@ -1,6 +1,6 @@
 # Kiến trúc The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-18 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
 
 Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ tầng ở mức đã thấy trong `Jenkinsfile`. Địa chỉ máy chủ, cổng nội bộ, đường dẫn trên máy chủ, cấu hình nginx và script deploy nằm ở repo riêng tư `qkenn04/infra-qkenn`.
 
@@ -11,10 +11,10 @@ Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ t�
 | Có mấy tiến trình chạy lâu phục vụ khách? | Một container Next.js 16 (bản standalone, `node server.js`) trên một VPS, phía trước là nginx trên cùng VPS và Cloudflare. Jenkins và Harbor chạy trên một máy CI riêng, không phục vụ khách |
 | Dữ liệu nằm ở đâu? | Không có cơ sở dữ liệu. Nội dung nhập tay nằm trong code và `public/`, được build vào image. Dữ liệu Instagram nằm trong volume riêng ([Mô hình dữ liệu nội dung](data-model.md)) |
 | Người dùng đi vào từ đâu? | `https://thehot.vn` qua Cloudflare. `www.thehot.vn`, `thehot.k2-tech.dev`, `nokto.qkenn.cloud` chuyển hướng 301 về `https://thehot.vn`, giữ đường dẫn ([ADR 0002](../adr/0002-use-thehot-vn-as-primary-domain.md)) |
-| Khi khách mở một trang thì sao? | Cloudflare chuyển request tới nginx, nginx tới container Next.js; HTML được render sẵn lúc build. Ảnh qua `/_next/image` được tối ưu lúc chạy; video và ảnh gốc phục vụ từ `public/` (luồng ở mục 4.1) |
+| Khi khách mở một trang thì sao? | Khi bật Cache Rule, Cloudflare trả bản HTML đã lưu nếu có. Khi cần lấy từ máy chủ gốc, Cloudflare đi qua nginx tới Next.js; HTML được render sẵn lúc build. Ảnh qua `/_next/image` được tối ưu lúc chạy; video và ảnh gốc phục vụ từ `public/` (luồng ở mục 4.1) |
 | Khách đặt bàn thì sao? | Khách gửi form qua API, quán nhận email rồi gọi xác nhận (mục 4.3) |
 | Hỏng thành phần nào thì khách thấy gì? | VPS hoặc container ngừng: Cloudflare trả trang lỗi 5xx. Cloudflare sự cố: site không vào được. Máy CI tắt: site vẫn chạy, chỉ không deploy được |
-| Deploy thế nào? | Merge vào `main` → Jenkins poll (tối đa 5 phút) → Sitemap dates → Check → Build → Smoke test → Push lên Harbor → Sitemap snapshot → Deploy qua SSH → Notify search engines ([Triển khai](../ops/deployment.md)) |
+| Deploy thế nào? | Merge vào `main` → Jenkins poll (tối đa 5 phút) → Sitemap dates → Check → Build → Smoke test → Push lên Harbor → Sitemap snapshot → Deploy qua SSH → Purge Cloudflare cache → Notify search engines ([Triển khai](../ops/deployment.md)) |
 
 Máy dev chạy worker sự kiện mỗi ngày bằng Docker Playwright theo lịch systemd user. Lượt đọc Instagram thành công đồng bộ JPEG và `events.json` qua rsync và SSH tới VPS. Web đọc volume đã gắn chỉ đọc để dựng JSON-LD trang chủ sau chu kỳ cache năm phút và để trả poster. Khi nguồn lỗi, lần lấy thành công trước vẫn phục vụ được. [ADR 0013](../adr/0013-scrape-events-from-instagram.md)
 
@@ -27,7 +27,7 @@ flowchart TB
   dev(["Người phát triển, agent AI<br/>[Người]<br/>Sửa code qua PR"])
   site["Website thehot.vn<br/>[Hệ thống đang mô tả]<br/>Trang giới thiệu, menu, đặt bàn"]
   delivery["Đường giao hàng<br/>[Hệ thống của dự án]<br/>GitHub, Jenkins, Harbor"]
-  cf["Cloudflare<br/>[Hệ thống ngoài]<br/>DNS, TLS, proxy, Web Analytics"]
+  cf["Cloudflare<br/>[Hệ thống ngoài]<br/>DNS, TLS, proxy, Web Analytics, cache HTML khi bật rule"]
   google["Google<br/>[Hệ thống ngoài]<br/>Search, Search Console, Business Profile"]
   indexnow["IndexNow: Bing và các máy khác<br/>[Hệ thống ngoài]<br/>Nhận URL vừa đổi"]
   social["Điện thoại, Facebook, Messenger, Zalo<br/>[Hệ thống ngoài]<br/>Kênh chốt bàn"]
@@ -58,7 +58,7 @@ flowchart TB
 flowchart LR
   guest(["Khách"])
   subgraph EDGE["Cloudflare (zone thehot.vn)"]
-    cf["Proxy<br/>[Hệ thống ngoài]<br/>TLS cho khách, chèn beacon Web Analytics"]
+    cf["Proxy<br/>[Hệ thống ngoài]<br/>TLS cho khách, Web Analytics, cache HTML khi bật rule"]
   end
   subgraph VPS["VPS"]
     nginx["nginx<br/>[Container: reverse proxy]<br/>TLS Origin CA, 301 tên miền cũ và www"]
@@ -91,7 +91,7 @@ flowchart LR
 
 | Thành phần | Công nghệ | Trách nhiệm | Chạy ở đâu | Dữ liệu sở hữu | ADR |
 |---|---|---|---|---|---|
-| Cloudflare | Dịch vụ ngoài | DNS, TLS phía khách, proxy, Always Use HTTPS, Web Analytics (beacon tự chèn) | Cloudflare | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0007](../adr/0007-use-umami-and-consent-gated-ga4.md) |
+| Cloudflare | Dịch vụ ngoài | DNS, TLS phía khách, proxy, Always Use HTTPS, Web Analytics (beacon tự chèn), cache HTML theo `cache-control` khi bật rule | Cloudflare | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0007](../adr/0007-use-umami-and-consent-gated-ga4.md), [0014](../adr/0014-cache-html-at-cloudflare.md) |
 | nginx | nginx | TLS với chứng chỉ Cloudflare Origin CA; 301 tên miền cũ và `www`; chuyển tiếp tới container | VPS | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0003](../adr/0003-allow-search-indexing.md) |
 | Ứng dụng web | Next.js 16.3.5, React 19, Node 24 (`node:24.14.1-slim`), user `node` | Phục vụ 8 trang, `sitemap.xml`, `robots.txt`, `/_next/image`, file tĩnh trong `public/`; có Docker `HEALTHCHECK` | Container trên VPS, chỉ nghe trong máy | Nội dung build sẵn trong image | [0004](../adr/0004-automate-sitemap-from-page-config-and-git.md), [0005](../adr/0005-separate-search-titles-from-headings.md), [0006](../adr/0006-prioritize-lcp-with-fetchpriority.md) |
 | Worker sự kiện | Playwright 1.66.0, Docker, systemd user, rsync | Đọc Instagram hằng ngày và đồng bộ khi đọc thành công | Máy dev | Tập tin sự kiện trên VPS | [0013](../adr/0013-scrape-events-from-instagram.md) |
@@ -120,7 +120,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   actor K as Khách
-  participant C as Cloudflare
+  participant C as Cloudflare (cache HTML khi bật rule)
   participant N as nginx (VPS)
   participant W as Next.js (container)
   K->>C: GET https://thehot.vn/menu
@@ -134,6 +134,8 @@ sequenceDiagram
   N->>W: request tài nguyên
   W-->>K: ảnh đã tối ưu, file tĩnh (qua nginx và Cloudflare)
 ```
+
+Sơ đồ cho thấy lượt Cloudflare phải lấy HTML từ máy chủ gốc. Khi cache có bản phù hợp, Cloudflare trả HTML trực tiếp cho khách.
 
 Khi hỏng: container không trả lời thì nginx trả 502 và khách thấy trang lỗi; trong lúc deploy đổi container có thể có vài giây 502 (ước lượng thô). Cache: `/_next/static` cache dài hạn; `/_next/image` và file trong `public/` chưa được Cloudflare cache tốt (việc của spec hiệu năng, xem [dev/perf.md](../dev/perf.md)).
 
@@ -150,7 +152,9 @@ flowchart LR
   push --> snap["Sitemap snapshot<br/>sitemap production trước deploy"]
   snap --> deploy["Deploy<br/>SSH: deploy commit-sha"]
   deploy --> vps["VPS: pull, healthcheck<br/>lỗi thì quay về image trước"]
-  vps --> notify["Notify search engines<br/>trang có lastmod đổi:<br/>Google sitemaps.submit, IndexNow"]
+  vps --> purge["Purge Cloudflare cache"]
+  purge --> notify["Notify search engines<br/>trang có lastmod đổi:<br/>Google sitemaps.submit, IndexNow"]
+  purge -. lỗi .-> purgeFailed["Build đỏ, bản mới vẫn chạy<br/>Discord: bấm Purge Everything"]
   notify -. lỗi .-> warn["Stage vàng, build vẫn xanh<br/>Discord: chưa báo được"]
   dates -. lỗi .-> stop["Dừng, VPS không bị đụng<br/>Discord: build thất bại"]
   check -. lỗi .-> stop
@@ -188,7 +192,7 @@ Không có staging: image đã qua smoke test được deploy thẳng lên produ
 
 ## 7. Triển khai
 
-Mỗi commit trên `main` được build một lần thành image gắn nhãn commit SHA, kiểm bằng smoke test, đẩy lên Harbor, rồi Jenkins gọi lệnh deploy trên VPS qua SSH. Script trên VPS kéo đúng image đó, đợi healthcheck và tự quay về image trước nếu bản mới không khoẻ. Chi tiết: [Triển khai](../ops/deployment.md); chính sách và khoảng cách so với chính sách: [CI/CD core](../ops/ci-cd-core.md).
+Mỗi commit trên `main` được build một lần thành image gắn nhãn commit SHA, kiểm bằng smoke test, đẩy lên Harbor, rồi Jenkins gọi lệnh deploy trên VPS qua SSH. Script trên VPS kéo đúng image đó, đợi healthcheck và tự quay về image trước nếu bản mới không khoẻ. Sau khi deploy thành công, Jenkins xoá cache Cloudflare trước khi báo máy tìm kiếm. Chi tiết: [Triển khai](../ops/deployment.md); chính sách và khoảng cách so với chính sách: [CI/CD core](../ops/ci-cd-core.md).
 
 ## 8. Bảo mật (tóm tắt)
 
@@ -205,7 +209,7 @@ thehot/
 ├── src/generated/           sitemap-lastmod.json do CI sinh (git-ignored)
 ├── seo/                     sitemap-pages.json (danh sách trang), check-sitemap-pages.mjs (guard chạy trong bước Check)
 ├── public/                  ảnh, video, font; sites/the-hot-beer-garden/ (của quán), sites/nokto/ (của template); <khoá>.txt (khoá IndexNow, công khai)
-├── ci/                      sitemap-lastmod.sh, smoke-test.sh, notify-search.sh (chạy trên agent Jenkins)
+├── ci/                      sitemap-lastmod.sh, smoke-test.sh, purge-cache.sh, notify-search.sh (chạy trên agent Jenkins)
 ├── Dockerfile, Jenkinsfile  build nhiều stage (dependencies, check, builder, runner) và pipeline
 ├── docs/                    tài liệu (bắt đầu từ docs/README.md)
 └── scripts/                 check-links.py (kiểm link tài liệu), script tải tài sản template

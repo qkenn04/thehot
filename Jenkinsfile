@@ -5,8 +5,8 @@
 // smoke-tests that image instead of building it again), and the deploy is one SSH
 // call to a forced command on the VPS (deploy.sh) that pulls the image by commit SHA,
 // waits for its healthcheck and rolls back to the previous image if it fails.
-// A failure before the Deploy stage never touches the VPS. After a deploy, search engines are told which pages changed
-// (ci/notify-search.sh); that last stage can only turn yellow, never fail the build.
+// A failure before the Deploy stage never touches the VPS. After deploy, a Cloudflare cache purge must succeed
+// before search engines are told which pages changed (ci/notify-search.sh); that last stage can only turn yellow.
 
 import org.jenkinsci.plugins.credentialsbinding.impl.CredentialNotFoundException
 
@@ -48,6 +48,7 @@ pipeline {
     REGISTRY = "${env.QKENN_HARBOR_REGISTRY}"
     IMAGE = "${REGISTRY}/thehot/web"
     SITE_URL = 'https://thehot.vn'
+    CF_ZONE_ID = '3d8c2924a5d08e56a63ffb40c4be3671'
     // Umami analytics (docs/specs/004-analytics). Public values that end up in every page's HTML, not secrets;
     // changing one needs a new build. Empty ID = no tracker and no Umami section on /privacy.
     UMAMI_WEBSITE_ID = '8834d3ef-90e0-40e5-b6ca-2932a0fea7d8'
@@ -167,6 +168,15 @@ pipeline {
                 root@"$VPS" "deploy $GIT_COMMIT"
           '''
         }
+        script { env.DEPLOY_DONE = 'true' }
+      }
+    }
+
+    stage('Purge Cloudflare cache') {
+      steps {
+        withCredentials([string(credentialsId: 'cloudflare-thehot-purge', variable: 'CF_PURGE_TOKEN')]) {
+          sh 'timeout 2m bash ci/purge-cache.sh "$CF_ZONE_ID"'
+        }
       }
     }
 
@@ -206,7 +216,9 @@ pipeline {
     }
     failure {
       script {
-        if (env.DEPLOY_STARTED == 'true') {
+        if (env.DEPLOY_DONE == 'true') {
+          notifyDiscord('❌ Deploy xong, chưa xoá được cache Cloudflare: vào dashboard bấm Purge Everything (xem log)', 15158332)
+        } else if (env.DEPLOY_STARTED == 'true') {
           notifyDiscord('❌ Deploy THẤT BẠI — VPS đã tự quay về bản cũ (xem log)', 15158332)
         } else {
           notifyDiscord('❌ Build THẤT BẠI — VPS không bị đụng', 15158332)
