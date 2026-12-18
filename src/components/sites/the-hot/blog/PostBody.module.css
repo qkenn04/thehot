@@ -191,11 +191,10 @@
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1440px) {
   .content {
     display: grid;
     grid-template-columns: 1fr minmax(0, 68ch) 1fr;
-    padding-inline: 0;
   }
 
   .article {
@@ -210,7 +209,7 @@
     grid-area: 1 / 1;
     justify-self: end;
     align-self: start;
-    width: min(220px, calc(100% - 64px));
+    width: min(220px, calc(100% - 48px));
     margin-inline: 0 48px;
   }
 

@@ -13,4 +13,6 @@ Dùng `python3 scripts/check-links.py . --exclude src/content/blog` để kiểm
 
 Mục lục lấy các dòng tiêu đề cấp hai (`## `) từ Markdown lúc dựng trang, bỏ qua code block có hàng rào. Viết tiêu đề dưới dạng văn bản thường để chữ trong mục lục khớp với bài.
 
+Từ 1440px, mục lục nằm ở cột trái, cách thân bài 48px và rộng tối đa 220px. Dưới 1440px, mục lục là khối gập ở đầu thân bài.
+
 `slugify` tạo id từ tiêu đề bằng locale `vi`, bỏ dấu và dùng chữ thường. Ví dụ `Câu hỏi thường gặp` thành `cau-hoi-thuong-gap`. Nếu id đã có trong cùng bài, thêm hậu tố `-2`, `-3` cho đến khi gặp id chưa dùng. Các phần nhận xét và FAQ dùng cùng danh sách id của thân bài.
