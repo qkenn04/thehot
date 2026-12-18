@@ -1,6 +1,6 @@
 # Sổ quyết định kiến trúc (ADR)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Mẫu ADR](0000-template.md), [ADR 0001](0001-record-architecture-decisions.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-18 · Liên quan: [Mẫu ADR](0000-template.md), [ADR 0001](0001-record-architecture-decisions.md), [Tài liệu](../README.md)
 
 Thư mục này ghi **vì sao** hệ thống có hình dạng như hiện nay: mỗi quyết định quan trọng là một file ngắn, đánh số, có trạng thái, có các phương án đã bị loại và có bằng chứng. Code cho biết hệ thống làm gì; ADR cho biết vì sao nó làm thế và cái giá phải trả. Lý do dùng ADR và quy tắc gốc: [ADR 0001](0001-record-architecture-decisions.md).
 
@@ -22,6 +22,7 @@ Thư mục này ghi **vì sao** hệ thống có hình dạng như hiện nay: m
 | [0011](0011-load-ga4-without-consent-banner.md) | GA4 tải trên thehot.vn cho mọi khách, không banner; tắt quảng cáo và Google Signals | Đang áp dụng | 2026-10-28 | — |
 | [0012](0012-send-reservations-by-email.md) | Gửi yêu cầu đặt bàn đến hộp thư của quán | Đề xuất | 2026-12-16 | |
 | [0013](0013-scrape-events-from-instagram.md) | Lấy sự kiện từ bài Instagram công khai | Đề xuất | 2026-12-17 | |
+| [0014](0014-cache-html-at-cloudflare.md) | Cache HTML tại Cloudflare và xoá cache sau deploy | Đề xuất | | |
 
 ADR 0002 đến 0006 ghi lại các quyết định đã thực hiện trong ngày 2026-10-14, trước khi có thư mục này; ADR 0007 ghi lại quyết định đã chốt trong kế hoạch cùng ngày, lúc đó chưa triển khai; Umami đã triển khai ngày 2026-10-15, GA4 thì chưa. Tất cả có dòng "Ghi lại" theo quy tắc 5 của [ADR 0001](0001-record-architecture-decisions.md). Tài liệu cho phía máy chủ (nginx, stack, Jenkins) nằm ở repo `qkenn04/infra-qkenn`.
 
@@ -41,12 +42,14 @@ flowchart LR
   A8["0008 Nén video hero, hoãn tải"]
   A9["0009 Báo máy tìm kiếm sau deploy"]
   A10["0010 Script kiểm Rich Results Test"]
+  A14["0014 Cache HTML tại Cloudflare"]
   A2 --> A3
   A3 --> A4
   A3 -->|"ảnh nền là phần tử LCP"| A6
   A4 --> A5
   A6 --> A8
   A4 -->|"lastmod quyết định trang nào đổi"| A9
+  A14 -->|"xoá cache trước khi báo máy tìm kiếm"| A9
 ```
 
 ## 3. Trạng thái và vòng đời

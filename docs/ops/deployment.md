@@ -1,6 +1,6 @@
 # Triển khai
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-18 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
 
 Code đi từ một PR tới https://thehot.vn thế nào, kiểm sau deploy ra sao, và lùi lại bằng cách nào. Repo công khai: file này mô tả ở mức `Jenkinsfile` đã thể hiện. Script deploy trên VPS, compose stack, cấu hình nginx, cài đặt Jenkins và Harbor, quy trình quản trị nằm ở repo riêng `qkenn04/infra-qkenn`. Tính tới 2026-10-14.
 
@@ -32,7 +32,8 @@ flowchart LR
   harbor --> deploy["Script deploy trên VPS<br/>pull, healthcheck"]
   deploy --> run["https://thehot.vn"]
   deploy -->|"không khoẻ"| back["Tự quay về image trước"]
-  run --> notify["Notify search engines<br/>Google sitemaps.submit, IndexNow"]
+  run --> purge["Purge Cloudflare cache"]
+  purge --> notify["Notify search engines<br/>Google sitemaps.submit, IndexNow"]
 ```
 
 ## 2. Thành phần chạy ở đâu
@@ -76,9 +77,10 @@ Một pipeline duy nhất trong `Jenkinsfile`, chạy trên agent nhãn `docker`
 | Push | Đăng nhập Harbor bằng tài khoản chỉ dùng để push, push image, đăng xuất | Như trên |
 | Sitemap snapshot | `bash ci/notify-search.sh snapshot`: đọc `/sitemap.xml` đang chạy trên production, giữ URL trang và `<lastmod>` để so sau deploy | Không bao giờ dừng build; không đọc được thì sau deploy coi mọi trang là đã đổi |
 | Deploy | SSH tới VPS bằng khoá chỉ chạy được lệnh deploy, host key ghim: `deploy <commit sha>` | Script trên VPS tự quay về image trước; Discord báo "Deploy THẤT BẠI — VPS đã tự quay về bản cũ" |
+| Purge Cloudflare cache | `bash ci/purge-cache.sh "$CF_ZONE_ID"` gọi Purge API để xoá toàn bộ cache của zone ngay sau deploy ([mục 6.5](#65-cache-html-tại-cloudflare)) | Build đỏ, bỏ qua Notify search engines; Discord báo deploy đã xong và yêu cầu bấm Purge Everything |
 | Notify search engines | `bash ci/notify-search.sh notify` (tối đa 5 phút): đợi sitemap production khớp ngày của build này, so với bản chụp; có trang đổi thì gửi lại sitemap cho Google (Search Console API) và gửi URL đổi qua IndexNow ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)) | Chỉ stage này vàng (`UNSTABLE`), build vẫn xanh; Discord báo "Deploy thành công … chưa báo được công cụ tìm kiếm" |
 
-Thông báo Discord: thành công; thành công nhưng chưa báo được máy tìm kiếm (stage Notify search engines vàng); "Build THẤT BẠI — VPS không bị đụng" khi hỏng trước stage Deploy; "Deploy THẤT BẠI" khi hỏng ở stage Deploy.
+Thông báo Discord: thành công; thành công nhưng chưa báo được máy tìm kiếm (stage Notify search engines vàng); "Build THẤT BẠI — VPS không bị đụng" khi hỏng trước stage Deploy; "Deploy THẤT BẠI" khi hỏng ở stage Deploy. Nếu deploy xong mà purge lỗi, Discord hướng dẫn bấm Purge Everything.
 
 ## 6. Deploy
 
@@ -88,9 +90,10 @@ Thông báo Discord: thành công; thành công nhưng chưa báo được máy 
 2. Trong vòng 5 phút, Jenkins thấy commit mới và chạy pipeline (mục 5).
 3. Stage Sitemap snapshot chụp sitemap đang chạy; stage Deploy gọi lệnh deploy trên VPS với commit SHA.
 4. Script deploy trên VPS kéo image `thehot/web:<sha>` từ Harbor, thay container, đợi healthcheck (`HEALTHCHECK` trong `Dockerfile` gọi `/`).
-5. Container mới khoẻ: xong; VPS giữ 3 image gần nhất để lùi tay. Không khoẻ: script tự chạy lại image trước và báo lỗi về Jenkins.
-6. Stage Notify search engines báo Google và IndexNow những trang có `<lastmod>` đổi (không đổi trang nào thì không gửi gì).
-7. Kiểm sau deploy (mục 6.3).
+5. Container mới khoẻ: stage Deploy hoàn tất; VPS giữ 3 image gần nhất để lùi tay. Không khoẻ: script tự chạy lại image trước và báo lỗi về Jenkins.
+6. Stage Purge Cloudflare cache xoá toàn bộ cache của zone để lượt tải sau lấy HTML của bản vừa deploy.
+7. Stage Notify search engines báo Google và IndexNow những trang có `<lastmod>` đổi (không đổi trang nào thì không gửi gì).
+8. Kiểm sau deploy (mục 6.3).
 
 ### 6.2 Các bước và cách hỏng
 
@@ -100,6 +103,7 @@ Thông báo Discord: thành công; thành công nhưng chưa báo được máy 
 | Sitemap dates, Check, Build, Smoke test | Lỗi lint, kiểu, sitemap, build hoặc smoke test | Dừng; VPS không bị đụng | Sửa bằng PR mới |
 | Push | Harbor không chạy, sai quyền | Dừng; VPS không bị đụng | Kiểm Harbor trên máy CI (repo infra) |
 | Deploy, healthcheck | Container mới không khoẻ | Tự quay về image trước | Xem log container (repo infra), sửa bằng PR |
+| Purge Cloudflare cache | Thiếu credential, Purge API trả lỗi hoặc quá thời gian chờ | Build đỏ, bản deploy mới vẫn chạy; HTML cũ có thể còn trong cache | Xem log và bấm Purge Everything (mục 6.5) |
 | Notify search engines | Thiếu khoá Google, API Google hoặc IndexNow lỗi, sitemap production chưa khớp build sau khoảng 1 phút | Stage vàng, build vẫn xanh, site không bị ảnh hưởng; lần deploy sau chỉ gửi trang đổi ở lần đó | Đọc log stage (mỗi lỗi có một dòng `notify-search: WARNING`); khoá Google: repo infra; trang cần gấp thì Request indexing tay (mục 6.3) |
 
 ### 6.3 Kiểm sau deploy
@@ -121,25 +125,57 @@ curl -sI https://thehot.k2-tech.dev/menu | grep -i '^location'
 - Request indexing tay (Search Console → URL Inspection) chỉ còn cho trang hoàn toàn mới cần lên nhanh, bản sửa gấp, hoặc khi stage Notify search engines vàng.
 - Nếu PR nhằm vào hiệu năng: PageSpeed Mobile 3 lần, ghi vào [dev/perf.md](../dev/perf.md).
 - Nếu PR đổi tiêu đề, mô tả, ảnh chia sẻ: Facebook Sharing Debugger → Scrape Again.
-- Nếu PR thay nội dung một ảnh hoặc video mà giữ nguyên tên tệp: purge URL trên Cloudflare (mục 6.4).
+- Nếu PR thay nội dung một ảnh hoặc video mà giữ nguyên tên tệp: kiểm cách xử lý cache CDN và trình duyệt ở mục 6.4.
 
 ### 6.4 Thay ảnh hoặc video giữ nguyên tên
 
-Từ 2026-10-15, tệp trong `public/` (`/videos`, `/images`, `/sites`) được Cloudflare và trình duyệt giữ 7 ngày (`Cache-Control: public, max-age=604800, stale-while-revalidate=86400`, đặt ở reverse proxy theo `qkenn04/infra-qkenn`); ảnh đã tối ưu `/_next/image` cũng 7 ngày (`images.minimumCacheTTL` và Cache Rule "Cache Next images" trên Cloudflare). Vì vậy thay nội dung một tệp mà **giữ nguyên tên** thì sau khi deploy, Cloudflare vẫn có thể trả bản cũ tới 7 ngày.
+Từ 2026-10-15, tệp trong `public/` (`/videos`, `/images`, `/sites`) được Cloudflare và trình duyệt giữ 7 ngày (`Cache-Control: public, max-age=604800, stale-while-revalidate=86400`, đặt ở reverse proxy theo `qkenn04/infra-qkenn`); ảnh đã tối ưu `/_next/image` cũng 7 ngày (`images.minimumCacheTTL` và Cache Rule "Cache Next images" trên Cloudflare). Thay nội dung một tệp mà **giữ nguyên tên** có thể khiến trình duyệt vẫn trả bản cũ tới 7 ngày. Stage purge sau deploy xoá bản lưu trên Cloudflare.
 
 Cách nên làm: đổi tên tệp khi đổi nội dung (ví dụ `main.v2.mp4`) và sửa chỗ dùng; URL mới không dính bản cũ trong cache.
 
-Lỡ giữ tên, làm sau khi Jenkins deploy xong (máy cá nhân, tài khoản có quyền vào zone):
+Nếu cần xoá cache của từng tệp ngoài lần purge tự động, dùng tài khoản có quyền vào zone:
 
 1. Cloudflare dashboard → zone `thehot.vn` → **Caching → Purge Cache → Custom Purge** → chọn URL.
 2. Dán URL đầy đủ của từng tệp đã thay, ví dụ `https://thehot.vn/sites/the-hot-beer-garden/images/logo.png`, rồi Purge.
-3. Ảnh hiển thị qua `next/image`: purge thêm các URL `https://thehot.vn/_next/image?url=…&w=…&q=…` của ảnh đó (lấy từ DevTools → Network khi mở trang trên điện thoại và máy tính). Nhiều URL quá thì dùng Purge Everything: chỉ làm Cloudflare lấy lại từ máy chủ, không mất dữ liệu (HTML vốn không được cache).
+3. Ảnh hiển thị qua `next/image`: purge thêm các URL `https://thehot.vn/_next/image?url=…&w=…&q=…` của ảnh đó (lấy từ DevTools → Network khi mở trang trên điện thoại và máy tính). Nhiều URL quá thì dùng Purge Everything để Cloudflare lấy lại cả tài nguyên tĩnh lẫn HTML từ máy chủ.
 4. Kiểm: `curl -sI <URL>` hai lần; lần hai `cf-cache-status: HIT`, và mở URL trong cửa sổ ẩn danh thấy bản mới.
 
 Giới hạn:
 
 - Purge không xoá được bản đã nằm trong trình duyệt của khách: ai đã tải có thể thấy bản cũ tới 7 ngày. Cần mọi người thấy ngay thì phải đổi tên tệp.
 - Bộ nhớ ảnh đã tối ưu của Next.js nằm trong container và hiện mất sau mỗi deploy, nên không cần xoá. Nếu sau này giữ `.next/cache` qua các lần deploy ([003 phần D](../specs/003-performance/spec.md#phần-d-ảnh-một-phần-xong)) thì phải xoá cả bộ nhớ đó.
+
+### 6.5 Cache HTML tại Cloudflare
+
+Bật rule sau khi Jenkins chạy thành công stage **Purge Cloudflare cache**. Cách tạo rule (xem [hướng dẫn Cloudflare](https://developers.cloudflare.com/cache/how-to/cache-rules/create-dashboard/)):
+
+1. Vào Cloudflare dashboard → zone `thehot.vn` → **Caching → Cache Rules → Create rule**.
+2. Đặt tên `thehot-html-cache`. Chọn **Custom filter expression**, bấm **Edit expression** và dán:
+
+   ```text
+   (http.host eq "thehot.vn"
+    and http.request.method eq "GET"
+    and not http.request.uri.query contains "_rsc"
+    and not any(lower(http.request.headers.names[*])[*] eq "rsc")
+    and not starts_with(http.request.uri.path, "/api/")
+    and not starts_with(http.request.uri.path, "/_next/"))
+   ```
+
+3. Chọn **Eligible for cache**. Trong **Edge TTL**, chọn **Use cache-control header if present, bypass cache if not**. Giữ Browser TTL theo header của máy chủ gốc.
+4. Bấm **Deploy** và kiểm rule đang bật trong danh sách.
+
+Kiểm từ cùng một máy, gọi hai lần cùng URL. Dùng `-X GET` vì rule chỉ khớp GET, còn `-I` để xem header.
+
+```bash
+curl -sI -X GET https://thehot.vn/about
+curl -sI -X GET https://thehot.vn/about
+```
+
+Lượt đầu sau purge thường trả `cf-cache-status: MISS`. Khi cache đã có bản lưu, lượt sau trả `HIT` và `age` cho biết bản lưu đã tồn tại bao nhiêu giây. Kiểm thêm `/?_rsc=x` và GET có header `RSC: 1`: cả hai cần bỏ qua cache HTML.
+
+**Xử lý sự cố:** Nếu purge tự động lỗi, vào **Caching → Configuration → Purge Cache → Purge Everything**. Nếu cần tắt cache HTML khẩn cấp, tắt `thehot-html-cache` trong **Cache Rules** trước rồi bấm **Purge Everything**. Các lượt tải HTML sau đó về máy chủ gốc.
+
+**Token và credential:** Jenkins nạp token từ credential dạng Secret text và chỉ truyền cho stage purge. Xem [`ci/README.md` của infra-qkenn](https://github.com/qkenn04/infra-qkenn/blob/main/ci/README.md) để cài đặt hoặc xoay vòng token. Lý do chọn cách cache và purge nằm trong [ADR 0014](../adr/0014-cache-html-at-cloudflare.md).
 
 ## 7. Rollback
 
