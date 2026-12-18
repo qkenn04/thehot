@@ -2,10 +2,10 @@ import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Heading } from "../../nokto/ui";
+import { readHeadings } from "./headings";
 import styles from "./PostBody.module.css";
 
 const components: Components = {
-  h2: ({ children }) => <Heading className={styles.heading}>{children}</Heading>,
   h3: ({ children }) => <Heading as="h3" level="h3">{children}</Heading>,
   table: ({ children }) => <div className={styles.tableFrame}><table>{children}</table></div>,
   th: ({ children }) => <th scope="col" className={children === "Số lượng" ? styles.quantityHeader : undefined}>{children}</th>,
@@ -24,24 +24,37 @@ const components: Components = {
   },
 };
 
-function ArticleMarkdown({ children }: { children: string }) {
-  return <Markdown remarkPlugins={[remarkGfm]} components={components}>{children}</Markdown>;
-}
-
 export function PostBody({ body }: { body: string }) {
-  const [article, reviews, faq] = body.split(/(?=^## (?:Khách nói gì|Câu hỏi thường gặp)\r?$)/m);
-  const rating = reviews?.match(/(\d+,\d+) sao/)?.[1];
+  const headings = readHeadings(body);
+  const reviewStart = headings.find(({ text }) => text === "Khách nói gì")?.line;
+  const faqStart = headings.find(({ text }) => text === "Câu hỏi thường gặp")?.line;
+  const lines = body.split(/\r?\n/);
+  const ids = new Map(headings.map(({ line, id }) => [line, id]));
+  const reviews = reviewStart && lines.slice(reviewStart - 1, faqStart && faqStart - 1).join("\n");
+  const rating = typeof reviews === "string" ? reviews.match(/(\d+,\d+) sao/)?.[1] : undefined;
+
+  const renderMarkdown = (source: string, start: number) => {
+    const overrides: Components = {
+      ...components,
+      h2: ({ children, node }) => (
+        <Heading id={ids.get((node?.position?.start.line ?? 0) + start - 1)} className={styles.heading}>
+          {children}
+        </Heading>
+      ),
+    };
+    return <Markdown remarkPlugins={[remarkGfm]} components={overrides}>{source}</Markdown>;
+  };
 
   return (
     <div className={styles.body}>
-      <ArticleMarkdown>{article}</ArticleMarkdown>
-      {reviews && (
+      {renderMarkdown(lines.slice(0, (reviewStart ?? faqStart ?? lines.length + 1) - 1).join("\n"), 1)}
+      {reviewStart && reviews && (
         <section className={styles.reviews}>
           {rating && <span aria-hidden className="font-display text-h1 font-bold leading-display text-accent">{rating}</span>}
-          <div className="min-w-0"><ArticleMarkdown>{reviews}</ArticleMarkdown></div>
+          <div className="min-w-0">{renderMarkdown(reviews, reviewStart)}</div>
         </section>
       )}
-      {faq && <section className={styles.faq}><ArticleMarkdown>{faq}</ArticleMarkdown></section>}
+      {faqStart && <section className={styles.faq}>{renderMarkdown(lines.slice(faqStart - 1).join("\n"), faqStart)}</section>}
     </div>
   );
 }

@@ -74,7 +74,7 @@ The Hot đang có 4,6 sao từ 457 đánh giá trên Google Maps (số liệu ng
 
 ### Giá combo tại The Hot đã gồm bia và VAT chưa?
 
-Tất cả 5 combo đều đã gồm bia Tiger và VAT. Ba combo cho 4 người đi kèm 6 bia Tiger, còn hai combo cho 6 người đi kèm 8 bia Tiger. Toàn bộ giá niêm yết trên menu đều tính bằng VNĐ và đã bao gồm VAT.
+Tất cả 5 combo đều đã gồm bia Tiger và VAT. Ba combo cho 4 người đi kèm 6 bia Tiger, còn hai combo cho 6 người đi kèm 8 bia Tiger. Toàn bộ giá niêm yết trên [menu](/menu/list#combo) đều tính bằng VNĐ và đã bao gồm VAT.
 
 ### Gọi thêm bia lẻ ngoài combo thì giá áp dụng vào ngày nào?
 

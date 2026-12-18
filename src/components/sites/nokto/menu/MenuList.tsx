@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { EASE_CINEMA } from "../motion";
 import { Heading, Section, Stack, Text } from "../ui";
 import { menu, type MenuGroup, type MenuGroupId } from "./data";
+import { findMenuAnchor } from "./menuAnchor";
 import { MenuFilter, type MenuFilterOption } from "./MenuFilter";
 import { MenuItemRow } from "./MenuItemRow";
 import { MenuTabs } from "./MenuTabs";
@@ -54,7 +55,7 @@ function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }
           className="flex flex-col"
         >
           {categories.map((category) => (
-            <section key={category.name} className="border-b border-border-subtle last:border-b-0">
+            <section key={category.name} id={category.anchor} className="scroll-mt-[calc(3rem+var(--text-small)*1.5)] border-b border-border-subtle last:border-b-0 sm:scroll-mt-[calc(4rem+var(--text-small)*1.5)] md:scroll-mt-[calc(5rem+var(--text-small)*1.5)] lg:scroll-mt-[calc(6rem+var(--text-small)*1.5)] xl:scroll-mt-[calc(7rem+var(--text-small)*1.5)]">
               <Stack gap={8} className="py-12 lg:py-16">
                 <Stack gap={3}>
                   <Heading as="h2" level="category" family="display">
@@ -91,8 +92,34 @@ export function MenuList() {
   const reduce = useReducedMotion();
   const [groupId, setGroupId] = useState<MenuGroupId>(menu.groups[0].id);
 
+  const [jump, setJump] = useState<ReturnType<typeof findMenuAnchor>>();
+  const [resetKeys, setResetKeys] = useState<Partial<Record<MenuGroupId, number>>>({});
+
+  useEffect(() => {
+    const openAnchor = () => {
+      const target = findMenuAnchor(window.location.hash);
+      if (!target) return;
+
+      setGroupId(target.groupId);
+      setResetKeys((keys) => ({ ...keys, [target.groupId]: (keys[target.groupId] ?? 0) + 1 }));
+      setJump(target);
+    };
+
+    const initial = requestAnimationFrame(openAnchor);
+    window.addEventListener("hashchange", openAnchor);
+    return () => {
+      cancelAnimationFrame(initial);
+      window.removeEventListener("hashchange", openAnchor);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (jump?.groupId === groupId) document.getElementById(jump.anchor)?.scrollIntoView();
+  }, [jump, groupId]);
+
   const selectGroup = (id: MenuGroupId) => {
     if (id === groupId) return;
+    setJump(undefined);
     setGroupId(id);
     track("menu_tab_select", { tab: id, mode: "list" });
   };
@@ -129,7 +156,7 @@ export function MenuList() {
         </motion.div>
 
         {menu.groups.map((group) => (
-          <MenuGroupPanel key={group.id} group={group} hidden={group.id !== groupId} />
+          <MenuGroupPanel key={`${group.id}-${resetKeys[group.id] ?? 0}`} group={group} hidden={group.id !== groupId} />
         ))}
 
         <Stack className="py-12">

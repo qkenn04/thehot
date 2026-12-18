@@ -2,7 +2,7 @@ import { site } from "../site";
 
 export type MenuItem = { name: string; subtitle?: string; description?: string; price: number; image?: string };
 /** `short` is the filter chip's label when the heading is a playful name ("Sục sôi" → "Lẩu"). */
-export type MenuCategory = { name: string; short?: string; tagline?: string; items: MenuItem[] };
+export type MenuCategory = { name: string; anchor?: string; short?: string; tagline?: string; items: MenuItem[] };
 export type MenuGroupId = "an_choi" | "premium";
 /** A tab of the menu: the list shows one group at a time, the flip book (the-hot/menuPages.ts) one book per group. */
 export type MenuGroup = { id: MenuGroupId; label: string; summary: string; categories: MenuCategory[] };
@@ -110,6 +110,7 @@ const premium: MenuGroup = {
   categories: [
     {
       name: "Combo",
+      anchor: "combo",
       tagline: "Chốt kèo cho cả hội: món nhậu kèm bia Tiger, cho 4 hoặc 6 người.",
       items: [
         {
