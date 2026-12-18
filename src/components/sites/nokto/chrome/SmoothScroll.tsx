@@ -1,6 +1,5 @@
 "use client";
 
-import Lenis from "lenis";
 import { cancelFrame, frame, type FrameData } from "motion/react";
 import { useEffect } from "react";
 
@@ -8,19 +7,33 @@ import { useEffect } from "react";
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      syncTouch: false,
-      anchors: true,
-      autoToggle: true,
-    });
-    const update = ({ timestamp }: FrameData) => lenis.raf(timestamp);
-    frame.update(update, true);
+    let active = true;
+    let destroy: (() => void) | undefined;
+    const start = async () => {
+      const { default: Lenis } = await import("lenis");
+      if (!active) return;
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        syncTouch: false,
+        anchors: true,
+        autoToggle: true,
+      });
+      const update = ({ timestamp }: FrameData) => lenis.raf(timestamp);
+      frame.update(update, true);
+      destroy = () => {
+        cancelFrame(update);
+        lenis.destroy();
+      };
+    };
+    if (document.readyState === "complete") void start();
+    else window.addEventListener("load", start, { once: true });
+
     return () => {
-      cancelFrame(update);
-      lenis.destroy();
+      active = false;
+      window.removeEventListener("load", start);
+      destroy?.();
     };
   }, []);
 

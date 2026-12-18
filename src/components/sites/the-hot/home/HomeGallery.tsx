@@ -2,15 +2,17 @@
 
 import { ArrowUpRight, Camera, Maximize2 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import { EASE_CINEMA } from "../../nokto/motion";
 import { Heading, Section, Text, cx } from "../../nokto/ui";
 import { galleryCategories, galleryPhotos, type GalleryCategory } from "./content";
-import { ImageLightbox } from "./ImageLightbox";
 import { MoodStamp } from "./MoodStamp";
 import { revealOnScroll } from "./motion";
 import styles from "./HomeContent.module.css";
+
+const ImageLightbox = dynamic(() => import("./ImageLightbox").then((module) => module.ImageLightbox));
 
 export function HomeGallery() {
   const reduce = useReducedMotion() ?? false;
@@ -71,7 +73,7 @@ export function HomeGallery() {
         </motion.div>
       </AnimatePresence>
       {/* <p className={styles.galleryNote} aria-live="polite">{photos.length} khoảnh khắc · Chạm vào ảnh để xem trọn khung hình</p> */}
-      <ImageLightbox images={photos} index={openIndex} onIndexChange={setOpenIndex} onClose={() => setOpenIndex(null)} />
+      {openIndex !== null && <ImageLightbox images={photos} index={openIndex} onIndexChange={setOpenIndex} onClose={() => setOpenIndex(null)} />}
     </Section>
   );
 }

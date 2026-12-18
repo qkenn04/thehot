@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, CalendarDays, Headphones, Maximize2, Ticket } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { track, trackAttrs } from "@/lib/analytics";
@@ -10,9 +11,10 @@ import { site } from "../../nokto/site";
 import { ButtonLink, Heading, Section, Text, cx } from "../../nokto/ui";
 import { recentEventsHref } from "./content";
 import { eventStatusLabels, filterEvents, getEventDate, getEventStatus, getEventTimeRange, type EventFilter, type HomeEvent } from "./events";
-import { ImageLightbox } from "./ImageLightbox";
 import { revealOnScroll } from "./motion";
 import styles from "./HomeContent.module.css";
+
+const ImageLightbox = dynamic(() => import("./ImageLightbox").then((module) => module.ImageLightbox));
 
 const filters: { value: EventFilter; label: string }[] = [
   { value: "all", label: "Tất cả" },
@@ -208,7 +210,7 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
           </motion.div>
         </motion.div>
       </motion.div>
-      <ImageLightbox images={images} index={selected ? posters.indexOf(selected) : null} onIndexChange={index => setSelected(posters[index])} onClose={() => setSelected(null)} />
+      {selected && <ImageLightbox images={images} index={posters.indexOf(selected)} onIndexChange={index => setSelected(posters[index])} onClose={() => setSelected(null)} />}
     </Section>
   );
 }
