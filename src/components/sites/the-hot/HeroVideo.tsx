@@ -1,12 +1,32 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { DESKTOP_QUERY, useMediaQuery } from "../nokto/chrome/FixedVideo";
 import { usePageTick } from "../nokto/chrome/PageTransition";
 import { cx } from "../nokto/ui";
 import styles from "./HeroVideo.module.css";
 import type { ProbedVideoSource } from "./videos";
+
+const SPLASH_BACKDROP = '[data-splash-root] > [aria-hidden="true"] img';
+const PREFETCH_POSTER = `(function(){
+  var script=document.currentScript;
+  var backdrop=document.querySelector(${JSON.stringify(SPLASH_BACKDROP)});
+  if(!backdrop)return;
+  function preload(){
+    var link=document.createElement("link");
+    if(!("imageSrcset" in link))return;
+    link.rel="preload";
+    link.as="image";
+    link.fetchPriority="low";
+    link.imageSrcset=script.dataset.srcset;
+    link.imageSizes=script.dataset.sizes;
+    document.head.append(link);
+  }
+  backdrop.decode().then(function(){
+    requestAnimationFrame(function(){requestAnimationFrame(preload)});
+  },function(){});
+})()`;
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 // The clip opens on about 2 s of near-black (a slow fade-in on a dark shot of the sign); its first bright shot cuts in
@@ -127,6 +147,24 @@ export function HeroVideo({ sources, poster }: { sources: readonly ProbedVideoSo
   const tick = usePageTick();
   const lastTick = useRef(tick);
   const [shown, setShown] = useState(false);
+  const [showPoster, setShowPoster] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    const backdrop = document.querySelector<HTMLImageElement>(SPLASH_BACKDROP);
+    const painted = backdrop?.decode().then(() => new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    }));
+
+    void Promise.race([painted?.catch(() => undefined), splashLeaving(signal)]).then(() => {
+      if (signal.aborted) return;
+      setShowPoster(true);
+      controller.abort();
+    });
+
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -195,21 +233,24 @@ export function HeroVideo({ sources, poster }: { sources: readonly ProbedVideoSo
     video.animate({ opacity: [0, 1] }, FADE_IN);
   }, [tick, shown]);
 
+  const posterAlt = "Không gian The Hot Beer Garden Đà Lạt";
+  const posterProps = {
+    src: poster,
+    fill: true,
+    loading: "eager",
+    fetchPriority: "low",
+    sizes: "(max-width: 1023px) 100vw, 55vw",
+    className: "object-cover",
+  } as const;
+  const { props: { srcSet, sizes } } = getImageProps({ ...posterProps, alt: posterAlt });
+
+  const posterImage = <Image {...posterProps} alt={posterAlt} />;
+
   return (
     <div className="relative isolate h-full w-full bg-background">
-      {/*
-        Visible at once and kept underneath: it is all there is until the video plays, and stays if it never does.
-        Eager with low fetch priority, so React does not preload it alongside the splash backdrop (ADR 0006).
-      */}
-      <Image
-        src={poster}
-        alt="Không gian The Hot Beer Garden Đà Lạt"
-        fill
-        loading="eager"
-        fetchPriority="low"
-        sizes="(max-width: 1023px) 100vw, 55vw"
-        className="object-cover"
-      />
+      <script data-srcset={srcSet} data-sizes={sizes} dangerouslySetInnerHTML={{ __html: PREFETCH_POSTER }} />
+      {showPoster && posterImage}
+      <noscript>{posterImage}</noscript>
       <video
         id="home-hero-video"
         ref={videoRef}
