@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siFacebook, siInstagram, siTiktok } from "simple-icons";
 import { trackAttrs, type TrackAttrs } from "@/lib/analytics";
 import { site } from "../site";
 import { Stack, Text } from "../ui";
@@ -27,7 +28,7 @@ export function InfoItem({ label, value, href, align = "left", tracking }: {
   );
 }
 
-type InfoLink = { label: string; href: string; tracking: TrackAttrs };
+type InfoLink = { label: string; href: string; iconPath: string; tracking: TrackAttrs };
 
 function InfoLinks({ label, links }: { label: string; links: readonly InfoLink[] }) {
   return (
@@ -37,7 +38,12 @@ function InfoLinks({ label, links }: { label: string; links: readonly InfoLink[]
         <Text as="ul" variant="small" tone="faded" className="flex flex-wrap gap-x-6 gap-y-1">
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} {...link.tracking} className={infoLinkClassName}>{link.label}</a>
+              <a href={link.href} {...link.tracking} className={`${infoLinkClassName} inline-flex items-center gap-1.5 leading-4`}>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
+                  <path d={link.iconPath} />
+                </svg>
+                {link.label}
+              </a>
             </li>
           ))}
         </Text>
@@ -47,9 +53,9 @@ function InfoLinks({ label, links }: { label: string; links: readonly InfoLink[]
 }
 
 const socialLinks: readonly InfoLink[] = [
-  { label: "Facebook", href: site.socialHref, tracking: trackAttrs("contact_click", { method: "facebook", location: "footer" }) },
-  { label: "Instagram", href: site.profiles.instagram, tracking: trackAttrs("social_click", { network: "instagram" }) },
-  { label: "TikTok", href: site.profiles.tiktok, tracking: trackAttrs("social_click", { network: "tiktok" }) },
+  { label: "Facebook", href: site.socialHref, iconPath: siFacebook.path, tracking: trackAttrs("contact_click", { method: "facebook", location: "footer" }) },
+  { label: "Instagram", href: site.profiles.instagram, iconPath: siInstagram.path, tracking: trackAttrs("social_click", { network: "instagram" }) },
+  { label: "TikTok", href: site.profiles.tiktok, iconPath: siTiktok.path, tracking: trackAttrs("social_click", { network: "tiktok" }) },
 ];
 
 export function SiteFooter() {
