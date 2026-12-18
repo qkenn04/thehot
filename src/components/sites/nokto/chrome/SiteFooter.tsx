@@ -2,6 +2,7 @@ import Link from "next/link";
 import { trackAttrs, type TrackAttrs } from "@/lib/analytics";
 import { site } from "../site";
 import { Stack, Text } from "../ui";
+import { BrandMark } from "./BrandMark";
 
 const infoLinkClassName = "py-1 hover:text-accent focus-visible:outline focus-visible:outline-accent";
 
@@ -54,20 +55,27 @@ const socialLinks: readonly InfoLink[] = [
 export function SiteFooter() {
   return (
     <footer className="section-pad section-pad-y-sm relative flex w-full flex-col gap-6 border-t border-border-subtle pb-[calc(9rem+env(safe-area-inset-bottom))]">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+      <div className="self-start">
+        <BrandMark size="footer" />
+      </div>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <InfoItem label="Giờ mở cửa" value={site.hours.display} />
-        <InfoItem label="Địa chỉ" value={site.address.display} />
         <InfoItem label="Hotline đặt bàn" value={site.phone} href={site.phoneHref} tracking={trackAttrs("contact_click", { method: "phone", location: "footer" })} />
-        <InfoLinks label="Mạng xã hội" links={socialLinks} />
+        <div className="max-sm:col-span-2">
+          <InfoItem label="Địa chỉ" value={site.address.display} />
+        </div>
+        <div className="max-sm:col-span-2">
+          <InfoLinks label="Mạng xã hội" links={socialLinks} />
+        </div>
       </div>
       <nav aria-label="Các trang trong website">
-        <ul className="flex flex-wrap items-center gap-x-8">
+        <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-4">
           {site.footerNav.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 {...(item.href === site.cta.href ? trackAttrs("booking_cta_click", { location: "footer" }) : {})}
-                className="type-label inline-flex min-h-11 items-center text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                className="type-label inline-flex min-h-11 items-center whitespace-nowrap text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 {item.label}
               </Link>
