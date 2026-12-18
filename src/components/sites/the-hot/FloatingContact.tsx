@@ -1,17 +1,26 @@
 "use client";
 
-import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck, Phone } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
+import { siFacebook, siMessenger, siZalo } from "simple-icons";
 import { trackAttrs } from "@/lib/analytics";
 import { site } from "../nokto/site";
 import styles from "./FloatingContact.module.css";
 
+function BrandIcon({ path, size = 20 }: { path: string; size?: number }) {
+  return (
+    <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <path d={path} />
+    </svg>
+  );
+}
+
 const contactItems = [
-  { label: "Messenger", href: site.messengerHref, icon: MessageCircle, className: styles.messenger, method: "messenger" },
-  { label: "Facebook", href: site.socialHref, icon: null, className: styles.facebook, method: "facebook" },
-  { label: "Zalo", href: site.zaloHref, icon: null, className: styles.zalo, method: "zalo" },
-  { label: "Gọi The Hot", href: site.phoneHref, icon: Phone, className: styles.phone, method: "phone" },
+  { label: "Messenger", href: site.messengerHref, icon: <BrandIcon path={siMessenger.path} />, className: styles.messenger, method: "messenger" },
+  { label: "Facebook", href: site.socialHref, icon: <BrandIcon path={siFacebook.path} />, className: styles.facebook, method: "facebook" },
+  { label: "Zalo", href: site.zaloHref, icon: <BrandIcon path={siZalo.path} size={32} />, className: styles.zalo, method: "zalo" },
+  { label: "Gọi The Hot", href: site.phoneHref, icon: <Phone aria-hidden size={20} strokeWidth={1.8} />, className: styles.phone, method: "phone" },
 ] as const;
 
 /** Fixed reservation CTA and quick contact bubbles for the restaurant's most useful channels. */
@@ -21,7 +30,7 @@ export function FloatingContact() {
   return (
     <aside className={styles.shell} aria-label="Liên hệ nhanh với The Hot">
       <div className={styles.bubbles}>
-        {contactItems.map(({ label, href, icon: Icon, className, method }, index) => (
+        {contactItems.map(({ label, href, icon, className, method }, index) => (
           <motion.a
             key={label}
             href={href}
@@ -36,7 +45,7 @@ export function FloatingContact() {
             whileHover={reduce ? undefined : { scale: 1.1, y: -3 }}
             whileTap={reduce ? undefined : { scale: 0.94 }}
           >
-            {Icon ? <Icon aria-hidden size={20} strokeWidth={1.8} /> : label === "Facebook" ? <span aria-hidden className={styles.facebookMark}>f</span> : <span aria-hidden className={styles.zaloMark}>Z</span>}
+            {icon}
             <span className={styles.bubbleLabel}>{label}</span>
           </motion.a>
         ))}
