@@ -8,9 +8,9 @@ import { trackAttrs } from "@/lib/analytics";
 import { site } from "../nokto/site";
 import styles from "./FloatingContact.module.css";
 
-function BrandIcon({ path }: { path: string }) {
+function BrandIcon({ path, size = 20 }: { path: string; size?: number }) {
   return (
-    <svg aria-hidden width={20} height={20} viewBox="0 0 24 24" fill="currentColor">
+    <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
       <path d={path} />
     </svg>
   );
@@ -19,7 +19,7 @@ function BrandIcon({ path }: { path: string }) {
 const contactItems = [
   { label: "Messenger", href: site.messengerHref, icon: <BrandIcon path={siMessenger.path} />, className: styles.messenger, method: "messenger" },
   { label: "Facebook", href: site.socialHref, icon: <BrandIcon path={siFacebook.path} />, className: styles.facebook, method: "facebook" },
-  { label: "Zalo", href: site.zaloHref, icon: <BrandIcon path={siZalo.path} />, className: styles.zalo, method: "zalo" },
+  { label: "Zalo", href: site.zaloHref, icon: <BrandIcon path={siZalo.path} size={32} />, className: styles.zalo, method: "zalo" },
   { label: "Gọi The Hot", href: site.phoneHref, icon: <Phone aria-hidden size={20} strokeWidth={1.8} />, className: styles.phone, method: "phone" },
 ] as const;
 
