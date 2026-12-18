@@ -26,7 +26,7 @@ export const site = {
   location: "Đà Lạt",
   slogan,
   sloganLines,
-  rootTitle: `The Hot Beer Garden Đà Lạt — ${slogan}`,
+  rootTitle: `The Hot Beer Garden Đà Lạt | ${slogan}`,
   rootDescription:
     `${slogan} Quán nhậu cho hội bạn: mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ ${hours.opens}. Đặt bàn: 0967 539 939.`,
   rootOgDescription: `${slogan} Mồi bén, bia lạnh và những đêm nhạc giữa Đà Lạt.`,

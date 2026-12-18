@@ -6,11 +6,11 @@ import { landingIntro, landingTitle } from "@/components/sites/the-hot/landing/c
 // Search-facing titles and descriptions for every page. They are tuned for search results, so they live here and not
 // in the page content: the visible headings (e.g. "Thông tin đặt bàn") and the slogan stay in the UI modules.
 
-/** "The Hot Beer Garden Đà Lạt": the root layout appends " — <brandName>" to every inner-page title. */
+/** "The Hot Beer Garden Đà Lạt": the root layout appends " | <brandName>" to every inner-page title. */
 export const brandName = `${site.name} ${site.location}`;
 
 /** The home `<title>`. Home Open Graph/Twitter keep the slogan title (`site.rootTitle`), set in the root layout. */
-export const homeTitle = `${brandName} — Quán Nhậu Chill, Bia Lạnh`;
+export const homeTitle = `${brandName} | Quán nhậu chill, bia lạnh`;
 
 /** `title` also names the breadcrumb. `absoluteTitle` overrides the layout template for search and sharing. */
 type PageMeta = { title: string; description: string; absoluteTitle?: string };
@@ -29,7 +29,7 @@ export const pageMeta = {
       "Menu The Hot Beer Garden Đà Lạt: mồi từ 39K, combo cho 4 và 6 người kèm bia, lẩu, mẹt, rượu và tháp bia. Giá đã gồm VAT. Lật menu, chốt món rồi đặt bàn.",
   },
   "/menu/list": {
-    title: "Bảng Giá Món Nhậu & Bia",
+    title: "Bảng giá món nhậu & bia",
     description:
       "Bảng giá The Hot Đà Lạt: mồi từ 39.000₫, combo cho 4 và 6 người kèm bia Tiger, lẩu, mẹt, món heo, bò, gà, tôm, rượu và vang. Giá đã gồm VAT.",
   },
@@ -39,19 +39,20 @@ export const pageMeta = {
     description: landingIntro,
   },
   "/about": {
-    title: "Beer Garden Chill Cho Hội Bạn",
+    title: "Về The Hot",
+    absoluteTitle: `Về ${brandName}`,
     description: `The Hot là beer garden cho hội bạn ở Đà Lạt: chỗ ngồi ngoài trời, mồi bén, bia lạnh, nhạc lên. Ghé ${site.address.street} từ ${site.hours.opens}.`,
   },
   "/reservation": {
-    title: "Đặt Bàn Quán Nhậu Cho Hội Bạn",
+    title: "Đặt bàn quán nhậu cho hội bạn",
     description: `Đặt bàn quán nhậu ${brandName}: chọn ngày, số khách, giờ rồi gửi, hoặc gọi ${site.phone} để chốt bàn cho hội bạn.`,
   },
   "/terms": {
-    title: "Giờ Mở Cửa & Địa Chỉ",
+    title: "Giờ mở cửa & địa chỉ",
     description: `The Hot Beer Garden Đà Lạt mở cửa từ ${site.hours.opens} tại ${site.address.street}. Cách đặt bàn, nhóm đông, giá và ưu đãi bia. Hotline ${site.phone}.`,
   },
   "/privacy": {
-    title: "Bảo Mật Thông Tin",
+    title: "Bảo mật thông tin",
     description: `Chính sách bảo mật của ${brandName}: thông tin trong biểu mẫu đặt bàn, cookie, thống kê truy cập và cách liên hệ hỗ trợ.`,
   },
 } as const satisfies Record<string, PageMeta>;
@@ -75,7 +76,7 @@ export function pageMetadata(path: PagePath): Metadata {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: absoluteTitle ?? `${title} — ${brandName}`, description, url: path, type: "website", images: [shareImage] },
+    openGraph: { title: absoluteTitle ?? `${title} | ${brandName}`, description, url: path, type: "website", images: [shareImage] },
   };
 }
 
