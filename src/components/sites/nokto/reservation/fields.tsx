@@ -35,12 +35,14 @@ export function Field({
   label,
   hint,
   error,
+  group = false,
   children,
 }: {
   id: string;
   label: string;
   hint?: string;
   error?: string;
+  group?: boolean;
   children: ReactNode;
 }) {
   const reduce = useReducedMotion() ?? false;
@@ -49,9 +51,11 @@ export function Field({
   return (
     <Stack gap={2}>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="type-label text-foreground">
-          {label}
-        </label>
+        {group ? (
+          <span id={id} className="type-label text-foreground">{label}</span>
+        ) : (
+          <label htmlFor={id} className="type-label text-foreground">{label}</label>
+        )}
         {hint ? (
           <div className="text-right">
             <Text as="span" variant="label" tone="subtle">
@@ -125,6 +129,7 @@ const stepperButtonClass = `flex h-12 w-12 items-center justify-center text-fore
 
 /** Minus / count / plus stepper. Arrow keys also adjust the count; a note appears at the maximum. */
 export function GuestStepper({
+  labelledBy,
   value,
   min,
   max,
@@ -133,6 +138,7 @@ export function GuestStepper({
   describedBy,
   overflowNote,
 }: {
+  labelledBy: string;
   value: number;
   min: number;
   max: number;
@@ -161,7 +167,7 @@ export function GuestStepper({
     <Stack gap={3}>
       <div
         role="group"
-        aria-label="Số khách"
+        aria-labelledby={labelledBy}
         aria-describedby={describedBy}
         onKeyDown={onKeyDown}
         className={`inline-flex items-stretch border ${invalid ? "border-error" : "border-border"}`}

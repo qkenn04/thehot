@@ -34,7 +34,11 @@ export function useMediaQuery(query: string) {
  * and the video fades in once it is actually playing. A gradient overlay blends the panel into the content column.
  * Pair it with a `relative z-10 lg:w-1/2` content column inside `<main className="relative w-full">`.
  */
-export function FixedVideo({ sources, poster }: { sources: readonly VideoSource[]; poster: string }) {
+export function FixedVideo({ sources, poster, preloadPoster = true }: {
+  sources: readonly VideoSource[];
+  poster: string;
+  preloadPoster?: boolean;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const reduce = useMediaQuery(REDUCED_MOTION_QUERY);
@@ -62,7 +66,7 @@ export function FixedVideo({ sources, poster }: { sources: readonly VideoSource[
       aria-hidden
       className="pointer-events-none fixed top-0 right-0 isolate z-0 hidden h-dvh w-1/2 overflow-hidden lg:block"
     >
-      <Image src={poster} alt="" fill sizes="50vw" preload className="z-0 object-cover" />
+      <Image src={poster} alt="" fill sizes="50vw" preload={preloadPoster} className="z-0 object-cover" />
       <video
         ref={videoRef}
         muted

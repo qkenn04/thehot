@@ -16,19 +16,21 @@ export const metadata: Metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="relative w-full">
-      <BreadcrumbJsonLd path="/about" />
-      <FixedVideo {...aboutVideo} />
-      <div className="relative z-10 lg:w-1/2">
-        <AboutOpening />
-        <AboutBody />
-        <AboutChef />
-        <AboutQuote />
-        <AboutGallery />
-        <AboutNumbers />
-        <AboutClosing />
-      </div>
+    <>
+      <main id="main-content" className="relative w-full">
+        <BreadcrumbJsonLd path="/about" />
+        <FixedVideo {...aboutVideo} />
+        <div className="relative z-10 lg:w-1/2">
+          <AboutOpening />
+          <AboutBody />
+          <AboutChef />
+          <AboutQuote />
+          <AboutGallery />
+          <AboutNumbers />
+          <AboutClosing />
+        </div>
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

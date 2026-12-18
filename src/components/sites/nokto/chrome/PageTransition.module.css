@@ -1,0 +1,18 @@
+.enter {
+  width: 100%;
+}
+
+.enter > :is(main, footer) {
+  animation: page-enter 0.35s var(--ease-cinema);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter > :is(main, footer) {
+    animation-duration: 0.15s;
+  }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

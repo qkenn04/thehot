@@ -10,13 +10,15 @@ export const metadata: Metadata = pageMetadata("/menu/list");
 
 export default function MenuListPage() {
   return (
-    <main id="main-content" className="relative w-full">
-      <BreadcrumbJsonLd path="/menu/list" />
-      <FixedVideo {...kitchenVideo} />
-      <div className="relative z-10 lg:w-1/2">
-        <MenuList />
-      </div>
+    <>
+      <main id="main-content" className="relative w-full">
+        <BreadcrumbJsonLd path="/menu/list" />
+        <FixedVideo {...kitchenVideo} />
+        <div className="relative z-10 lg:w-1/2">
+          <MenuList />
+        </div>
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

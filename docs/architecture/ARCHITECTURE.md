@@ -18,6 +18,8 @@ Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ t�
 
 Máy dev chạy worker sự kiện mỗi ngày bằng Docker Playwright theo lịch systemd user. Lượt đọc Instagram thành công đồng bộ JPEG và `events.json` qua rsync và SSH tới VPS. Web đọc volume đã gắn chỉ đọc để dựng JSON-LD trang chủ sau chu kỳ cache năm phút và để trả poster. Khi nguồn lỗi, lần lấy thành công trước vẫn phục vụ được. [ADR 0013](../adr/0013-scrape-events-from-instagram.md)
 
+Layout đặt thanh điều hướng trong `header` cùng cấp với nội dung `main` và chân trang `footer`. Link bỏ qua trỏ vào `#main-content`.
+
 ## 2. Sơ đồ ngữ cảnh (C4 mức 1)
 
 ```mermaid

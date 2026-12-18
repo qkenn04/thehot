@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { EASE_CINEMA } from "../motion";
+import { createContext, Fragment, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import styles from "./PageTransition.module.css";
 
 const PageTransitionContext = createContext({ restart: () => {}, tick: 0 });
 
@@ -17,32 +16,24 @@ export function usePageTick() {
   return useContext(PageTransitionContext).tick;
 }
 
-export function PageTransition({ children }: { children: ReactNode }) {
+export function PageTransition({ children, header }: { children: ReactNode; header: ReactNode }) {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
   const [tick, setTick] = useState(0);
-  const firstRender = useRef(true);
+  const [navigation, setNavigation] = useState({ pathname, hasNavigated: false });
 
-  useEffect(() => {
-    firstRender.current = false;
-  }, []);
+  if (navigation.pathname !== pathname) {
+    setNavigation({ pathname, hasNavigated: true });
+  }
 
   const restart = useCallback(() => setTick((value) => value + 1), []);
   const value = useMemo(() => ({ restart, tick }), [restart, tick]);
 
   return (
     <PageTransitionContext.Provider value={value}>
-      <motion.div
-        key={pathname}
-        // The first page load relies on each section's own entrance; route changes fade the page in.
-        // eslint-disable-next-line react-hooks/refs
-        initial={!firstRender.current && { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: reduce ? 0.15 : 0.35, ease: EASE_CINEMA }}
-        className="w-full"
-      >
-        {children}
-      </motion.div>
+      <div className={navigation.hasNavigated ? styles.enter : "w-full"}>
+        {header}
+        <Fragment key={pathname}>{children}</Fragment>
+      </div>
     </PageTransitionContext.Provider>
   );
 }

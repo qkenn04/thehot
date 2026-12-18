@@ -64,8 +64,9 @@ export function WhenStep({ data, errors, onUpdate }: StepProps) {
             onChange={(event) => onUpdate("date", event.target.value)}
           />
         </Field>
-        <Field id={guestsId} label={fields.guests.label} hint={fields.guests.hint} error={errors.guests}>
+        <Field id={guestsId} label={fields.guests.label} hint={fields.guests.hint} error={errors.guests} group>
           <GuestStepper
+            labelledBy={guestsId}
             value={data.guests}
             min={reservation.guests.min}
             max={reservation.guests.max}
