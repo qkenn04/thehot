@@ -28,7 +28,7 @@ describe("breadcrumbJsonLd", () => {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Trang chủ", item: origin },
-          { "@type": "ListItem", position: 2, name: "Bảng Giá Món Nhậu & Bia", item: `${origin}/menu/list` },
+          { "@type": "ListItem", position: 2, name: "Bảng giá món nhậu & bia", item: `${origin}/menu/list` },
         ],
       }],
     });
