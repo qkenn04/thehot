@@ -256,10 +256,10 @@ export function PersistentChrome() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   return (
-    <>
+    <header>
       <SiteNavigation />
       {!isHome && <Backdrop priority />}
       {!isHome && <FixedBrand />}
-    </>
+    </header>
   );
 }

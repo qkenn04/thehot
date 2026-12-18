@@ -8,10 +8,12 @@ export const metadata: Metadata = pageMetadata("/menu");
 
 export default function MenuPage() {
   return (
-    <main id="main-content" className="relative w-full">
-      <BreadcrumbJsonLd path="/menu" />
-      <MenuBook />
+    <>
+      <main id="main-content" className="relative w-full">
+        <BreadcrumbJsonLd path="/menu" />
+        <MenuBook />
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

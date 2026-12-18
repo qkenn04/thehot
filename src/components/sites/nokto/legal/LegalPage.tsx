@@ -49,34 +49,36 @@ function LegalSectionItem({ number, section }: { number: string; section: LegalS
 /** Shared layout for the terms and privacy pages: numbered sections over a pinned photograph. */
 export function LegalPage({ content }: { content: LegalDocument }) {
   return (
-    <main id="main-content" className="relative w-full">
-      <FixedPhoto src={content.image.src} alt={content.image.alt} />
-      <div className="relative z-10 lg:w-1/2">
-        <Section as="div" padY="none">
-          <Stack gap={4} className="pt-32 pb-24 sm:pt-40 sm:pb-28 md:pt-44 md:pb-32 lg:pt-48 xl:pt-52">
-            <article className="flex max-w-[68ch] flex-col">
-              <Stack gap={10}>
-                <LegalHeader content={content} />
-                <ol className="flex flex-col">
-                  {content.sections.map((section, index) => (
-                    <LegalSectionItem
-                      key={section.title}
-                      number={String(index + 1).padStart(2, "0")}
-                      section={section}
-                    />
-                  ))}
-                </ol>
-                <div className="pt-6">
-                  <ButtonLink href="/" variant="ghost">
-                    ← Về trang chủ
-                  </ButtonLink>
-                </div>
-              </Stack>
-            </article>
-          </Stack>
-        </Section>
-      </div>
+    <>
+      <main id="main-content" className="relative w-full">
+        <FixedPhoto src={content.image.src} alt={content.image.alt} />
+        <div className="relative z-10 lg:w-1/2">
+          <Section as="div" padY="none">
+            <Stack gap={4} className="pt-32 pb-24 sm:pt-40 sm:pb-28 md:pt-44 md:pb-32 lg:pt-48 xl:pt-52">
+              <article className="flex max-w-[68ch] flex-col">
+                <Stack gap={10}>
+                  <LegalHeader content={content} />
+                  <ol className="flex flex-col">
+                    {content.sections.map((section, index) => (
+                      <LegalSectionItem
+                        key={section.title}
+                        number={String(index + 1).padStart(2, "0")}
+                        section={section}
+                      />
+                    ))}
+                  </ol>
+                  <div className="pt-6">
+                    <ButtonLink href="/" variant="ghost">
+                      ← Về trang chủ
+                    </ButtonLink>
+                  </div>
+                </Stack>
+              </article>
+            </Stack>
+          </Section>
+        </div>
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

@@ -64,8 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             Chuyển đến nội dung
           </a>
           <CustomCursor />
-          <PersistentChrome />
-          <PageTransition>{children}</PageTransition>
+          <PageTransition header={<PersistentChrome />}>{children}</PageTransition>
           <FloatingContact />
           <SmoothScroll />
         </div>

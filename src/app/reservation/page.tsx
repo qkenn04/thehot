@@ -14,15 +14,17 @@ export const metadata: Metadata = pageMetadata("/reservation");
 export default function ReservationPage() {
   return (
     <Suspense fallback={<ReservationLoading />}>
-      <main id="main-content" className="relative w-full">
-        <BreadcrumbJsonLd path="/reservation" />
-        <FixedVideo {...aboutVideo} preloadPoster={false} />
-        <div className="relative z-10 lg:w-1/2">
-          <ReservationHero />
-          <ReservationForm />
-        </div>
+      <>
+        <main id="main-content" className="relative w-full">
+          <BreadcrumbJsonLd path="/reservation" />
+          <FixedVideo {...aboutVideo} preloadPoster={false} />
+          <div className="relative z-10 lg:w-1/2">
+            <ReservationHero />
+            <ReservationForm />
+          </div>
+        </main>
         <SiteFooter />
-      </main>
+      </>
     </Suspense>
   );
 }
