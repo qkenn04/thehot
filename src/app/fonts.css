@@ -1,7 +1,6 @@
 /* Self-hosted Google Fonts. License files are alongside the assets. */
 
-/* The display face blocks rather than swaps: the hero slogan is visible from first paint and phones have no
-   condensed fallback, so a swap would flash a much wider headline. All three subsets are preloaded in the layout. */
+/* The display face blocks to avoid flashing a wider fallback when the hero slogan appears. */
 @font-face {
   font-family: "Barlow Condensed";
   font-style: normal;

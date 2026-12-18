@@ -42,7 +42,7 @@ export const viewport: Viewport = {
 // here still lets the page through if the app's scripts never arrive. Without scripts the splash runs on its own clock.
 const SPLASH_SCRIPT = `(function(){var script=document.currentScript,root=script.parentElement;root.setAttribute("data-splash","wait");function painted(){if(!script.nextElementSibling)return requestAnimationFrame(painted);requestAnimationFrame(play)}function play(){if(root.getAttribute("data-splash")!=="wait")return;root.setAttribute("data-splash","play");setTimeout(function(){if(root.getAttribute("data-splash")==="play")root.setAttribute("data-splash","exit")},6000)}requestAnimationFrame(painted)})()`;
 
-const FONT_FILES = ["barlow-condensed-700-latin", "barlow-condensed-700-latin-ext", "barlow-condensed-700-vietnamese", "be-vietnam-pro-400-latin", "be-vietnam-pro-400-vietnamese"];
+const FONT_FILES = ["barlow-condensed-700-latin", "barlow-condensed-700-vietnamese", "be-vietnam-pro-400-latin", "be-vietnam-pro-400-vietnamese"];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   for (const file of FONT_FILES) {
