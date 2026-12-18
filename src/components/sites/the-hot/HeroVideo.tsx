@@ -199,13 +199,14 @@ export function HeroVideo({ sources, poster }: { sources: readonly ProbedVideoSo
     <div className="relative isolate h-full w-full bg-background">
       {/*
         Visible at once and kept underneath: it is all there is until the video plays, and stays if it never does.
-        Eager but not high priority, so it does not compete with the splash backdrop, the LCP image (ADR 0006).
+        Eager with low fetch priority, so React does not preload it alongside the splash backdrop (ADR 0006).
       */}
       <Image
         src={poster}
         alt="Không gian The Hot Beer Garden Đà Lạt"
         fill
         loading="eager"
+        fetchPriority="low"
         sizes="(max-width: 1023px) 100vw, 55vw"
         className="object-cover"
       />
