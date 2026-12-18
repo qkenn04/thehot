@@ -16,7 +16,7 @@ export default function ReservationPage() {
     <Suspense fallback={<ReservationLoading />}>
       <main id="main-content" className="relative w-full">
         <BreadcrumbJsonLd path="/reservation" />
-        <FixedVideo {...aboutVideo} />
+        <FixedVideo {...aboutVideo} preloadPoster={false} />
         <div className="relative z-10 lg:w-1/2">
           <ReservationHero />
           <ReservationForm />
