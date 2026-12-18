@@ -55,7 +55,7 @@ function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }
           className="flex flex-col"
         >
           {categories.map((category) => (
-            <section key={category.name} id={category.anchor} className="scroll-mt-[calc(3rem+var(--text-small)*1.5)] border-b border-border-subtle last:border-b-0 sm:scroll-mt-[calc(4rem+var(--text-small)*1.5)] md:scroll-mt-[calc(5rem+var(--text-small)*1.5)] lg:scroll-mt-[calc(6rem+var(--text-small)*1.5)] xl:scroll-mt-[calc(7rem+var(--text-small)*1.5)]">
+            <section key={category.name} id={category.anchor} className="scroll-mt-(--anchor-top) border-b border-border-subtle last:border-b-0">
               <Stack gap={8} className="py-12 lg:py-16">
                 <Stack gap={3}>
                   <Heading as="h2" level="category" family="display">

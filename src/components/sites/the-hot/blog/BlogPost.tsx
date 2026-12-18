@@ -42,7 +42,7 @@ export function BlogPost({ slug }: { slug: PostSlug }) {
               </dl>
             </div>
           </Section>
-          <div className={styles.content}>
+          <div className={`section-pad ${styles.content}`}>
             <TableOfContents headings={getHeadings(post.body)} />
             <div className={styles.article}>
               <PostBody body={post.body} />
