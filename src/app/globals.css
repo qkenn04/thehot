@@ -51,6 +51,8 @@
 
 @layer base {
   html {
+    --anchor-inset: 3rem;
+    --anchor-top: calc(var(--anchor-inset) + var(--text-small) * 1.5);
     background: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -59,6 +61,30 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  @media (width >= 40rem) {
+    html {
+      --anchor-inset: 4rem;
+    }
+  }
+
+  @media (width >= 48rem) {
+    html {
+      --anchor-inset: 5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    html {
+      --anchor-inset: 6rem;
+    }
+  }
+
+  @media (width >= 80rem) {
+    html {
+      --anchor-inset: 7rem;
+    }
   }
 
   body {

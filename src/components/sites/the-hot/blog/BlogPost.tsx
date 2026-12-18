@@ -4,6 +4,9 @@ import { SiteFooter } from "../../nokto/chrome/SiteFooter";
 import { site } from "../../nokto/site";
 import { ButtonLink, Heading, Section } from "../../nokto/ui";
 import { BlogBreadcrumb, BlogCards, displayDate } from "./BlogCards";
+import { getHeadings } from "./headings";
+import styles from "./PostBody.module.css";
+import { TableOfContents } from "./TableOfContents";
 import { PostBody } from "./PostBody";
 import { getPost, type PostSlug } from "./posts";
 
@@ -39,8 +42,9 @@ export function BlogPost({ slug }: { slug: PostSlug }) {
               </dl>
             </div>
           </Section>
-          <div className="section-pad">
-            <div className="max-w-[68ch] lg:mx-auto">
+          <div className={`section-pad ${styles.content}`}>
+            <TableOfContents headings={getHeadings(post.body)} />
+            <div className={styles.article}>
               <PostBody body={post.body} />
               <ButtonLink href={site.cta.href} className="mt-10 min-h-11 rounded-full">{site.cta.label}</ButtonLink>
             </div>
