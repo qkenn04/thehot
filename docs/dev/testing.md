@@ -1,6 +1,6 @@
 # Kiểm thử
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-18 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
 
 Chạy `npm test` để kiểm dữ liệu, API với SMTP giả và mẫu thư bằng Vitest. Lớp bảo vệ là các bước kiểm tĩnh (lint, typecheck, guard sitemap), build, và **smoke test trên chính image sẽ được deploy**. Hiệu năng, SEO và giao diện được kiểm tay, có ghi lại. Tính tới 2026-10-14.
 
@@ -45,7 +45,7 @@ ci/smoke-test.sh thehot:local
 3. `robots.txt` chứa `<site-url>/sitemap.xml` (bắt lỗi quên build arg `NEXT_PUBLIC_SITE_URL`).
 4. `sitemap.xml` có ít nhất một `<url>` và số `<lastmod>` bằng số `<url>` (bắt lỗi build thiếu file ngày).
 5. Mọi `<loc>` và `<image:loc>` là URL tuyệt đối trên đúng origin của site, trả 200 khi gọi không theo chuyển hướng; ảnh có `content-type` bắt đầu bằng `image/`.
-6. Tracker Umami ([spec 004](../specs/004-analytics/spec.md)), trên mọi trang HTML ở bước 2 kể cả trang 404: có Website ID thì HTML phải có tracker với đúng ID, `data-domains="thehot.vn"`, `data-exclude-hash="true"`, không `data-exclude-search`, kèm `<link rel="preload" as="script">` tới URL tracker; không có ID thì không trang nào có tracker. `next/script` (`afterInteractive`) chỉ chèn thẻ `<script>` trên trình duyệt sau khi hydrate, nên bước này đọc thuộc tính của nó trong payload React của HTML. Jenkins truyền cùng `UMAMI_WEBSITE_ID` cho build và cho bước này.
+6. Tracker Umami ([spec 004](../specs/004-analytics/spec.md)), trên mọi trang HTML ở bước 2 kể cả trang 404: có Website ID thì HTML phải có tracker với đúng ID, `data-domains="thehot.vn"`, `data-exclude-hash="true"`, không `data-exclude-search`, `strategy="lazyOnload"` và không có preload tới URL tracker; không có ID thì không trang nào có tracker. `next/script` (`lazyOnload`) chèn thẻ `<script>` khi trình duyệt rảnh sau sự kiện `load`, nên bước này đọc thuộc tính của nó trong payload React của HTML. Jenkins truyền cùng `UMAMI_WEBSITE_ID` cho build và cho bước này.
 
 Container tạm luôn bị xoá khi script kết thúc.
 

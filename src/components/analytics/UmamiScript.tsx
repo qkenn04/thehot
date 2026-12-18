@@ -14,5 +14,5 @@ const src = process.env.NEXT_PUBLIC_UMAMI_SRC?.trim() || "https://stats.thehot.v
  */
 export function UmamiScript() {
   if (!UMAMI_WEBSITE_ID) return null;
-  return <Script src={src} strategy="afterInteractive" data-website-id={UMAMI_WEBSITE_ID} data-domains="thehot.vn" data-exclude-hash="true" />;
+  return <Script src={src} strategy="lazyOnload" data-website-id={UMAMI_WEBSITE_ID} data-domains="thehot.vn" data-exclude-hash="true" />;
 }

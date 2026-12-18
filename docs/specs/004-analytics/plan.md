@@ -1,6 +1,6 @@
 # 004: Đo lường truy cập, kế hoạch kỹ thuật
 
-> Trạng thái: Đề xuất · Cập nhật: 2026-10-15 · Liên quan: [spec.md](spec.md), [tasks.md](tasks.md), [Triển khai](../../ops/deployment.md), [Mục lục ADR](../../adr/README.md) (ADR 0007)
+> Trạng thái: Đề xuất · Cập nhật: 2026-12-18 · Liên quan: [spec.md](spec.md), [tasks.md](tasks.md), [Triển khai](../../ops/deployment.md), [Mục lục ADR](../../adr/README.md) (ADR 0007)
 
 Chỉ phần website. Hạ tầng Umami: tài liệu ở repo hạ tầng riêng (private).
 
@@ -24,7 +24,7 @@ sequenceDiagram
   participant U as Umami (tên miền con của thehot.vn)
   participant G as Google Analytics
   K->>P: Mở trang
-  P->>U: Tải tracker (afterInteractive), gửi lượt xem
+  P->>U: Tải tracker khi trình duyệt rảnh sau sự kiện load, gửi lượt xem
   Note over P: Màn hình chờ xong
   alt Chưa chọn
     P-->>K: Banner xin đồng ý
@@ -122,7 +122,7 @@ export function disableGa(): void;             // consent denied, ga-disable, xo
 export function sendGaEvent(name: string, props?: Record<string, string | number>): void;  // lọc theo danh sách cho phép
 ```
 
-Vì sao không dùng `@next/third-parties` hay `next/script` cho GA4: gói chưa cài, tài liệu Next ghi là experimental, không có tham số consent; hai thẻ `<Script>` không bảo đảm thứ tự chạy và unmount không gỡ được gtag đã chạy. Một hàm `enableGa()` chạy đúng một lần, đúng thứ tự, dễ review và dễ test hơn. Umami thì dùng `next/script` với `strategy="afterInteractive"` trong root layout (tải một lần dù chuyển trang).
+Vì sao không dùng `@next/third-parties` hay `next/script` cho GA4: gói chưa cài, tài liệu Next ghi là experimental, không có tham số consent; hai thẻ `<Script>` không bảo đảm thứ tự chạy và unmount không gỡ được gtag đã chạy. Một hàm `enableGa()` chạy đúng một lần, đúng thứ tự, dễ review và dễ test hơn. Umami thì dùng `next/script` với `strategy="lazyOnload"` trong root layout (tải một lần dù chuyển trang).
 
 Trạng thái đồng ý và màn hình chờ đọc bằng `useSyncExternalStore`: repo dùng `eslint-plugin-react-hooks` 7 (cấm `setState` đồng bộ trong effect), và server luôn render "không banner" nên không lệch hydrate.
 
@@ -205,4 +205,4 @@ Dev (ước lượng thô): PR A 4–5 giờ + kiểm sau deploy 1 giờ; PR B k
 
 Xem [spec.md mục 12](spec.md#12-câu-hỏi-mở). Điểm kỹ thuật chưa kiểm: Lenis (`anchors: true`) có đổi hash trên URL không (`data-exclude-hash` xử lý được cả hai trường hợp).
 
-Đã kiểm 2026-10-15 (next 16.3.5): HTML render phía server **không** có thẻ `<script>` của `next/script` `afterInteractive` (thẻ được chèn trên trình duyệt sau khi hydrate), nhưng có `<link rel="preload" href="<tracker>" as="script">` trong `<head>` và thuộc tính của `<Script>` (kể cả Website ID) trong payload React. Smoke test kiểm hai thứ này. Cái preload làm trình duyệt tải tracker ngay khi đọc HTML (ưu tiên cao, thêm một kết nối tới tên miền analytics); theo dõi ở 004-AC-13, nếu PageSpeed giảm thì cân nhắc `lazyOnload` (không preload).
+Đã kiểm 2026-10-15 (next 16.3.5): HTML render phía server **không** có thẻ `<script>` của `next/script` `afterInteractive` (thẻ được chèn trên trình duyệt sau khi hydrate), nhưng có `<link rel="preload" href="<tracker>" as="script">` trong `<head>` và thuộc tính của `<Script>` (kể cả Website ID) trong payload React. Smoke test kiểm hai thứ này. Cái preload làm trình duyệt tải tracker ngay khi đọc HTML (ưu tiên cao, thêm một kết nối tới tên miền analytics); từ 2026-12-18, smoke test kiểm payload có `lazyOnload` và HTML không có preload cho script này.

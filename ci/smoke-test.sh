@@ -49,9 +49,8 @@ const checks = [
   ["/api/event-image/missing-poster.jpg", 404],
   ["/smoke-test-missing-page", 404],
 ];
-// NEXT_PUBLIC_UMAMI_* are baked in at build time too. next/script (afterInteractive) adds the <script>
-// tag in the browser after hydration, so the server HTML has its props (src first, then the website
-// ID and data attributes) in the React payload and a <link rel="preload" as="script"> for its src.
+// NEXT_PUBLIC_UMAMI_* are baked in at build time too. next/script (lazyOnload) adds the <script>
+// tag when the browser is idle after load. The server HTML carries the props in the React payload.
 const checkTracker = (path, rawHtml) => {
   const html = rawHtml.replaceAll("\\\"", "\"");
   if (!umamiId) {
@@ -65,8 +64,9 @@ const checkTracker = (path, rawHtml) => {
     props[0].includes("\"data-domains\":\"thehot.vn\"") &&
     props[0].includes("\"data-exclude-hash\":\"true\"") &&
     !props[0].includes("data-exclude-search") &&
-    html.includes(`<link rel="preload" href="${props[1]}" as="script"`);
-  report(ok, `${path} loads the Umami tracker` + (props ? ` (${props[1]}, website ID ${props[2]})` : " (no tracker props in the HTML)"));
+    props[0].includes("\"strategy\":\"lazyOnload\"") &&
+    !html.includes(`<link rel="preload" href="${props[1]}" as="script"`);
+  report(ok, `${path} loads the Umami tracker`);
 };
 (async () => {
   for (const [path, expected] of checks) {
