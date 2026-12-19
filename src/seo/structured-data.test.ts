@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { breadcrumbJsonLd, composeEventDescription } from "./structured-data";
+import type { HomeEvent } from "@/components/sites/the-hot/home/events";
+import { breadcrumbJsonLd, composeEventDescription, homeEventsJsonLd } from "./structured-data";
 
 describe("composeEventDescription", () => {
   it("combines a manual event's subtitle and the venue name", () => {
@@ -34,3 +35,37 @@ describe("breadcrumbJsonLd", () => {
     });
   });
 });
+
+describe("homeEventsJsonLd", () => {
+  it("keeps ongoing and upcoming events and drops an event once its scheduled end has passed", () => {
+    const events = [
+      scheduledEvent("ended", "2026-12-19T16:30:00+07:00", "2026-12-19T17:00:00+07:00"),
+      scheduledEvent("ongoing", "2026-12-19T16:30:00+07:00", "2026-12-19T19:00:00+07:00"),
+      scheduledEvent("upcoming", "2026-12-20T16:30:00+07:00"),
+    ];
+
+    const json = homeEventsJsonLd(events, Date.parse("2026-12-19T18:00:00+07:00"));
+
+    expect(json).toContain('"name":"ongoing"');
+    expect(json).toContain('"name":"upcoming"');
+    expect(json).not.toContain('"name":"ended"');
+  });
+
+  it("keeps events without an end time through their start day in Đà Lạt", () => {
+    const events = [scheduledEvent("one night", "2026-12-19T16:30:00+07:00")];
+
+    expect(homeEventsJsonLd(events, Date.parse("2026-12-19T16:59:59Z"))).toContain('"name":"one night"');
+    expect(homeEventsJsonLd(events, Date.parse("2026-12-19T17:00:00Z"))).toBeNull();
+  });
+});
+
+function scheduledEvent(title: string, startsAt: string, endsAt?: string): HomeEvent {
+  return {
+    id: title,
+    title,
+    poster: "/event.jpg",
+    posterAlt: title,
+    tags: [],
+    timing: { kind: "scheduled", startsAt, endsAt },
+  };
+}

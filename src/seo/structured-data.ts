@@ -1,7 +1,7 @@
 import type { BlogArticle } from "@/components/sites/the-hot/blog/posts";
 import { pendingFacts, site } from "@/components/sites/nokto/site";
 import { galleryPhotos } from "@/components/sites/the-hot/home/content";
-import type { HomeEvent } from "@/components/sites/the-hot/home/events";
+import { getEventStatus, type HomeEvent } from "@/components/sites/the-hot/home/events";
 import { pageMeta, type PagePath } from "./page-meta";
 
 // schema.org JSON-LD for search engines, read from the same data modules the pages render (no hand-typed values), so
@@ -147,10 +147,10 @@ export function siteJsonLd(): string {
   return serialize([restaurantNode(), websiteNode()]);
 }
 
-export function homeEventsJsonLd(events: readonly HomeEvent[]): string | null {
+export function homeEventsJsonLd(events: readonly HomeEvent[], now = Date.now()): string | null {
   const nodes = events.flatMap((event) => {
     const dates = event.illustrative ? null : eventDates(event);
-    return dates ? [eventNode(event, dates)] : [];
+    return dates && getEventStatus(event, now) !== "past" ? [eventNode(event, dates)] : [];
   });
   return nodes.length > 0 ? serialize(nodes) : null;
 }

@@ -16,6 +16,8 @@ const post: ParsedEvent = {
   sourceUrl: "https://www.instagram.com/p/DgzDgtzzgnn/",
 };
 
+const eventDay = Date.parse("2026-12-19T16:30:00+07:00");
+
 let dataDir: string;
 
 beforeEach(async () => {
@@ -43,7 +45,7 @@ describe("getEvents", () => {
 
     const events = await getEvents();
     expect(events.slice(0, -1)).toEqual(homeEvents);
-    expect(homeEventsJsonLd(events)).toContain('"startDate":"2026-12-19","endDate":"2026-12-19"');
+    expect(homeEventsJsonLd(events, eventDay)).toContain('"startDate":"2026-12-19","endDate":"2026-12-19"');
     expect(events.at(-1)).toEqual({
       id: post.id,
       title: post.title,
@@ -65,7 +67,7 @@ describe("getEvents", () => {
 
     const events = await getEvents();
     expect(events.at(-1)?.description).toBeUndefined();
-    expect(homeEventsJsonLd(events)).toContain('"description":"Nhạc sống tối nay.","url":"https://thehot.vn/#events"');
+    expect(homeEventsJsonLd(events, eventDay)).toContain('"description":"Nhạc sống tối nay.","url":"https://thehot.vn/#events"');
   });
 
   it("keeps the latest duplicate ID and prefers the post over the manual event by local day and title", async () => {

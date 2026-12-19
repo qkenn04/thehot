@@ -1,6 +1,6 @@
 # 002: SEO trên trang
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0005), [Lộ trình M1, M2](../../plan/roadmap.md#m2-on-page-và-dữ-liệu-có-cấu-trúc)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0005), [Lộ trình M1, M2](../../plan/roadmap.md#m2-on-page-và-dữ-liệu-có-cấu-trúc)
 
 Những gì Google, Facebook và Zalo đọc được từ chính các trang của https://thehot.vn: tiêu đề và mô tả trong kết quả tìm kiếm, ảnh khi chia sẻ link, dữ liệu có cấu trúc (JSON-LD) về quán, chữ alt của ảnh và phần chữ giới thiệu trên trang. Mục tiêu là để người tìm "quán nhậu chill Đà Lạt", "beer garden Đà Lạt" hay tên quán thấy đúng trang, với thông tin khớp Google Business Profile.
 
@@ -138,7 +138,7 @@ Không có API.
 1. Một nguồn cho mỗi thông tin: giờ mở cửa, địa chỉ, hotline chỉ khai ở `site.ts`; tiêu đề, mô tả, JSON-LD và nội dung trang đọc từ đó.
 2. JSON-LD chỉ chứa thông tin đã xác nhận; thông tin chưa xác nhận thì bỏ trường, không đoán.
 3. Giờ mở cửa trên site, trong JSON-LD và trên Google Business Profile phải giống nhau.
-4. `Event` chỉ có cho sự kiện không mang nhãn minh hoạ và có ngày giờ cụ thể.
+4. `Event` chỉ có cho sự kiện thật, có lịch hợp lệ và chưa kết thúc khi tạo HTML. Dùng giờ kết thúc nếu có, hoặc hết ngày bắt đầu theo giờ Đà Lạt. Trang chủ có thể làm mới HTML sau mỗi 5 phút.
 5. Tiêu đề và mô tả không nhắc thông tin chưa xác nhận (ví dụ "nhạc sống").
 
 ## 7. Trạng thái trống, lỗi, đang tải
@@ -156,7 +156,7 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 | 002-AC-03 | Production | Đọc `og:image` của 7 trang | URL tuyệt đối, có width/height, ảnh trả 200 `image/png` | E |
 | 002-AC-04 | Đã deploy phần C | Rich Results Test và validator.schema.org cho `https://thehot.vn/` | Không lỗi; nhận Local business (và Event nếu có) | E |
 | 002-AC-05 | Đã deploy phần C | Đối chiếu từng trường JSON-LD | Mỗi giá trị có nguồn ở `site.ts` hoặc câu trả lời đã ghi của chủ quán | M |
-| 002-AC-06 | `homeEvents` có sự kiện minh hoạ | Build | JSON-LD không có `Event` cho sự kiện minh hoạ | M |
+| 002-AC-06 | Có sự kiện minh hoạ, sự kiện đã kết thúc, đang diễn ra và sắp diễn ra | Kiểm JSON-LD trang chủ | Chỉ có `Event` cho sự kiện thật, có lịch hợp lệ và chưa kết thúc | E |
 | 002-AC-07 | Đã deploy phần D | Rà ảnh trên 7 trang | Ảnh nội dung có alt khác rỗng; ảnh trang trí `alt=""` | M |
 | 002-AC-08 | Đã deploy phần B hoặc E | Facebook Sharing Debugger từng URL (bấm Scrape Again) | Hiện ảnh và tiêu đề đúng trang | E |
 | 002-AC-09 | Đã deploy phần F | Search Console → URL Inspection → Test live URL trang chủ | Ảnh chụp thấy đoạn giới thiệu và hỏi đáp | E |

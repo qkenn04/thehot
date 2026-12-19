@@ -1,6 +1,6 @@
 # Đặc tả sản phẩm: The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
 
 ## 1. Tóm tắt một đoạn
 
@@ -80,7 +80,7 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 |---|---|---|
 | AC-01 | 8 trang (`/`, `/menu`, `/menu/list`, `/beer-garden`, `/about`, `/reservation`, `/terms`, `/privacy`) và `/sitemap.xml` trả 200; đường dẫn lạ trả 404 | `ci/smoke-test.sh`, mỗi build trên Jenkins |
 | AC-02 | `/sitemap.xml` liệt kê đúng các trang trong `seo/sitemap-pages.json`; mỗi URL có `<lastmod>`; mọi `<loc>` và `<image:loc>` trả 200 trên đúng domain | `npm run check:sitemap` (bước Check) và `ci/smoke-test.sh` |
-| AC-03 | Không trang nào gửi `X-Robots-Tag: noindex`; thẻ robots là `index, follow`; canonical trỏ về `https://thehot.vn/...` | `curl -sI https://thehot.vn/` và xem nguồn trang; Search Console, URL Inspection |
+| AC-03 | Trang trong sitemap cho phép index và có đúng một canonical trỏ về chính nó. Trang 404 có một thẻ robots `noindex` và không có canonical | `curl -sI https://thehot.vn/` và xem nguồn trang; Search Console, URL Inspection |
 | AC-04 | Tên, địa chỉ, hotline, giờ mở cửa giống nhau ở footer, `/terms`, JSON-LD và Google Business Profile | Kiểm tay; https://search.google.com/test/rich-results |
 | AC-05 | Mọi trang có nút liên hệ nhanh (Messenger, Facebook, Zalo, Gọi) và nút Đặt bàn, không che nội dung chính trên điện thoại | Kiểm tay trên điện thoại thật |
 | AC-06 | Chỉ khi khách bấm gửi và SMTP nhận yêu cầu thì hiện thành công. Quán nhận đủ thông tin trong một phút, lỗi gửi hiện hotline, cùng IP gửi lần thứ 6 trong một giờ bị chặn | Mailpit, `npm test`, kiểm hộp thư sau deploy |

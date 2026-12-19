@@ -68,12 +68,22 @@ const checkTracker = (path, rawHtml) => {
     html.includes(`<link rel="preload" href="${props[1]}" as="script"`);
   report(ok, `${path} loads the Umami tracker` + (props ? ` (${props[1]}, website ID ${props[2]})` : " (no tracker props in the HTML)"));
 };
+const canonicalTags = (html) => html.match(/<link\b[^>]*\srel="canonical"[^>]*>/gi) ?? [];
+const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?? [];
 (async () => {
   for (const [path, expected] of checks) {
     const response = await fetch(base + path);
     report(response.status === expected, `${response.status} ${path}`);
     if (path.startsWith("/api/") || path.endsWith(".xml")) await response.body?.cancel();
-    else checkTracker(path, await response.text());
+    else {
+      const html = await response.text();
+      checkTracker(path, html);
+      if (expected === 404) {
+        const robots = robotsTags(html);
+        report(robots.length === 1 && /\scontent="noindex"/i.test(robots[0]), `${path} has exactly one noindex robots tag`);
+        report(canonicalTags(html).length === 0, `${path} has no canonical`);
+      }
+    }
   }
   // NEXT_PUBLIC_SITE_URL is baked in at build time; a missing build arg shows up here.
   const sitemap = `${site}/sitemap.xml`;
@@ -105,8 +115,15 @@ const checkTracker = (path, rawHtml) => {
     // No redirect following: a sitemap URL must answer 200 itself.
     const response = await fetch(base + path, { redirect: "manual" });
     const type = response.headers.get("content-type") ?? "";
-    await response.body?.cancel();
     const isImage = tag === "image:loc";
+    if (isImage) await response.body?.cancel();
+    else {
+      const html = await response.text();
+      const canonicals = canonicalTags(html);
+      const href = canonicals[0]?.match(/\shref="([^"]*)"/i)?.[1]?.replaceAll("&amp;", "&");
+      report(canonicals.length === 1 && href === loc, `${path} has one canonical pointing to ${loc}`);
+      report(robotsTags(html).every((tag) => !/\b(noindex|none)\b/i.test(tag)), `${path} allows indexing`);
+    }
     report(
       response.status === 200 && (!isImage || type.startsWith("image/")),
       `${response.status} ${path} (sitemap <${tag}>${isImage ? `, ${type || "no content-type"}` : ""})`,
