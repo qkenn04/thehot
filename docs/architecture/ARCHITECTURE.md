@@ -204,7 +204,7 @@ API đặt bàn công khai nhận dữ liệu khách và cần mật khẩu SMTP
 
 ```text
 thehot/
-├── src/app/                 route Next.js: 8 trang, layout (metadata, JSON-LD, màn hình chờ), sitemap.ts, robots.ts, ảnh OG
+├── src/app/                 route Next.js: 8 trang, layout (metadata, JSON-LD, màn hình chờ), sitemap.ts, robots.txt/route.ts, ảnh OG
 ├── src/components/sites/    giao diện và dữ liệu nội dung: nokto/ (khung dựng từ template) và the-hot/ (phần riêng của quán)
 ├── src/components/analytics/, src/lib/analytics.ts   tracker Umami, listener click, track() (spec 004)
 ├── src/seo/                 page-meta.ts (tiêu đề, mô tả), sitemap-images.ts (sitemap ảnh)

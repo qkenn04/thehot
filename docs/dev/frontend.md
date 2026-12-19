@@ -10,7 +10,7 @@ Site là một ứng dụng Next.js 16 (App Router, React 19, TypeScript strict,
 
 ```text
 src/
-├── app/                          route: page.tsx mỗi trang, layout.tsx, sitemap.ts, robots.ts, error.tsx, not-found.tsx,
+├── app/                          route: page.tsx mỗi trang, layout.tsx, sitemap.ts, robots.txt/route.ts, error.tsx, not-found.tsx,
 │                                 icon, ảnh Open Graph/Twitter, globals.css (design token), fonts.css
 ├── components/
 │   ├── analytics/                ClickTracker (một listener click đọc data-track*), UmamiScript (next/script; không
