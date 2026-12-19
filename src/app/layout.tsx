@@ -21,8 +21,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: homeTitle, template: `%s | ${brandName}` },
   description: site.rootDescription,
-  robots: { index: true, follow: true },
-  alternates: { canonical: "/" },
   // Shares of the home page keep the slogan title, not the search title above.
   openGraph: { title: site.rootTitle, description: site.rootDescription, url: "/", type: "website", locale: "vi_VN", siteName: site.name },
   // No title or description here: Next.js copies them from each page's openGraph, so every Twitter card matches its

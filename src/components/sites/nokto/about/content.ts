@@ -4,6 +4,8 @@ export type AboutImage = { src: string; alt: string };
 export type GalleryItem = AboutImage & { caption: string };
 export type AboutNumber = { value: number; suffix: string; label: string };
 
+const [openingHour, openingMinute] = site.hours.opens.split(":");
+
 export const about = {
   chapter: "THE HOT · CHỖ HẸN CỦA HỘI MÌNH",
   headline: ["Đúng hội bạn.", "Đúng chỗ vui."],
@@ -28,7 +30,7 @@ export const about = {
   ] satisfies GalleryItem[],
   numbers: [
     { value: 28, suffix: "", label: "/ Sương Nguyệt Ánh" },
-    { value: 17, suffix: ":30", label: "/ mở cửa đến khuya" },
+    { value: Number(openingHour), suffix: `:${openingMinute}`, label: "/ mở cửa đến khuya" },
     { value: 10, suffix: "", label: "/ trang menu để khám phá" },
   ] satisfies AboutNumber[],
   closing: {

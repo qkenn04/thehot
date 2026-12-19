@@ -1,6 +1,6 @@
 # Yêu cầu phi chức năng
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [Đặc tả sản phẩm](spec.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Số đo hiệu năng](../dev/perf.md), [Kiểm thử](../dev/testing.md), [Mô hình đe doạ](../security/threat-model.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [Đặc tả sản phẩm](spec.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Số đo hiệu năng](../dev/perf.md), [Kiểm thử](../dev/testing.md), [Mô hình đe doạ](../security/threat-model.md), [Triển khai](../ops/deployment.md)
 
 File này là **ngân sách**: ngưỡng phải đạt và cách đo. Số đo thật nằm ở [dev/perf.md](../dev/perf.md); ở đây chỉ ghi kết quả gần nhất.
 
@@ -30,7 +30,7 @@ Speed Index (5,6 s ngày 2026-10-14) và dung lượng tải trong 10 giây đ�
 
 | Mã | Yêu cầu | Cách kiểm | Trạng thái |
 |---|---|---|---|
-| SEO-01 | Mọi trang trong sitemap index được: không có `X-Robots-Tag: noindex`, thẻ robots `index, follow`, canonical tuyệt đối trên `https://thehot.vn` | `curl -sI`, xem nguồn trang; Search Console URL Inspection | Đạt (2026-10-14) |
+| SEO-01 | Mọi trang trong sitemap index được: không có `noindex` trong header `X-Robots-Tag` hoặc thẻ robots, canonical tuyệt đối trỏ về chính trang trên `https://thehot.vn` | `curl -sI`, xem nguồn trang; Search Console URL Inspection | Đạt (2026-10-14) |
 | SEO-02 | `sitemap.xml` khớp các trang thật; mỗi URL có `<lastmod>` lấy từ lịch sử git; mọi URL và ảnh trong sitemap trả 200 | `npm run check:sitemap`, `ci/smoke-test.sh` ([ADR 0004](../adr/0004-automate-sitemap-from-page-config-and-git.md)) | Đạt (2026-10-14, mỗi build) |
 | SEO-03 | JSON-LD `Restaurant` hợp lệ, không có lỗi nghiêm trọng, và khớp nội dung hiển thị (bất biến I-02 ở [mô hình dữ liệu](../architecture/data-model.md)) | Rich Results Test, validator.schema.org | Đạt về cú pháp (2026-10-14: 2 mục hợp lệ, có cảnh báo không nghiêm trọng) |
 | SEO-04 | Tên miền cũ và `www` chuyển hướng 301 về `https://thehot.vn`, giữ đường dẫn | `curl -sI https://thehot.k2-tech.dev/menu` | Đạt (2026-10-14) ([ADR 0002](../adr/0002-use-thehot-vn-as-primary-domain.md)) |

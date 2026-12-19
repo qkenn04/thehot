@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowDown } from "lucide-react";
 import { SiteFooter } from "@/components/sites/nokto/chrome/SiteFooter";
 import { HeroIntro } from "@/components/sites/nokto/home/HeroIntro";
@@ -11,6 +12,10 @@ import { getEvents } from "@/lib/events/get-events";
 import { homeEventsJsonLd } from "@/seo/structured-data";
 
 export const revalidate = 300;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // Video fills the mobile hero; desktop uses the intro and video side by side.
 export default async function HomePage() {

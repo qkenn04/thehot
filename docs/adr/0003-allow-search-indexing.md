@@ -1,6 +1,6 @@
 # ADR 0003: Cho máy tìm kiếm index site, tạm giữ ảnh nền của template
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-14 · Liên quan: [ADR 0002](0002-use-thehot-vn-as-primary-domain.md), [ADR 0004](0004-automate-sitemap-from-page-config-and-git.md), [ADR 0006](0006-prioritize-lcp-with-fetchpriority.md), [Mô hình đe doạ](../security/threat-model.md), [Đặc tả sản phẩm](../product/spec.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [ADR 0002](0002-use-thehot-vn-as-primary-domain.md), [ADR 0004](0004-automate-sitemap-from-page-config-and-git.md), [ADR 0006](0006-prioritize-lcp-with-fetchpriority.md), [Mô hình đe doạ](../security/threat-model.md), [Đặc tả sản phẩm](../product/spec.md)
 
 ## Trạng thái
 
@@ -30,7 +30,7 @@ Chấp nhận.
 ## Quyết định
 
 1. Bỏ header `X-Robots-Tag: noindex` ở nginx (repo infra, PR #5).
-2. Metadata gốc khai `robots: { index: true, follow: true }`; `robots.txt` cho phép mọi bot và trỏ tới `https://thehot.vn/sitemap.xml`. Từ 2026-12-19, nhóm `User-Agent: *` khai thêm `Content-Signal: search=yes, ai-input=yes, ai-train=yes` ([contentsignals.org](https://contentsignals.org/)) để nói rõ quán cho phép dùng nội dung trang cho kết quả tìm kiếm, cho AI đọc khi trả lời và cho huấn luyện AI. Đây chỉ là lời đề nghị, bot có thể bỏ qua. `MetadataRoute.Robots` của Next không có trường này, nên `robots.txt` do route handler `src/app/robots.txt/route.ts` trả về.
+2. Metadata gốc bỏ `robots` để Google dùng mặc định `index, follow` cho trang hợp lệ. Canonical trang chủ đặt tại metadata của trang chủ. Nhờ vậy trang 404 chỉ nhận `noindex` từ Next.js và không nhận canonical trang chủ. `robots.txt` cho phép mọi bot và trỏ tới `https://thehot.vn/sitemap.xml`. Từ 2026-12-19, nhóm `User-Agent: *` khai thêm `Content-Signal: search=yes, ai-input=yes, ai-train=yes` ([contentsignals.org](https://contentsignals.org/)) để nói rõ quán cho phép dùng nội dung trang cho kết quả tìm kiếm, cho AI đọc khi trả lời và cho huấn luyện AI. Đây chỉ là lời đề nghị, bot có thể bỏ qua. `MetadataRoute.Robots` của Next không có trường này, nên `robots.txt` do route handler `src/app/robots.txt/route.ts` trả về.
 3. Tạm giữ `hero-backdrop.jpg`, `path.svg`, `path2.svg`, `path-horizontal.svg`, `check.svg` cho tới khi có phương án thay được chủ quán duyệt.
 4. Sitemap ảnh không bao giờ khai ảnh nền template, SVG trang trí, icon, logo hay ảnh OG (quy tắc ghi trong `src/seo/sitemap-images.ts`, bất biến I-05).
 
