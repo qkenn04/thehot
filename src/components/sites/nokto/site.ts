@@ -56,7 +56,7 @@ export const site = {
     tripadvisor: "https://www.tripadvisor.com.vn/Attraction_Review-g293922-d33307586-Reviews-The_Hot_Beer_Garden-Da_Lat_Lam_Dong_Province.html",
   },
   /** Other names people search for the site by (structured data `WebSite.alternateName`). */
-  alternateNames: ["The Hot Đà Lạt", "The Hot Beer Garden Đà Lạt", "thehot.vn"],
+  alternateNames: ["The Hot Đà Lạt", "The Hot Beer Garden Đà Lạt"],
   messengerHref: "https://m.me/thehot.dalat",
   zaloHref: "https://zalo.me/0967539939",
   footer: "The Hot · Đà Lạt Chill Zone",
