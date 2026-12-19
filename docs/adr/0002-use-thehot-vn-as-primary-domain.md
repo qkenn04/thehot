@@ -68,7 +68,7 @@ Chấp nhận.
 
 - Commit: `nokto-clone-v2` `7af5058`: ci: deploy to thehot.vn (domain chính mới; thehot.k2-tech.dev, nokto.qkenn.cloud 301)
 - Commit: `infra-qkenn` `6f8c8f0` (PR #5): vhost `thehot.vn` với `www` 301 về apex; vhost tên miền cũ chỉ còn 301
-- File: `Jenkinsfile` (`SITE_URL`), `src/app/layout.tsx` (`metadataBase`), `src/app/robots.ts`, `src/app/sitemap.ts`
+- File: `Jenkinsfile` (`SITE_URL`), `src/app/layout.tsx` (`metadataBase`), `src/app/robots.txt/route.ts`, `src/app/sitemap.ts`
 - Kiểm: `curl -sI https://thehot.k2-tech.dev/menu` trả 301 với `Location: https://thehot.vn/menu`
 
 ## Lịch sử thay đổi

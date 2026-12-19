@@ -58,7 +58,7 @@ COPY . .
 
 ENV NODE_ENV=production
 
-# Public origin of the deployment. layout.tsx (metadataBase), robots.ts and sitemap.ts read it
+# Public origin of the deployment. layout.tsx (metadataBase), robots.txt/route.ts and sitemap.ts read it
 # at build time; without it the sitemap and Open Graph URLs point at http://localhost:3000.
 ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
