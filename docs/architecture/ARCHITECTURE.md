@@ -121,6 +121,8 @@ flowchart LR
 
 Proxy next-intl phân giải `/menu` thành route nội bộ `/vi/menu` và giữ URL công khai. `/en/menu` render cùng trang với locale tiếng Anh. App Router dựng tĩnh tám cặp từ `src/app/[locale]/`. Blog chỉ có bản tiếng Việt. API, ảnh chia sẻ, robots và sitemap nằm ngoài segment ngôn ngữ.
 
+Khi URL không khớp route, `src/app/global-not-found.tsx` lấy locale từ next-intl và dựng HTML 404 bằng layout cùng nội dung lỗi của locale đó. Cơ chế `globalNotFound` xử lý trường hợp layout gốc nằm trong segment động `[locale]`.
+
 Metadata lấy cùng ánh xạ URL với sitemap để khai canonical và hreflang vi, en, x-default. Form gửi locale đến API và email đặt bàn cho quán có thêm dòng báo nguồn tiếng Anh khi locale là en. Xem [ADR 0015](../adr/0015-add-english-version-with-next-intl.md).
 
 ```mermaid

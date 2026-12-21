@@ -34,7 +34,7 @@ export function AboutChef() {
         <div className="flex flex-col gap-8 2xl:col-start-8 2xl:col-end-12 2xl:mt-[calc(40dvh+2.5rem)]">
           <motion.div {...revealOnView(reduce, 0.1)}>
             <Text variant="label" tone="muted">
-              Không khí The Hot
+              {t("atmosphere")}
             </Text>
           </motion.div>
           <motion.div {...revealOnView(reduce, 0.2)}>

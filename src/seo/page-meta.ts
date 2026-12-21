@@ -1,3 +1,5 @@
+import openGraphCard from "../../public/opengraph-image.png";
+import twitterCard from "../../public/twitter-image.png";
 import en from "../../messages/en.json";
 import type { Locale } from "@/i18n/routing";
 import { isLocalizedPage, localizedPages, pageAlternates } from "./alternates";
@@ -62,28 +64,39 @@ export const pageMeta = {
 
 export type PagePath = keyof typeof pageMeta;
 
-/**
- * Share card for inner pages: the home card (`src/app/opengraph-image.png`, 1200×630). Next.js only applies that file
- * to pages without their own `openGraph`, and every inner page sets one, so it is listed here explicitly; without it
- * Facebook, Messenger and Zalo show links to /menu etc. with no image.
- */
-const shareImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt: site.rootTitle } as const;
+const vietnameseHomeAlt = "The Hot Beer Garden Đà Lạt — Đà Lạt lên đèn, The Hot lên mood.";
 
-/**
- * Title, description, canonical and Open Graph for an inner page. The layout's title template does not reach Open
- * Graph, so the full title is spelled out there; Twitter copies both from Open Graph (see the root layout).
- */
+function shareImage(path: string, { src, width, height }: typeof openGraphCard, alt: string) {
+  return { url: `${path}?${src.split("/").at(-1)}`, width, height, alt };
+}
+
+export function twitterImage(alt = vietnameseHomeAlt) {
+  return shareImage("/twitter-image.png", twitterCard, alt);
+}
+
+function openGraphImage(alt: string = site.rootTitle) {
+  return shareImage("/opengraph-image.png", openGraphCard, alt);
+}
+
 export function homeMetadata(locale: Locale): Metadata {
   const alternates = pageAlternates("/", locale);
-  if (locale === "vi") return { alternates };
+  if (locale === "vi") {
+    return {
+      alternates,
+      openGraph: {
+        title: site.rootTitle, description: site.rootDescription, url: "/", type: "website", locale: "vi_VN",
+        siteName: site.name, images: [openGraphImage(vietnameseHomeAlt)],
+      },
+    };
+  }
   const { title, description, socialTitle, socialDescription } = en.meta.home;
-  const image = { ...shareImage, alt: en.meta.share.homeAlt };
+  const image = openGraphImage(en.meta.share.homeAlt);
   return {
     title: { absolute: title },
     description,
     alternates,
     openGraph: { title: socialTitle, description: socialDescription, url: "/en", type: "website", images: [image], locale: en.meta.social.locale, siteName: site.name },
-    twitter: { card: "summary_large_image", title: socialTitle, description: socialDescription, images: [{ ...image, url: "/twitter-image.png" }] },
+    twitter: { card: "summary_large_image", title: socialTitle, description: socialDescription, images: [twitterImage(image.alt)] },
   };
 }
 
@@ -95,9 +108,10 @@ export function pageMetadata(path: PagePath, locale: Locale = "vi"): Metadata {
       title: { absolute: title },
       description,
       alternates,
+      twitter: { card: "summary_large_image", images: [twitterImage(en.meta.share.innerAlt)] },
       openGraph: {
         title, description, url: alternates.canonical, type: "website", locale: en.meta.social.locale,
-        images: [{ ...shareImage, alt: en.meta.share.innerAlt }],
+        images: [openGraphImage(en.meta.share.innerAlt)],
       },
     };
   }
@@ -106,7 +120,7 @@ export function pageMetadata(path: PagePath, locale: Locale = "vi"): Metadata {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
     alternates: isLocalizedPage(path) ? pageAlternates(path, locale) : { canonical: path },
-    openGraph: { title: absoluteTitle ?? `${title} | ${brandName}`, description, url: path, type: "website", locale: "vi_VN", images: [shareImage] },
+    openGraph: { title: absoluteTitle ?? `${title} | ${brandName}`, description, url: path, type: "website", locale: "vi_VN", images: [openGraphImage()] },
   };
 }
 

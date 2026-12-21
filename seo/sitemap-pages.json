@@ -299,7 +299,5 @@
       ]
     }
   ],
-  "dynamic": [
-    "/[locale]/[...rest]"
-  ]
+  "dynamic": []
 }

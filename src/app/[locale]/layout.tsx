@@ -15,7 +15,7 @@ import { Preloader } from "@/components/sites/nokto/chrome/Preloader";
 import { SmoothScroll } from "@/components/sites/nokto/chrome/SmoothScroll";
 import { FloatingContact } from "@/components/sites/the-hot/FloatingContact";
 import { site } from "@/components/sites/nokto/site";
-import { brandName, homeTitle } from "@/seo/page-meta";
+import { brandName, homeTitle, twitterImage } from "@/seo/page-meta";
 import { siteJsonLd } from "@/seo/structured-data";
 import "../globals.css";
 
@@ -25,11 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: homeTitle, template: `%s | ${brandName}` },
   description: site.rootDescription,
-  // Shares of the home page keep the slogan title, not the search title above.
-  openGraph: { title: site.rootTitle, description: site.rootDescription, url: "/", type: "website", locale: "vi_VN", siteName: site.name },
-  // No title or description here: Next.js copies them from each page's openGraph, so every Twitter card matches its
-  // Open Graph tags. A page-level `twitter` object would replace this one and lose the app/twitter-image.png card.
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [twitterImage()] },
 };
 
 export const viewport: Viewport = {
