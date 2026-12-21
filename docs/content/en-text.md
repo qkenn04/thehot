@@ -2,7 +2,7 @@
 
 Trạng thái: chờ duyệt
 
-Ngày soạn: 2026-10-16
+Ngày soạn: 2026-12-21
 
 Bảng này gom chữ khách gặp trên tám trang thehot.vn để duyệt bản tiếng Anh trước khi sửa code. Bản dịch hướng đến khách du lịch ở Đà Lạt tìm chỗ uống bia, ăn tối và đặt bàn theo nhóm.
 
