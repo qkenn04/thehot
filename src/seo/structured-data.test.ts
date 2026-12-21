@@ -27,6 +27,7 @@ describe("breadcrumbJsonLd", () => {
       "@context": "https://schema.org",
       "@graph": [{
         "@type": "BreadcrumbList",
+        inLanguage: "vi",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Trang chủ", item: origin },
           { "@type": "ListItem", position: 2, name: "Bảng giá món nhậu & bia", item: `${origin}/menu/list` },

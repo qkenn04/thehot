@@ -50,3 +50,9 @@ it("distinguishes missing configuration from failed delivery", async () => {
   expect(await submit("192.0.2.4")).toBe(503);
   expect(sendMail).toHaveBeenCalledTimes(1);
 });
+
+it("returns the existing 400 for an unsupported booking locale", async () => {
+  const body = { ...JSON.parse(valid), locale: "fr" };
+  expect(await submit("192.0.2.5", JSON.stringify(body))).toBe(400);
+  expect(sendMail).not.toHaveBeenCalled();
+});

@@ -1,4 +1,5 @@
-import { hotImage, pendingFacts, site } from "@/components/sites/nokto/site";
+import en from "../../../../../messages/en.json";
+import { addressForLocale, hotImage, pendingFacts, site } from "@/components/sites/nokto/site";
 
 export const landingTitle = "Quán nhậu Đà Lạt";
 export const landingIntro = `Quán nhậu ngoài trời ở ${site.address.display}, mở cửa từ ${site.hours.opens} đến ${site.hours.closes}. Mồi bén, bia lạnh, nhạc lên cho cả hội.`;
@@ -59,7 +60,9 @@ export const artists = [
   "DJ Peter", "DJ Lofear", "DJ Forte", "DJ Lily", "MC Boiz", "MC Sai D.O.C", "Huy Violin", "Bạch Quệ", "Pia House",
 ];
 
-export const questions = [
+type Question = { question: string; answer: string; link?: { label: string; href: string } };
+
+export const questions: Question[] = [
   { question: "Quán mở cửa mấy giờ?", answer: `Từ ${site.hours.opens} đến ${site.hours.closes}.` },
   { question: "Quán có chỗ ngồi ngoài trời không?", answer: "Có." },
   { question: "Đặt bàn bằng cách nào?", answer: `Gửi biểu mẫu trên website, gọi ${site.phone} hoặc nhắn Facebook ${site.social}.` },
@@ -67,3 +70,36 @@ export const questions = [
   { question: "Mỗi khách thường chi bao nhiêu?", answer: `Khoảng ${pendingFacts.priceRange}.` },
   { question: "Quán có nhạc sống không?", answer: "Có. Xem lịch biểu diễn trên ", link: { label: "trang chủ", href: "/#events" } },
 ];
+
+const english = en.landing;
+const englishFaq = english.faq;
+
+export const landingContent: Record<"vi" | "en", {
+  title: string;
+  intro: string;
+  venueDetails: typeof venueDetails;
+  photos: readonly LandingPhoto[];
+  directions: typeof directions;
+  questions: Question[];
+}> = {
+  vi: { title: landingTitle, intro: landingIntro, venueDetails, photos, directions, questions },
+  en: {
+    title: english.title,
+    intro: english.intro.replace("{address}", addressForLocale("en")),
+    venueDetails: [
+      { label: en.common.addressLabel, value: addressForLocale("en") },
+      { label: en.common.hoursLabel, value: site.hours.display },
+      { label: english.details.spend, value: pendingFacts.priceRange },
+      { label: english.details.seating, value: english.details.outdoors },
+      { label: english.details.occasions, value: english.details.occasionsValue },
+    ],
+    photos: photos.map((photo, index) => ({ ...photo, alt: Object.values(english.photos)[index] })),
+    directions: [english.directions.square, english.directions.lake, english.directions.market].map(({ name, car, walk }) => ({
+      from: name, byCar: car, onFoot: walk,
+    })),
+    questions: [
+      englishFaq.hours, englishFaq.seating, englishFaq.booking, englishFaq.groups, englishFaq.spend,
+      { ...englishFaq.music, link: { label: englishFaq.music.link, href: "/#events" } },
+    ],
+  },
+};

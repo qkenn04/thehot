@@ -1,3 +1,6 @@
+import en from "../../messages/en.json";
+import type { Locale } from "@/i18n/routing";
+import { isLocalizedPage, localizedPages, pageAlternates } from "./alternates";
 import type { Metadata } from "next";
 import type { BlogArticle } from "@/components/sites/the-hot/blog/posts";
 import { site } from "@/components/sites/nokto/site";
@@ -70,13 +73,40 @@ const shareImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt:
  * Title, description, canonical and Open Graph for an inner page. The layout's title template does not reach Open
  * Graph, so the full title is spelled out there; Twitter copies both from Open Graph (see the root layout).
  */
-export function pageMetadata(path: PagePath): Metadata {
+export function homeMetadata(locale: Locale): Metadata {
+  const alternates = pageAlternates("/", locale);
+  if (locale === "vi") return { alternates };
+  const { title, description, socialTitle, socialDescription } = en.meta.home;
+  const image = { ...shareImage, alt: en.meta.share.homeAlt };
+  return {
+    title: { absolute: title },
+    description,
+    alternates,
+    openGraph: { title: socialTitle, description: socialDescription, url: "/en", type: "website", images: [image], locale: en.meta.social.locale, siteName: site.name },
+    twitter: { card: "summary_large_image", title: socialTitle, description: socialDescription, images: [{ ...image, url: "/twitter-image.png" }] },
+  };
+}
+
+export function pageMetadata(path: PagePath, locale: Locale = "vi"): Metadata {
+  if (locale === "en" && isLocalizedPage(path)) {
+    const { title, description } = en.meta[localizedPages[path]];
+    const alternates = pageAlternates(path, locale);
+    return {
+      title: { absolute: title },
+      description,
+      alternates,
+      openGraph: {
+        title, description, url: alternates.canonical, type: "website", locale: en.meta.social.locale,
+        images: [{ ...shareImage, alt: en.meta.share.innerAlt }],
+      },
+    };
+  }
   const { title, description, absoluteTitle }: PageMeta = pageMeta[path];
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
-    alternates: { canonical: path },
-    openGraph: { title: absoluteTitle ?? `${title} | ${brandName}`, description, url: path, type: "website", images: [shareImage] },
+    alternates: isLocalizedPage(path) ? pageAlternates(path, locale) : { canonical: path },
+    openGraph: { title: absoluteTitle ?? `${title} | ${brandName}`, description, url: path, type: "website", locale: "vi_VN", images: [shareImage] },
   };
 }
 
@@ -86,6 +116,6 @@ export function blogPostMetadata(post: BlogArticle): Metadata {
     title: { absolute: title },
     description,
     alternates: { canonical: href },
-    openGraph: { title, description, url: href, type: "article", images: [image], publishedTime: published, modifiedTime: updated },
+    openGraph: { title, description, url: href, type: "article", locale: "vi_VN", images: [image], publishedTime: published, modifiedTime: updated },
   };
 }

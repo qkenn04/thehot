@@ -1,19 +1,23 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment } from "react";
 import { usePageTick } from "../chrome/PageTransition";
 import { EASE_CINEMA, fadeUp } from "../motion";
 import { Heading, Section, Text } from "../ui";
-import { about } from "./content";
+import { aboutContent } from "./content";
 
 /** Full-height opening: chapter label, two-line display headline, and an editorial line at the bottom. */
 export function AboutOpening() {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const t = useTranslations("about.sections");
+  const about = aboutContent[locale];
   const reduce = !!useReducedMotion();
   const tick = usePageTick();
 
   return (
-    <Section aria-label="Giới thiệu The Hot" relative padX={false} padY="none" minH="100dvh" className="isolate">
+    <Section aria-label={t("opening")} relative padX={false} padY="none" minH="100dvh" className="isolate">
       <Fragment key={tick}>
         <motion.div
           {...fadeUp(reduce, 12, 0.1)}

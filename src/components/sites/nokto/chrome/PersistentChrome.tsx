@@ -1,14 +1,14 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { X } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { trackAttrs } from "@/lib/analytics";
 import { EASE_CINEMA } from "../motion";
-import { site } from "../site";
+import { addressForLocale, navMessage, site } from "../site";
 import { Stack } from "../ui";
 import { Backdrop } from "./Backdrop";
 import { BrandMark, LOGO_SIZES } from "./BrandMark";
@@ -78,6 +78,7 @@ function NavItem({ label, href, index, isActive, delay, reduce }: NavItemProps) 
 }
 
 function LegalBar({ onClose }: { onClose: () => void }) {
+  const t = useTranslations("nav");
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -94,7 +95,7 @@ function LegalBar({ onClose }: { onClose: () => void }) {
               onClick={onClose}
               className="type-label py-1.5 text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
-              {item.label}
+              {t(item.href === "/terms" ? "terms" : "privacy")}
             </Link>
           </li>
         ))}
@@ -105,6 +106,8 @@ function LegalBar({ onClose }: { onClose: () => void }) {
 
 /** Fixed "Menu" trigger plus the full-screen navigation dialog. */
 function SiteNavigation() {
+  const t = useTranslations();
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const reduce = useReducedMotion() ?? false;
@@ -171,13 +174,13 @@ function SiteNavigation() {
         >
           {open ? (
             <>
-              <span>Đóng</span>
+              <span>{t("nav.close")}</span>
               <X aria-hidden className="h-4 w-4" strokeWidth={1.25} />
             </>
           ) : (
             <>
               <span aria-hidden className="block h-px w-8 bg-current" />
-              <span>Menu</span>
+              <span>{t("nav.menuTrigger")}</span>
             </>
           )}
         </button>
@@ -189,7 +192,7 @@ function SiteNavigation() {
             id="primary-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Điều hướng chính"
+            aria-label={t("nav.primary")}
             data-lenis-prevent
             tabIndex={-1}
             initial={{ opacity: 0 }}
@@ -205,12 +208,13 @@ function SiteNavigation() {
               </div>
             </div>
             <div className="section-pad relative grid h-full grid-cols-1 items-center gap-12 py-32 sm:py-36 md:py-40 lg:grid-cols-[1fr_minmax(220px,auto)] lg:gap-20 lg:py-24">
-              <nav aria-label="Các trang" className="self-center">
+              <nav aria-label={t("nav.pages")} className="self-center">
                 <ul className="flex flex-col">
                   {site.nav.map((item, index) => (
                     <NavItem
                       key={item.href}
-                      {...item}
+                      href={item.href}
+                      label={t(navMessage[item.href])}
                       index={index + 1}
                       isActive={pathname === item.href || pathname.startsWith(`${item.href}/`)}
                       delay={0.1 + 0.08 * index}
@@ -226,8 +230,8 @@ function SiteNavigation() {
                 className="hidden self-center lg:block"
               >
                 <Stack gap={8}>
-                  <InfoItem label="Địa chỉ" value={site.address.display} />
-                  <InfoItem label="Giờ mở cửa" value={site.hours.display} />
+                  <InfoItem label={t("common.addressLabel")} value={addressForLocale(locale)} />
+                  <InfoItem label={t("common.hoursLabel")} value={site.hours.display} />
                   <InfoItem label="Facebook" value={site.social} href={site.socialHref} tracking={trackAttrs("contact_click", { method: "facebook", location: "nav" })} />
                 </Stack>
               </motion.aside>

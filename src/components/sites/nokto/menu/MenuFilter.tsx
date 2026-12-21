@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { cx } from "../ui";
 
 export type MenuFilterOption = { value: string; label: string };
@@ -15,8 +16,9 @@ export function MenuFilter({
   active: string;
   onChange: (value: string) => void;
 }) {
+  const t = useTranslations("menu.list");
   return (
-    <nav aria-label="Lọc nhóm món">
+    <nav aria-label={t("filterLabel")}>
       <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-x-8">
         {filters.map((filter) => {
           const pressed = filter.value === active;

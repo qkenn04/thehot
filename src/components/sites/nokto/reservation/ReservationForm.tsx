@@ -1,12 +1,13 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
 import { scaleVariants, slideVariants } from "../motion";
 import { Section, Stack, buttonClass } from "../ui";
-import { reservation, type StepNumber } from "./content";
+import { reservationContent, type StepNumber } from "./content";
 import { ReservationProgress } from "./ReservationProgress";
 import { ReservationSuccess } from "./ReservationSuccess";
 import { ConfirmStep, WhenStep, WhoStep, type UpdateField } from "./steps";
@@ -22,6 +23,9 @@ import {
 type FormStep = StepNumber | "success";
 
 export function ReservationForm() {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const t = useTranslations("reservation.form");
+  const reservation = reservationContent[locale];
   const reduce = useReducedMotion() ?? false;
   const [step, setStep] = useState<FormStep>(1);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -61,13 +65,13 @@ export function ReservationForm() {
 
   const goForward = useCallback(() => {
     if (step !== 1 && step !== 2) return;
-    const found = step === 1 ? validateWhen(data) : validateWho(data);
+    const found = step === 1 ? validateWhen(data, locale) : validateWho(data, locale);
     if (hasErrors(found)) {
       reportErrors(found);
       return;
     }
     goTo(step === 1 ? 2 : 3, 1);
-  }, [data, goTo, reportErrors, step]);
+  }, [data, goTo, locale, reportErrors, step]);
 
   const goBack = useCallback(() => {
     if (step === 2 || step === 3) goTo(step === 2 ? 1 : 2, -1);
@@ -86,7 +90,7 @@ export function ReservationForm() {
         const response = await fetch("/api/reservation", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
+          body: JSON.stringify({ ...data, locale }),
         });
         if (response.status !== 202) {
           setDelivery("error");
@@ -100,7 +104,7 @@ export function ReservationForm() {
       track("reservation_complete", { party_size: data.guests });
       goTo("success", 1);
     },
-    [data, goForward, goTo, sending, step],
+    [data, goForward, goTo, locale, sending, step],
   );
 
   const reset = useCallback(() => {
@@ -123,7 +127,7 @@ export function ReservationForm() {
   const visibleErrors = showErrors ? errors : {};
 
   return (
-    <Section as="section" id="reservation-form" aria-label="Thông tin đặt bàn" relative tone="background" padY="lg">
+    <Section as="section" id="reservation-form" aria-label={t("region")} relative tone="background" padY="lg">
       <div className="border-t border-border-subtle">
         <Stack gap={12} className="pt-12 lg:gap-16">
           <ReservationProgress current={isSuccess ? 3 : step} />

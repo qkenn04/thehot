@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, type KeyboardEvent } from "react";
@@ -13,6 +14,7 @@ export function ImageLightbox({ images, index, onIndexChange, onClose }: {
   onIndexChange: (index: number) => void;
   onClose: () => void;
 }) {
+  const t = useTranslations("gallery");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const activeIndex = index ?? 0;
@@ -41,14 +43,14 @@ export function ImageLightbox({ images, index, onIndexChange, onClose }: {
   if (!photo) return null;
 
   return (
-    <dialog ref={dialogRef} className={styles.lightbox} aria-label={`Xem ảnh: ${photo.title}`} onClose={onClose} onKeyDown={handleKey} data-lenis-prevent>
+    <dialog ref={dialogRef} className={styles.lightbox} aria-label={t("openPhoto", { title: photo.title })} onClose={onClose} onKeyDown={handleKey} data-lenis-prevent>
       <div className={styles.lightboxLayout}>
         <header className={styles.lightboxHeader}>
           <div>
             <p className="type-label text-muted">The Hot · {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</p>
             <h2 className={styles.lightboxTitle}>{photo.title}</h2>
           </div>
-          <button type="button" className={styles.iconButton} aria-label="Đóng ảnh" onClick={() => dialogRef.current?.close()}>
+          <button type="button" className={styles.iconButton} aria-label={t("close")} onClick={() => dialogRef.current?.close()}>
             <X aria-hidden size={20} strokeWidth={1.5} />
           </button>
         </header>
@@ -72,11 +74,11 @@ export function ImageLightbox({ images, index, onIndexChange, onClose }: {
           <Image src={photo.src} alt={photo.alt} fill sizes="100vw" unoptimized className="object-contain" />
         </div>
         <footer className={styles.lightboxFooter}>
-          <button type="button" className={styles.iconButton} aria-label="Ảnh trước" disabled={images.length < 2} onClick={() => move(-1)}>
+          <button type="button" className={styles.iconButton} aria-label={t("previous")} disabled={images.length < 2} onClick={() => move(-1)}>
             <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
           </button>
-          <p>{photo.caption?.trim() || "The Hot Beer Garden · Đà Lạt"}</p>
-          <button type="button" className={styles.iconButton} aria-label="Ảnh sau" disabled={images.length < 2} onClick={() => move(1)}>
+          <p>{photo.caption?.trim() || t("fallback")}</p>
+          <button type="button" className={styles.iconButton} aria-label={t("next")} disabled={images.length < 2} onClick={() => move(1)}>
             <ChevronRight aria-hidden size={20} strokeWidth={1.5} />
           </button>
         </footer>

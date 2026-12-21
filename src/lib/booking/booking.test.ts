@@ -22,7 +22,7 @@ it.each([
 
 it("accepts a booking without email or notes", () => {
   expect(bookingSchema.parse({ ...booking, email: undefined, notes: undefined })).toEqual({
-    ...booking, email: "", notes: "",
+    ...booking, email: "", notes: "", locale: "vi",
   });
 });
 
@@ -37,4 +37,17 @@ it("renders the approved subject, contact links and escaped notes", async () => 
 it("omits empty rows", async () => {
   const { html } = await buildBookingEmail({ ...booking, email: "", notes: "" });
   expect(html).not.toMatch(/Email|Ghi chú/);
+});
+
+it("defaults older booking requests to Vietnamese", () => {
+  expect(bookingSchema.parse(booking).locale).toBe("vi");
+});
+
+it.each(["vi", "en"] as const)("marks only English bookings in the email (%s)", async (locale) => {
+  const data = bookingSchema.parse({ ...booking, locale });
+  expect(data.locale).toBe(locale);
+  const { html, text } = await buildBookingEmail(data);
+  for (const body of [html, text]) {
+    expect(body.includes("Khách đặt từ bản tiếng Anh")).toBe(locale === "en");
+  }
 });

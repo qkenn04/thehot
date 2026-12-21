@@ -1,14 +1,15 @@
+import { useLocale } from "next-intl";
 import Image from "next/image";
 import { trackAttrs } from "@/lib/analytics";
 import { siteImage } from "../site";
 import { ButtonLink, Heading, Stack, Text, buttonClass } from "../ui";
-import { reservation } from "./content";
+import { reservationContent } from "./content";
 import { ReservationSummary } from "./steps";
 import type { ReservationData } from "./validation";
 
 /** Local summary with phone and Facebook actions to confirm with the restaurant. */
 export function ReservationSuccess({ data, onReset }: { data: ReservationData; onReset: () => void }) {
-  const { success } = reservation;
+  const { success } = reservationContent[useLocale() === "en" ? "en" : "vi"];
 
   return (
     <Stack gap={12}>

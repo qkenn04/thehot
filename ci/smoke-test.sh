@@ -43,11 +43,19 @@ const report = (ok, line) => {
   console.log(`${ok ? "ok  " : "FAIL"} ${line}`);
   if (!ok) failed = true;
 };
+const viPages = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy"];
+const enPages = viPages.map((path) => path === "/" ? "/en" : `/en${path}`);
+const pairs = new Map(viPages.flatMap((path, index) => {
+  const languages = { vi: path, en: enPages[index], "x-default": path };
+  return [[path, languages], [enPages[index], languages]];
+}));
 const checks = [
-  ...["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog", "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/sitemap.xml"].map((path) => [path, 200]),
+  ...[...viPages, ...enPages, "/blog", "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/sitemap.xml"].map((path) => [path, 200]),
   ["/api/reservation", 405],
   ["/api/event-image/missing-poster.jpg", 404],
   ["/smoke-test-missing-page", 404],
+  ["/en/blog", 404],
+  ["/en/blog/dalat-beer-guide", 404],
 ];
 // NEXT_PUBLIC_UMAMI_* are baked in at build time too. next/script (afterInteractive) adds the <script>
 // tag in the browser after hydration, so the server HTML has its props (src first, then the website
@@ -69,6 +77,11 @@ const checkTracker = (path, rawHtml) => {
   report(ok, `${path} loads the Umami tracker` + (props ? ` (${props[1]}, website ID ${props[2]})` : " (no tracker props in the HTML)"));
 };
 const canonicalTags = (html) => html.match(/<link\b[^>]*\srel="canonical"[^>]*>/gi) ?? [];
+const hrefOf = (tag) => tag?.match(/\shref="([^"]*)"/i)?.[1]?.replaceAll("&amp;", "&");
+const sitePage = (path) => path === "/" ? new URL(site).origin : new URL(path, site).href;
+const exactAlternates = (tags, languages) => tags.length === 3 && Object.entries(languages).every(([language, path]) =>
+  tags.filter((tag) => tag.includes(`hreflang="${language}"`) && hrefOf(tag) === sitePage(path)).length === 1,
+);
 const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?? [];
 (async () => {
   for (const [path, expected] of checks) {
@@ -78,6 +91,15 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
     else {
       const html = await response.text();
       checkTracker(path, html);
+      const languages = pairs.get(path);
+      if (languages) {
+        const lang = path === languages.en ? "en" : "vi";
+        report(new RegExp(`<html\\b[^>]*\\slang="${lang}"`, "i").test(html), `${path} has html lang="${lang}"`);
+        const tags = canonicalTags(html);
+        report(tags.length === 1 && hrefOf(tags[0]) === sitePage(path), `${path} has one self canonical`);
+        const alternates = html.match(/<link\b[^>]*\shreflang="[^"]+"[^>]*>/gi) ?? [];
+        report(exactAlternates(alternates, languages), `${path} has reciprocal vi, en and x-default links`);
+      }
       if (expected === 404) {
         const robots = robotsTags(html);
         report(robots.length === 1 && /\scontent="noindex"/i.test(robots[0]), `${path} has exactly one noindex robots tag`);
@@ -85,6 +107,12 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
       }
     }
   }
+  const redirect = await fetch(base + "/vi/menu", { redirect: "manual" });
+  const destination = redirect.headers.get("location");
+  report(redirect.status === 308 && destination && new URL(destination, base).pathname === "/menu", "/vi/menu redirects 308 to /menu");
+  await redirect.body?.cancel();
+  const vietnamese = await fetch(base + "/menu", { headers: { "Accept-Language": "en" }, redirect: "manual" });
+  report(vietnamese.status === 200 && /<html\b[^>]*\slang="vi"/i.test(await vietnamese.text()), "/menu stays Vietnamese with Accept-Language: en");
   // NEXT_PUBLIC_SITE_URL is baked in at build time; a missing build arg shows up here.
   const sitemap = `${site}/sitemap.xml`;
   const robots = await (await fetch(base + "/robots.txt")).text();
@@ -102,6 +130,11 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
     `sitemap.xml has ${urls} <url> and ${lastmods} <lastmod>` +
       (datesOk ? "" : " (want at least one <url>, each with a <lastmod>; run bash ci/sitemap-lastmod.sh before the build)"),
   );
+  for (const [path, languages] of pairs) {
+    const entry = (xml.match(/<url>[\s\S]*?<\/url>/g) ?? []).find((url) => url.includes(`<loc>${sitePage(path)}</loc>`));
+    const tags = entry?.match(/<xhtml:link\b[^>]*>/g) ?? [];
+    report(exactAlternates(tags, languages), `sitemap ${path} has reciprocal vi, en and x-default links`);
+  }
   const origin = new URL(site).origin;
   const fetchLoc = async (tag, loc) => {
     let url;

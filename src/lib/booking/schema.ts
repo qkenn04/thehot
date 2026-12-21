@@ -4,6 +4,7 @@ import { hasErrors, validateWhen, validateWho } from "../../components/sites/nok
 const singleLine = z.string().regex(/^[^\r\n\u2028\u2029]*$/).trim();
 
 export const bookingSchema = z.strictObject({
+  locale: z.enum(["vi", "en"]).default("vi"),
   date: z.iso.date(),
   time: z.string(),
   guests: z.number(),

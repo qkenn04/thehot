@@ -1,7 +1,9 @@
-import Link from "next/link";
+import NextLink from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { siFacebook, siInstagram, siTiktok } from "simple-icons";
 import { trackAttrs, type TrackAttrs } from "@/lib/analytics";
-import { site } from "../site";
+import { addressForLocale, navMessage, site } from "../site";
 import { Stack, Text } from "../ui";
 import { BrandMark } from "./BrandMark";
 
@@ -59,34 +61,37 @@ const socialLinks: readonly InfoLink[] = [
 ];
 
 export function SiteFooter() {
+  const t = useTranslations();
+  const locale = useLocale();
   return (
     <footer className="section-pad section-pad-y-sm relative flex w-full flex-col gap-6 border-t border-border-subtle pb-[calc(9rem+env(safe-area-inset-bottom))]">
       <div className="self-start">
         <BrandMark size="footer" />
       </div>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <InfoItem label="Giờ mở cửa" value={site.hours.display} />
-        <InfoItem label="Hotline đặt bàn" value={site.phone} href={site.phoneHref} tracking={trackAttrs("contact_click", { method: "phone", location: "footer" })} />
+        <InfoItem label={t("common.hoursLabel")} value={site.hours.display} />
+        <InfoItem label={t("common.bookingPhone")} value={site.phone} href={site.phoneHref} tracking={trackAttrs("contact_click", { method: "phone", location: "footer" })} />
         <div className="max-sm:col-span-2">
-          <InfoItem label="Địa chỉ" value={site.address.display} />
+          <InfoItem label={t("common.addressLabel")} value={addressForLocale(locale)} />
         </div>
         <div className="max-sm:col-span-2">
-          <InfoLinks label="Mạng xã hội" links={socialLinks} />
+          <InfoLinks label={t("common.socialLabel")} links={socialLinks} />
         </div>
       </div>
-      <nav aria-label="Các trang trong website">
+      <nav aria-label={t("nav.footer")}>
         <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-4">
-          {site.footerNav.map((item) => (
-            <li key={item.href}>
-              <Link
+          {site.footerNav.map((item) => {
+            const FooterLink = item.href === "/blog" ? NextLink : Link;
+            return <li key={item.href}>
+              <FooterLink
                 href={item.href}
                 {...(item.href === site.cta.href ? trackAttrs("booking_cta_click", { location: "footer" }) : {})}
                 className="type-label inline-flex min-h-11 items-center whitespace-nowrap text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+                {t(navMessage[item.href])}
+              </FooterLink>
+            </li>;
+          })}
         </ul>
       </nav>
     </footer>

@@ -1,8 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { site } from "../site";
 import { useRestartPage } from "./PageTransition";
 
@@ -32,6 +32,7 @@ export function BrandMark({
   size?: keyof typeof SIZES;
   onNavigate?: () => void;
 }) {
+  const t = useTranslations("common");
   const pathname = usePathname();
   const restart = useRestartPage();
 
@@ -46,7 +47,7 @@ export function BrandMark({
           restart();
         }
       }}
-      aria-label={`${site.name} ${site.location}`}
+      aria-label={t("brandAlt")}
       className="inline-flex items-center transition-opacity duration-[var(--duration-fast)] hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       {/*
@@ -54,7 +55,7 @@ export function BrandMark({
       */}
       <Image
         src={site.logo.src}
-        alt={`${site.name} ${site.location}`}
+        alt={t("brandAlt")}
         width={site.logo.width}
         height={site.logo.height}
         sizes={SIZES[size].sizes}

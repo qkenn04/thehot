@@ -1,0 +1,859 @@
+{
+  "nav": {
+    "menu": "Thực đơn",
+    "menuList": "Bảng giá món",
+    "beerGarden": "Quán nhậu Đà Lạt",
+    "about": "Về The Hot",
+    "reservation": "Đặt bàn",
+    "terms": "Thông tin đặt bàn",
+    "privacy": "Bảo mật thông tin",
+    "blog": "Bài viết",
+    "close": "Đóng",
+    "primary": "Điều hướng chính",
+    "pages": "Các trang",
+    "footer": "Các trang trong website",
+    "skip": "Chuyển đến nội dung",
+    "language": "VI / EN",
+    "menuTrigger": "Menu"
+  },
+  "common": {
+    "brandAlt": "The Hot Beer Garden Đà Lạt",
+    "location": "Đà Lạt",
+    "siteLabel": "BEER GARDEN · ĐÀ LẠT",
+    "tagline": "Đà Lạt Chill Zone",
+    "footerLine": "The Hot · Đà Lạt Chill Zone",
+    "addressLabel": "Địa chỉ",
+    "hoursLabel": "Giờ mở cửa",
+    "bookingPhone": "Hotline đặt bàn",
+    "socialLabel": "Mạng xã hội",
+    "call": "Gọi The Hot",
+    "quickContact": "Liên hệ nhanh với The Hot",
+    "facebook": "Nhắn Facebook →",
+    "beerOffer": "Giá bia trong menu áp dụng từ Chủ nhật đến thứ Năm hằng tuần."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang này.",
+    "body": "Hẹn bạn ở The Hot."
+  },
+  "error": {
+    "title": "Trang chưa tải được.",
+    "body": "Vui lòng thử lại hoặc quay về trang chủ The Hot.",
+    "retry": "Thử lại",
+    "home": "Về trang chủ"
+  },
+  "home": {
+    "slogan": {
+      "first": "Đà Lạt lên đèn,",
+      "second": "The Hot lên mood."
+    },
+    "hero": {
+      "label": "THE HOT ĐÀ LẠT",
+      "punchline": "lên mood.",
+      "editorial": "Mồi bén. Bia lạnh. Nhạc lên.",
+      "body": "Tan làm hay cuối tuần, kéo hội bạn qua The Hot. Gọi vài món, làm một ly, kể nhau nghe đủ chuyện giữa đêm Đà Lạt.",
+      "menu": "Xem menu nhậu",
+      "videoAlt": "Không gian The Hot Beer Garden Đà Lạt"
+    },
+    "explore": {
+      "mobile": "Khám phá",
+      "desktop": "Gallery & sự kiện"
+    },
+    "intro": {
+      "title": "Quán nhậu ngoài trời cho hội bạn ở Đà Lạt.",
+      "venue": "The Hot Beer Garden là quán nhậu ngoài trời ở 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt, mở cửa từ 16:30. Tan làm hay cuối tuần, cứ kéo hội bạn qua: chọn một góc ngoài trời hoặc ngồi gần sân khấu, gọi vài món mồi bén, làm vài ly bia lạnh rồi để đêm Đà Lạt trôi theo nhạc.",
+      "menu": "Menu đủ cho một cuộc nhậu dài: mồi lai rai từ 39K, gỏi, các món heo, bò, gà, mực, tôm, ếch, cùng lẩu và mẹt để cả bàn cùng gắp. Đi đông thì có combo cho 4 và 6 người, kèm sẵn bia Tiger. Ngoài bia còn có cider, soju, rượu vang, rượu mơ và tháp bia cho những màn nâng ly. Giá trong menu đã gồm VAT.",
+      "plans": "Tan làm, sinh nhật hay lâu rồi chưa gặp, cứ hẹn nhau ở The Hot; đi nhóm đông thì báo trước để quán sắp chỗ. Xem <menu></menu> để chốt món, ngó <events></events> xem tối nào có chương trình, rồi <book></book> hoặc gọi hotline <phone></phone> để giữ chỗ cho cả hội.",
+      "menuLink": "bảng giá món nhậu",
+      "eventsLink": "lịch sự kiện",
+      "bookingLink": "đặt bàn trước"
+    },
+    "gallery": {
+      "label": "01 / Gallery của hội mình",
+      "title": "Hội mình ở đây.",
+      "description": "Nhạc lên, mồi lên bàn, hội bạn lên mood. Nhìn một vòng The Hot trước khi chốt kèo.",
+      "eventsLink": "Xem lịch lên mood",
+      "filterLabel": "Lọc ảnh gallery",
+      "all": "Tất cả",
+      "space": "Không gian & nhạc",
+      "friends": "Hội mình",
+      "food": "Mồi bén",
+      "sticker": "Đêm nay phải vui!"
+    },
+    "photos": {
+      "stage": {
+        "alt": "Biểu diễn trên sân khấu The Hot Beer Garden",
+        "title": "Nhạc lên. Mood lên.",
+        "caption": "Một góc sân khấu, cả đêm lên mood."
+      },
+      "friends": {
+        "alt": "Khách và nhân viên tại The Hot Beer Garden",
+        "title": "Hội mình ở đây.",
+        "caption": "Có bạn cùng bàn, câu chuyện cứ thế nối dài."
+      },
+      "food": {
+        "alt": "Món ăn được phục vụ tại The Hot Beer Garden",
+        "title": "Mồi bén lên bàn.",
+        "caption": "Chọn vài món hợp gu, chia nhau cả bàn."
+      },
+      "bar": {
+        "alt": "Nhân viên tại quầy The Hot Beer Garden",
+        "title": "Hẹn nhau ở The Hot.",
+        "caption": "Từ quầy đến bàn, sẵn sàng cho kèo tối nay."
+      },
+      "night": {
+        "alt": "Không khí buổi tối tại sân khấu The Hot Beer Garden",
+        "title": "Đà Lạt lên đèn.",
+        "caption": "Một đêm ở The Hot, nhìn từ giữa hội bạn."
+      }
+    },
+    "events": {
+      "filter": {
+        "all": "Tất cả"
+      },
+      "status": {
+        "upcoming": "Sắp diễn ra",
+        "live": "Đang diễn ra",
+        "past": "Đã diễn ra"
+      },
+      "empty": {
+        "all": {
+          "title": "Kèo mới đang lên lịch.",
+          "body": "Ghé Facebook The Hot để xem chương trình mới nhất và hẹn hội bạn."
+        },
+        "upcoming": {
+          "title": "Kèo tiếp theo, hẹn sớm nhé.",
+          "body": "Lịch sắp tới sẽ có ở đây khi được công bố. Theo dõi Facebook The Hot để bắt kèo cùng hội mình."
+        },
+        "live": {
+          "title": "Chưa có sự kiện đang diễn ra.",
+          "body": "Muốn biết tối nay ở The Hot có gì vui? Nhắn quán để hỏi lịch nhạc và chốt bàn."
+        },
+        "past": {
+          "title": "Những đêm đáng nhớ.",
+          "body": "Các chương trình đã diễn ra sẽ được lưu lại ở đây. Ghé gallery để xem không khí The Hot."
+        }
+      },
+      "sample": "Chương trình minh hoạ",
+      "label": "02 / Đừng lỡ kèo vui",
+      "title": "Lịch lên mood.",
+      "description": "Kèo cũ để nhớ. Kèo mới để hẹn. Mỗi đêm ở The Hot là một câu chuyện của hội mình.",
+      "facebookSchedule": "Lịch trên Facebook",
+      "filterLabel": "Lọc trạng thái sự kiện",
+      "count": "{count} sự kiện trong mục {filter}.",
+      "openImage": "Xem ảnh sự kiện: {title}",
+      "openPoster": "Xem poster: {title}",
+      "announcement": "Thông báo sự kiện",
+      "localTime": "{hours} · Giờ Đà Lạt",
+      "tags": "Trong chương trình",
+      "viewImage": "Xem ảnh",
+      "viewPoster": "Xem poster",
+      "source": "Bài sự kiện",
+      "book": "Chốt bàn",
+      "facebookLink": "Ghé Facebook The Hot",
+      "timeFrom": "Từ {time}",
+      "timeOvernight": "(hôm sau)",
+      "posterAlt": {
+        "december": "Lịch sự kiện tháng 12 tại The Hot Beer Garden",
+        "december12": "Poster Biệt đội siêu hot ngày 12/12",
+        "december05": "Poster Hoties mùa hội ngày 05/12"
+      },
+      "saxSubtitle": "Biểu diễn Saxophone",
+      "staticMotto": "Good music. Great company.",
+      "ticket": "The Hot / Good times",
+      "ticketNumber": "No. {number}",
+      "dynamicPoster": "Poster {title}",
+      "date": "{DD/MM}",
+      "dateUnknown": "–"
+    },
+    "closing": {
+      "title": "Tối nay gặp nhau ở The Hot?",
+      "note": "Chọn giờ, chốt bàn, kéo hội mình tới."
+    },
+    "reviews": {
+      "label": "03 / Chuyện của hội mình",
+      "title": "Ghé rồi kể lại.",
+      "description": "Trích nguyên văn từ các hội bạn từng ghé The Hot. Xem thêm các đánh giá khác trên Google Maps.",
+      "rating": "Đánh giá {rating} trên 5 sao",
+      "month": "Tháng {month}",
+      "more": "Xem thêm trên Google Maps"
+    },
+    "stamp": {
+      "friends": "Hội đủ.",
+      "mood": "Mood đầy."
+    }
+  },
+  "gallery": {
+    "openPhoto": "Xem ảnh: {title}",
+    "close": "Đóng ảnh",
+    "previous": "Ảnh trước",
+    "next": "Ảnh sau",
+    "fallback": "The Hot Beer Garden · Đà Lạt"
+  },
+  "menu": {
+    "views": {
+      "book": "Lật sách",
+      "list": "Danh sách",
+      "label": "Phiên bản thực đơn"
+    },
+    "tabs": {
+      "label": "Chọn menu"
+    },
+    "book": {
+      "pageSelect": "Chọn trang menu",
+      "previous": "Trang trước",
+      "next": "Trang sau",
+      "expandLabel": "Phóng lớn menu",
+      "expand": "Phóng lớn",
+      "figure": "Menu ảnh lật sách: {book}",
+      "touchHint": "Vuốt ngang hoặc chạm mép trang để lật.",
+      "keyboardHint": "Dùng phím ← → khi chọn menu. Home về trang đầu, End đến trang cuối.",
+      "zoomOut": "Thu nhỏ ảnh menu",
+      "zoomIn": "Phóng to ảnh menu",
+      "close": "Đóng menu phóng lớn",
+      "label": "Menu nhậu · The Hot",
+      "title": {
+        "first": "Lật menu.",
+        "second": "Chốt món."
+      },
+      "intro": "Mồi bén, bia lạnh, đủ gu cho cả hội.",
+      "pricesFrom": "Mồi từ 39K · Bia từ 19K*",
+      "bookGroup": "Chốt bàn cho hội mình →",
+      "vat": "Giá VNĐ, đã gồm VAT. * {beerOffer}",
+      "availability": "Món đang có và ưu đãi hôm bạn ghé? Nhắn The Hot để hỏi nhé.",
+      "book": "Chốt bàn",
+      "pages": {
+        "an_choi": {
+          "01": {
+            "label": "Món mới · trang 01",
+            "alt": "Menu món mới gồm bánh mì bơ tỏi, khoai lang kén, bắp sốt bơ cay và đậu hũ lướt ván"
+          },
+          "02": {
+            "label": "Món mới · trang 02",
+            "alt": "Menu món mới gồm khoai lang kén lắc phô mai và da ếch rang muối"
+          },
+          "03": {
+            "label": "Salad · trang 03",
+            "alt": "Menu salad dầu giấm, salad cải kale và khổ qua chà bông"
+          },
+          "04": {
+            "label": "Gà · trang 04",
+            "alt": "Menu sụn gà rang muối và lòng mề gà xào hành"
+          },
+          "05": {
+            "label": "Mực · trang 05",
+            "alt": "Menu răng mực sốt bơ cay, răng mực chiên mắm và răng mực sate"
+          },
+          "06": {
+            "label": "Hải sản · trang 06",
+            "alt": "Menu mực xào sate, mực trứng chiên mắm và mực trứng xào sate"
+          },
+          "07": {
+            "label": "Heo · trang 07",
+            "alt": "Menu ba chỉ heo trộn thính, bao tử heo xào cải chua và bao tử heo chiên mắm"
+          },
+          "08": {
+            "label": "Bò · trang 08",
+            "alt": "Menu gỏi bò Thái Lan và cải thìa xào bò sốt nấm"
+          },
+          "09": {
+            "label": "Cơm và mì · trang 09",
+            "alt": "Menu mì trộn tứ vị, cơm chiên tóp mỡ, miến xào sốt XO và cơm chiên muối é"
+          },
+          "10": {
+            "label": "Bia · trang 10",
+            "alt": "Menu bia gồm Heineken, Tiger, Larue và Strongbow"
+          }
+        },
+        "premium": {
+          "01": {
+            "label": "Combo 4 người · trang 01",
+            "alt": "Menu Premium combo 4 người: Kèo nhập cuộc, Kèo tụ hội và Kèo tới bến, mỗi kèo kèm 6 bia Tiger"
+          },
+          "02": {
+            "label": "Combo 6 người · trang 02",
+            "alt": "Menu Premium combo 6 người: Lật kèo 1 và Lật kèo 2, mỗi kèo kèm 8 bia Tiger"
+          },
+          "03": {
+            "label": "Món ăn khai vị · trang 03",
+            "alt": "Menu món ăn khai vị gồm gỏi rau má trộn tép đồng, gỏi bò tái chanh, nem chả trộn kiểu Huế, chả cá cầu vồng và gỏi đu đủ ba khía"
+          },
+          "04": {
+            "label": "Mồi bén lai rai · trang 04",
+            "alt": "Menu mồi bén lai rai gồm hàu nướng mỡ hành, mực khô nướng, nghêu hấp sả, cá lóc nướng và mực một nắng cháy tỏi"
+          },
+          "05": {
+            "label": "Các món mẹt · trang 05",
+            "alt": "Menu các món mẹt: mẹt gà rực lửa, mẹt núi rừng Tây Bắc và mẹt The Hot"
+          },
+          "06": {
+            "label": "Chuyện nhà heo · trang 06",
+            "alt": "Menu món heo gồm tóp mỡ Triều Khúc, nọng heo nướng Tây Bắc, ba chỉ cháy cạnh tiêu xanh và sườn nướng cao bồi"
+          },
+          "07": {
+            "label": "Chuyện nhà bò · trang 07",
+            "alt": "Menu món bò gồm bò lúc lắc, bò cuộn lá lốt, bò thượng hạng nướng ngũ vị và bò nướng phiến đá"
+          },
+          "08": {
+            "label": "Chuyện nhà gà · trang 08",
+            "alt": "Menu món gà gồm gà tre mắm nhĩ, chân gà chiên mắm, cánh gà rang muối lá chanh và gà xào Kung Pao"
+          },
+          "09": {
+            "label": "Tôm và ếch · trang 09",
+            "alt": "Menu tôm sú cháy tỏi, tôm sú nổ cốm rang, tôm sú nướng muối ớt, ếch xào sả ớt và ếch rang lá chanh"
+          },
+          "10": {
+            "label": "Lẩu và canh · trang 10",
+            "alt": "Menu lẩu bắp bò riêu tôm, lẩu gà tiềm đại bổ, lẩu ếch măng cay, lẩu hải sản Tom Yum và canh bầu"
+          },
+          "11": {
+            "label": "Cơm, mì, cháo, rau · trang 11",
+            "alt": "Menu cơm chiên, mì xào, cháo bò băm, cháo hải sản, rau rừng xào tỏi và đậu khuôn"
+          },
+          "12": {
+            "label": "Rượu, vang và tháp · trang 12",
+            "alt": "Menu đồ uống gồm soju, vodka, gin, Jim Beam, Jagermeister, vang Pháp, rượu mơ, rượu táo mèo, tháp bia Sapporo và tháp cocktail"
+          }
+        }
+      }
+    },
+    "list": {
+      "label": "MENU NHẬU · THE HOT",
+      "title": "Mồi bén. Bia lạnh.",
+      "intro": "Từ món lai rai đến món ăn no, gọi theo gu của cả bàn.",
+      "filterLabel": "Lọc nhóm món",
+      "all": "Tất cả",
+      "empty": "Chưa có món trong nhóm này.",
+      "footnote": "Giá VNĐ, đã gồm VAT. Nhắn The Hot để hỏi món đang có và ưu đãi hôm bạn ghé."
+    },
+    "groups": {
+      "an_choi": {
+        "label": "Món ăn chơi",
+        "summary": "Mồi lai rai, salad, bia",
+        "categories": {
+          "mon-moi": {
+            "name": "Món mới",
+            "tagline": "Gọi vài món, lai rai trong lúc chờ đủ hội."
+          },
+          "salad": {
+            "name": "Salad",
+            "tagline": "Thêm chút rau xanh cho cả bàn."
+          },
+          "ga": {
+            "name": "Gà",
+            "tagline": "Sụn gà và lòng mề, chọn món hợp gu."
+          },
+          "muc": {
+            "name": "Mực",
+            "tagline": "Mực trứng, răng mực. Chọn bơ cay, mắm hay sate?"
+          },
+          "heo": {
+            "name": "Heo",
+            "tagline": "Trộn thính, xào cải chua hay chiên mắm?"
+          },
+          "bo": {
+            "name": "Bò",
+            "tagline": "Gỏi bò Thái Lan hoặc cải thìa xào bò sốt nấm."
+          },
+          "com-mi": {
+            "name": "Cơm & mì",
+            "tagline": "Hội đang đói? Thêm cơm, mì hoặc miến."
+          },
+          "bia-cider": {
+            "name": "Bia & cider",
+            "tagline": "Giá bia trong menu áp dụng từ Chủ nhật đến thứ Năm hằng tuần."
+          }
+        }
+      },
+      "premium": {
+        "label": "Premium",
+        "summary": "Combo, lẩu, mẹt, rượu",
+        "categories": {
+          "combo": {
+            "name": "Combo",
+            "tagline": "Chốt kèo cho cả hội: món nhậu kèm bia Tiger, cho 4 hoặc 6 người."
+          },
+          "mon-an-khai-vi": {
+            "name": "Món ăn khai vị",
+            "short": "Khai vị",
+            "tagline": "Gỏi, trộn, bóp mở màn cho cả bàn."
+          },
+          "moi-ben-lai-rai": {
+            "name": "Mồi bén lai rai",
+            "short": "Mồi bén",
+            "tagline": "Hàu, nghêu, mực, cá để nhâm nhi cùng bia lạnh."
+          },
+          "cac-mon-met": {
+            "name": "Các món mẹt",
+            "short": "Mẹt",
+            "tagline": "Mỗi mẹt năm món, bày chung một mâm cho cả hội."
+          },
+          "chuyen-nha-heo": {
+            "name": "Chuyện nhà heo",
+            "short": "Heo",
+            "tagline": "Hội mê heo có đủ: tóp mỡ, nọng, diềm, ba chỉ, sườn."
+          },
+          "chuyen-nha-bo": {
+            "name": "Chuyện nhà bò",
+            "short": "Bò",
+            "tagline": "Từ bò lúc lắc tới bò nướng phiến đá khói lửa."
+          },
+          "chuyen-nha-ga": {
+            "name": "Chuyện nhà gà",
+            "short": "Gà",
+            "tagline": "Gà tre mắm nhĩ, chân, sụn, cánh. Chiên mắm hay rang muối?"
+          },
+          "chuyen-nha-tom": {
+            "name": "Chuyện nhà tôm",
+            "short": "Tôm",
+            "tagline": "Tôm sú cháy tỏi, nướng muối ớt hay nổ cốm rang?"
+          },
+          "chuyen-nha-ech": {
+            "name": "Chuyện nhà ếch",
+            "short": "Ếch",
+            "tagline": "Ếch xào sả ớt hoặc rang lá chanh."
+          },
+          "suc-soi": {
+            "name": "Sục sôi",
+            "short": "Lẩu",
+            "tagline": "Lẩu sôi giữa bàn cho đêm Đà Lạt se lạnh."
+          },
+          "hoi-suc": {
+            "name": "Hồi sức",
+            "short": "Canh",
+            "tagline": "Thố tiềm và canh bầu cho ấm bụng."
+          },
+          "ben-bi": {
+            "name": "Bền bỉ",
+            "short": "Cơm, mì, cháo",
+            "tagline": "Ăn no cơm chiên, mì xào, cháo rồi chơi tiếp."
+          },
+          "tai-sinh": {
+            "name": "Tái sinh",
+            "short": "Rau & đậu",
+            "tagline": "Rau xào tỏi, đậu khuôn và bắp xào tép đồng."
+          },
+          "chua-say": {
+            "name": "Chưa say",
+            "short": "Rượu & vang",
+            "tagline": "Tháp Sapporo, rượu, vang Pháp và rượu trái cây."
+          },
+          "thap-chill-tu-do": {
+            "name": "Tháp chill tự do",
+            "short": "Tháp chill",
+            "tagline": "Tháp cocktail cho cả bàn."
+          }
+        }
+      }
+    }
+  },
+  "landing": {
+    "title": "Quán nhậu Đà Lạt",
+    "intro": "Quán nhậu ngoài trời ở {address}, mở cửa từ 16:30 đến 24:00. Mồi bén, bia lạnh, nhạc lên cho cả hội.",
+    "details": {
+      "spend": "Mỗi khách thường chi",
+      "seating": "Chỗ ngồi",
+      "outdoors": "Ngoài trời",
+      "occasions": "Dịp phù hợp",
+      "occasionsValue": "Tan làm · Sinh nhật · Họp mặt bạn bè"
+    },
+    "gallery": {
+      "label": "Ảnh The Hot Beer Garden"
+    },
+    "photos": {
+      "venue": "Toàn cảnh The Hot Beer Garden với bàn ghế ngoài trời",
+      "sign": "Bảng tên The Hot Beer Garden buổi tối",
+      "stage": "Không khí buổi tối tại sân khấu The Hot Beer Garden",
+      "service": "Nhân viên bưng bia cho khách",
+      "food": "Món ăn được phục vụ tại The Hot Beer Garden",
+      "chef": "Đầu bếp The Hot đang nấu",
+      "bar": "Quầy pha chế ở The Hot Beer Garden"
+    },
+    "directions": {
+      "title": "Cách đến",
+      "square": {
+        "name": "Quảng trường Lâm Viên",
+        "car": "Ô tô khoảng 5 đến 6 phút · 2,0 km",
+        "walk": "Đi bộ khoảng 29 phút"
+      },
+      "lake": {
+        "name": "Hồ Xuân Hương",
+        "car": "Ô tô khoảng 6 phút · 2,4 km",
+        "walk": "Đi bộ khoảng 33 phút"
+      },
+      "market": {
+        "name": "Chợ Đà Lạt",
+        "car": "Ô tô khoảng 13 đến 14 phút · 3,7 km",
+        "walk": "Đi bộ khoảng 45 phút"
+      },
+      "map": "Xem đường đi trên Google Maps"
+    },
+    "food": "Món nhậu",
+    "groupCombos": "Combo cho nhóm",
+    "comboGroup": "{count} người",
+    "viewCombos": "Xem combo",
+    "drinks": "Bia & cider",
+    "upcoming": "Sự kiện sắp tới",
+    "schedule": "Lịch nhạc và chương trình ·",
+    "pastArtists": "Nghệ sĩ đã biểu diễn",
+    "faq": {
+      "title": "Hỏi đáp",
+      "hours": {
+        "question": "Quán mở cửa mấy giờ?",
+        "answer": "Từ 16:30 đến 24:00."
+      },
+      "seating": {
+        "question": "Quán có chỗ ngồi ngoài trời không?",
+        "answer": "Có."
+      },
+      "booking": {
+        "question": "Đặt bàn bằng cách nào?",
+        "answer": "Gửi biểu mẫu trên website, gọi 0967 539 939 hoặc nhắn Facebook The Hot Beer Garden Đà Lạt."
+      },
+      "groups": {
+        "question": "Đi nhóm đông có đặt riêng được không?",
+        "answer": "Báo trước để quán sắp chỗ. Có thể chọn khu ngoài trời hoặc gần sân khấu."
+      },
+      "spend": {
+        "question": "Mỗi khách thường chi bao nhiêu?",
+        "answer": "Khoảng 100.000 ₫ - 300.000 ₫."
+      },
+      "music": {
+        "question": "Quán có nhạc sống không?",
+        "answer": "Có. Xem lịch biểu diễn trên {home}.",
+        "link": "trang chủ"
+      }
+    },
+    "menuPrices": "Xem bảng giá món",
+    "call": "Gọi {phone}"
+  },
+  "about": {
+    "chapter": "THE HOT · CHỖ HẸN CỦA HỘI MÌNH",
+    "headline": {
+      "first": "Đúng hội bạn.",
+      "second": "Đúng chỗ vui."
+    },
+    "editorial": "Tan làm, sinh nhật hay chỉ là lâu rồi chưa gặp, có hội là có kèo.",
+    "body": {
+      "first": "Ở The Hot Beer Garden, kèo vui bắt đầu từ một tin nhắn: \"Tối nay đi đâu?\". Một bàn mồi ngon, bia lạnh và đám bạn hợp cạ là đủ.",
+      "second": "Gọi món theo gu cả bàn: chút đồ giòn để lai rai, món đậm đà để nhắm bia, thêm cơm hay mì cho hội đang đói. Vừa ăn vừa kể chuyện, nhạc lên là cùng nhập cuộc.",
+      "third": "Hẹn hội mình ở {address}, từ 16:30 đến 24:00. Gọi 0967 539 939 hoặc nhắn Facebook để chốt bàn trước khi tới."
+    },
+    "experience": {
+      "name": "Hợp cạ là vui",
+      "role": "The Hot Đà Lạt",
+      "image": "Khách và nhân viên tại The Hot Beer Garden",
+      "first": "Đi hai người hay kéo nguyên hội, cứ chọn món mình thích rồi chia nhau cả bàn. Chuyện hôm nay, kế hoạch cuối tuần, cứ ngồi xuống là có thứ để nói.",
+      "second": "Muốn biết tối nay có gì vui? Ghé Facebook The Hot Beer Garden Đà Lạt để xem chương trình và lịch nhạc của quán."
+    },
+    "hero": {
+      "image": "Sân khấu và không khí buổi tối tại The Hot"
+    },
+    "quote": {
+      "text": "Mồi lên bàn. Hội lên mood.",
+      "attribution": "&#8212; The Hot Beer Garden"
+    },
+    "gallery": {
+      "stage": {
+        "alt": "Biểu diễn trên sân khấu The Hot",
+        "caption": "/ nhạc lên"
+      },
+      "food": {
+        "alt": "Món ăn được phục vụ tại The Hot",
+        "caption": "/ mồi bén"
+      },
+      "bar": {
+        "alt": "Nhân viên tại quầy The Hot",
+        "caption": "/ hội mình ở đây"
+      }
+    },
+    "numbers": {
+      "address": "/ Sương Nguyệt Ánh",
+      "hours": "/ mở cửa đến khuya",
+      "menu": "/ trang menu để khám phá"
+    },
+    "closing": {
+      "title": "Có hội rồi. Chốt kèo thôi.",
+      "book": "Đặt bàn cho hội mình →"
+    },
+    "sections": {
+      "experience": "Trải nghiệm tại The Hot",
+      "atmosphere": "Không khí The Hot",
+      "closing": "Hẹn ở The Hot",
+      "numbers": "The Hot qua những con số",
+      "opening": "Giới thiệu The Hot",
+      "quote": "Đà Lạt Chill Zone"
+    }
+  },
+  "reservation": {
+    "hero": {
+      "label": "CHỐT KÈO Ở THE HOT",
+      "title": {
+        "first": "Rủ đủ hội.",
+        "second": "Chốt bàn thôi."
+      },
+      "intro": "Đi hôm nào, mấy người? Điền thông tin bên dưới, The Hot sẽ gọi lại để chốt bàn.",
+      "scroll": "Lên kèo cho hội mình",
+      "policy": "Xác nhận trực tiếp với The Hot",
+      "image": "Khách ghé The Hot Beer Garden Đà Lạt",
+      "region": "Đặt bàn The Hot"
+    },
+    "loading": "Đang tải thông tin đặt bàn…",
+    "form": {
+      "region": "Thông tin đặt bàn",
+      "overflow": "Kéo hội đông hơn hoặc muốn đến giờ khác? Gọi 0967 539 939, The Hot hỗ trợ nhé."
+    },
+    "steps": {
+      "when": {
+        "label": "Khi nào",
+        "title": "Đi hôm nào?"
+      },
+      "who": {
+        "label": "Hội mình",
+        "title": "Cho The Hot biết tên bạn."
+      },
+      "review": {
+        "label": "Kiểm tra",
+        "title": "Đúng kèo chưa?"
+      },
+      "region": "Các bước chuẩn bị",
+      "heading": "Các bước",
+      "progress": "Tiến trình",
+      "counter": "Bước {step} · {label}"
+    },
+    "fields": {
+      "date": {
+        "label": "Ngày",
+        "hint": "Ngày dự kiến"
+      },
+      "time": {
+        "label": "Giờ",
+        "hint": "Giờ dự kiến"
+      },
+      "guests": {
+        "label": "Số khách",
+        "hint": "1 – 8",
+        "decrease": "Giảm số khách",
+        "increase": "Tăng số khách"
+      },
+      "firstName": {
+        "label": "Tên"
+      },
+      "lastName": {
+        "label": "Họ"
+      },
+      "email": {
+        "label": "Email (không bắt buộc)",
+        "placeholder": "ten@example.com"
+      },
+      "phone": {
+        "label": "Điện thoại"
+      },
+      "notes": {
+        "label": "Ghi chú",
+        "placeholder": "Hội mình đi sinh nhật? Có ai dị ứng món nào? Ghi ở đây nhé…",
+        "hint": "Không bắt buộc, tối đa 500 ký tự"
+      }
+    },
+    "errors": {
+      "required": "Vui lòng điền thông tin này.",
+      "emailFormat": "Vui lòng nhập email hợp lệ.",
+      "phoneFormat": "Vui lòng nhập số điện thoại hợp lệ.",
+      "dateMin": "Vui lòng chọn hôm nay hoặc ngày sắp tới.",
+      "timeRequired": "Vui lòng chọn giờ dự kiến.",
+      "guestsRange": "Chọn từ 1 đến 8 khách hoặc gọi hotline cho nhóm đông hơn.",
+      "notesLength": "Ghi chú tối đa 500 ký tự.",
+      "send": "Chưa gửi được. Gọi 0967 539 939 để đặt bàn."
+    },
+    "actions": {
+      "next": "Tiếp tục",
+      "back": "Quay lại",
+      "submit": "Gửi đặt bàn",
+      "sending": "Đang gửi"
+    },
+    "summary": {
+      "title": "Kèo của hội mình",
+      "date": "Ngày",
+      "time": "Giờ",
+      "guests": "Số khách",
+      "name": "Họ tên",
+      "email": "Email",
+      "phone": "Điện thoại",
+      "notes": "Ghi chú",
+      "guestsValue": "{count} khách",
+      "empty": "–",
+      "dateValue": "{thứ}, {DD/MM/YYYY}"
+    },
+    "confirmation": {
+      "label": "Xác nhận đặt bàn",
+      "policy": "Gửi xong chưa phải là đặt bàn. The Hot sẽ gọi để xác nhận."
+    },
+    "success": {
+      "label": "ĐÃ GỬI YÊU CẦU",
+      "title": "Chờ The Hot gọi nhé!",
+      "subtitle": "The Hot sẽ gọi số điện thoại của bạn để xác nhận bàn.",
+      "call": "Gọi The Hot",
+      "facebook": "Nhắn Facebook →",
+      "another": "Lên kèo khác"
+    }
+  },
+  "terms": {
+    "eyebrow": "THE HOT · THÔNG TIN ĐẶT BÀN",
+    "title": "Thông tin đặt bàn",
+    "updated": "7 tháng 11, 2026",
+    "intro": "Hẹn bàn và trao đổi yêu cầu trực tiếp với The Hot để nhà hàng xác nhận cuộc hẹn của bạn.",
+    "image": "Quầy phục vụ The Hot Beer Garden",
+    "sections": {
+      "hours": {
+        "title": "Địa chỉ và giờ mở cửa",
+        "body": "{address}. Giờ mở cửa: 16:30 – 24:00."
+      },
+      "book": {
+        "title": "Cách đặt bàn",
+        "body": "Gửi biểu mẫu trên website, gọi 0967 539 939 hoặc nhắn Facebook The Hot Beer Garden Đà Lạt."
+      },
+      "form": {
+        "title": "Thông tin trên website",
+        "body": "Thông tin bạn gửi qua biểu mẫu được chuyển vào hộp thư của The Hot. Gửi biểu mẫu chưa phải xác nhận đặt bàn."
+      },
+      "changes": {
+        "title": "Thay đổi cuộc hẹn",
+        "body": "Nếu muốn đổi giờ, số khách hoặc hủy cuộc hẹn, vui lòng gọi 0967 539 939 hoặc nhắn lại Facebook để The Hot hỗ trợ."
+      },
+      "groups": {
+        "title": "Nhóm đông và yêu cầu riêng",
+        "body": "Liên hệ trực tiếp nếu đi theo nhóm đông, tổ chức dịp đặc biệt hoặc có yêu cầu về món ăn và chỗ ngồi. Báo trước các dị ứng thực phẩm để trao đổi với nhà hàng."
+      },
+      "prices": {
+        "title": "Giá và ưu đãi",
+        "spend": "Mỗi khách thường chi khoảng 100.000 ₫ - 300.000 ₫.",
+        "body": "Giá trong bộ ảnh menu tính bằng VNĐ và đã bao gồm VAT. {beerOffer} Liên hệ The Hot để kiểm tra thực đơn và ưu đãi tại thời điểm ghé quán."
+      }
+    }
+  },
+  "legal": {
+    "updated": "Cập nhật: {date}",
+    "home": "← Về trang chủ"
+  },
+  "privacy": {
+    "eyebrow": "THE HOT · THÔNG TIN RIÊNG TƯ",
+    "title": "Bảo mật thông tin",
+    "updated": "28 tháng 10, 2026",
+    "intro": "Trang này giải thích cách thông tin bạn nhập và số liệu truy cập được sử dụng trong phiên bản website hiện tại.",
+    "image": "Không khí buổi tối ở The Hot",
+    "sections": {
+      "form": {
+        "title": "Biểu mẫu đặt bàn",
+        "body": "Ngày, giờ, số khách, họ tên, số điện thoại, email và ghi chú bạn nhập được gửi qua email đến hộp thư của The Hot để xác nhận bàn. Địa chỉ IP được giữ tạm trong bộ nhớ máy chủ tối đa 1 giờ để giới hạn số lần gửi."
+      },
+      "contact": {
+        "title": "Liên hệ qua điện thoại và Facebook",
+        "body": "Bạn chủ động chia sẻ thông tin với The Hot khi gọi hotline hoặc nhắn Facebook. Khi truy cập Facebook, thông tin được xử lý theo chính sách của Facebook."
+      },
+      "payment": {
+        "title": "Thông tin thanh toán",
+        "body": "Biểu mẫu trên website không yêu cầu số thẻ hoặc thông tin thanh toán."
+      },
+      "cookies": {
+        "title": "Cookie và lưu trữ trên trình duyệt",
+        "withAnalytics": "Ngoài các cookie do Google Analytics tạo để phục vụ thống kê (xem mục Google Analytics), website không lưu thông tin nào trong trình duyệt của bạn. Phần giới thiệu logo chạy lại mỗi lần tải trang, nội dung biểu mẫu chỉ nằm trên trang đang mở.",
+        "withoutAnalytics": "Website không đặt cookie và không lưu thông tin nào trong trình duyệt của bạn. Phần giới thiệu logo chạy lại mỗi lần tải trang, nội dung biểu mẫu chỉ nằm trên trang đang mở."
+      },
+      "umami": {
+        "title": "Thống kê lượt truy cập",
+        "body": "Website dùng Umami để đếm lượt truy cập ẩn danh: trang được xem, nguồn truy cập (ví dụ Google, Facebook), loại thiết bị và trình duyệt, quốc gia và thành phố ước tính, cùng các lượt bấm nút liên hệ, đặt bàn hoặc xem sự kiện. Khi bạn hoàn tất biểu mẫu đặt bàn, chỉ số khách dự kiến được ghi lại, không kèm tên, số điện thoại hay ghi chú. Umami không dùng cookie. Địa chỉ IP chỉ được dùng tạm thời để ước tính vị trí và nhận ra các lượt xem từ cùng một thiết bị bằng một mã ẩn danh đổi mỗi tháng; IP không được lưu lại. Umami được cài trên máy chủ riêng của website, dữ liệu chỉ dùng để thống kê nội bộ và không dùng để nhận diện bạn."
+      },
+      "ai": {
+        "title": "Lượt truy cập từ trợ lý AI",
+        "body": "Website dùng Ansvisor để đếm những lượt truy cập đến từ trợ lý AI như ChatGPT, Gemini hoặc Copilot. Chỉ những lượt bạn bấm vào từ câu trả lời của trợ lý AI mới được ghi lại: trang được xem, trợ lý AI đã dẫn bạn tới, loại trình duyệt, ngôn ngữ, kích thước màn hình và quốc gia ước tính. Lượt truy cập từ nguồn khác không được gửi đi. Ansvisor không dùng cookie và không lưu gì trong trình duyệt của bạn. Địa chỉ IP chỉ được dùng tạm thời để tạo một mã ẩn danh đổi mỗi ngày; IP không được lưu lại. Dữ liệu lưu trên dịch vụ cơ sở dữ liệu Supabase đặt tại Singapore và chỉ dùng để thống kê nội bộ."
+      },
+      "ga": {
+        "title": "Google Analytics",
+        "body": "Website dùng Google Analytics để thống kê trang được xem, nguồn truy cập, loại thiết bị và các lượt bấm liên hệ hoặc đặt bàn. Công cụ này đặt các cookie bắt đầu bằng _ga trên trình duyệt để nhận ra các lượt truy cập từ cùng một thiết bị. Website tắt tính năng quảng cáo và theo dõi qua tài khoản Google (Google Signals), không gửi tên, số điện thoại hay nội dung bạn nhập trong biểu mẫu. Dữ liệu do Google xử lý theo chính sách quyền riêng tư của Google và được lưu giữ 14 tháng. Nếu không muốn bị thống kê, bạn có thể chặn cookie trong cài đặt trình duyệt hoặc cài tiện ích mở rộng Google Analytics Opt-out do Google cung cấp."
+      },
+      "cloudflare": {
+        "title": "Thống kê của Cloudflare",
+        "body": "Website được phân phối qua Cloudflare. Công cụ Cloudflare Web Analytics, do Cloudflare tự thêm vào trang, đếm lượt truy cập và đo tốc độ tải trang mà không dùng cookie. Dữ liệu này được Cloudflare xử lý theo chính sách quyền riêng tư của Cloudflare."
+      },
+      "help": {
+        "title": "Hỗ trợ",
+        "body": "Nếu cần trao đổi về thông tin bạn đã cung cấp trực tiếp cho nhà hàng, liên hệ 0967 539 939 hoặc Facebook The Hot Beer Garden Đà Lạt."
+      }
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "The Hot Beer Garden Đà Lạt | Quán nhậu chill, bia lạnh",
+      "description": "Đà Lạt lên đèn, The Hot lên mood. Quán nhậu cho hội bạn: mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ 16:30. Đặt bàn: 0967 539 939.",
+      "socialTitle": "The Hot Beer Garden Đà Lạt | Đà Lạt lên đèn, The Hot lên mood.",
+      "socialDescription": "Đà Lạt lên đèn, The Hot lên mood. Quán nhậu cho hội bạn: mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ 16:30. Đặt bàn: 0967 539 939."
+    },
+    "menu": {
+      "title": "Thực đơn quán nhậu Đà Lạt | The Hot Beer Garden",
+      "description": "Menu The Hot Beer Garden Đà Lạt: mồi từ 39K, combo cho 4 và 6 người kèm bia, lẩu, mẹt, rượu và tháp bia. Giá đã gồm VAT. Lật menu, chốt món rồi đặt bàn."
+    },
+    "menuList": {
+      "title": "Bảng giá món nhậu & bia | The Hot Beer Garden Đà Lạt",
+      "description": "Bảng giá The Hot Đà Lạt: mồi từ 39.000₫, combo cho 4 và 6 người kèm bia Tiger, lẩu, mẹt, món heo, bò, gà, tôm, rượu và vang. Giá đã gồm VAT."
+    },
+    "beerGarden": {
+      "title": "Quán nhậu Đà Lạt ngoài trời | The Hot Beer Garden",
+      "description": "Quán nhậu ngoài trời ở 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt, mở cửa từ 16:30 đến 24:00. Mồi bén, bia lạnh, nhạc lên cho cả hội."
+    },
+    "about": {
+      "title": "Về The Hot Beer Garden Đà Lạt",
+      "description": "The Hot là beer garden cho hội bạn ở Đà Lạt: chỗ ngồi ngoài trời, mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ 16:30."
+    },
+    "reservation": {
+      "title": "Đặt bàn quán nhậu cho hội bạn | The Hot Beer Garden Đà Lạt",
+      "description": "Đặt bàn quán nhậu The Hot Beer Garden Đà Lạt: chọn ngày, số khách, giờ rồi gửi, hoặc gọi 0967 539 939 để chốt bàn cho hội bạn."
+    },
+    "terms": {
+      "title": "Giờ mở cửa & địa chỉ | The Hot Beer Garden Đà Lạt",
+      "description": "The Hot Beer Garden Đà Lạt mở cửa từ 16:30 tại 28 Sương Nguyệt Ánh, P. Lâm Viên. Cách đặt bàn, nhóm đông, giá và ưu đãi bia. Hotline 0967 539 939."
+    },
+    "privacy": {
+      "title": "Bảo mật thông tin | The Hot Beer Garden Đà Lạt",
+      "description": "Chính sách bảo mật của The Hot Beer Garden Đà Lạt: thông tin trong biểu mẫu đặt bàn, cookie, thống kê truy cập và cách liên hệ hỗ trợ."
+    },
+    "share": {
+      "innerAlt": "The Hot Beer Garden Đà Lạt | Đà Lạt lên đèn, The Hot lên mood.",
+      "homeAlt": "The Hot Beer Garden Đà Lạt &#8212; Đà Lạt lên đèn, The Hot lên mood."
+    },
+    "social": {
+      "locale": "vi_VN"
+    }
+  },
+  "schema": {
+    "restaurant": {
+      "name": "The Hot Beer Garden",
+      "description": "The Hot Beer Garden tại 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt. Nhà hàng nhậu cho giới trẻ, phục vụ món ăn, bia và âm nhạc từ 16:30 đến 24:00.",
+      "cuisine": "Vietnamese",
+      "outdoor": "Chỗ ngồi ngoài trời",
+      "liveMusic": "Nhạc sống"
+    },
+    "website": {
+      "name": "The Hot Beer Garden",
+      "alternateName": {
+        "short": "The Hot Đà Lạt",
+        "full": "The Hot Beer Garden Đà Lạt"
+      },
+      "language": "vi-VN"
+    },
+    "event": {
+      "name": "{tên sự kiện}",
+      "description": {
+        "fallback": "{detail} tại The Hot Beer Garden."
+      }
+    },
+    "breadcrumb": {
+      "home": "Trang chủ",
+      "menu": "Menu",
+      "menuList": "Bảng giá món nhậu & bia",
+      "beerGarden": "Quán nhậu Đà Lạt",
+      "about": "Về The Hot",
+      "reservation": "Đặt bàn quán nhậu cho hội bạn",
+      "terms": "Giờ mở cửa & địa chỉ",
+      "privacy": "Bảo mật thông tin"
+    }
+  }
+}

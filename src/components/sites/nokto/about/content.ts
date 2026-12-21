@@ -1,4 +1,5 @@
-import { hotImage, site } from "../site";
+import en from "../../../../../messages/en.json";
+import { addressForLocale, hotImage, site } from "../site";
 
 export type AboutImage = { src: string; alt: string };
 export type GalleryItem = AboutImage & { caption: string };
@@ -39,3 +40,28 @@ export const about = {
     cta: { label: "Đặt bàn cho hội mình →", href: "/reservation" },
   },
 } as const;
+
+const english = en.about;
+
+export const aboutContent = {
+  vi: about,
+  en: {
+    ...about,
+    chapter: english.chapter,
+    headline: [english.headline.first, english.headline.second],
+    editorial: english.editorial,
+    body: [english.body.first, english.body.second, english.body.third.replace("{address}", addressForLocale("en"))],
+    experience: { name: english.experience.name, role: english.experience.role },
+    experienceImage: { ...about.experienceImage, alt: english.experience.image },
+    heroImage: { ...about.heroImage, alt: english.hero.image },
+    experienceBody: [english.experience.first, english.experience.second],
+    quote: { text: english.quote.text, attribution: english.quote.attribution },
+    gallery: about.gallery.map((item, index) => ({ ...item, ...[english.gallery.stage, english.gallery.food, english.gallery.bar][index] })),
+    numbers: about.numbers.map((item, index) => ({ ...item, label: [english.numbers.address, english.numbers.hours, english.numbers.menu][index] })),
+    closing: {
+      headline: english.closing.title,
+      note: `${addressForLocale("en")} · ${site.hours.display} · ${site.phone}`,
+      cta: { ...about.closing.cta, label: english.closing.book },
+    },
+  },
+};

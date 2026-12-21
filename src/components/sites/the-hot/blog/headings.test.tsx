@@ -1,8 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { getHeadings } from "./headings";
 import { PostBody } from "./PostBody";
 import { getPost, type PostSlug } from "./posts";
+
+vi.mock("@/i18n/navigation", () => ({ Link: "a" }));
 
 describe("blog headings", () => {
   it("creates Vietnamese ids, deduplicates them and skips lower headings and fenced code", () => {

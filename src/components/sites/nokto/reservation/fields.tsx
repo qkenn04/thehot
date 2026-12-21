@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { CircleAlert, Minus, Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -147,6 +148,7 @@ export function GuestStepper({
   describedBy?: string;
   overflowNote?: string;
 }) {
+  const t = useTranslations("reservation.fields.guests");
   const atMin = value <= min;
   const atMax = value >= max;
   const count = Math.max(min, Math.min(max, value));
@@ -176,7 +178,7 @@ export function GuestStepper({
           type="button"
           onClick={() => onChange(Math.max(min, count - 1))}
           disabled={atMin}
-          aria-label="Giảm số khách"
+          aria-label={t("decrease")}
           className={stepperButtonClass}
         >
           <Minus aria-hidden strokeWidth={1.5} className="h-4 w-4" />
@@ -191,7 +193,7 @@ export function GuestStepper({
           type="button"
           onClick={() => onChange(Math.min(max, count + 1))}
           disabled={atMax}
-          aria-label="Tăng số khách"
+          aria-label={t("increase")}
           className={stepperButtonClass}
         >
           <Plus aria-hidden strokeWidth={1.5} className="h-4 w-4" />

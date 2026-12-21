@@ -1,3 +1,4 @@
+import en from "../../../../../messages/en.json";
 import { hotImage, site } from "../site";
 
 export type StepNumber = 1 | 2 | 3;
@@ -64,3 +65,37 @@ export const reservation = {
     ] satisfies SuccessCta[],
   },
 } as const;
+
+const english = en.reservation;
+const reservationEn = {
+  ...reservation,
+  hero: {
+    ...reservation.hero,
+    label: english.hero.label,
+    headline: [english.hero.title.first, english.hero.title.second],
+    intro: english.hero.intro,
+    scrollCta: english.hero.scroll,
+    policy: [site.hours.display, site.phone, english.hero.policy],
+  },
+  guests: { ...reservation.guests, overflowNote: english.form.overflow },
+  steps: [
+    { number: 1, ...english.steps.when },
+    { number: 2, ...english.steps.who },
+    { number: 3, ...english.steps.review },
+  ] satisfies ReservationStep[],
+  errors: english.errors,
+  fields: english.fields,
+  actions: english.actions,
+  summary: { title: english.summary.title, fields: english.summary },
+  cancellation: english.confirmation,
+  success: {
+    ...english.success,
+    ctas: [
+      { ...reservation.success.ctas[0], label: english.success.call },
+      { ...reservation.success.ctas[1], label: english.success.facebook },
+      { ...reservation.success.ctas[2], label: english.success.another },
+    ] satisfies SuccessCta[],
+  },
+};
+
+export const reservationContent = { vi: reservation, en: reservationEn };

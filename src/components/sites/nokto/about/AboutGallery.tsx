@@ -1,10 +1,11 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { EASE_CINEMA } from "../motion";
 import { Section, Text, cx } from "../ui";
-import { about } from "./content";
+import { aboutContent } from "./content";
 
 type GalleryLayout = { grid: string; height: string; offset: string };
 
@@ -25,10 +26,13 @@ const galleryLayout: GalleryLayout[] = [
 
 /** Three captioned photographs from the counter. */
 export function AboutGallery() {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const t = useTranslations("about.sections");
+  const about = aboutContent[locale];
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label="Fragments from the counter" relative padY="lg" className="2xl:min-h-[140dvh]">
+    <Section aria-label={locale === "en" ? t("atmosphere") : "Fragments from the counter"} relative padY="lg" className="2xl:min-h-[140dvh]">
       <ul className="grid grid-cols-1 gap-y-16 2xl:grid-cols-12 2xl:gap-x-6 2xl:gap-y-0">
         {about.gallery.map((item, index) => {
           const layout = galleryLayout[index];

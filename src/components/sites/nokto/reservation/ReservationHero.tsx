@@ -1,12 +1,13 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowDown } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment, useCallback } from "react";
 import { usePageTick } from "../chrome/PageTransition";
 import { EASE_CINEMA, fadeUp } from "../motion";
 import { Heading, Section, Stack, Text, buttonClass } from "../ui";
-import { reservation } from "./content";
+import { reservationContent } from "./content";
 
 function PolicyList({ items }: { items: readonly string[] }) {
   return (
@@ -27,7 +28,8 @@ function PolicyList({ items }: { items: readonly string[] }) {
 export function ReservationHero() {
   const reduce = useReducedMotion() ?? false;
   const tick = usePageTick();
-  const { hero } = reservation;
+  const { hero } = reservationContent[useLocale() === "en" ? "en" : "vi"];
+  const t = useTranslations("reservation.hero");
 
   const scrollToForm = useCallback(() => {
     document
@@ -36,7 +38,7 @@ export function ReservationHero() {
   }, [reduce]);
 
   return (
-    <Section as="section" aria-label="Đặt bàn The Hot" relative padX={false} padY="none" minH="100dvh" className="isolate">
+    <Section as="section" aria-label={t("region")} relative padX={false} padY="none" minH="100dvh" className="isolate">
       <Fragment key={tick}>
         <motion.div
           {...fadeUp(reduce, 12, 0.1)}

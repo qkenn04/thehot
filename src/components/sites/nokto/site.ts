@@ -101,3 +101,18 @@ export function siteImage(file: string) {
 export function hotImage(file: string) {
   return `${THE_HOT_ASSET_BASE}/images/${file}`;
 }
+
+export const navMessage = {
+  "/menu": "nav.menu",
+  "/menu/list": "nav.menuList",
+  "/beer-garden": "nav.beerGarden",
+  "/about": "nav.about",
+  "/blog": "nav.blog",
+  "/reservation": "nav.reservation",
+  "/terms": "nav.terms",
+  "/privacy": "nav.privacy",
+} as const;
+
+export function addressForLocale(locale: string) {
+  return locale === "en" ? site.address.display.replace("P. Lâm Viên, Đà Lạt", "Lam Vien Ward, Da Lat") : site.address.display;
+}

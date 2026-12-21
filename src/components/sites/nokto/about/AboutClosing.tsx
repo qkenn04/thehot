@@ -1,17 +1,21 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import { trackAttrs } from "@/lib/analytics";
 import { revealOnView } from "../motion";
 import { ButtonLink, Heading, Section, Text } from "../ui";
-import { about } from "./content";
+import { aboutContent } from "./content";
 
 /** Closing statement, reservation note, and the link to reserve. */
 export function AboutClosing() {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const t = useTranslations("about.sections");
+  const about = aboutContent[locale];
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label="Hẹn ở The Hot" relative padY="lg" className="flex items-center lg:min-h-[80dvh]">
+    <Section aria-label={t("closing")} relative padY="lg" className="flex items-center lg:min-h-[80dvh]">
       <div className="grid w-full grid-cols-1 lg:grid-cols-12 lg:gap-x-6">
         <div className="flex flex-col lg:col-start-2 lg:col-end-9">
           <motion.div {...revealOnView(reduce, 0)}>

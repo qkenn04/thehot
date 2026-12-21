@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { EASE_CINEMA } from "../motion";
 import { siteImage } from "../site";
 import { Section, Text, cx } from "../ui";
-import { about } from "./content";
+import { aboutContent } from "./content";
 
 // From lg up the three paragraphs are pinned at staggered heights and offsets over the timeline.
 const paragraphPlacement = [
@@ -34,6 +35,8 @@ const timelinePaths: TimelinePath[] = [
 
 /** The story in three numbered paragraphs, with a timeline drawn downwards by a clip-path reveal. */
 export function AboutBody() {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const about = aboutContent[locale];
   const reduce = !!useReducedMotion();
   const pathReveal = {
     initial: reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" },

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { animate, motion, useMotionValue } from "motion/react";
 import Image from "next/image";
@@ -34,6 +35,7 @@ function tiltCard(event: PointerEvent<HTMLButtonElement>) {
 }
 
 export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) {
+  const t = useTranslations();
   const count = photos.length;
   const initialIndex = clampIndex(2, count);
   const [activeIndex, setActiveIndex] = useState(initialIndex);
@@ -84,7 +86,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
     <>
       <section
         aria-roledescription="carousel"
-        aria-label="Ảnh The Hot Beer Garden"
+        aria-label={t("landing.gallery.label")}
         onKeyDown={handleKey}
         className="w-full select-none"
       >
@@ -149,7 +151,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
         </motion.div>
 
         <div className="mx-auto flex w-fit max-w-full items-center gap-1 px-1 pt-1">
-          <button type="button" aria-label="Ảnh trước" className={arrowClass} disabled={activeIndex === 0} onClick={() => step(-1)}>
+          <button type="button" aria-label={t("gallery.previous")} className={arrowClass} disabled={activeIndex === 0} onClick={() => step(-1)}>
             <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
           </button>
 
@@ -172,7 +174,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
             ))}
           </ul>
 
-          <button type="button" aria-label="Ảnh sau" className={arrowClass} disabled={activeIndex === count - 1} onClick={() => step(1)}>
+          <button type="button" aria-label={t("gallery.next")} className={arrowClass} disabled={activeIndex === count - 1} onClick={() => step(1)}>
             <ChevronRight aria-hidden size={20} strokeWidth={1.5} />
           </button>
         </div>

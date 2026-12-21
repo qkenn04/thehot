@@ -1,5 +1,7 @@
+import { useLocale, useTranslations } from "next-intl";
+import { localizeHomeEvent } from "../home/content";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { menu } from "@/components/sites/nokto/menu/data";
 import { site } from "@/components/sites/nokto/site";
 import { ButtonLink, Heading, Stack, Text } from "@/components/sites/nokto/ui";
@@ -7,7 +9,7 @@ import { getEventDate, type HomeEvent } from "@/components/sites/the-hot/home/ev
 import { EventPosterButton } from "./EventPosterButton";
 import { LandingGallery } from "./LandingGallery";
 import { LandingReveal } from "./LandingReveal";
-import { artists, directions, heroPhoto, landingIntro, landingTitle, photos, questions, venueDetails } from "./content";
+import { artists, heroPhoto, landingContent } from "./content";
 import { groupEventsByPoster } from "./events";
 import { pickLandingItems } from "./menu";
 
@@ -16,10 +18,10 @@ const dishGrid = "grid gap-3 min-[600px]:grid-cols-2 min-[1000px]:grid-cols-3";
 const textLink = "inline-flex min-h-11 w-fit items-center text-accent underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const inlineLink = "text-accent underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const sectionGroupLabel = "text-xs font-semibold uppercase tracking-[var(--tracking-label)]";
-const primaryDetailLabels = new Set(["Giờ mở cửa", "Mỗi khách thường chi"]);
+
 
 function EventDateLabel({ event }: { event: HomeEvent }) {
-  const date = getEventDate(event);
+  const date = getEventDate(event, useLocale());
   const className = "font-display text-2xl font-bold leading-none text-accent tabular-nums";
   if (event.timing.kind === "scheduled") {
     return (
@@ -32,11 +34,14 @@ function EventDateLabel({ event }: { event: HomeEvent }) {
 }
 
 export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
-  const { dishes, combos, drinks } = pickLandingItems(menu);
-  const eventGroups = groupEventsByPoster(events);
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const t = useTranslations();
+  const { title, intro, photos, questions, directions, venueDetails } = landingContent[locale];
+  const { dishes, combos, drinks } = pickLandingItems(menu, locale === "en");
+  const eventGroups = groupEventsByPoster(events.map((event) => localizeHomeEvent(event, locale)));
 
-  const primaryDetails = venueDetails.filter((item) => primaryDetailLabels.has(item.label));
-  const secondaryDetails = venueDetails.filter((item) => !primaryDetailLabels.has(item.label));
+  const primaryDetails = venueDetails.slice(1, 3);
+  const secondaryDetails = [venueDetails[0], ...venueDetails.slice(3)];
 
   const comboGroups = combos.reduce<Array<{ people: string; items: typeof combos }>>((groups, combo) => {
     const existing = groups.find((group) => group.people === combo.people);
@@ -66,8 +71,8 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
         />
         <div className="relative z-10 mx-auto w-full max-w-[61rem] px-4 pt-36 pb-10 sm:px-6 sm:pt-44 sm:pb-12 lg:pt-52 lg:pb-16">
           <Stack gap={3}>
-            <Heading as="h1" level="display">{landingTitle}</Heading>
-            <Text tone="soft" measure="wide">{landingIntro}</Text>
+            <Heading as="h1" level="display">{title}</Heading>
+            <Text tone="soft" measure="wide">{intro}</Text>
           </Stack>
         </div>
       </section>
@@ -98,7 +103,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
 
         <LandingReveal as="section">
           <Stack gap={3}>
-            <Heading as="h2" level="h2">Cách đến</Heading>
+            <Heading as="h2" level="h2">{t("landing.directions.title")}</Heading>
             <ul className="grid gap-2 min-[600px]:gap-0 min-[600px]:divide-y min-[600px]:divide-border min-[600px]:border min-[600px]:border-border">
               {directions.map(({ from, byCar, onFoot }) => (
                 <li key={from} className="grid gap-1 border border-border p-3 min-[600px]:grid-cols-[1fr_1.5fr_1fr] min-[600px]:gap-3 min-[600px]:border-0">
@@ -108,15 +113,15 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
                 </li>
               ))}
             </ul>
-            <a className={textLink} href={site.mapHref}>Xem đường đi trên Google Maps</a>
+            <a className={textLink} href={site.mapHref}>{t("landing.directions.map")}</a>
           </Stack>
         </LandingReveal>
 
         <LandingReveal as="section">
           <Stack gap={3}>
-            <Heading as="h2" level="h2">Món nhậu</Heading>
+            <Heading as="h2" level="h2">{t("landing.food")}</Heading>
             <ul className={dishGrid}>
-              {dishes.map(({ name, price }) => (
+              {dishes.map(({ displayName: name, price }) => (
                 <li className={card} key={name}>
                   <Text><strong>{name}</strong> · <span className="whitespace-nowrap">{price}</span></Text>
                 </li>
@@ -127,11 +132,11 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
 
         <LandingReveal as="section">
           <Stack gap={4}>
-            <Heading as="h2" level="h2">Combo cho nhóm</Heading>
+            <Heading as="h2" level="h2">{t("landing.groupCombos")}</Heading>
             <Stack gap={5}>
               {comboGroups.map((group) => (
                 <Stack key={group.people} gap={2}>
-                  <p className={`${sectionGroupLabel} text-accent`}>{group.people}</p>
+                  <p className={`${sectionGroupLabel} text-accent`}>{t("landing.comboGroup", { count: Number.parseInt(group.people, 10) })}</p>
                   <ul
                     className={
                       group.items.length === 2
@@ -154,15 +159,15 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
                 </Stack>
               ))}
             </Stack>
-            <Link className={textLink} href="/menu/list">Xem combo</Link>
+            <Link className={textLink} href="/menu/list">{t("landing.viewCombos")}</Link>
           </Stack>
         </LandingReveal>
 
         <LandingReveal as="section">
           <Stack gap={2}>
-            <Heading as="h2" level="h2">Bia &amp; cider</Heading>
-            <Text>{drinks.map(({ name, price }) => `${name} ${price}`).join(" · ")}</Text>
-            <Text tone="faded">{site.beerOffer}</Text>
+            <Heading as="h2" level="h2">{t("landing.drinks")}</Heading>
+            <Text>{drinks.map(({ displayName: name, price }) => `${name} ${price}`).join(" · ")}</Text>
+            <Text tone="faded">{t("common.beerOffer")}</Text>
           </Stack>
         </LandingReveal>
 
@@ -170,7 +175,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
           <Stack gap={3}>
             {eventGroups.length > 0 && (
               <Stack as="section" gap={3}>
-                <Heading as="h2" level="h2">Sự kiện sắp tới</Heading>
+                <Heading as="h2" level="h2">{t("landing.upcoming")}</Heading>
                 <ul className="grid grid-cols-1 gap-3 min-[700px]:grid-cols-2 min-[700px]:gap-4">
                   {eventGroups.map((group) => {
                     if (group.events.length === 1) {
@@ -233,7 +238,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
               </Stack>
             )}
             <Text className="flex flex-wrap items-center gap-x-1">
-              <span>Lịch nhạc và chương trình ·{" "}</span>
+              <span>{t("landing.schedule")}{" "}</span>
               <a className={textLink} href={site.socialHref}>Facebook {site.social}</a>
             </Text>
           </Stack>
@@ -241,7 +246,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
 
         <LandingReveal as="section">
           <Stack gap={3}>
-            <Heading as="h2" level="h2">Nghệ sĩ đã biểu diễn</Heading>
+            <Heading as="h2" level="h2">{t("landing.pastArtists")}</Heading>
             <ul className="flex flex-wrap gap-2">
               {artists.map((name) => <Text as="li" className={`${card} px-3 py-1`} key={name}>{name}</Text>)}
             </ul>
@@ -250,13 +255,15 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
 
         <LandingReveal as="section">
           <Stack gap={3}>
-            <Heading as="h2" level="h2">Hỏi đáp</Heading>
+            <Heading as="h2" level="h2">{t("landing.faq.title")}</Heading>
             <dl className="divide-y divide-border border-b border-border">
               {questions.map(({ question, answer, link }) => (
                 <div className="grid gap-1 py-2" key={question}>
                   <Text as="dt" weight="semibold">{question}</Text>
                   <Text as="dd" tone="faded">
-                    {answer}{link && <><Link className={inlineLink} href={link.href}>{link.label}</Link>.</>}
+                    {link && locale === "en" ? t.rich("landing.faq.music.answer", {
+                      home: () => <Link className={inlineLink} href={link.href}>{link.label}</Link>,
+                    }) : <>{answer}{link && <><Link className={inlineLink} href={link.href}>{link.label}</Link>.</>}</>}
                   </Text>
                 </div>
               ))}
@@ -266,10 +273,10 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
 
         <LandingReveal>
           <Stack gap={2}>
-            <Link className={textLink} href="/menu/list">Xem bảng giá món</Link>
+            <Link className={textLink} href="/menu/list">{t("landing.menuPrices")}</Link>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <ButtonLink className="min-h-11 normal-case" href={site.cta.href}>{site.cta.label}</ButtonLink>
-              <ButtonLink className="min-h-11 !my-0 normal-case" href={site.phoneHref} variant="ghost">Gọi {site.phone}</ButtonLink>
+              <ButtonLink className="min-h-11 normal-case" href={site.cta.href}>{t("nav.reservation")}</ButtonLink>
+              <ButtonLink className="min-h-11 !my-0 normal-case" href={site.phoneHref} variant="ghost">{t("landing.call", { phone: site.phone })}</ButtonLink>
             </div>
           </Stack>
         </LandingReveal>

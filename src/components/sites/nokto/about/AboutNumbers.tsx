@@ -1,10 +1,11 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
 import { EASE_CINEMA } from "../motion";
 import { Heading, Section, Text, cx } from "../ui";
-import { about } from "./content";
+import { aboutContent } from "./content";
 
 const statPlacement = ["lg:col-start-2 lg:col-end-4", "lg:col-start-6 lg:col-end-8", "lg:col-start-10 lg:col-end-12"];
 
@@ -34,11 +35,14 @@ function CountUp({ target, delay = 0 }: { target: number; delay?: number }) {
 
 /** Three details about The Hot. */
 export function AboutNumbers() {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const t = useTranslations("about.sections");
+  const about = aboutContent[locale];
   const reduce = !!useReducedMotion();
 
   return (
     <Section
-      aria-label="The Hot qua những con số"
+      aria-label={t("numbers")}
       relative
       padY="lg-tight"
       className="flex items-center lg:min-h-[60dvh]"
