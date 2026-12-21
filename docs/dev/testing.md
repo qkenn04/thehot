@@ -48,7 +48,7 @@ ci/smoke-test.sh thehot:local
 6. Tracker Umami ([spec 004](../specs/004-analytics/spec.md)), trên mọi trang HTML ở bước 2 kể cả trang 404: có Website ID thì HTML phải có tracker với đúng ID, `data-domains="thehot.vn"`, `data-exclude-hash="true"`, không `data-exclude-search`, kèm `<link rel="preload" as="script">` tới URL tracker; không có ID thì không trang nào có tracker. `next/script` (`afterInteractive`) chỉ chèn thẻ `<script>` trên trình duyệt sau khi hydrate, nên bước này đọc thuộc tính của nó trong payload React của HTML. Jenkins truyền cùng `UMAMI_WEBSITE_ID` cho build và cho bước này.
 
 7. Tám route dưới `/en` trả 200. Trên 16 trang, kiểm `lang`, canonical và hreflang vi, en, x-default đối xứng giữa HTML và sitemap.
-8. `/vi/menu` trả 308 về `/menu`. `/menu` gửi `Accept-Language: en` vẫn trả HTML tiếng Việt. `/en/blog` và bài blog dưới `/en` trả 404.
+8. `/vi/menu` trả 308 về `/menu`. `/menu` gửi `Accept-Language: en` vẫn trả HTML tiếng Việt. `/en/blog` và các bài blog dưới `/en` dùng trang 404 toàn cục. Trong image production, kiểm HTML trả 404, có `lang="en"`, tiêu đề `h1` là “Page not found.” và có tracker khi build với Website ID.
 
 Container tạm luôn bị xoá khi script kết thúc.
 
