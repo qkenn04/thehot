@@ -80,7 +80,7 @@ const canonicalTags = (html) => html.match(/<link\b[^>]*\srel="canonical"[^>]*>/
 const hrefOf = (tag) => tag?.match(/\shref="([^"]*)"/i)?.[1]?.replaceAll("&amp;", "&");
 const sitePage = (path) => path === "/" ? new URL(site).origin : new URL(path, site).href;
 const exactAlternates = (tags, languages) => tags.length === 3 && Object.entries(languages).every(([language, path]) =>
-  tags.filter((tag) => tag.includes(`hreflang="${language}"`) && hrefOf(tag) === sitePage(path)).length === 1,
+  tags.filter((tag) => tag.toLowerCase().includes(`hreflang="${language}"`) && hrefOf(tag) === sitePage(path)).length === 1,
 );
 const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?? [];
 (async () => {
