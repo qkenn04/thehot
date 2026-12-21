@@ -111,9 +111,9 @@ export function HeroIntro() {
       as="div"
       relative
       data-load={fromLoad && tick === 0 ? "" : undefined}
-      className={`isolate flex flex-1 max-lg:pb-24 lg:block lg:h-full ${styles.intro}`}
+      className={`isolate flex flex-1 pb-24 ${styles.intro}`}
     >
-      <Stack gap={10} fullHeight="lg" className={`flex-1 justify-between md:gap-14 lg:gap-16 ${styles.layout}`}>
+      <Stack gap={10} className={`flex-1 justify-between md:gap-14 lg:gap-16 ${styles.layout}`}>
         <Fragment key={tick}>
           <HeroBackdrop />
           <div className={`pointer-events-auto ${styles.enter}`} style={enter(8, 0, 0.8)}>

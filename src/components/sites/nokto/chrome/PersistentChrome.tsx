@@ -168,32 +168,33 @@ function SiteNavigation() {
         initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
         animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.4, ease: EASE_CINEMA }}
-        className="section-pad section-pad-y pointer-events-none fixed inset-x-0 top-0 z-[60] flex items-center justify-end gap-4 sm:gap-6"
+        className="section-pad section-pad-y pointer-events-none fixed inset-x-0 top-0 z-[60] flex items-center justify-end"
       >
-        <LanguageSwitch
-          variant="header"
-          onNavigate={() => setOpen(false)}
-          className="pointer-events-auto"
-        />
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="primary-menu"
-          onClick={() => setOpen((value) => !value)}
-          className="pointer-events-auto inline-flex items-center gap-3 py-3 -my-3 text-small uppercase tracking-[var(--tracking-label)] text-foreground transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        >
-          {open ? (
-            <>
-              <span>{t("nav.close")}</span>
-              <X aria-hidden className="h-4 w-4" strokeWidth={1.25} />
-            </>
-          ) : (
-            <>
-              <span aria-hidden className="block h-px w-8 bg-current" />
-              <span>{t("nav.menuTrigger")}</span>
-            </>
-          )}
-        </button>
+        <div className="pointer-events-auto inline-flex items-center gap-4 rounded-full border border-border bg-background/90 px-4 py-2 backdrop-blur-sm sm:gap-6">
+          <LanguageSwitch
+            variant="header"
+            onNavigate={() => setOpen(false)}
+          />
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="primary-menu"
+            onClick={() => setOpen((value) => !value)}
+            className="inline-flex items-center gap-3 py-2 -my-2 text-small uppercase tracking-[var(--tracking-label)] text-foreground transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            {open ? (
+              <>
+                <span>{t("nav.close")}</span>
+                <X aria-hidden className="h-4 w-4" strokeWidth={1.25} />
+              </>
+            ) : (
+              <>
+                <span aria-hidden className="block h-px w-8 bg-current" />
+                <span>{t("nav.menuTrigger")}</span>
+              </>
+            )}
+          </button>
+        </div>
       </motion.div>
 
       <AnimatePresence>

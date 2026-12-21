@@ -67,7 +67,7 @@ export function LanguageSwitch({
               className={cx(
                 "inline-flex items-center justify-center transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
                 styles.link,
-                active ? "text-foreground" : "text-muted",
+                active ? "font-semibold text-foreground" : "text-muted",
               )}
             >
               <span aria-hidden="true" className="inline-flex h-full items-center leading-none">{code}</span>

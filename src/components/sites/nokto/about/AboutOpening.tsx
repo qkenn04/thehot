@@ -19,15 +19,12 @@ export function AboutOpening() {
   return (
     <Section aria-label={t("opening")} relative padX={false} padY="none" minH="100dvh" className="isolate">
       <Fragment key={tick}>
-        <motion.div
-          {...fadeUp(reduce, 12, 0.1)}
-          className="absolute left-8 top-32 sm:left-12 sm:top-40 md:left-16 md:top-44 lg:left-20 lg:top-48 xl:left-24 xl:top-52"
-        >
-          <Text variant="label" tone="muted">
-            {about.chapter}
-          </Text>
-        </motion.div>
-        <div className="section-pad flex min-h-[100dvh] items-center">
+        <div className="section-pad flex min-h-[100dvh] flex-col justify-between gap-10 pt-32 pb-8 sm:pt-40 sm:pb-12 md:pt-44 md:pb-16 lg:gap-12 lg:pt-48 lg:pb-20 xl:pt-52 xl:pb-24">
+          <motion.div {...fadeUp(reduce, 12, 0.1)}>
+            <Text variant="label" tone="muted">
+              {about.chapter}
+            </Text>
+          </motion.div>
           <Heading as="h1" level="display">
             {about.headline.map((line, index) => (
               <motion.span
@@ -42,15 +39,12 @@ export function AboutOpening() {
               </motion.span>
             ))}
           </Heading>
+          <motion.div {...fadeUp(reduce, 24, 0.7)}>
+            <Text variant="small" leading="snug" tone="dim" measure="reading">
+              {about.editorial}
+            </Text>
+          </motion.div>
         </div>
-        <motion.div
-          {...fadeUp(reduce, 24, 0.7)}
-          className="absolute bottom-8 left-8 sm:bottom-12 sm:left-12 md:bottom-16 md:left-16 lg:bottom-20 lg:left-20 xl:bottom-24 xl:left-24"
-        >
-          <Text variant="small" leading="snug" tone="dim" measure="reading">
-            {about.editorial}
-          </Text>
-        </motion.div>
       </Fragment>
     </Section>
   );
