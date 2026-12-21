@@ -1,6 +1,6 @@
 # Bảng chữ tiếng Anh cho The Hot Beer Garden
 
-Trạng thái: chờ duyệt
+Trạng thái: Đã duyệt 2026-12-21. Các mục "Cần người duyệt chọn" lấy phương án đề xuất; trang /en/menu giữ ảnh menu gốc, bảng giá tiếng Anh nằm ở /en/menu/list.
 
 Ngày soạn: 2026-12-21
 
