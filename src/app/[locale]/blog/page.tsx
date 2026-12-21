@@ -1,5 +1,3 @@
-import { notFound } from "next/navigation";
-import { pageLocale, type LocaleProps } from "@/i18n/page-locale";
 import { SiteFooter } from "@/components/sites/nokto/chrome/SiteFooter";
 import { Heading } from "@/components/sites/nokto/ui";
 import { BlogBreadcrumb, BlogCards } from "@/components/sites/the-hot/blog/BlogCards";
@@ -7,13 +5,11 @@ import { BreadcrumbJsonLd } from "@/seo/BreadcrumbJsonLd";
 import { pageMetadata } from "@/seo/page-meta";
 
 export const dynamic = "error";
-export async function generateMetadata(props: LocaleProps) {
-  if (await pageLocale(props) !== "vi") notFound();
+export function generateMetadata() {
   return pageMetadata("/blog");
 }
 
-export default async function BlogIndexPage(props: LocaleProps) {
-  if (await pageLocale(props) !== "vi") notFound();
+export default function BlogIndexPage() {
   return (
     <>
       <BreadcrumbJsonLd path="/blog" />
