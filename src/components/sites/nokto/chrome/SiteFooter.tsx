@@ -1,4 +1,3 @@
-import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { siFacebook, siInstagram, siTiktok } from "simple-icons";
@@ -80,18 +79,17 @@ export function SiteFooter() {
       </div>
       <nav aria-label={t("nav.footer")}>
         <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-4">
-          {site.footerNav.map((item) => {
-            const FooterLink = item.href === "/blog" ? NextLink : Link;
-            return <li key={item.href}>
-              <FooterLink
+          {site.footerNav.map((item) => (
+            <li key={item.href}>
+              <Link
                 href={item.href}
                 {...(item.href === site.cta.href ? trackAttrs("booking_cta_click", { location: "footer" }) : {})}
                 className="type-label inline-flex min-h-11 items-center whitespace-nowrap text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 {t(navMessage[item.href])}
-              </FooterLink>
-            </li>;
-          })}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </footer>

@@ -59,6 +59,7 @@ Tính tới 2026-10-14:
 | Trang chủ | `/`: video hero, slogan, gallery ảnh quán, dòng sự kiện | [Mô hình dữ liệu](../architecture/data-model.md) |
 | Menu | `/menu` (sách lật, tab "Món ăn chơi" 10 trang và tab "Premium" 12 trang ảnh menu), `/menu/list` (bảng giá theo nhóm món, cùng hai tab; món Premium có tên tiếng Anh); `/the-hot/menu` chuyển hướng 308 về `/menu` | [Mô hình dữ liệu](../architecture/data-model.md#52-menu) |
 | Quán nhậu Đà Lạt | `/beer-garden`: thông tin quán, gallery 7 ảnh, đường đi, món và combo nổi bật, giá bia, sự kiện sắp tới, hỏi đáp và đặt bàn. Có liên kết ở chân trang | [Quy ước route](../dev/frontend.md) |
+| Blog | `/blog` và `/en/blog` có danh sách riêng theo ngôn ngữ. Hai bài tiếng Anh dùng dữ liệu menu thật, có liên kết đến menu và đặt bàn. | G2 |
 | Giới thiệu, đặt bàn | `/about`, `/reservation` (form 3 bước, gửi email cho quán), `/terms` ("Thông tin đặt bàn": địa chỉ, giờ, cách đặt), `/privacy` | NG2 |
 | Liên hệ | Nút liên hệ nổi và nút Đặt bàn trên mọi trang | G3 |
 | SEO | Sitemap tự động, tiêu đề và mô tả cho tìm kiếm, ảnh chia sẻ, JSON-LD `Restaurant` | Spec `001-sitemap-automation`, `002-onpage-seo` |

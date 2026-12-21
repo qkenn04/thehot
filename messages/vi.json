@@ -858,5 +858,21 @@
       "terms": "Giờ mở cửa & địa chỉ",
       "privacy": "Bảo mật thông tin"
     }
+  },
+  "blog": {
+    "home": "Trang chủ",
+    "blog": "Bài viết",
+    "onThisPage": "Mục lục",
+    "openingHours": "Giờ mở cửa",
+    "hoursRange": "{opens} - {closes}",
+    "midnight": "nửa đêm",
+    "groupSize": "Số người",
+    "perPerson": "Mỗi người",
+    "updated": "Cập nhật",
+    "relatedPosts": "Bài viết khác",
+    "viewMenu": "Xem thực đơn",
+    "bookTable": "Đặt bàn",
+    "peopleUnit": "người",
+    "fromPrefix": "từ "
   }
 }

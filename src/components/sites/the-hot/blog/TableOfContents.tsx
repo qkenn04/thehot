@@ -4,7 +4,13 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { getHeadings } from "./headings";
 import styles from "./PostBody.module.css";
 
-export function TableOfContents({ headings }: { headings: ReturnType<typeof getHeadings> }) {
+export function TableOfContents({
+  headings,
+  label = "Mục lục",
+}: {
+  headings: ReturnType<typeof getHeadings>;
+  label?: string;
+}) {
   const details = useRef<HTMLDetailsElement>(null);
   const [current, setCurrent] = useState<string>();
 
@@ -48,13 +54,13 @@ export function TableOfContents({ headings }: { headings: ReturnType<typeof getH
   );
 
   return (
-    <nav aria-label="Mục lục" className={styles.toc}>
+    <nav aria-label={label} className={styles.toc}>
       <div className={styles.desktopToc}>
-        <p className="type-label text-xs! text-muted mb-3">Mục lục</p>
+        <p className="type-label text-xs! text-muted mb-3">{label}</p>
         {links}
       </div>
       <details ref={details} className={styles.mobileToc}>
-        <summary>Mục lục</summary>
+        <summary>{label}</summary>
         {links}
       </details>
     </nav>

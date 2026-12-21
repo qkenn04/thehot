@@ -102,7 +102,12 @@ export function homeMetadata(locale: Locale): Metadata {
 
 export function pageMetadata(path: PagePath, locale: Locale = "vi"): Metadata {
   if (locale === "en" && isLocalizedPage(path)) {
-    const { title, description } = en.meta[localizedPages[path]];
+    const { title, description } = path === "/blog"
+      ? {
+          title: "Da Lat Beer and Group Dining Blog | The Hot",
+          description: "Read The Hot Beer Garden’s guides to an evening out in Da Lat, Vietnamese nhậu, beer prices and sharing meals with groups of four or six.",
+        }
+      : en.meta[localizedPages[path]];
     const alternates = pageAlternates(path, locale);
     return {
       title: { absolute: title },
@@ -125,11 +130,11 @@ export function pageMetadata(path: PagePath, locale: Locale = "vi"): Metadata {
 }
 
 export function blogPostMetadata(post: BlogArticle): Metadata {
-  const { title, description, href, image, published, updated } = post;
+  const { title, description, href, image, published, updated, locale } = post;
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: href },
-    openGraph: { title, description, url: href, type: "article", locale: "vi_VN", images: [image], publishedTime: published, modifiedTime: updated },
+    openGraph: { title, description, url: href, type: "article", locale: locale === "en" ? en.meta.social.locale : "vi_VN", images: [image], publishedTime: published, modifiedTime: updated },
   };
 }

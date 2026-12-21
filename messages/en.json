@@ -858,5 +858,21 @@
       "terms": "Hours & address",
       "privacy": "Privacy policy"
     }
+  },
+  "blog": {
+    "home": "Home",
+    "blog": "Blog",
+    "onThisPage": "On this page",
+    "openingHours": "Opening hours",
+    "hoursRange": "{opens} to {closes}",
+    "midnight": "midnight",
+    "groupSize": "Group size",
+    "perPerson": "Per person",
+    "updated": "Updated",
+    "relatedPosts": "Related posts",
+    "viewMenu": "View menu",
+    "bookTable": "Book a table",
+    "peopleUnit": "people",
+    "fromPrefix": "from "
   }
 }

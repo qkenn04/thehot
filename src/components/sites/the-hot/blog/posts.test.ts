@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { menuGroups } from "../../nokto/menu/data";
-import { getPost, postSlugs } from "./posts";
+import { site } from "../../nokto/site";
+import { getPost, getPosts, postSlugs } from "./posts";
 
 const categories = menuGroups.flatMap((group) => group.categories);
 const items = new Map(categories.flatMap((category) => category.items).map((item) => [item.name, item]));
@@ -56,6 +57,56 @@ describe("Blog menu prices", () => {
       expect(total).toBe(expectedTotal);
       return total;
     });
-    expect(post.perPerson).toBe(totals[0] / post.people[0]);
+    expect(post.perPerson).toBe(totals[0] / people[0]);
   });
+});
+
+
+it("keeps English articles in their own list with prices from the current menu", () => {
+  const beer = getPost("da-lat-beer-garden-guide");
+  const dinner = getPost("da-lat-group-dinner-nhau");
+  expect(getPosts("en").map(({ href }) => href)).toEqual([beer.href, dinner.href]);
+  expect(getPosts("vi").map(({ href }) => href)).toEqual([
+    "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos",
+  ]);
+  expect(beer.people).toBeUndefined();
+  expect(beer.perPerson).toBeUndefined();
+  const tables = [
+    [beer, [["Tiger Crystal", 1], ["Tháp Sapporo", 1]]],
+    [dinner, [["Kèo nhập cuộc", 4], ["Lật kèo 1", 6]]],
+  ] as const;
+  const format = new Intl.NumberFormat("en-US");
+  function listedPrice(name: string) {
+    const item = items.get(name);
+    if (!item) throw new Error(`Missing menu item: ${name}`);
+    return item.price;
+  }
+  for (const [post, menu] of tables) {
+    const rows = readTables(post.body).flatMap(([, , ...rows]) => rows);
+    expect(rows).toHaveLength(menu.length);
+    for (const [index, [name, count]] of menu.entries()) {
+      const price = listedPrice(name);
+      expect(rows[index][0]).toBe(items.get(name)?.en.name);
+      expect(rows[index].at(-1)).toBe(`${format.format(price)} ₫`);
+      if (count > 1) {
+        expect(rows[index][1]).toBe(String(count));
+        expect(post.body).toContain(`${format.format(Math.round(price / count))} ₫`);
+      }
+    }
+    const catalogPrices = menu.flatMap(([name, count]) => [
+      listedPrice(name), Math.round(listedPrice(name) / count),
+    ]);
+    expect([...post.body.matchAll(/(\d[\d,]*) ₫/g)].every(([, price]) =>
+      catalogPrices.includes(Number(price.replaceAll(",", ""))),
+    )).toBe(true);
+    expect(post.body).toContain(site.address.street.split(",")[0]);
+    expect(post.body).toContain(site.hours.opens);
+    expect(site.hours.closes).toBe("24:00");
+    expect(post.body).toContain("midnight");
+    expect(post.title.length).toBeLessThan(60);
+    expect(post.description.length).toBeGreaterThanOrEqual(120);
+    expect(post.description.length).toBeLessThanOrEqual(160);
+  }
+  expect(dinner.people).toEqual([4]);
+  expect(dinner.perPerson).toBe(listedPrice("Kèo nhập cuộc") / 4);
 });

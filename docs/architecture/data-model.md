@@ -165,6 +165,10 @@ Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 s�
 
 `ReservationForm.tsx` giữ dữ liệu trong React tới khi khách gửi yêu cầu. API kiểm các trường theo [đặc tả](../product/spec.md) và gửi tới hộp thư của quán. Bộ đếm theo IP ở bộ nhớ máy chủ hết hạn sau một giờ.
 
+### 5.8 Bài blog
+
+[Danh mục blog](../../src/content/blog/index.json) ánh xạ slug tới `locale` và tên ảnh bìa. Bộ đọc bài lọc danh sách theo locale, còn bộ kiểm sitemap dùng cùng danh mục để xác định URL hợp lệ của từng bài. Tệp Markdown chứa tiêu đề, mô tả, ngày và nội dung, thêm số người cùng giá mỗi người khi bài có ví dụ mức chi cho nhóm. Xem [cách thêm bài](../dev/blog.md).
+
 ## 6. Trường dẫn xuất
 
 | Trường | Tính từ | Tính ở đâu | Lưu hay tính lại |

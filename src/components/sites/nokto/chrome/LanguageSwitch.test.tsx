@@ -88,12 +88,19 @@ describe("LanguageSwitch", () => {
     expect(html).toContain("type-label");
   });
 
-  it("hides EN on Vietnamese-only blog routes", () => {
+  it("switches between /blog and /en/blog on the blog index", () => {
     mockState.locale = "vi";
-    mockState.pathname = "/blog/dalat-beer-guide";
+    mockState.pathname = "/blog";
     const html = renderToStaticMarkup(<LanguageSwitch variant="header" />);
-    expect(html).toContain('href="/blog/dalat-beer-guide" lang="vi" hrefLang="vi" aria-current="true"');
-    expect(html).not.toContain(">EN<");
-    expect(html).not.toContain(">/<");
+    expect(html).toContain('href="/blog" lang="vi" hrefLang="vi" aria-current="true"');
+    expect(html).toContain('href="/en/blog" lang="en" hrefLang="en"');
+  });
+
+  it("keeps current URL and links the other locale to the blog list on detail routes", () => {
+    mockState.locale = "en";
+    mockState.pathname = "/blog/da-lat-beer-garden-guide";
+    const html = renderToStaticMarkup(<LanguageSwitch variant="header" />);
+    expect(html).toContain('href="/blog" lang="vi" hrefLang="vi"');
+    expect(html).toContain('href="/en/blog/da-lat-beer-garden-guide" lang="en" hrefLang="en" aria-current="true"');
   });
 });
