@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { MetadataRoute } from "next";
 import config from "../../seo/sitemap-pages.json";
+import { isLocalizedPage, pageAlternates } from "@/seo/alternates";
 import { imagePaths, imagesFor } from "@/seo/sitemap-images";
 
 // Public origin without trailing slashes, so a build arg of "https://thehot.vn/" never produces "//" in URLs.
@@ -44,9 +45,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   const lastModified = lastModifiedByPath();
-  return config.pages.map((page) => ({
-    url: pageUrl(page.path),
-    lastModified: lastModified[page.path],
-    images: imagesFor(page.path, siteUrl),
-  }));
+  return config.pages.map((page) => {
+    const path = page.path.replace(/^\/en(?=\/|$)/, "") || "/";
+    const languages = isLocalizedPage(path) ? pageAlternates(path, "vi").languages : undefined;
+    return {
+      url: pageUrl(page.path),
+      lastModified: lastModified[page.path],
+      images: imagesFor(path, siteUrl),
+      ...(languages && {
+        alternates: { languages: Object.fromEntries(Object.entries(languages).map(([key, value]) => [key, pageUrl(value)])) },
+      }),
+    };
+  });
 }

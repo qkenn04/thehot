@@ -15,15 +15,15 @@ const dishNames = [
 
 const comboNames = ["Kèo nhập cuộc", "Kèo tụ hội", "Kèo tới bến", "Lật kèo 1", "Lật kèo 2"];
 const drinkNames = ["Heineken", "Tiger Crystal", "Strongbow Dâu"];
-const numberFormat = new Intl.NumberFormat("vi-VN");
 
-export function pickLandingItems(menu: MenuContent) {
+export function pickLandingItems(menu: MenuContent, english = false) {
+  const numberFormat = new Intl.NumberFormat(english ? "en-GB" : "vi-VN");
   const items = menu.groups.flatMap(({ categories }) => categories.flatMap(({ items }) => items));
 
   function pick(name: string) {
     const item = items.find((item) => item.name === name);
     if (!item) throw new Error(`Missing landing menu item: ${name}`);
-    return { ...item, price: `${numberFormat.format(item.price)} ${site.currency.symbol}` };
+    return { ...item, displayName: english ? item.en.name : item.name, price: `${numberFormat.format(item.price)} ${site.currency.symbol}` };
   }
 
   return {
@@ -32,7 +32,12 @@ export function pickLandingItems(menu: MenuContent) {
       const item = pick(name);
       const [, people, description] = item.description?.match(/^Combo (\d+ người): (.+)$/) ?? [];
       if (!people || !description) throw new Error(`Invalid landing combo description: ${name}`);
-      return { name: item.name, price: item.price, people, description: description.charAt(0).toLocaleUpperCase("vi-VN") + description.slice(1) };
+      return {
+        name: item.displayName,
+        price: item.price,
+        people,
+        description: english ? item.en.description : description.charAt(0).toLocaleUpperCase("vi-VN") + description.slice(1),
+      };
     }),
     drinks: drinkNames.map(pick),
   };

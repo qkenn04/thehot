@@ -1,6 +1,6 @@
 # Mô hình dữ liệu nội dung
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
 
 Site không có cơ sở dữ liệu. "Dữ liệu" là các module TypeScript, file JSON và file trong `public/` mà trang, metadata, JSON-LD và sitemap cùng đọc. Nguồn sự thật là chính các file đó (kiểu TypeScript là schema); file này giải thích điều code không nói: ai đọc gì, bất biến nào không được phá, và đổi dữ liệu thế nào. Tính tới 2026-10-14.
 
@@ -105,7 +105,7 @@ flowchart LR
 
 | Module | Nội dung | Trang |
 |---|---|---|
-| `src/components/sites/nokto/menu/data.ts` | `menu: MenuContent` gồm 2 nhóm (`groups`, `MenuGroup`: `id` `an_choi` \| `premium`, `label`, `summary`, `categories`). "Món ăn chơi": 8 nhóm món, 34 món (26 món ăn, 8 bia và cider). "Premium": 15 nhóm món, 104 món (5 combo, 3 mẹt, 83 món lẻ, 13 đồ uống). `MenuItem`: `name`, `subtitle` (tên tiếng Anh cho khách nước ngoài), `description` (thành phần combo, mẹt, tháp), `price` là số VND đã gồm VAT; `MenuCategory.short` là nhãn ngắn của nút lọc khi tên nhóm là tên vui ("Sục sôi" → "Lẩu"). `menuGroups`: hai tab dùng chung cho bảng giá và sách lật | `/menu/list`, nhãn tab của `/menu` |
+| `src/components/sites/nokto/menu/data.ts` | `menu: MenuContent` gồm 2 nhóm (`groups`, `MenuGroup`: `id` `an_choi` \| `premium`, `label`, `summary`, `categories`). "Món ăn chơi": 8 nhóm món, 34 món (26 món ăn, 8 bia và cider). "Premium": 15 nhóm món, 104 món (5 combo, 3 mẹt, 83 món lẻ, 13 đồ uống). `MenuItem`: `name`, `subtitle` (tên tiếng Anh cho khách nước ngoài), `description` (thành phần combo, mẹt, tháp), `price` là số VND đã gồm VAT; `en` chứa `name` và `description` nếu có, lấy từ [bảng chữ đã duyệt](../content/en-text.md). Hai locale dùng chung `price`. `MenuCategory.id` nối nhóm món với khoá dịch. `MenuCategory.short` là nhãn ngắn của nút lọc khi tên nhóm là tên vui ("Sục sôi" → "Lẩu"). `menuGroups`: hai tab dùng chung cho bảng giá và sách lật | `/menu/list`, nhãn tab của `/menu` |
 | `src/components/sites/the-hot/menuPages.ts` | `menuBooks`: mỗi nhóm một cuốn (`id`, `label`, `summary` lấy từ `menuGroups`; `base` là thư mục ảnh; `pages` gồm `file`, `label`, `alt`). "Món ăn chơi": 10 trang ảnh đăng trên Facebook tháng 9/2026 (`facebook-post-menu-2026-09/`). "Premium": 12 trang ảnh xuất từ file PDF menu chủ quán gửi (thiết kế trên Canva, tạo 2026-09-06), trang 12–22 và 24 (`menu-premium-2026-09/`, JPEG 1414×2000); bỏ bìa và trang bia (đã có ở "Món ăn chơi"). `menuPageSrc(book, page)` | `/menu` (sách lật), sitemap ảnh |
 
 Hai module mô tả cùng một menu giấy (bất biến I-07). Ảnh trang menu giữ nguyên như bản in; bản chữ ở `data.ts` sửa các lỗi chắc chắn của bản in (chính tả tiếng Anh, thiếu dấu cách, tên dịch nhầm, hai món in trùng) và ghi "mực một nắng" thống nhất. Chỗ chưa chắc giữ nguyên chữ in và chờ chủ quán trả lời ([Q16–Q24](../plan/tasks.md#câu-hỏi-chờ-chủ-quán)).

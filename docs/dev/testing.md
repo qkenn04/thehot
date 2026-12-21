@@ -1,6 +1,6 @@
 # Kiểm thử
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
 
 Chạy `npm test` để kiểm dữ liệu, API với SMTP giả và mẫu thư bằng Vitest. Lớp bảo vệ là các bước kiểm tĩnh (lint, typecheck, guard sitemap), build, và **smoke test trên chính image sẽ được deploy**. Hiệu năng, SEO và giao diện được kiểm tay, có ghi lại. Tính tới 2026-10-14.
 
@@ -41,11 +41,14 @@ ci/smoke-test.sh thehot:local
 `ci/smoke-test.sh <image> [site-url] [umami-website-id]` (mặc định `https://thehot.vn`, không có Website ID) chạy image trong một container tạm, rồi gọi từ bên trong container (image slim không có `curl`):
 
 1. Đợi Docker `HEALTHCHECK` báo `healthy` (tối đa 30 lần × 2 s); không khoẻ thì in 50 dòng log cuối và dừng.
-2. `/`, `/menu`, `/menu/list`, `/beer-garden`, `/about`, `/reservation`, `/terms`, `/privacy`, `/blog`, `/blog/dinner-with-friends-dalat`, `/blog/dalat-beer-guide`, `/blog/dalat-group-dining-combos`, `/sitemap.xml` trả 200; `/smoke-test-missing-page` trả 404. GET `/api/reservation` trả 405.
+2. Tám cặp trang Việt và Anh (trang chủ, menu, bảng giá, beer garden, giới thiệu, đặt bàn, điều khoản, bảo mật), `/blog`, `/blog/dinner-with-friends-dalat`, `/blog/dalat-beer-guide`, `/blog/dalat-group-dining-combos`, `/sitemap.xml` trả 200; Mỗi trang trong tám cặp có `og:image` và `twitter:image` là URL tuyệt đối trên `SITE_URL`, có phiên bản ảnh và trả 200 với kiểu `image/*`. `/xyz` và `/en/xyz` trả 404 với thuộc tính `lang` và tiêu đề `h1` đúng ngôn ngữ ngay trong HTML server. GET `/api/reservation` trả 405.
 3. `robots.txt` chứa `<site-url>/sitemap.xml` (bắt lỗi quên build arg `NEXT_PUBLIC_SITE_URL`).
 4. `sitemap.xml` có ít nhất một `<url>` và số `<lastmod>` bằng số `<url>` (bắt lỗi build thiếu file ngày).
 5. Mọi `<loc>` và `<image:loc>` là URL tuyệt đối trên đúng origin của site, trả 200 khi gọi không theo chuyển hướng; ảnh có `content-type` bắt đầu bằng `image/`. Mỗi trang trong sitemap có đúng một canonical trỏ về chính nó và không có `noindex`. Trang 404 có đúng một thẻ robots `noindex` và không có canonical.
 6. Tracker Umami ([spec 004](../specs/004-analytics/spec.md)), trên mọi trang HTML ở bước 2 kể cả trang 404: có Website ID thì HTML phải có tracker với đúng ID, `data-domains="thehot.vn"`, `data-exclude-hash="true"`, không `data-exclude-search`, kèm `<link rel="preload" as="script">` tới URL tracker; không có ID thì không trang nào có tracker. `next/script` (`afterInteractive`) chỉ chèn thẻ `<script>` trên trình duyệt sau khi hydrate, nên bước này đọc thuộc tính của nó trong payload React của HTML. Jenkins truyền cùng `UMAMI_WEBSITE_ID` cho build và cho bước này.
+
+7. Tám route dưới `/en` trả 200. Trên 16 trang, kiểm `lang`, canonical và hreflang vi, en, x-default đối xứng giữa HTML và sitemap.
+8. `/vi/menu` trả 308 về `/menu`. `/menu` gửi `Accept-Language: en` vẫn trả HTML tiếng Việt. `/en/blog` và bài blog dưới `/en` trả 404.
 
 Container tạm luôn bị xoá khi script kết thúc.
 

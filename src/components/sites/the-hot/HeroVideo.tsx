@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { DESKTOP_QUERY, useMediaQuery } from "../nokto/chrome/FixedVideo";
@@ -122,6 +123,7 @@ async function chooseSource(video: HTMLVideoElement, sources: readonly ProbedVid
  * first play on the first bright shot, and pauses the video while it is scrolled out of view.
  */
 export function HeroVideo({ sources, poster }: { sources: readonly ProbedVideoSource[]; poster: string }) {
+  const t = useTranslations("home.hero");
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduce = useMediaQuery(REDUCED_MOTION_QUERY);
   const tick = usePageTick();
@@ -203,7 +205,7 @@ export function HeroVideo({ sources, poster }: { sources: readonly ProbedVideoSo
       */}
       <Image
         src={poster}
-        alt="Không gian The Hot Beer Garden Đà Lạt"
+        alt={t("videoAlt")}
         fill
         loading="eager"
         fetchPriority="low"

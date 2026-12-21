@@ -210,7 +210,7 @@
 
 @media (width >= 64rem) and (height < 50rem) {
   .intro {
-    padding-block: 2rem;
+    padding-block: 2rem 6rem;
   }
 
   .layout {

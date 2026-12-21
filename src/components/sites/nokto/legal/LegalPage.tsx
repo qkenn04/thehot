@@ -1,9 +1,11 @@
+import { useTranslations } from "next-intl";
 import { FixedPhoto } from "../chrome/FixedPhoto";
 import { SiteFooter } from "../chrome/SiteFooter";
 import { ButtonLink, Heading, Section, Stack, Text } from "../ui";
 import type { LegalDocument, LegalSection } from "./content";
 
 function LegalHeader({ content }: { content: LegalDocument }) {
+  const t = useTranslations("legal");
   return (
     <div className="border-b border-border-subtle">
       <Stack gap={6} className="pb-10">
@@ -12,7 +14,7 @@ function LegalHeader({ content }: { content: LegalDocument }) {
             {content.eyebrow}
           </Text>
           <Text as="span" variant="small" tone="subtle">
-            Cập nhật: {content.updated}
+            {t("updated", { date: content.updated })}
           </Text>
         </div>
         <Heading as="h1" level="h1">
@@ -48,6 +50,7 @@ function LegalSectionItem({ number, section }: { number: string; section: LegalS
 
 /** Shared layout for the terms and privacy pages: numbered sections over a pinned photograph. */
 export function LegalPage({ content }: { content: LegalDocument }) {
+  const t = useTranslations("legal");
   return (
     <>
       <main id="main-content" className="relative w-full">
@@ -69,7 +72,7 @@ export function LegalPage({ content }: { content: LegalDocument }) {
                   </ol>
                   <div className="pt-6">
                     <ButtonLink href="/" variant="ghost">
-                      ← Về trang chủ
+                      {t("home")}
                     </ButtonLink>
                   </div>
                 </Stack>

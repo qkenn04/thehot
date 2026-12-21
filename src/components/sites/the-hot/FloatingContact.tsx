@@ -1,8 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { CalendarCheck, Phone } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { siFacebook, siMessenger, siZalo } from "simple-icons";
 import { trackAttrs } from "@/lib/analytics";
 import { site } from "../nokto/site";
@@ -25,10 +26,11 @@ const contactItems = [
 
 /** Fixed reservation CTA and quick contact bubbles for the restaurant's most useful channels. */
 export function FloatingContact() {
+  const t = useTranslations();
   const reduce = useReducedMotion() ?? false;
 
   return (
-    <aside className={styles.shell} aria-label="Liên hệ nhanh với The Hot">
+    <aside className={styles.shell} aria-label={t("common.quickContact")}>
       <div className={styles.bubbles}>
         {contactItems.map(({ label, href, icon, className, method }, index) => (
           <motion.a
@@ -37,7 +39,7 @@ export function FloatingContact() {
             {...trackAttrs("contact_click", { method, location: "floating" })}
             target={href.startsWith("tel:") ? undefined : "_blank"}
             rel={href.startsWith("tel:") ? undefined : "noreferrer"}
-            aria-label={label}
+            aria-label={method === "phone" ? t("common.call") : label}
             className={`${styles.bubble} ${className}`}
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.7, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -46,7 +48,7 @@ export function FloatingContact() {
             whileTap={reduce ? undefined : { scale: 0.94 }}
           >
             {icon}
-            <span className={styles.bubbleLabel}>{label}</span>
+            <span className={styles.bubbleLabel}>{method === "phone" ? t("common.call") : label}</span>
           </motion.a>
         ))}
       </div>
@@ -57,7 +59,7 @@ export function FloatingContact() {
       >
         <Link href={site.cta.href} className={styles.bookingCta} {...trackAttrs("booking_cta_click", { location: "floating" })}>
           <CalendarCheck aria-hidden size={19} strokeWidth={1.8} />
-          <span>Đặt bàn</span>
+          <span>{t("nav.reservation")}</span>
         </Link>
       </motion.div>
     </aside>

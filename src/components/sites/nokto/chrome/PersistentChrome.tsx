@@ -1,17 +1,18 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { X } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { trackAttrs } from "@/lib/analytics";
 import { EASE_CINEMA } from "../motion";
-import { site } from "../site";
+import { addressForLocale, navMessage, site } from "../site";
 import { Stack } from "../ui";
 import { Backdrop } from "./Backdrop";
 import { BrandMark, LOGO_SIZES } from "./BrandMark";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { InfoItem } from "./SiteFooter";
 
 type NavItemProps = {
@@ -78,6 +79,7 @@ function NavItem({ label, href, index, isActive, delay, reduce }: NavItemProps) 
 }
 
 function LegalBar({ onClose }: { onClose: () => void }) {
+  const t = useTranslations("nav");
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -86,33 +88,39 @@ function LegalBar({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.6, delay: 0.5, ease: EASE_CINEMA }}
       className="section-pad section-pad-y-sm absolute inset-x-0 bottom-0 border-t border-border-subtle"
     >
-      <ul className="flex flex-wrap items-center gap-x-8 gap-y-2">
-        {site.legal.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              onClick={onClose}
-              className="type-label py-1.5 text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            >
-              {item.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+        <ul className="flex flex-wrap items-center gap-x-8 gap-y-2">
+          {site.legal.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={onClose}
+                className="type-label py-1.5 text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                {t(item.href === "/terms" ? "terms" : "privacy")}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <LanguageSwitch variant="menu" onNavigate={onClose} />
+      </div>
     </motion.div>
   );
 }
 
 /** Fixed "Menu" trigger plus the full-screen navigation dialog. */
 function SiteNavigation() {
+  const t = useTranslations();
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const reduce = useReducedMotion() ?? false;
 
-  // Close the dialog whenever the route changes (adjusting state during render, per React guidance).
-  const [lastPathname, setLastPathname] = useState(pathname);
-  if (pathname !== lastPathname) {
-    setLastPathname(pathname);
+  // Close the dialog whenever the route or locale changes (adjusting state during render, per React guidance).
+  const routeKey = `${locale}:${pathname}`;
+  const [lastRouteKey, setLastRouteKey] = useState(routeKey);
+  if (routeKey !== lastRouteKey) {
+    setLastRouteKey(routeKey);
     setOpen(false);
   }
 
@@ -160,27 +168,33 @@ function SiteNavigation() {
         initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
         animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.4, ease: EASE_CINEMA }}
-        className="section-pad section-pad-y pointer-events-none fixed inset-x-0 top-0 z-[60] flex justify-end"
+        className="section-pad section-pad-y pointer-events-none fixed inset-x-0 top-0 z-[60] flex items-center justify-end"
       >
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="primary-menu"
-          onClick={() => setOpen((value) => !value)}
-          className="pointer-events-auto inline-flex items-center gap-3 py-3 -my-3 text-small uppercase tracking-[var(--tracking-label)] text-foreground transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        >
-          {open ? (
-            <>
-              <span>Đóng</span>
-              <X aria-hidden className="h-4 w-4" strokeWidth={1.25} />
-            </>
-          ) : (
-            <>
-              <span aria-hidden className="block h-px w-8 bg-current" />
-              <span>Menu</span>
-            </>
-          )}
-        </button>
+        <div className="pointer-events-auto inline-flex items-center gap-4 rounded-full border border-border bg-background/90 px-4 py-2 backdrop-blur-sm sm:gap-6">
+          <LanguageSwitch
+            variant="header"
+            onNavigate={() => setOpen(false)}
+          />
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="primary-menu"
+            onClick={() => setOpen((value) => !value)}
+            className="inline-flex items-center gap-3 py-2 -my-2 text-small uppercase tracking-[var(--tracking-label)] text-foreground transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            {open ? (
+              <>
+                <span>{t("nav.close")}</span>
+                <X aria-hidden className="h-4 w-4" strokeWidth={1.25} />
+              </>
+            ) : (
+              <>
+                <span aria-hidden className="block h-px w-8 bg-current" />
+                <span>{t("nav.menuTrigger")}</span>
+              </>
+            )}
+          </button>
+        </div>
       </motion.div>
 
       <AnimatePresence>
@@ -189,7 +203,7 @@ function SiteNavigation() {
             id="primary-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Điều hướng chính"
+            aria-label={t("nav.primary")}
             data-lenis-prevent
             tabIndex={-1}
             initial={{ opacity: 0 }}
@@ -205,12 +219,13 @@ function SiteNavigation() {
               </div>
             </div>
             <div className="section-pad relative grid h-full grid-cols-1 items-center gap-12 py-32 sm:py-36 md:py-40 lg:grid-cols-[1fr_minmax(220px,auto)] lg:gap-20 lg:py-24">
-              <nav aria-label="Các trang" className="self-center">
+              <nav aria-label={t("nav.pages")} className="self-center">
                 <ul className="flex flex-col">
                   {site.nav.map((item, index) => (
                     <NavItem
                       key={item.href}
-                      {...item}
+                      href={item.href}
+                      label={t(navMessage[item.href])}
                       index={index + 1}
                       isActive={pathname === item.href || pathname.startsWith(`${item.href}/`)}
                       delay={0.1 + 0.08 * index}
@@ -226,8 +241,8 @@ function SiteNavigation() {
                 className="hidden self-center lg:block"
               >
                 <Stack gap={8}>
-                  <InfoItem label="Địa chỉ" value={site.address.display} />
-                  <InfoItem label="Giờ mở cửa" value={site.hours.display} />
+                  <InfoItem label={t("common.addressLabel")} value={addressForLocale(locale)} />
+                  <InfoItem label={t("common.hoursLabel")} value={site.hours.display} />
                   <InfoItem label="Facebook" value={site.social} href={site.socialHref} tracking={trackAttrs("contact_click", { method: "facebook", location: "nav" })} />
                 </Stack>
               </motion.aside>

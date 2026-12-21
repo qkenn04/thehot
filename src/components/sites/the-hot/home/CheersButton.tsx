@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useId } from "react";
 import type { TrackAttrs } from "@/lib/analytics";
 import { EASE_CINEMA } from "../../nokto/motion";

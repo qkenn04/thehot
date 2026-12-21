@@ -1,5 +1,6 @@
+import en from "../../../../../messages/en.json";
 import { AEO_TRACKING_CODE, GA_ID, UMAMI_WEBSITE_ID } from "@/lib/analytics";
-import { hotImage, pendingFacts, site } from "../site";
+import { addressForLocale, hotImage, pendingFacts, site } from "../site";
 
 export type LegalSection = { title: string; body: string };
 export type LegalDocument = {
@@ -65,3 +66,53 @@ export const privacy: LegalDocument = {
     { title: "Hỗ trợ", body: `Nếu cần trao đổi về thông tin bạn đã cung cấp trực tiếp cho nhà hàng, liên hệ ${site.phone} hoặc Facebook The Hot Beer Garden Đà Lạt.` },
   ],
 };
+
+const termsEn = en.terms;
+const privacyEn = en.privacy;
+
+export const legalContent = {
+  vi: { terms, privacy },
+  en: {
+    terms: {
+      path: terms.path,
+      eyebrow: termsEn.eyebrow,
+      title: termsEn.title,
+      updated: termsEn.updated,
+      intro: termsEn.intro,
+      image: { ...terms.image, alt: termsEn.image },
+      sections: [
+        { ...termsEn.sections.hours, body: termsEn.sections.hours.body.replace("{address}", addressForLocale("en")) },
+        termsEn.sections.book,
+        termsEn.sections.form,
+        termsEn.sections.changes,
+        termsEn.sections.groups,
+        {
+          title: termsEn.sections.prices.title,
+          body: `${pendingFacts.priceRange ? termsEn.sections.prices.spend + " " : ""}${termsEn.sections.prices.body.replace("{beerOffer}", en.common.beerOffer)}`,
+        },
+      ],
+    },
+    privacy: {
+      path: privacy.path,
+      eyebrow: privacyEn.eyebrow,
+      title: privacyEn.title,
+      updated: privacyEn.updated,
+      intro: privacyEn.intro,
+      image: { ...privacy.image, alt: privacyEn.image },
+      sections: [
+        privacyEn.sections.form,
+        privacyEn.sections.contact,
+        privacyEn.sections.payment,
+        {
+          title: privacyEn.sections.cookies.title,
+          body: GA_ID ? privacyEn.sections.cookies.withAnalytics : privacyEn.sections.cookies.withoutAnalytics,
+        },
+        ...(UMAMI_WEBSITE_ID ? [privacyEn.sections.umami] : []),
+        ...(AEO_TRACKING_CODE ? [privacyEn.sections.ai] : []),
+        ...(GA_ID ? [privacyEn.sections.ga] : []),
+        privacyEn.sections.cloudflare,
+        privacyEn.sections.help,
+      ],
+    },
+  },
+} satisfies Record<"vi" | "en", { terms: LegalDocument; privacy: LegalDocument }>;

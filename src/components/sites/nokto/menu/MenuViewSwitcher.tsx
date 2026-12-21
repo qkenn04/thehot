@@ -1,18 +1,20 @@
+import { useTranslations } from "next-intl";
 import { BookOpen, List } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { trackAttrs } from "@/lib/analytics";
 import { cx } from "../ui";
 
 const views = [
-  { value: "book", label: "Lật sách", href: "/menu", icon: BookOpen },
-  { value: "list", label: "Danh sách", href: "/menu/list", icon: List },
+  { value: "book", href: "/menu", icon: BookOpen },
+  { value: "list", href: "/menu/list", icon: List },
 ] as const;
 
 /** Both menus belong to the same site and remain one click apart. */
 export function MenuViewSwitcher({ active }: { active: "list" | "book" }) {
+  const t = useTranslations("menu.views");
   return (
-    <nav aria-label="Phiên bản thực đơn" className="inline-flex max-w-full self-start gap-1 border border-border bg-background/60 p-1">
-      {views.map(({ value, label, href, icon: Icon }) => (
+    <nav aria-label={t("label")} className="inline-flex max-w-full self-start gap-1 border border-border bg-background/60 p-1">
+      {views.map(({ value, href, icon: Icon }) => (
         <Link
           key={value}
           href={href}
@@ -24,7 +26,7 @@ export function MenuViewSwitcher({ active }: { active: "list" | "book" }) {
           )}
         >
           <Icon aria-hidden size={16} strokeWidth={1.5} />
-          {label}
+          {t(value)}
         </Link>
       ))}
     </nav>

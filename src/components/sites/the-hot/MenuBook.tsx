@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import {
@@ -116,9 +117,10 @@ function PageSelect({ id, pages, currentIndex, onChange }: {
   currentIndex: number;
   onChange: (index: number) => void;
 }) {
+  const t = useTranslations("menu.book");
   return (
     <div className={styles.pageSelect}>
-      <label htmlFor={id} className="sr-only">Chọn trang menu</label>
+      <label htmlFor={id} className="sr-only">{t("pageSelect")}</label>
       <select id={id} value={currentIndex} onChange={(event) => onChange(Number(event.target.value))}>
         {pages.map((page, index) => <option key={page.file} value={index}>{page.label}</option>)}
       </select>
@@ -133,6 +135,7 @@ function PageSelect({ id, pages, currentIndex, onChange }: {
  */
 function FlipBook({ book, preloadFirst }: { book: MenuBookData; preloadFirst: boolean }) {
   const reduce = useReducedMotion() ?? false;
+  const t = useTranslations("menu.book");
   const { pages } = book;
   const lastPage = pages.length - 1;
   const clampIndex = (index: number) => Math.max(0, Math.min(lastPage, index));
@@ -559,12 +562,12 @@ function FlipBook({ book, preloadFirst }: { book: MenuBookData; preloadFirst: bo
   }, [progress, liftOffset]);
 
   const previousButton = (
-    <button type="button" className={styles.control} onClick={() => requestStep(-1)} disabled={target === 0} aria-label="Trang trước">
+    <button type="button" className={styles.control} onClick={() => requestStep(-1)} disabled={target === 0} aria-label={t("previous")}>
       <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
     </button>
   );
   const nextButton = (
-    <button type="button" className={styles.control} onClick={() => requestStep(1)} disabled={target === lastPage} aria-label="Trang sau">
+    <button type="button" className={styles.control} onClick={() => requestStep(1)} disabled={target === lastPage} aria-label={t("next")}>
       <ChevronRight aria-hidden size={20} strokeWidth={1.5} />
     </button>
   );
@@ -574,9 +577,9 @@ function FlipBook({ book, preloadFirst }: { book: MenuBookData; preloadFirst: bo
       <div role="tabpanel" id={PANEL_ID} aria-labelledby={`${TAB_ID_PREFIX}-${book.id}`} onKeyDown={handleReaderKey}>
         <div className={styles.toolbar}>
           <PageSelect id="menu-page" pages={pages} currentIndex={target} onChange={(index) => requestPage(index, true)} />
-          <button type="button" className={styles.expandButton} onClick={openReader} aria-label="Phóng lớn menu" aria-haspopup="dialog">
+          <button type="button" className={styles.expandButton} onClick={openReader} aria-label={t("expandLabel")} aria-haspopup="dialog">
             <Maximize2 aria-hidden size={17} strokeWidth={1.5} />
-            <span>Phóng lớn</span>
+            <span>{t("expand")}</span>
           </button>
         </div>
 
@@ -586,7 +589,7 @@ function FlipBook({ book, preloadFirst }: { book: MenuBookData; preloadFirst: bo
             className={styles.paperStage}
             style={{ boxShadow: stackShadow(lastPage - page) }}
             role="region"
-            aria-label={`Menu ảnh lật sách: ${book.label}`}
+            aria-label={t("figure", { book: book.label })}
             aria-describedby="menu-book-hint"
             tabIndex={0}
             onKeyDown={(event) => {
@@ -663,8 +666,8 @@ function FlipBook({ book, preloadFirst }: { book: MenuBookData; preloadFirst: bo
           {pages.map((menuPage, index) => <span key={menuPage.file} className={index <= target ? styles.progressRead : undefined} />)}
         </div>
         <p id="menu-book-hint" className={styles.hint}>
-          Vuốt ngang hoặc chạm mép trang để lật.
-          <span className="sr-only"> Dùng phím ← → khi chọn menu. Home về trang đầu, End đến trang cuối.</span>
+          {t("touchHint")}
+          <span className="sr-only"> {t("keyboardHint")}</span>
         </p>
       </div>
 
@@ -677,13 +680,13 @@ function FlipBook({ book, preloadFirst }: { book: MenuBookData; preloadFirst: bo
               <h2 id="menu-reader-title" className={styles.dialogTitle}>{shownPage.label.split(" · ")[0]}</h2>
             </div>
             <div className={styles.dialogActions}>
-              <button type="button" className={styles.control} aria-label={zoomed ? "Thu nhỏ ảnh menu" : "Phóng to ảnh menu"} aria-pressed={zoomed} onClick={() => {
+              <button type="button" className={styles.control} aria-label={zoomed ? t("zoomOut") : t("zoomIn")} aria-pressed={zoomed} onClick={() => {
                 setZoomed(!zoomed);
                 readerViewport.current?.scrollTo({ top: 0, left: 0 });
               }}>
                 {zoomed ? <ZoomOut aria-hidden size={20} /> : <ZoomIn aria-hidden size={20} />}
               </button>
-              <button type="button" className={styles.control} aria-label="Đóng menu phóng lớn" onClick={() => dialogRef.current?.close()}>
+              <button type="button" className={styles.control} aria-label={t("close")} onClick={() => dialogRef.current?.close()}>
                 <X aria-hidden size={20} strokeWidth={1.5} />
               </button>
             </div>
@@ -704,12 +707,20 @@ function FlipBook({ book, preloadFirst }: { book: MenuBookData; preloadFirst: bo
   );
 }
 
-const bookTabs = menuBooks.map(({ id, label, summary }) => ({ id, label, summary }));
-
 export function MenuBook() {
+  const t = useTranslations();
+  const books = menuBooks.map((book) => ({
+    ...book,
+    label: t(`menu.groups.${book.id}.label`),
+    summary: t(`menu.groups.${book.id}.summary`),
+    pages: book.pages.map((page, index) => {
+      const key = `menu.book.pages.${book.id}.${String(index + 1).padStart(2, "0")}`;
+      return { ...page, label: t(`${key}.label`), alt: t(`${key}.alt`) };
+    }),
+  }));
   const reduce = useReducedMotion() ?? false;
   const [bookId, setBookId] = useState<MenuGroupId>(menuBooks[0].id);
-  const book = menuBooks.find((candidate) => candidate.id === bookId) ?? menuBooks[0];
+  const book = books.find((candidate) => candidate.id === bookId) ?? books[0];
 
   const selectBook = (id: MenuGroupId) => {
     if (id === bookId) return;
@@ -722,24 +733,24 @@ export function MenuBook() {
       <div className={styles.layout}>
         <motion.header className={styles.intro} initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE_CINEMA }}>
           <Stack gap={4} className="sm:gap-6">
-            <Text variant="label" tone="muted">Menu nhậu · The Hot</Text>
+            <Text variant="label" tone="muted">{t("menu.book.label")}</Text>
             <Heading as="h1" level="h1" id="hot-menu-title" balance={false}>
-              <span className="block">Lật menu.</span>
+              <span className="block">{t("menu.book.title.first")}</span>
               {" "}
-              <span className="block text-accent">Chốt món.</span>
+              <span className="block text-accent">{t("menu.book.title.second")}</span>
             </Heading>
-            <Text variant="body" tone="muted" measure="comfort">Mồi bén, bia lạnh, đủ gu cho cả hội.</Text>
+            <Text variant="body" tone="muted" measure="comfort">{t("menu.book.intro")}</Text>
             <MenuViewSwitcher active="book" />
             <div className={styles.introNote}>
-              <Text variant="small" tone="muted">Mồi từ 39K · Bia từ 19K*</Text>
-              <ButtonLink href={site.cta.href} variant="link" {...trackAttrs("booking_cta_click", { location: "menu_top" })}>Chốt bàn cho hội mình →</ButtonLink>
+              <Text variant="small" tone="muted">{t("menu.book.pricesFrom")}</Text>
+              <ButtonLink href={site.cta.href} variant="link" {...trackAttrs("booking_cta_click", { location: "menu_top" })}>{t("menu.book.bookGroup")}</ButtonLink>
             </div>
           </Stack>
         </motion.header>
 
         <motion.div className={styles.bookArea} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE_CINEMA }}>
           <div className={styles.tabs}>
-            <MenuTabs label="Chọn menu" tabs={bookTabs} active={book.id} onSelect={selectBook} idPrefix={TAB_ID_PREFIX} controls={() => PANEL_ID} />
+            <MenuTabs label={t("menu.tabs.label")} tabs={books} active={book.id} onSelect={selectBook} idPrefix={TAB_ID_PREFIX} controls={() => PANEL_ID} />
           </div>
           <FlipBook key={book.id} book={book} preloadFirst={book.id === menuBooks[0].id} />
         </motion.div>
@@ -747,10 +758,10 @@ export function MenuBook() {
 
       <div className={styles.closing}>
         <Stack gap={2}>
-          <Text variant="small" tone="muted">Giá VNĐ, đã gồm VAT. * {site.beerOffer}</Text>
-          <Text variant="small" tone="subtle">Món đang có và ưu đãi hôm bạn ghé? Nhắn The Hot để hỏi nhé.</Text>
+          <Text variant="small" tone="muted">{t("menu.book.vat", { beerOffer: t("common.beerOffer") })}</Text>
+          <Text variant="small" tone="subtle">{t("menu.book.availability")}</Text>
         </Stack>
-        <ButtonLink href={site.cta.href} className="shrink-0 whitespace-nowrap" {...trackAttrs("booking_cta_click", { location: "menu_bottom" })}>Chốt bàn</ButtonLink>
+        <ButtonLink href={site.cta.href} className="shrink-0 whitespace-nowrap" {...trackAttrs("booking_cta_click", { location: "menu_bottom" })}>{t("menu.book.book")}</ButtonLink>
       </div>
     </Section>
   );

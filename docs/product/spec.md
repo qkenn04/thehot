@@ -1,6 +1,6 @@
 # Đặc tả sản phẩm: The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
 
 ## 1. Tóm tắt một đoạn
 
@@ -115,7 +115,7 @@ Một thay đổi được coi là xong khi:
 4. Lịch sự kiện thật thay cho 4 chương trình minh hoạ ở trang chủ? Chưa xác định — cần chủ quán xác nhận. Ảnh hưởng: G7, NG4.
 5. Thay ảnh nền template `hero-backdrop.jpg` bằng ảnh của quán hay gradient CSS, và khi nào? Chủ quán chọn giữ tạm ([ADR 0003](../adr/0003-allow-search-indexing.md)); thời hạn thay: Chưa xác định — cần chủ quán xác nhận.
 6. Đoạn video hero dùng lâu dài? Chưa xác định — cần chủ quán xác nhận (hiện giữ đủ 103 s). Trên điện thoại: vẫn phát video, hoãn tải (chủ quán, 2026-10-15; [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)).
-7. Site có cần bản tiếng Anh cho khách du lịch không? Chưa xác định — cần chủ quán xác nhận.
+7. Site có cần bản tiếng Anh cho khách du lịch không? Có, bản tiếng Anh ở /en, duyệt 2026-12-21.
 
 ## Lịch sử thay đổi
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
@@ -16,21 +17,21 @@ const ALL = "all";
 const TAB_ID_PREFIX = "menu-list-tab";
 const panelId = (id: MenuGroupId) => `menu-list-panel-${id}`;
 
-const groupTabs = menu.groups.map(({ id, label, summary }) => ({ id, label, summary }));
-
 /**
  * One group's category filter and categories. Both groups stay in the HTML (the other one `hidden`), so every dish
  * and price is in the page for search engines and one tab away for visitors; each keeps its own filter.
  */
 function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }) {
   const reduce = useReducedMotion();
+  const t = useTranslations("menu");
+  const locale = useLocale();
   const [active, setActive] = useState(ALL);
   const filters: MenuFilterOption[] = useMemo(
     () => [
-      { value: ALL, label: "Tất cả" },
-      ...group.categories.map((category) => ({ value: category.name, label: category.short ?? category.name })),
+      { value: ALL, label: t("list.all") },
+      ...group.categories.map((category) => ({ value: category.name, label: locale === "vi" ? category.short ?? category.name : t(t.has(`groups.${group.id}.categories.${category.id}.short`) ? `groups.${group.id}.categories.${category.id}.short` : `groups.${group.id}.categories.${category.id}.name`) })),
     ],
-    [group],
+    [group, locale, t],
   );
   const categories = useMemo(
     () => (active === ALL ? group.categories : group.categories.filter((category) => category.name === active)),
@@ -55,27 +56,27 @@ function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }
           className="flex flex-col"
         >
           {categories.map((category) => (
-            <section key={category.name} id={category.anchor} className="scroll-mt-(--anchor-top) border-b border-border-subtle last:border-b-0">
+            <section key={t(`groups.${group.id}.categories.${category.id}.name`)} id={category.anchor} className="scroll-mt-(--anchor-top) border-b border-border-subtle last:border-b-0">
               <Stack gap={8} className="py-12 lg:py-16">
                 <Stack gap={3}>
                   <Heading as="h2" level="category" family="display">
-                    {category.name}
+                    {t(`groups.${group.id}.categories.${category.id}.name`)}
                   </Heading>
                   {category.tagline ? (
                     <Text variant="body" tone="muted" leading="snug" measure="comfort">
-                      {category.tagline}
+                      {t(`groups.${group.id}.categories.${category.id}.tagline`)}
                     </Text>
                   ) : null}
                 </Stack>
                 {category.items.length > 0 ? (
                   <ul className="flex flex-col divide-y divide-border-subtle">
                     {category.items.map((item) => (
-                      <MenuItemRow key={`${category.name}-${item.name}`} item={item} />
+                      <MenuItemRow key={`${t(`groups.${group.id}.categories.${category.id}.name`)}-${item.name}`} item={item} />
                     ))}
                   </ul>
                 ) : (
                   <Text variant="body" tone="muted" leading="snug">
-                    Chưa có món trong nhóm này.
+                    {t("list.empty")}
                   </Text>
                 )}
               </Stack>
@@ -89,6 +90,8 @@ function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }
 
 /** Menu header, the two menu groups as tabs, and each group's category filter and list. */
 export function MenuList() {
+  const t = useTranslations();
+  const groupTabs = menu.groups.map(({ id }) => ({ id, label: t(`menu.groups.${id}.label`), summary: t(`menu.groups.${id}.summary`) }));
   const reduce = useReducedMotion();
   const [groupId, setGroupId] = useState<MenuGroupId>(menu.groups[0].id);
 
@@ -134,13 +137,13 @@ export function MenuList() {
         >
           <Stack gap={6} className="pb-12">
             <Text variant="label" tone="muted">
-              {menu.label}
+              {t("menu.list.label")}
             </Text>
             <Heading as="h1" level="h1">
-              {menu.headline}
+              {t("menu.list.title")}
             </Heading>
             <Text variant="editorial" tone="muted" measure="comfort">
-              {menu.editorial}
+              {t("menu.list.intro")}
             </Text>
             <MenuViewSwitcher active="list" />
           </Stack>
@@ -152,7 +155,7 @@ export function MenuList() {
           transition={{ duration: 0.6, delay: 0.15, ease: EASE_CINEMA }}
           className="border-t border-border-subtle"
         >
-          <MenuTabs label="Chọn menu" tabs={groupTabs} active={groupId} onSelect={selectGroup} idPrefix={TAB_ID_PREFIX} controls={panelId} />
+          <MenuTabs label={t("menu.tabs.label")} tabs={groupTabs} active={groupId} onSelect={selectGroup} idPrefix={TAB_ID_PREFIX} controls={panelId} />
         </motion.div>
 
         {menu.groups.map((group) => (
@@ -161,10 +164,10 @@ export function MenuList() {
 
         <Stack className="py-12">
           <Text variant="body" leading="snug" tone="faded">
-            {menu.pairings}
+            {t("common.beerOffer")}
           </Text>
           <Text variant="small" tone="subtle" measure="wide">
-            {menu.footnote}
+            {t("menu.list.footnote")}
           </Text>
         </Stack>
       </Stack>

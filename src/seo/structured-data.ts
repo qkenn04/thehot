@@ -1,3 +1,6 @@
+import en from "../../messages/en.json";
+import type { Locale } from "@/i18n/routing";
+import { isLocalizedPage, localizedPages, localizedPath } from "./alternates";
 import type { BlogArticle } from "@/components/sites/the-hot/blog/posts";
 import { pendingFacts, site } from "@/components/sites/nokto/site";
 import { galleryPhotos } from "@/components/sites/the-hot/home/content";
@@ -35,13 +38,14 @@ function amenity(name: string) {
   return { "@type": "LocationFeatureSpecification", name, value: true };
 }
 
-function restaurantNode(): JsonLdNode {
+function restaurantNode(locale: Locale): JsonLdNode {
   const { openingHours, priceRange, paymentAccepted, liveMusic } = pendingFacts;
   return {
     "@type": ["Restaurant", "BarOrPub"],
     "@id": restaurantId,
     name: site.name,
-    description: site.schemaDescription,
+    description: locale === "en" ? en.schema.restaurant.description : site.schemaDescription,
+    inLanguage: locale,
     url: homeUrl,
     telephone: site.phoneHref.replace(/^tel:/, ""),
     address,
@@ -51,11 +55,14 @@ function restaurantNode(): JsonLdNode {
     // A few real photos of the venue from the home gallery, then the share card.
     image: [...galleryPhotos.slice(0, 5).map((photo) => absolute(photo.src)), absolute("/opengraph-image.png")],
     servesCuisine: site.cuisine,
-    menu: absolute("/menu/list"),
-    hasMenu: absolute("/menu/list"),
-    acceptsReservations: absolute("/reservation"),
+    menu: absolute(localizedPath("/menu/list", locale)),
+    hasMenu: absolute(localizedPath("/menu/list", locale)),
+    acceptsReservations: absolute(localizedPath("/reservation", locale)),
     currenciesAccepted: "VND",
-    amenityFeature: [...site.amenities, ...(liveMusic ? ["Nhạc sống"] : [])].map(amenity),
+    amenityFeature: [
+      ...(locale === "en" ? [en.schema.restaurant.outdoor] : site.amenities),
+      ...(liveMusic ? [locale === "en" ? en.schema.restaurant.liveMusic : "Nhạc sống"] : []),
+    ].map(amenity),
     sameAs: [site.profiles.instagram, site.profiles.tiktok, site.socialHref, site.profiles.google, site.profiles.tripadvisor],
     // Emitted only once set in site.ts (pendingFacts).
     ...(openingHours && openingHours.length > 0
@@ -73,14 +80,14 @@ function restaurantNode(): JsonLdNode {
   };
 }
 
-function websiteNode(): JsonLdNode {
+function websiteNode(locale: Locale): JsonLdNode {
   return {
     "@type": "WebSite",
     "@id": websiteId,
     name: site.name,
-    alternateName: site.alternateNames,
+    alternateName: locale === "en" ? Object.values(en.schema.website.alternateName) : site.alternateNames,
     url: homeUrl,
-    inLanguage: "vi-VN",
+    inLanguage: locale === "en" ? "en" : "vi-VN",
     publisher: { "@id": restaurantId },
   };
 }
@@ -111,22 +118,23 @@ function eventDates(event: HomeEvent): { startDate: string; endDate?: string } |
   return { startDate: localDate(start), endDate: localDate(end - 1) };
 }
 
-export function composeEventDescription(event: Pick<HomeEvent, "captionBody" | "description" | "subtitle" | "title">): string {
+export function composeEventDescription(event: Pick<HomeEvent, "captionBody" | "description" | "subtitle" | "title">, locale: Locale = "vi"): string {
   const caption = event.captionBody?.trim().replace(/\s+/gu, " ");
   if (caption) return Array.from(caption).slice(0, 200).join("").trimEnd();
   const detail = event.subtitle?.trim() || event.title.trim();
-  return event.description?.trim() || (detail ? `${detail} tại ${site.name}.` : site.name);
+  return event.description?.trim() || (detail ? (locale === "en" ? en.schema.event.description.fallback.replace("{detail}", detail) : `${detail} tại ${site.name}.`) : site.name);
 }
 
-function eventNode(event: HomeEvent, dates: { startDate: string; endDate?: string }): JsonLdNode {
+function eventNode(event: HomeEvent, dates: { startDate: string; endDate?: string }, locale: Locale): JsonLdNode {
   return {
     "@type": "Event",
     // Each event card's heading has this id on the home page.
     "@id": `${origin}/#event-${event.id}`,
     name: event.title,
     ...dates,
-    description: composeEventDescription(event),
-    url: "https://thehot.vn/#events",
+    description: composeEventDescription(event, locale),
+    url: locale === "en" ? absolute("/en#events") : "https://thehot.vn/#events",
+    inLanguage: locale,
     ...(event.performers?.length ? { performer: event.performers.map((name) => ({ "@type": "Person", name })) } : {}),
     image: [absolute(event.poster)],
     eventStatus: "https://schema.org/EventScheduled",
@@ -143,22 +151,23 @@ function serialize(nodes: JsonLdNode[]): string {
 }
 
 /** The restaurant and the website: rendered on every page by the root layout. */
-export function siteJsonLd(): string {
-  return serialize([restaurantNode(), websiteNode()]);
+export function siteJsonLd(locale: Locale = "vi"): string {
+  return serialize([restaurantNode(locale), websiteNode(locale)]);
 }
 
-export function homeEventsJsonLd(events: readonly HomeEvent[], now = Date.now()): string | null {
+export function homeEventsJsonLd(events: readonly HomeEvent[], now = Date.now(), locale: Locale = "vi"): string | null {
   const nodes = events.flatMap((event) => {
     const dates = event.illustrative ? null : eventDates(event);
-    return dates && getEventStatus(event, now) !== "past" ? [eventNode(event, dates)] : [];
+    return dates && getEventStatus(event, now) !== "past" ? [eventNode(event, dates, locale)] : [];
   });
   return nodes.length > 0 ? serialize(nodes) : null;
 }
 
-function breadcrumbNode(items: { name: string; item: string }[]): JsonLdNode {
+function breadcrumbNode(items: { name: string; item: string }[], locale: Locale = "vi"): JsonLdNode {
   return {
     "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Trang chủ", item: homeUrl }, ...items].map((entry, index) => ({
+    inLanguage: locale,
+    itemListElement: [{ name: locale === "en" ? en.schema.breadcrumb.home : "Trang chủ", item: locale === "en" ? absolute("/en") : homeUrl }, ...items].map((entry, index) => ({
       "@type": "ListItem",
       position: index + 1,
       ...entry,
@@ -166,8 +175,10 @@ function breadcrumbNode(items: { name: string; item: string }[]): JsonLdNode {
   };
 }
 
-export function breadcrumbJsonLd(path: PagePath): string {
-  return serialize([breadcrumbNode([{ name: pageMeta[path].title, item: absolute(path) }])]);
+export function breadcrumbJsonLd(path: PagePath, locale: Locale = "vi"): string {
+  const name = locale === "en" && isLocalizedPage(path) ? en.schema.breadcrumb[localizedPages[path]] : pageMeta[path].title;
+  const parents = locale === "en" && path === "/menu/list" ? [{ name: pageMeta["/menu"].title, item: absolute(localizedPath("/menu", locale)) }] : [];
+  return serialize([breadcrumbNode([...parents, { name, item: absolute(localizedPath(path, locale)) }], locale)]);
 }
 
 export function blogPostJsonLd(post: BlogArticle): string {

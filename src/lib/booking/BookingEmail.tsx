@@ -39,6 +39,7 @@ export async function buildBookingEmail(data: ReservationData) {
               ))}
             </Row>
           </div>
+          {data.locale === "en" && <div style={{ padding: "16px 24px" }}>Khách đặt từ bản tiếng Anh</div>}
           <Detail label="Họ tên">{name}</Detail>
           <Detail label="Điện thoại"><a style={linkStyle} href={tel}>{data.phone}</a></Detail>
           {data.email && <Detail label="Email"><a style={linkStyle} href={`mailto:${data.email}`}>{data.email}</a></Detail>}

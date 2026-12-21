@@ -1,8 +1,9 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useId, useSyncExternalStore } from "react";
 import { Heading, Stack, Text } from "../ui";
-import { reservation, type ReservationStep } from "./content";
+import { reservationContent, type ReservationStep } from "./content";
 import { DateInput, Field, GuestStepper, TextArea, TextInput, TimeSlots } from "./fields";
 import {
   formatReservationDate,
@@ -20,7 +21,6 @@ type StepProps = {
   onUpdate: UpdateField;
 };
 
-const { fields, steps } = reservation;
 const describedBy = (id: string, error?: string) => (error ? `${id}-error` : undefined);
 
 // The date minimum depends on the visitor's clock, so it is only set after hydration.
@@ -30,10 +30,11 @@ function useMinimumDate() {
 }
 
 function StepHeader({ step }: { step: ReservationStep }) {
+  const t = useTranslations("reservation.steps");
   return (
     <Stack gap={3}>
       <Text variant="label" tone="muted">
-        Bước {String(step.number).padStart(2, "0")} · {step.label}
+        {t("counter", { step: String(step.number).padStart(2, "0"), label: step.label })}
       </Text>
       <Heading as="h2" level="h2">
         {step.title}
@@ -44,6 +45,9 @@ function StepHeader({ step }: { step: ReservationStep }) {
 
 /** Step 1 — date, party size and seating time. */
 export function WhenStep({ data, errors, onUpdate }: StepProps) {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const reservation = reservationContent[locale];
+  const { fields, steps } = reservation;
   const dateId = useId();
   const timeId = useId();
   const guestsId = useId();
@@ -106,6 +110,9 @@ export function WhenStep({ data, errors, onUpdate }: StepProps) {
 
 /** Step 2 — guest details. */
 export function WhoStep({ data, errors, onUpdate }: StepProps) {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const reservation = reservationContent[locale];
+  const { fields, steps } = reservation;
   const firstNameId = useId();
   const lastNameId = useId();
   const emailId = useId();
@@ -191,15 +198,19 @@ type SummaryRow = { label: string; value: string };
 
 /** "Your reservation" table shown on the review step and the confirmation screen. */
 export function ReservationSummary({ data }: { data: ReservationData }) {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const reservation = reservationContent[locale];
+  const t = useTranslations("reservation.summary");
+  const empty = locale === "en" ? t("empty") : "\u2014";
   const labels = reservation.summary.fields;
   const name = [data.lastName, data.firstName].filter(Boolean).join(" ");
   const rows: SummaryRow[] = [
-    { label: labels.date, value: formatReservationDate(data.date) },
-    { label: labels.time, value: data.time || "—" },
-    { label: labels.guests, value: `${data.guests} khách` },
-    { label: labels.name, value: name || "—" },
-    { label: labels.email, value: data.email || "—" },
-    { label: labels.phone, value: data.phone || "—" },
+    { label: labels.date, value: data.date ? (locale === "en" ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(data.date)) : formatReservationDate(data.date)) : empty },
+    { label: labels.time, value: data.time || empty },
+    { label: labels.guests, value: t("guestsValue", { count: data.guests }) },
+    { label: labels.name, value: name || empty },
+    { label: labels.email, value: data.email || empty },
+    { label: labels.phone, value: data.phone || empty },
   ];
   if (data.notes.trim()) rows.push({ label: labels.notes, value: data.notes });
 
@@ -228,9 +239,11 @@ export function ReservationSummary({ data }: { data: ReservationData }) {
 }
 
 export function ConfirmStep({ data }: { data: ReservationData }) {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const reservation = reservationContent[locale];
   return (
     <Stack gap={10}>
-      <StepHeader step={steps[2]} />
+      <StepHeader step={reservation.steps[2]} />
       <ReservationSummary data={data} />
       <div className="border border-border-subtle bg-surface/30 p-6">
         <Stack gap={4}>

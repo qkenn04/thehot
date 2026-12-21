@@ -1,7 +1,8 @@
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { siteImage } from "../site";
 import { Stack, Text } from "../ui";
-import { reservation, type StepNumber } from "./content";
+import { reservationContent, type StepNumber } from "./content";
 
 type StepState = "upcoming" | "active" | "complete";
 
@@ -21,13 +22,15 @@ function stepState(step: StepNumber, current: StepNumber): StepState {
 
 /** "Progress" aside: hand-drawn path with three dots and the step labels beneath. */
 export function ReservationProgress({ current }: { current: StepNumber }) {
+  const { steps } = reservationContent[useLocale() === "en" ? "en" : "vi"];
+  const t = useTranslations("reservation.steps");
   return (
-    <aside aria-label="Các bước chuẩn bị">
+    <aside aria-label={t("region")}>
       <Stack gap={4}>
         <Text variant="label" tone="muted">
-          Các bước
+          {t("heading")}
         </Text>
-        <div role="group" aria-label="Tiến trình" className="w-full">
+        <div role="group" aria-label={t("progress")} className="w-full">
           <div className="w-full max-w-md">
             <div aria-hidden className="pointer-events-none relative aspect-[303/10] w-full">
               <Image
@@ -39,7 +42,7 @@ export function ReservationProgress({ current }: { current: StepNumber }) {
               />
             </div>
             <ol className="relative mt-5 h-12 w-full">
-              {reservation.steps.map((step, index) => {
+              {steps.map((step, index) => {
                 const state = stepState(step.number, current);
                 return (
                   <li

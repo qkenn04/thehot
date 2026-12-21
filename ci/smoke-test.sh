@@ -43,11 +43,20 @@ const report = (ok, line) => {
   console.log(`${ok ? "ok  " : "FAIL"} ${line}`);
   if (!ok) failed = true;
 };
+const viPages = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy"];
+const enPages = viPages.map((path) => path === "/" ? "/en" : `/en${path}`);
+const pairs = new Map(viPages.flatMap((path, index) => {
+  const languages = { vi: path, en: enPages[index], "x-default": path };
+  return [[path, languages], [enPages[index], languages]];
+}));
 const checks = [
-  ...["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog", "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/sitemap.xml"].map((path) => [path, 200]),
+  ...[...viPages, ...enPages, "/blog", "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/sitemap.xml"].map((path) => [path, 200]),
   ["/api/reservation", 405],
   ["/api/event-image/missing-poster.jpg", 404],
-  ["/smoke-test-missing-page", 404],
+  ["/xyz", 404],
+  ["/en/xyz", 404],
+  ["/en/blog", 404],
+  ["/en/blog/dalat-beer-guide", 404],
 ];
 // NEXT_PUBLIC_UMAMI_* are baked in at build time too. next/script (afterInteractive) adds the <script>
 // tag in the browser after hydration, so the server HTML has its props (src first, then the website
@@ -69,22 +78,75 @@ const checkTracker = (path, rawHtml) => {
   report(ok, `${path} loads the Umami tracker` + (props ? ` (${props[1]}, website ID ${props[2]})` : " (no tracker props in the HTML)"));
 };
 const canonicalTags = (html) => html.match(/<link\b[^>]*\srel="canonical"[^>]*>/gi) ?? [];
+const hrefOf = (tag) => tag?.match(/\shref="([^"]*)"/i)?.[1]?.replaceAll("&amp;", "&");
+const origin = new URL(site).origin;
+const sitePage = (path) => path === "/" ? origin : new URL(path, site).href;
+const exactAlternates = (tags, languages) => tags.length === 3 && Object.entries(languages).every(([language, path]) =>
+  tags.filter((tag) => tag.toLowerCase().includes(`hreflang="${language}"`) && hrefOf(tag) === sitePage(path)).length === 1,
+);
+const notFoundHeadings = {
+  "/xyz": { lang: "vi", heading: "Không tìm thấy trang này." },
+  "/en/xyz": { lang: "en", heading: "Page not found." },
+};
+const metaContent = (html, key) => (html.match(/<meta\b[^>]*>/gi) ?? [])
+  .find((tag) => tag.includes(`property="${key}"`) || tag.includes(`name="${key}"`))
+  ?.match(/\scontent="([^"]*)"/i)?.[1]?.replaceAll("&amp;", "&");
+const imageUrls = new Set();
+const checkShareImages = (path, html) => {
+  for (const key of ["og:image", "twitter:image"]) {
+    const content = metaContent(html, key);
+    const url = content && URL.canParse(content) ? new URL(content) : null;
+    report(url?.origin === origin, `${path} ${key} is an absolute URL on ${origin}`);
+    if (url?.origin === origin) imageUrls.add(url.pathname + url.search);
+    report(Boolean(url?.search), `${path} ${key} includes the image version`);
+  }
+};
 const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?? [];
 (async () => {
   for (const [path, expected] of checks) {
-    const response = await fetch(base + path);
+    const response = await fetch(base + path, { redirect: "manual" });
     report(response.status === expected, `${response.status} ${path}`);
     if (path.startsWith("/api/") || path.endsWith(".xml")) await response.body?.cancel();
     else {
       const html = await response.text();
       checkTracker(path, html);
+      const languages = pairs.get(path);
+      if (languages) {
+        const lang = path === languages.en ? "en" : "vi";
+        report(new RegExp(`<html\\b[^>]*\\slang="${lang}"`, "i").test(html), `${path} has html lang="${lang}"`);
+        const tags = canonicalTags(html);
+        report(tags.length === 1 && hrefOf(tags[0]) === sitePage(path), `${path} has one self canonical`);
+        const alternates = html.match(/<link\b[^>]*\shreflang="[^"]+"[^>]*>/gi) ?? [];
+        report(exactAlternates(alternates, languages), `${path} has reciprocal vi, en and x-default links`);
+        checkShareImages(path, html);
+      }
+      if (path === "/en/about") {
+        report(/>The scene at The Hot</.test(html) && !/>Không khí The Hot</.test(html), "/en/about shows the English atmosphere label");
+      }
       if (expected === 404) {
         const robots = robotsTags(html);
         report(robots.length === 1 && /\scontent="noindex"/i.test(robots[0]), `${path} has exactly one noindex robots tag`);
         report(canonicalTags(html).length === 0, `${path} has no canonical`);
+        const copy = notFoundHeadings[path];
+        if (copy) {
+          report(new RegExp(`<html\\b[^>]*\\slang="${copy.lang}"`, "i").test(html), `${path} has html lang="${copy.lang}"`);
+          report((html.match(/<h1\b[^>]*>([^<]*)<\/h1>/i)?.[1] ?? "").trim() === copy.heading, `${path} has the localized h1 in server HTML`);
+          report(html.includes(`<title>${copy.heading}</title>`), `${path} has the localized document title`);
+        }
       }
     }
   }
+  for (const path of imageUrls) {
+    const response = await fetch(base + path, { redirect: "manual" });
+    report(response.status === 200 && response.headers.get("content-type")?.startsWith("image/"), `share image ${path} served as image/* with status 200`);
+    await response.body?.cancel();
+  }
+  const redirect = await fetch(base + "/vi/menu", { redirect: "manual" });
+  const destination = redirect.headers.get("location");
+  report(redirect.status === 308 && destination && new URL(destination, base).pathname === "/menu", "/vi/menu redirects 308 to /menu");
+  await redirect.body?.cancel();
+  const vietnamese = await fetch(base + "/menu", { headers: { "Accept-Language": "en" }, redirect: "manual" });
+  report(vietnamese.status === 200 && /<html\b[^>]*\slang="vi"/i.test(await vietnamese.text()), "/menu stays Vietnamese with Accept-Language: en");
   // NEXT_PUBLIC_SITE_URL is baked in at build time; a missing build arg shows up here.
   const sitemap = `${site}/sitemap.xml`;
   const robots = await (await fetch(base + "/robots.txt")).text();
@@ -102,7 +164,11 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
     `sitemap.xml has ${urls} <url> and ${lastmods} <lastmod>` +
       (datesOk ? "" : " (want at least one <url>, each with a <lastmod>; run bash ci/sitemap-lastmod.sh before the build)"),
   );
-  const origin = new URL(site).origin;
+  for (const [path, languages] of pairs) {
+    const entry = (xml.match(/<url>[\s\S]*?<\/url>/g) ?? []).find((url) => url.includes(`<loc>${sitePage(path)}</loc>`));
+    const tags = entry?.match(/<xhtml:link\b[^>]*>/g) ?? [];
+    report(exactAlternates(tags, languages), `sitemap ${path} has reciprocal vi, en and x-default links`);
+  }
   const fetchLoc = async (tag, loc) => {
     let url;
     try {

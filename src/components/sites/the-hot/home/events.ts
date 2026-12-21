@@ -1,3 +1,4 @@
+import en from "../../../../../messages/en.json";
 export type EventStatus = "upcoming" | "live" | "past";
 export type EventFilter = "all" | EventStatus;
 export type EventTiming =
@@ -42,26 +43,27 @@ export function getEventStatus(event: HomeEvent, now: number): EventStatus | nul
   return "past";
 }
 
-export function getEventDate(event: HomeEvent) {
+export function getEventDate(event: HomeEvent, locale = "vi") {
   if (event.timing.kind === "announcement") return { label: event.timing.dateLabel, year: null };
   const date = new Date(event.timing.startsAt);
-  if (!Number.isFinite(date.getTime())) return { label: "—", year: null };
+  if (!Number.isFinite(date.getTime())) return { label: locale === "en" ? en.home.events.dateUnknown : "\u2014", year: null };
   const options = { timeZone: "Asia/Ho_Chi_Minh" };
   const parts = new Intl.DateTimeFormat("vi-VN", { ...options, day: "2-digit", month: "2-digit" }).formatToParts(date);
   const day = parts.find(part => part.type === "day")?.value;
   const month = parts.find(part => part.type === "month")?.value;
   return {
-    label: `${day}/${month}`,
+    label: locale === "en" ? new Intl.DateTimeFormat("en-GB", { ...options, day: "numeric", month: "short" }).format(date) : `${day}/${month}`,
     year: new Intl.DateTimeFormat("vi-VN", { ...options, year: "numeric" }).format(date),
   };
 }
 
-export function getEventTimeRange(event: HomeEvent): string | null {
+export function getEventTimeRange(event: HomeEvent, locale = "vi"): string | null {
   if (event.timing.kind !== "scheduled" || event.timing.dateOnly) return null;
   const start = new Date(event.timing.startsAt);
   if (!event.timing.endsAt) {
     if (!Number.isFinite(start.getTime())) return null;
-    return `Từ ${new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(start)}`;
+    const time = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(start);
+    return locale === "en" ? en.home.events.timeFrom.replace("{time}", time) : `Từ ${time}`;
   }
   const end = new Date(event.timing.endsAt);
   if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime())) return null;
@@ -69,7 +71,8 @@ export function getEventTimeRange(event: HomeEvent): string | null {
   const hours = new Intl.DateTimeFormat("vi-VN", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const day = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
   const overnight = day.format(start) !== day.format(end);
-  return `${hours.format(start)} – ${hours.format(end)}${overnight ? " (hôm sau)" : ""}`;
+  const nextDay = locale === "en" ? en.home.events.timeOvernight : "(hôm sau)";
+  return `${hours.format(start)} – ${hours.format(end)}${overnight ? ` ${nextDay}` : ""}`;
 }
 
 export function filterEvents(events: HomeEvent[], filter: EventFilter, now: number | null) {

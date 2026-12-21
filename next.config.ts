@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: { globalNotFound: true },
   // Keeps the dev-mode badge out of source/local comparison screenshots.
   devIndicators: false,
   // Lets phones on the LAN load dev resources (HMR, /_next chunks) from the dev server.
@@ -22,4 +24,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default createNextIntlPlugin()(nextConfig);

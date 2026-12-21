@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import { LocateIcon } from "lucide-react";
 import Image from "next/image";
@@ -12,15 +13,6 @@ import { usePageTick } from "../chrome/PageTransition";
 import { site, siteImage } from "../site";
 import { ButtonLink, Heading, Section, Stack, Text } from "../ui";
 import styles from "./HeroIntro.module.css";
-
-const copy = {
-  label: "THE HOT ĐÀ LẠT",
-  opening: site.sloganLines[0],
-  brand: "The Hot",
-  punchline: "lên mood.",
-  editorial: "Mồi bén. Bia lạnh. Nhạc lên.",
-  body: "Tan làm hay cuối tuần, kéo hội bạn qua The Hot. Gọi vài món, làm một ly, kể nhau nghe đủ chuyện giữa đêm Đà Lạt.",
-};
 
 // True until the hero first hydrates: only the server-rendered hero is the one the page-load splash covers.
 let initialLoad = true;
@@ -55,13 +47,14 @@ function HeroBackdrop() {
  * Motion only adds the hover play.
  */
 function HeroHeadline({ reduce }: { reduce: boolean }) {
+  const t = useTranslations("home");
   return (
-    <Heading as="h1" level="display" aria-label={site.slogan} className={styles.headline}>
+    <Heading as="h1" level="display" aria-label={`${t("slogan.first")} ${t("slogan.second")}`} className={styles.headline}>
       <span aria-hidden="true" className={styles.lettering}>
-        <span className={styles.opening}>{copy.opening}</span>
+        <span className={styles.opening}>{t("slogan.first")}</span>
         {" "}
         <span className={styles.brandLine}>
-          {Array.from(copy.brand).map((letter, index) => (
+          {Array.from("The Hot").map((letter, index) => (
             <span
               key={index}
               className={letter === " " ? styles.wordSpace : `${styles.letter} ${styles.brandLetter}`}
@@ -80,7 +73,7 @@ function HeroHeadline({ reduce }: { reduce: boolean }) {
           {/* Pours once the sticker and its letters have landed. */}
           <BeerPour mode="auto" delay={1} duration={1.4} streamAt={95} />
           <span className={styles.stickerText}>
-            {Array.from(copy.punchline).map((letter, index) => (
+            {Array.from(t("hero.punchline")).map((letter, index) => (
               <motion.span
                 key={index}
                 whileHover={reduce || letter === " " ? undefined : { y: -7, rotate: index % 2 === 0 ? -6 : 6 }}
@@ -104,6 +97,7 @@ function HeroHeadline({ reduce }: { reduce: boolean }) {
  * tick, which remounts the column and replays its entrance at once.
  */
 export function HeroIntro() {
+  const t = useTranslations();
   const reduce = useReducedMotion() ?? false;
   const tick = usePageTick();
   const [fromLoad] = useState(() => initialLoad);
@@ -117,9 +111,9 @@ export function HeroIntro() {
       as="div"
       relative
       data-load={fromLoad && tick === 0 ? "" : undefined}
-      className={`isolate flex flex-1 max-lg:pb-24 lg:block lg:h-full ${styles.intro}`}
+      className={`isolate flex flex-1 pb-24 ${styles.intro}`}
     >
-      <Stack gap={10} fullHeight="lg" className={`flex-1 justify-between md:gap-14 lg:gap-16 ${styles.layout}`}>
+      <Stack gap={10} className={`flex-1 justify-between md:gap-14 lg:gap-16 ${styles.layout}`}>
         <Fragment key={tick}>
           <HeroBackdrop />
           <div className={`pointer-events-auto ${styles.enter}`} style={enter(8, 0, 0.8)}>
@@ -129,25 +123,25 @@ export function HeroIntro() {
             <div className={styles.enter} style={enter(12, 0.1)}>
               <Text variant="label" tone="accent" className={styles.eyebrow}>
                 <LocateIcon aria-hidden="true" size={14} strokeWidth={1.8} />
-                {copy.label}
+                {t("home.hero.label")}
               </Text>
             </div>
             <HeroHeadline reduce={reduce} />
             <div className={styles.enter} style={enter(16, 0.55, 0.8)}>
               <Text weight="semibold" tone="accent" tracking="normal" className={styles.editorial}>
-                {copy.editorial}
+                {t("home.hero.editorial")}
               </Text>
             </div>
             <div className={styles.enter} style={enter(16, 0.75, 0.8)}>
               <Text tone="faded" measure="comfort" className={`max-lg:text-white/85 ${styles.body}`}>
-                {copy.body}
+                {t("home.hero.body")}
               </Text>
             </div>
             <div className={styles.enter} style={enter(16, 0.95, 0.8)}>
               <Stack direction="row" align="center" gap={6} wrap className="pt-2">
-                <CheersButton href={site.cta.href} label={site.cta.label} tracking={trackAttrs("booking_cta_click", { location: "hero" })} />
+                <CheersButton href={site.cta.href} label={t("nav.reservation")} tracking={trackAttrs("booking_cta_click", { location: "hero" })} />
                 <ButtonLink href="/menu" variant="link">
-                  Xem menu nhậu
+                  {t("home.hero.menu")}
                 </ButtonLink>
               </Stack>
             </div>

@@ -1,17 +1,21 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { revealOnView } from "../motion";
 import { Heading, Section, Stack, Text } from "../ui";
-import { about } from "./content";
+import { aboutContent } from "./content";
 
 /** The Hot atmosphere with a caption and introduction. */
 export function AboutChef() {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const t = useTranslations("about.sections");
+  const about = aboutContent[locale];
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label="Trải nghiệm tại The Hot" relative padY="lg" className="2xl:min-h-[110dvh]">
+    <Section aria-label={t("experience")} relative padY="lg" className="2xl:min-h-[110dvh]">
       <div className="grid grid-cols-1 gap-y-12 2xl:grid-cols-12 2xl:gap-x-6 2xl:gap-y-0">
         <motion.figure {...revealOnView(reduce, 0)} className="flex flex-col gap-4 2xl:col-start-2 2xl:col-end-7">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface 2xl:h-[75dvh] 2xl:aspect-auto">
@@ -30,7 +34,7 @@ export function AboutChef() {
         <div className="flex flex-col gap-8 2xl:col-start-8 2xl:col-end-12 2xl:mt-[calc(40dvh+2.5rem)]">
           <motion.div {...revealOnView(reduce, 0.1)}>
             <Text variant="label" tone="muted">
-              Không khí The Hot
+              {t("atmosphere")}
             </Text>
           </motion.div>
           <motion.div {...revealOnView(reduce, 0.2)}>

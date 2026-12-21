@@ -1,6 +1,6 @@
 # Cấu hình
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
 
 Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ được đọc ở server khi xử lý yêu cầu đặt bàn.
 
@@ -17,7 +17,7 @@ Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ đư�
 
 | Biến | Bắt buộc | Mặc định | Ví dụ (vô hại) | Bí mật | Dùng ở | Ghi chú |
 |---|---|---|---|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | có cho production | `http://localhost:3000` | `https://thehot.vn` | không | `src/app/layout.tsx` (`metadataBase`, URL trong JSON-LD), `src/app/robots.txt/route.ts`, `src/app/sitemap.ts` | Truyền bằng `--build-arg` (Jenkins đặt `SITE_URL = 'https://thehot.vn'`). Không có dấu `/` ở cuối: `sitemap.ts` tự bỏ, còn `layout.tsx` và `robots.txt/route.ts` thì không |
+| `NEXT_PUBLIC_SITE_URL` | có cho production | `http://localhost:3000` | `https://thehot.vn` | không | `src/app/[locale]/layout.tsx` (`metadataBase`, URL trong JSON-LD), `src/app/robots.txt/route.ts`, `src/app/sitemap.ts` | Truyền bằng `--build-arg` (Jenkins đặt `SITE_URL = 'https://thehot.vn'`). Không có dấu `/` ở cuối: `sitemap.ts` tự bỏ, còn `layout.tsx` và `robots.txt/route.ts` thì không |
 | `src/generated/sitemap-lastmod.json` (file, không phải biến) | có cho production | không có file | `{ "/": "2026-10-14T09:39:54+07:00" }` | không | `src/app/sitemap.ts` | Sinh bằng `bash ci/sitemap-lastmod.sh` trước `docker build` (cần `git`, `jq`, lịch sử git đầy đủ). Thiếu file: sitemap không có `<lastmod>` và smoke test báo lỗi ([ADR 0004](../adr/0004-automate-sitemap-from-page-config-and-git.md)) |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | không (có khi muốn đếm lượt truy cập) | trống: không tải tracker Umami, `/privacy` không có mục "Thống kê lượt truy cập" | `00000000-0000-0000-0000-000000000000` | không (nằm trong HTML) | `src/lib/analytics.ts` (`UMAMI_WEBSITE_ID`), `src/components/analytics/UmamiScript.tsx`, `src/components/sites/nokto/legal/content.ts` | Website ID trong Umami ([ADR 0007](../adr/0007-use-umami-and-consent-gated-ga4.md), [spec 004](../specs/004-analytics/spec.md)). Jenkins đặt `UMAMI_WEBSITE_ID` (đặt từ 2026-10-15) và truyền bằng `--build-arg`; smoke test nhận cùng giá trị để kiểm |
 | `NEXT_PUBLIC_UMAMI_SRC` | không | URL tracker trên tên miền con analytics của `thehot.vn` (mặc định trong `UmamiScript.tsx`) | `https://stats.thehot.vn/ht.js` | không (nằm trong HTML) | `src/components/analytics/UmamiScript.tsx` | Chỉ có tác dụng khi có Website ID. Jenkins đặt `UMAMI_SRC` |
@@ -118,6 +118,8 @@ Không vào image, không chạy trong CI ([ADR 0010](../adr/0010-check-rich-res
 Máy dev: profile Chrome của script Rich Results Test (`RRT_PROFILE`, mục 2.6) giữ phiên đăng nhập của một tài khoản Google. Thư mục này không bao giờ nằm trong repo. Rich Results Test không đòi quyền với site được kiểm (2026-10-18 đã kiểm một đoạn code trên tên miền giả `example-test.site`), nên tài khoản dùng ở đây không cần quyền gì với Search Console hay Google Business Profile của quán. Thu hồi: Google Account → Security → Your devices → đăng xuất phiên của Chrome đó, hoặc xoá thư mục profile ([mô hình đe doạ, T11](../security/threat-model.md#33-bảng-đe-doạ)).
 
 ## 6. Cấu hình trong code
+
+`src/i18n/routing.ts` khai báo `vi` mặc định và `en` dưới `/en`. Proxy lấy ngôn ngữ theo URL, bỏ qua API, tài nguyên Next.js và file có dấu chấm. Cookie ngôn ngữ và dò theo `Accept-Language` đều tắt. Cấu hình locale nằm trong code và dùng chung cho mọi môi trường. Xem [ADR 0015](../adr/0015-add-english-version-with-next-intl.md).
 
 | Cấu hình | Ở đâu | Nghĩa |
 |---|---|---|

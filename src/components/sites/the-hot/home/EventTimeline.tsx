@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowUpRight, CalendarDays, Headphones, Maximize2, Ticket } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
 import Image from "next/image";
@@ -9,24 +10,12 @@ import { EASE_CINEMA } from "../../nokto/motion";
 import { site } from "../../nokto/site";
 import { ButtonLink, Heading, Section, Text, cx } from "../../nokto/ui";
 import { recentEventsHref } from "./content";
-import { eventStatusLabels, filterEvents, getEventDate, getEventStatus, getEventTimeRange, type EventFilter, type HomeEvent } from "./events";
+import { filterEvents, getEventDate, getEventStatus, getEventTimeRange, type EventFilter, type HomeEvent } from "./events";
 import { ImageLightbox } from "./ImageLightbox";
 import { revealOnScroll } from "./motion";
 import styles from "./HomeContent.module.css";
 
-const filters: { value: EventFilter; label: string }[] = [
-  { value: "all", label: "Tất cả" },
-  { value: "upcoming", label: "Sắp diễn ra" },
-  { value: "live", label: "Đang diễn ra" },
-  { value: "past", label: "Đã diễn ra" },
-];
-
-const emptyCopy: Record<EventFilter, { title: string; body: string }> = {
-  all: { title: "Kèo mới đang lên lịch.", body: "Ghé Facebook The Hot để xem chương trình mới nhất và hẹn hội bạn." },
-  upcoming: { title: "Kèo tiếp theo, hẹn sớm nhé.", body: "Lịch sắp tới sẽ có ở đây khi được công bố. Theo dõi Facebook The Hot để bắt kèo cùng hội mình." },
-  live: { title: "Chưa có sự kiện đang diễn ra.", body: "Muốn biết tối nay ở The Hot có gì vui? Nhắn quán để hỏi lịch nhạc và chốt bàn." },
-  past: { title: "Những đêm đáng nhớ.", body: "Các chương trình đã diễn ra sẽ được lưu lại ở đây. Ghé gallery để xem không khí The Hot." },
-};
+const eventFilters: readonly EventFilter[] = ["all", "upcoming", "live", "past"];
 
 // Read the actual browser clock after hydration, then refresh once per minute.
 // This keeps a static build from freezing event statuses on its build date.
@@ -40,6 +29,11 @@ const getClockSnapshot = () => Math.floor(Date.now() / 60_000);
 const getServerClockSnapshot = () => null;
 
 export function EventTimeline({ events }: { events: HomeEvent[] }) {
+  const t = useTranslations("home.events");
+  const closing = useTranslations("home.closing");
+  const nav = useTranslations("nav");
+  const locale = useLocale();
+  const filters = eventFilters.map((value) => ({ value, label: t(value === "all" ? "filter.all" : `status.${value}`) }));
   const reduce = useReducedMotion() ?? false;
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 80%", "end 65%"] });
@@ -59,7 +53,7 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
   const posters = [...byPoster.values()];
   const images = posters.map(event => {
     const subtitle = event.subtitle?.trim();
-    const caption = [event.illustrative ? "Chương trình minh hoạ" : "", subtitle].filter(Boolean).join(" · ") || undefined;
+    const caption = [event.illustrative ? t("sample") : "", subtitle].filter(Boolean).join(" · ") || undefined;
     return { src: event.poster, alt: event.posterAlt, title: event.title, caption };
   });
 
@@ -67,11 +61,11 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
     <Section id="events" padY="lg-tight" tone="background" relative isolate className={cx(styles.contentSection, styles.eventsSection)} aria-labelledby="home-events-title">
       <motion.header {...revealOnScroll(reduce)} className={styles.sectionHeader}>
         <div className={styles.headerCopy}>
-          <Text variant="label" tone="accent" className={styles.sectionLabel}><Ticket aria-hidden size={15} /> 02 / Đừng lỡ kèo vui</Text>
+          <Text variant="label" tone="accent" className={styles.sectionLabel}><Ticket aria-hidden size={15} /> {t("label")}</Text>
           <Heading as="h2" level="h1" id="home-events-title" className={styles.sectionTitle}>
-            Lịch <span className={cx(styles.titleSticker, styles.titleStickerCoral)}>lên mood.</span>
+            {locale === "en" ? t("title") : <>Lịch <span className={cx(styles.titleSticker, styles.titleStickerCoral)}>lên mood.</span></>}
           </Heading>
-          <Text tone="muted" measure="comfort" className={styles.headerDescription}>Kèo cũ để nhớ. Kèo mới để hẹn. Mỗi đêm ở The Hot là một câu chuyện của hội mình.</Text>
+          <Text tone="muted" measure="comfort" className={styles.headerDescription}>{t("description")}</Text>
         </div>
         <div className={styles.headerAside}>
           <div className={styles.soundBadge} aria-hidden="true">
@@ -81,11 +75,11 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
             </span>
             <span>Good music.<br />Great company.</span>
           </div>
-          <a href={recentEventsHref} target="_blank" rel="noreferrer" className={styles.textLink} {...trackAttrs("social_click", { network: "facebook" })}>Lịch trên Facebook <ArrowUpRight aria-hidden size={18} /></a>
+          <a href={recentEventsHref} target="_blank" rel="noreferrer" className={styles.textLink} {...trackAttrs("social_click", { network: "facebook" })}>{t("facebookSchedule")} <ArrowUpRight aria-hidden size={18} /></a>
         </div>
       </motion.header>
 
-      <motion.nav {...revealOnScroll(reduce, 0.06)} className={styles.filters} aria-label="Lọc trạng thái sự kiện">
+      <motion.nav {...revealOnScroll(reduce, 0.06)} className={styles.filters} aria-label={t("filterLabel")}>
         {filters.map(filter => {
           const count = filterEvents(events, filter.value, now).length;
           return (
@@ -97,7 +91,7 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
         })}
       </motion.nav>
 
-      <div aria-live="polite" className="sr-only">{visibleEvents.length} sự kiện trong mục {filters.find(filter => filter.value === active)?.label}.</div>
+      <div aria-live="polite" className="sr-only">{t("count", { count: visibleEvents.length, filter: t(active === "all" ? "filter.all" : `status.${active}`) })}</div>
       <div ref={timelineRef} className={styles.timelineScene}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.16 }}>
@@ -107,8 +101,8 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
                 <ol className={styles.timeline}>
                   {visibleEvents.map((event, index) => {
                     const status = now === null ? null : getEventStatus(event, now);
-                    const date = getEventDate(event);
-                    const hours = getEventTimeRange(event);
+                    const date = getEventDate(event, locale);
+                    const hours = getEventTimeRange(event, locale);
                     const subtitle = event.subtitle?.trim();
                     const posterMissing = Boolean(brokenPosters[event.poster]);
                     return (
@@ -122,7 +116,7 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
                         </div>
                         <motion.article whileHover={reduce ? undefined : { y: -5 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className={cx(styles.eventCard, posterMissing && styles.eventCardNoPoster)} aria-labelledby={`event-${event.id}`}>
                           {!posterMissing && (
-                            <button type="button" className={styles.eventPoster} onClick={() => openPoster(event)} aria-label={`${event.illustrative ? "Xem ảnh sự kiện" : "Xem poster"}: ${event.title}`} aria-haspopup="dialog">
+                            <button type="button" className={styles.eventPoster} onClick={() => openPoster(event)} aria-label={t(event.illustrative ? "openImage" : "openPoster", { title: event.title })} aria-haspopup="dialog">
                               <Image
                                 src={event.poster}
                                 alt={event.posterAlt}
@@ -138,19 +132,19 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
                             <div className={styles.eventTicketMeta} aria-hidden="true"><span>The Hot / Good times</span><span>No. {String(index + 1).padStart(3, "0")}</span></div>
                             <div className={styles.eventBadges}>
                               <span className={cx(styles.eventStatus, status === "live" && styles.statusLive, status === "upcoming" && styles.statusUpcoming)}>
-                                <span aria-hidden />{status ? eventStatusLabels[status] : "Thông báo sự kiện"}
+                                <span aria-hidden />{status ? t(`status.${status}`) : t("announcement")}
                               </span>
-                              {event.illustrative && <span className="type-label text-muted">Chương trình minh hoạ</span>}
+                              {event.illustrative && <span className="type-label text-muted">{t("sample")}</span>}
                             </div>
                             <Heading as="h3" level="h2" id={`event-${event.id}`} className={styles.eventTitle}>{event.title}</Heading>
                             {subtitle && <Text variant="label" tone="accent">{subtitle}</Text>}
-                            {hours && <Text variant="small" tone="muted">{hours} · Giờ Đà Lạt</Text>}
+                            {hours && <Text variant="small" tone="muted">{t("localTime", { hours })}</Text>}
                             {event.description && <Text tone="muted" className={styles.eventDescription}>{event.description}</Text>}
-                            {event.tags.length > 0 && <ul className={styles.eventTags} aria-label="Trong chương trình">{event.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
+                            {event.tags.length > 0 && <ul className={styles.eventTags} aria-label={t("tags")}>{event.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
                             <div className={styles.eventActions}>
-                              {!posterMissing && <button type="button" className={styles.textLink} onClick={() => openPoster(event)}>{event.illustrative ? "Xem ảnh" : "Xem poster"} <ArrowUpRight aria-hidden size={16} /></button>}
-                              {event.sourceHref && <a href={event.sourceHref} target="_blank" rel="noreferrer" className={styles.textLink} {...trackAttrs("social_click", { network: "facebook" })}>Bài sự kiện <ArrowUpRight aria-hidden size={16} /></a>}
-                              {(status === "live" || status === "upcoming") && <ButtonLink href={site.cta.href} className={styles.eventBook} {...trackAttrs("booking_cta_click", { location: "event" })}>Chốt bàn <ArrowUpRight aria-hidden size={16} /></ButtonLink>}
+                              {!posterMissing && <button type="button" className={styles.textLink} onClick={() => openPoster(event)}>{t(event.illustrative ? "viewImage" : "viewPoster")} <ArrowUpRight aria-hidden size={16} /></button>}
+                              {event.sourceHref && <a href={event.sourceHref} target="_blank" rel="noreferrer" className={styles.textLink} {...trackAttrs("social_click", { network: "facebook" })}>{t("source")} <ArrowUpRight aria-hidden size={16} /></a>}
+                              {(status === "live" || status === "upcoming") && <ButtonLink href={site.cta.href} className={styles.eventBook} {...trackAttrs("booking_cta_click", { location: "event" })}>{t("book")} <ArrowUpRight aria-hidden size={16} /></ButtonLink>}
                             </div>
                           </div>
                         </motion.article>
@@ -162,9 +156,9 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
             ) : (
               <motion.div {...revealOnScroll(reduce)} className={styles.emptyState}>
                 <CalendarDays aria-hidden size={30} strokeWidth={1.2} className="text-accent" />
-                <Heading as="h3" level="h2">{emptyCopy[active].title}</Heading>
-                <Text tone="muted" measure="comfort">{emptyCopy[active].body}</Text>
-                <a href={site.socialHref} target="_blank" rel="noreferrer" className={styles.textLink} {...trackAttrs("contact_click", { method: "facebook", location: "event" })}>Ghé Facebook The Hot <ArrowUpRight aria-hidden size={16} /></a>
+                <Heading as="h3" level="h2">{t(`empty.${active}.title`)}</Heading>
+                <Text tone="muted" measure="comfort">{t(`empty.${active}.body`)}</Text>
+                <a href={site.socialHref} target="_blank" rel="noreferrer" className={styles.textLink} {...trackAttrs("contact_click", { method: "facebook", location: "event" })}>{t("facebookLink")} <ArrowUpRight aria-hidden size={16} /></a>
               </motion.div>
             )}
           </motion.div>
@@ -179,7 +173,7 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
           }}
           className={styles.closingCopy}
         >
-          <Text variant="label" className={styles.closingLabel}>Đặt bàn</Text>
+          <Text variant="label" className={styles.closingLabel}>{nav("reservation")}</Text>
           <motion.span
             aria-hidden="true"
             className={styles.closingRule}
@@ -188,8 +182,8 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
               visible: { scaleX: 1, transition: { duration: reduce ? 0 : 0.55, delay: reduce ? 0 : 0.2, ease: EASE_CINEMA } },
             }}
           />
-          <Heading as="h2" level="closing" className={styles.closingTitle}>Tối nay gặp nhau{" "}<br /><span>ở The Hot?</span></Heading>
-          <Text variant="small" className={styles.closingNote}>Chọn giờ, chốt bàn, kéo hội mình tới.</Text>
+          <Heading as="h2" level="closing" className={styles.closingTitle}>{locale === "en" ? closing("title") : <>Tối nay gặp nhau{" "}<br /><span>ở The Hot?</span></>}</Heading>
+          <Text variant="small" className={styles.closingNote}>{closing("note")}</Text>
         </motion.div>
         <motion.div
           variants={{
@@ -204,7 +198,7 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
             whileTap={reduce ? undefined : { scale: 0.97 }}
             transition={{ type: "spring", stiffness: 320, damping: 22 }}
           >
-            <ButtonLink href={site.cta.href} className={styles.closingButton} {...trackAttrs("booking_cta_click", { location: "closing" })}>Chốt bàn <ArrowUpRight aria-hidden size={20} /></ButtonLink>
+            <ButtonLink href={site.cta.href} className={styles.closingButton} {...trackAttrs("booking_cta_click", { location: "closing" })}>{t("book")} <ArrowUpRight aria-hidden size={20} /></ButtonLink>
           </motion.div>
         </motion.div>
       </motion.div>

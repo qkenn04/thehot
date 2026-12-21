@@ -57,7 +57,16 @@ const pageFiles = new Map();
 for (const file of readdirSync(join(root, appDir), { recursive: true }).map((file) => String(file).replaceAll("\\", "/"))) {
   if (!/(^|\/)page\.(tsx|ts|jsx|js|mdx)$/.test(file)) continue;
   const route = routeOf(file);
-  if (route !== null) pageFiles.set(route, [...(pageFiles.get(route) ?? []), `${appDir}/${file}`]);
+  if (route === null) continue;
+  const path = route.replace(/^\/\[locale\](?=\/|$)/, "") || "/";
+  const publicRoutes = path === route || path.includes("[")
+    ? [route]
+    : path === "/blog" || path.startsWith("/blog/")
+      ? [path]
+      : [path, path === "/" ? "/en" : `/en${path}`];
+  for (const publicRoute of publicRoutes) {
+    pageFiles.set(publicRoute, [...(pageFiles.get(publicRoute) ?? []), `${appDir}/${file}`]);
+  }
 }
 const routes = new Set(pageFiles.keys());
 

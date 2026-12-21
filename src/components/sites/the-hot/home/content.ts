@@ -1,3 +1,4 @@
+import en from "../../../../../messages/en.json";
 import { hotImage } from "../../nokto/site";
 import type { HomeEvent } from "./events";
 
@@ -26,6 +27,26 @@ export const galleryPhotos: GalleryPhoto[] = [
   { id: "bar", src: hotImage("welcome.jpg"), alt: "Nhân viên tại quầy The Hot Beer Garden", title: "Hẹn nhau ở The Hot.", caption: "Từ quầy đến bàn, sẵn sàng cho kèo tối nay.", category: "friends" },
   { id: "night", src: hotImage("night.jpg"), alt: "Không khí buổi tối tại sân khấu The Hot Beer Garden", title: "Đà Lạt lên đèn.", caption: "Một đêm ở The Hot, nhìn từ giữa hội bạn.", category: "space" },
 ];
+
+export const galleryContent = {
+  vi: galleryPhotos,
+  en: galleryPhotos.map((photo) => ({ ...photo, ...en.home.photos[photo.id as keyof typeof en.home.photos] })),
+};
+
+export function localizeHomeEvent(event: HomeEvent, locale: string): HomeEvent {
+  if (locale !== "en") return event;
+  const { posterAlt, saxSubtitle, dynamicPoster } = en.home.events;
+  const alt = event.sourceHref ? dynamicPoster.replace("{title}", event.title)
+    : event.poster.endsWith("/events-2026-12.jpg") ? posterAlt.december
+    : event.poster.endsWith("/events-2026-12-12.jpg") ? posterAlt.december12
+    : event.poster.endsWith("/events-2026-12-05.jpg") ? posterAlt.december05
+    : dynamicPoster.replace("{title}", event.title);
+  return {
+    ...event,
+    posterAlt: alt,
+    subtitle: event.subtitle === "Biểu diễn Saxophone" ? saxSubtitle : event.subtitle,
+  };
+}
 
 const decemberPoster = {
   poster: hotImage("events-2026-12.jpg"),

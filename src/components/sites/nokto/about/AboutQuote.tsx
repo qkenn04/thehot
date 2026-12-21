@@ -1,17 +1,21 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import { EASE_CINEMA, revealOnView } from "../motion";
 import { Heading, Section, Text } from "../ui";
-import { about } from "./content";
+import { aboutContent } from "./content";
 
 /** The Hot's tagline at h1 size with its accent attribution. */
 export function AboutQuote() {
+  const locale = useLocale() === "en" ? "en" : "vi";
+  const t = useTranslations("about.sections");
+  const about = aboutContent[locale];
   const reduce = !!useReducedMotion();
 
   return (
     <Section
-      aria-label="Đà Lạt Chill Zone"
+      aria-label={t("quote")}
       relative
       padY="lg-loose"
       className="flex items-center lg:min-h-[90dvh]"

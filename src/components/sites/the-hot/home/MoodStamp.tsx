@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import styles from "./MoodStamp.module.css";
 
@@ -49,6 +50,7 @@ function beerVariants(reduce: boolean): Variants {
 
 /** Rubber stamp that presses onto the page once in view; "Mood đầy." then fills up like a pint. */
 export function MoodStamp() {
+  const t = useTranslations("home.stamp");
   const reduce = useReducedMotion() ?? false;
 
   return (
@@ -68,11 +70,11 @@ export function MoodStamp() {
           <circle cx="50" cy="50" r="49.4" pathLength={120} />
         </svg>
         <motion.span variants={inkVariants(reduce)} className={styles.ink} />
-        <span className={styles.line}>Hội đủ.</span>
+        <span className={styles.line}>{t("friends")}</span>
         <span className={styles.mood}>
-          <span className={styles.glass}>Mood đầy.</span>
+          <span className={styles.glass}>{t("mood")}</span>
           <motion.span variants={beerVariants(reduce)} className={styles.beer}>
-            Mood đầy.
+            {t("mood")}
           </motion.span>
         </span>
       </motion.div>

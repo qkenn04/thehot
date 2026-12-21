@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import Image from "next/image";
 import { site } from "../site";
 import { Heading, Text } from "../ui";
@@ -5,6 +6,8 @@ import type { MenuItem } from "./data";
 
 /** Dish row: thumbnail (zooms on hover), name with its English name, description, price. */
 export function MenuItemRow({ item }: { item: MenuItem }) {
+  const english = useLocale() === "en";
+  const description = english ? item.en.description : item.description;
   return (
     <li className={`group relative grid ${item.image ? "grid-cols-[auto_1fr_auto]" : "grid-cols-[1fr_auto]"} items-center gap-4 py-4 sm:gap-6 sm:py-5 lg:py-6`}>
       {item.image ? (
@@ -16,8 +19,8 @@ export function MenuItemRow({ item }: { item: MenuItem }) {
       ) : null}
       <div className="flex min-w-0 flex-col gap-1.5">
         <Heading as="h3" level="h3" family="sans">
-          {item.name}
-          {item.subtitle ? (
+          {english ? item.en.name : item.name}
+          {!english && item.subtitle ? (
             <>
               {" "}
               <span className="ml-1" lang="en">
@@ -28,13 +31,14 @@ export function MenuItemRow({ item }: { item: MenuItem }) {
             </>
           ) : null}
         </Heading>
-        {item.description ? <Text variant="small" tone="low">{item.description}</Text> : null}
+        {english && <Text variant="small" tone="muted" lang="vi">{item.name}</Text>}
+        {description && <Text variant="small" tone="low">{description}</Text>}
       </div>
       <span
         aria-label={`${item.price} ${site.currency.symbol}`}
         className="shrink-0 text-body tabular-nums text-foreground"
       >
-        {new Intl.NumberFormat("vi-VN").format(item.price)}{site.currency.symbol}
+        {new Intl.NumberFormat(english ? "en-GB" : "vi-VN").format(item.price)}{site.currency.symbol}
       </span>
     </li>
   );

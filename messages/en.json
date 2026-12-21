@@ -1,0 +1,862 @@
+{
+  "nav": {
+    "menu": "Menu",
+    "menuList": "Menu prices",
+    "beerGarden": "Beer garden in Da Lat",
+    "about": "About The Hot",
+    "reservation": "Book a table",
+    "terms": "Booking information",
+    "privacy": "Privacy policy",
+    "blog": "Blog",
+    "close": "Close",
+    "primary": "Main navigation",
+    "pages": "Pages",
+    "footer": "Site pages",
+    "skip": "Skip to content",
+    "language": "VI / EN",
+    "languageLabel": "Language",
+    "languageVi": "Tiếng Việt",
+    "languageEn": "English",
+    "menuTrigger": "Menu"
+  },
+  "common": {
+    "brandAlt": "The Hot Beer Garden Da Lat",
+    "location": "Da Lat",
+    "siteLabel": "BEER GARDEN · DA LAT",
+    "tagline": "Da Lat Chill Zone",
+    "footerLine": "The Hot · Da Lat Chill Zone",
+    "addressLabel": "Address",
+    "hoursLabel": "Opening hours",
+    "bookingPhone": "Booking phone",
+    "socialLabel": "Social media",
+    "call": "Call The Hot",
+    "quickContact": "Quick contact for The Hot",
+    "facebook": "Message on Facebook →",
+    "beerOffer": "Listed beer prices apply Sunday through Thursday."
+  },
+  "notFound": {
+    "title": "Page not found.",
+    "body": "See you at The Hot."
+  },
+  "error": {
+    "title": "This page couldn't load.",
+    "body": "Try again or return to The Hot homepage.",
+    "retry": "Try again",
+    "home": "Back to home"
+  },
+  "home": {
+    "slogan": {
+      "first": "Da Lat lights up,",
+      "second": "The Hot comes alive."
+    },
+    "hero": {
+      "label": "THE HOT DA LAT",
+      "punchline": "comes alive.",
+      "editorial": "Bar bites. Cold beer. Music.",
+      "body": "Come to The Hot with friends after work or on the weekend. Order a few dishes, have a drink, and catch up over a night in Da Lat.",
+      "menu": "View the menu",
+      "videoAlt": "The venue at The Hot Beer Garden in Da Lat"
+    },
+    "explore": {
+      "mobile": "Explore",
+      "desktop": "Photos & events"
+    },
+    "intro": {
+      "title": "An outdoor beer garden for friends in Da Lat.",
+      "venue": "The Hot Beer Garden is an outdoor beer garden at 28 Sương Nguyệt Ánh, Lam Vien Ward, Da Lat, open from 16:30. Bring friends after work or on the weekend, grab a spot outdoors or near the stage, and enjoy sharing plates, cold beer, and music.",
+      "menu": "Bar bites start at 39,000₫. The menu has salads, pork, beef, chicken, squid, prawns, frog, and hot pots and platters to share. Sets for 4 or 6 include Tiger beer. There are also cider, soju, wine, apricot wine, and beer towers for a round of toasts. Menu prices include VAT.",
+      "plans": "Meet at The Hot after work, for a birthday, or to catch up. Give us a heads-up for large groups. Check the <menu></menu> to pick your dishes, browse the <events></events> to see what's on, then <book></book> or call <phone></phone> to save a spot for your group.",
+      "menuLink": "menu prices",
+      "eventsLink": "event schedule",
+      "bookingLink": "book a table in advance"
+    },
+    "gallery": {
+      "label": "01 / Photo gallery",
+      "title": "Friends at The Hot.",
+      "description": "Music, sharing plates, and friends around the table. Take a look around The Hot before making plans.",
+      "eventsLink": "See upcoming events",
+      "filterLabel": "Filter gallery photos",
+      "all": "All",
+      "space": "Venue & music",
+      "friends": "Friends",
+      "food": "Bar bites",
+      "sticker": "Here's to a good night!"
+    },
+    "photos": {
+      "stage": {
+        "alt": "A performance on stage at The Hot Beer Garden",
+        "title": "The music gets going.",
+        "caption": "A view of the stage as the night gets going."
+      },
+      "friends": {
+        "alt": "Guests and staff at The Hot Beer Garden",
+        "title": "Friends at The Hot.",
+        "caption": "The conversation keeps going when friends share a table."
+      },
+      "food": {
+        "alt": "Food served at The Hot Beer Garden",
+        "title": "Bar bites on the table.",
+        "caption": "Pick a few favorites and share them around the table."
+      },
+      "bar": {
+        "alt": "Staff at the counter at The Hot Beer Garden",
+        "title": "Meet at The Hot.",
+        "caption": "From the bar to the tables, everything is ready for tonight."
+      },
+      "night": {
+        "alt": "The stage at The Hot Beer Garden at night",
+        "title": "Da Lat lights up.",
+        "caption": "A night at The Hot, seen from a table of friends."
+      }
+    },
+    "events": {
+      "filter": {
+        "all": "All"
+      },
+      "status": {
+        "upcoming": "Upcoming",
+        "live": "Happening now",
+        "past": "Past"
+      },
+      "empty": {
+        "all": {
+          "title": "New events are being planned.",
+          "body": "Check The Hot on Facebook for the latest events and make plans with friends."
+        },
+        "upcoming": {
+          "title": "More events coming soon.",
+          "body": "Upcoming events will appear here once announced. Follow The Hot on Facebook to plan a night with friends."
+        },
+        "live": {
+          "title": "No events are on right now.",
+          "body": "Message The Hot for tonight's music schedule and to book a table."
+        },
+        "past": {
+          "title": "Nights to remember.",
+          "body": "Past events will be listed here. See the photo gallery for a look at The Hot."
+        }
+      },
+      "sample": "Example event",
+      "label": "02 / What's on",
+      "title": "Events at The Hot.",
+      "description": "Look back at past events and make plans for the next one. Every night at The Hot is a story to share with friends.",
+      "facebookSchedule": "Schedule on Facebook",
+      "filterLabel": "Filter events by status",
+      "count": "{count, plural, one {# event} other {# events}} in {filter}.",
+      "openImage": "View event photo: {title}",
+      "openPoster": "View poster: {title}",
+      "announcement": "Event announcement",
+      "localTime": "{hours} · Da Lat time",
+      "tags": "Event highlights",
+      "viewImage": "View photo",
+      "viewPoster": "View poster",
+      "source": "Event post",
+      "book": "Book a table",
+      "facebookLink": "Visit The Hot on Facebook",
+      "timeFrom": "From {time}",
+      "timeOvernight": "(next day)",
+      "posterAlt": {
+        "december": "December event schedule at The Hot Beer Garden",
+        "december12": "Biệt đội siêu hot poster for 12 December",
+        "december05": "Hoties mùa hội poster for 5 December"
+      },
+      "saxSubtitle": "Saxophone performance",
+      "staticMotto": "Good music. Great company.",
+      "ticket": "The Hot / Good times",
+      "ticketNumber": "No. {number}",
+      "dynamicPoster": "Poster for {title}",
+      "date": "{D MMM}",
+      "dateUnknown": "–"
+    },
+    "closing": {
+      "title": "See you at The Hot tonight.",
+      "note": "Pick a time, book a table, and bring your friends."
+    },
+    "reviews": {
+      "label": "03 / Guest reviews",
+      "title": "What guests say.",
+      "description": "In the words of guests who visited The Hot. Read more reviews on Google Maps.",
+      "rating": "Rated {rating} out of 5 stars",
+      "month": "{month}",
+      "more": "Read more on Google Maps"
+    },
+    "stamp": {
+      "friends": "Friends are here.",
+      "mood": "Spirits are high."
+    }
+  },
+  "gallery": {
+    "openPhoto": "View photo: {title}",
+    "close": "Close photo",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "fallback": "The Hot Beer Garden · Da Lat"
+  },
+  "menu": {
+    "views": {
+      "book": "Flipbook",
+      "list": "List",
+      "label": "Menu view"
+    },
+    "tabs": {
+      "label": "Choose a menu"
+    },
+    "book": {
+      "pageSelect": "Choose a menu page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "expandLabel": "Enlarge menu",
+      "expand": "Enlarge",
+      "figure": "Menu flipbook: {book}",
+      "touchHint": "Swipe sideways or tap a page edge to turn the page.",
+      "keyboardHint": "When the menu has focus, use the left and right arrow keys. Home goes to the first page and End to the last.",
+      "zoomOut": "Zoom out of menu image",
+      "zoomIn": "Zoom in on menu image",
+      "close": "Close enlarged menu",
+      "label": "Bar menu · The Hot",
+      "title": {
+        "first": "Browse the menu.",
+        "second": "Pick your dishes."
+      },
+      "intro": "Bar bites and cold beer, with something for everyone at the table.",
+      "pricesFrom": "Bar bites from 39,000₫ · Beer from 19,000₫*",
+      "bookGroup": "Book a table for your group →",
+      "vat": "Prices in VND, including VAT. * {beerOffer}",
+      "availability": "Message The Hot to ask what's available and what's on offer when you visit.",
+      "book": "Book a table",
+      "pages": {
+        "an_choi": {
+          "01": {
+            "label": "New dishes · page 01",
+            "alt": "Garlic butter bread, crispy sweet potato croquettes, corn in spicy butter sauce, and lightly fried tofu"
+          },
+          "02": {
+            "label": "New dishes · page 02",
+            "alt": "Crispy sweet potato croquettes with cheese seasoning and crispy frog skin with seasoned salt"
+          },
+          "03": {
+            "label": "Salads · page 03",
+            "alt": "Salad with vinaigrette, kale salad, and bitter melon with pork floss"
+          },
+          "04": {
+            "label": "Chicken · page 04",
+            "alt": "Crispy chicken cartilage with seasoned salt and stir-fried chicken offal with onions"
+          },
+          "05": {
+            "label": "Squid · page 05",
+            "alt": "Squid beaks with spicy butter sauce, fish sauce, or chili paste"
+          },
+          "06": {
+            "label": "Seafood · page 06",
+            "alt": "Stir-fried squid with chili paste and egg-bearing squid with fish sauce or chili paste"
+          },
+          "07": {
+            "label": "Pork · page 07",
+            "alt": "Pork belly with toasted rice powder, and pork stomach with pickled mustard greens or fish sauce"
+          },
+          "08": {
+            "label": "Beef · page 08",
+            "alt": "Thai-style beef salad and stir-fried bok choy and beef in mushroom sauce"
+          },
+          "09": {
+            "label": "Rice and noodles · page 09",
+            "alt": "Mixed noodles with four flavors, fried rice with pork cracklings, XO glass noodles, and fried rice with lemon basil salt"
+          },
+          "10": {
+            "label": "Beer · page 10",
+            "alt": "Heineken, Tiger, Larue, and Strongbow"
+          }
+        },
+        "premium": {
+          "01": {
+            "label": "Sets for 4 · page 01",
+            "alt": "Premium sets for 4: Kickoff, Get-together, and Feast, each with 6 Tiger beers"
+          },
+          "02": {
+            "label": "Sets for 6 · page 02",
+            "alt": "Premium sets for 6: Sharing set 1 and Sharing set 2, each with 8 Tiger beers"
+          },
+          "03": {
+            "label": "Appetizers · page 03",
+            "alt": "Pennywort salad with freshwater shrimp, lime-dressed rare beef salad, Hue-style mixed pork rolls, rainbow fish cakes, and papaya salad with salted crab"
+          },
+          "04": {
+            "label": "Bar bites · page 04",
+            "alt": "Grilled oysters with scallion oil, grilled dried squid, clams steamed with lemongrass, grilled snakehead, and lightly sun-dried squid with crispy garlic"
+          },
+          "05": {
+            "label": "Sharing platters · page 05",
+            "alt": "Chicken sharing platter, Northwest Vietnamese sharing platter, and The Hot sharing platter"
+          },
+          "06": {
+            "label": "Pork dishes · page 06",
+            "alt": "Trieu Khuc pork cracklings, Northwest Vietnamese grilled pork jowl, crispy pork belly with green peppercorns, and cowboy-style grilled pork ribs"
+          },
+          "07": {
+            "label": "Beef dishes · page 07",
+            "alt": "Shaking beef, grilled beef in wild betel leaves, five-spice grilled prime beef, and beef grilled on a hot stone"
+          },
+          "08": {
+            "label": "Chicken dishes · page 08",
+            "alt": "Bantam chicken with fish sauce, fried chicken feet with fish sauce, chicken wings with seasoned salt and lime leaves, and Kung Pao chicken"
+          },
+          "09": {
+            "label": "Prawns and frog · page 09",
+            "alt": "Tiger prawns with crispy garlic, toasted young rice, or chili salt, and frog with lemongrass and chili or lime leaves"
+          },
+          "10": {
+            "label": "Hot pots and soups · page 10",
+            "alt": "Beef shank hot pot with shrimp broth, herbal chicken hot pot, spicy frog and bamboo shoot hot pot, Tom Yum seafood hot pot, and gourd soup"
+          },
+          "11": {
+            "label": "Rice, noodles, porridge, and vegetables · page 11",
+            "alt": "Fried rice, stir-fried noodles, minced beef rice porridge, seafood rice porridge, wild greens stir-fried with garlic, and tofu"
+          },
+          "12": {
+            "label": "Spirits, wine, and towers · page 12",
+            "alt": "Soju, vodka, gin, Jim Beam, Jagermeister, French wine, apricot wine, wild hawthorn wine, Sapporo beer towers, and cocktail towers"
+          }
+        }
+      }
+    },
+    "list": {
+      "label": "BAR MENU · THE HOT",
+      "title": "Bar bites. Cold beer.",
+      "intro": "From bar bites to full meals, order what your table feels like.",
+      "filterLabel": "Filter dishes by category",
+      "all": "All",
+      "empty": "No items in this category.",
+      "footnote": "Prices in VND, including VAT. Message The Hot to ask what's available and what's on offer when you visit."
+    },
+    "groups": {
+      "an_choi": {
+        "label": "Snacks & drinks",
+        "summary": "Bar bites, salads, and beer",
+        "categories": {
+          "mon-moi": {
+            "name": "New dishes",
+            "tagline": "Order a few bites to share while the rest of your group arrives."
+          },
+          "salad": {
+            "name": "Salads",
+            "tagline": "Add some greens for the table."
+          },
+          "ga": {
+            "name": "Chicken",
+            "tagline": "Choose from chicken cartilage and giblets."
+          },
+          "muc": {
+            "name": "Squid",
+            "tagline": "Choose egg-bearing squid or squid beaks with spicy butter, fish sauce, or chili paste."
+          },
+          "heo": {
+            "name": "Pork",
+            "tagline": "Choose pork tossed in toasted rice powder, stir-fried with pickled greens, or fried with fish sauce."
+          },
+          "bo": {
+            "name": "Beef",
+            "tagline": "Try Thai-style beef salad or stir-fried bok choy and beef in mushroom sauce."
+          },
+          "com-mi": {
+            "name": "Rice & noodles",
+            "tagline": "Add rice, wheat noodles, or glass noodles if your group is hungry."
+          },
+          "bia-cider": {
+            "name": "Beer & cider",
+            "tagline": "Listed beer prices apply Sunday through Thursday."
+          }
+        }
+      },
+      "premium": {
+        "label": "Premium",
+        "summary": "Group sets, hot pots, platters, and spirits",
+        "categories": {
+          "combo": {
+            "name": "Group sets",
+            "tagline": "Sharing dishes and Tiger beer for groups of 4 or 6."
+          },
+          "mon-an-khai-vi": {
+            "name": "Appetizers",
+            "short": "Appetizers",
+            "tagline": "Tossed salads and other starters for the table."
+          },
+          "moi-ben-lai-rai": {
+            "name": "Bar bites",
+            "short": "Bar bites",
+            "tagline": "Oysters, clams, squid, and fish to go with cold beer."
+          },
+          "cac-mon-met": {
+            "name": "Sharing platters",
+            "short": "Platters",
+            "tagline": "Five dishes served together on one platter for the group."
+          },
+          "chuyen-nha-heo": {
+            "name": "Pork dishes",
+            "short": "Pork",
+            "tagline": "Pork cracklings, jowl, skirt, belly, and ribs."
+          },
+          "chuyen-nha-bo": {
+            "name": "Beef dishes",
+            "short": "Beef",
+            "tagline": "From shaking beef to beef grilled on a hot stone."
+          },
+          "chuyen-nha-ga": {
+            "name": "Chicken dishes",
+            "short": "Chicken",
+            "tagline": "Bantam chicken, feet, cartilage, and wings, seasoned with fish sauce or salt."
+          },
+          "chuyen-nha-tom": {
+            "name": "Prawn dishes",
+            "short": "Prawns",
+            "tagline": "Tiger prawns with crispy garlic, chili salt, or toasted young rice."
+          },
+          "chuyen-nha-ech": {
+            "name": "Frog dishes",
+            "short": "Frog",
+            "tagline": "Frog stir-fried with lemongrass and chili or cooked with lime leaves."
+          },
+          "suc-soi": {
+            "name": "Hot pots",
+            "short": "Hot pots",
+            "tagline": "A hot pot for the table on a cool Da Lat night."
+          },
+          "hoi-suc": {
+            "name": "Soups & stews",
+            "short": "Soups",
+            "tagline": "Herbal stews and gourd soups to warm up with."
+          },
+          "ben-bi": {
+            "name": "Rice, noodles & porridge",
+            "short": "Rice, noodles & porridge",
+            "tagline": "Fill up on fried rice, stir-fried noodles, or rice porridge."
+          },
+          "tai-sinh": {
+            "name": "Vegetables & tofu",
+            "short": "Vegetables & tofu",
+            "tagline": "Garlic greens, tofu, and stir-fried corn with freshwater shrimp."
+          },
+          "chua-say": {
+            "name": "Spirits & wine",
+            "short": "Spirits & wine",
+            "tagline": "Sapporo beer towers, spirits, French wine, and fruit wine."
+          },
+          "thap-chill-tu-do": {
+            "name": "Cocktail towers",
+            "short": "Cocktail towers",
+            "tagline": "Cocktail towers for the whole table."
+          }
+        }
+      }
+    }
+  },
+  "landing": {
+    "title": "Beer garden in Da Lat",
+    "intro": "An outdoor beer garden at {address}, open from 16:30 to 24:00. Share bar bites and cold beer with friends over music.",
+    "details": {
+      "spend": "Typical spend per guest",
+      "seating": "Seating",
+      "outdoors": "Outdoors",
+      "occasions": "Good for",
+      "occasionsValue": "After-work drinks · Birthdays · Catching up with friends"
+    },
+    "gallery": {
+      "label": "Photos of The Hot Beer Garden"
+    },
+    "photos": {
+      "venue": "Wide view of The Hot Beer Garden with outdoor tables and chairs",
+      "sign": "The Hot Beer Garden sign at night",
+      "stage": "The stage at The Hot Beer Garden at night",
+      "service": "A staff member bringing beer to guests",
+      "food": "Food served at The Hot Beer Garden",
+      "chef": "A chef cooking at The Hot",
+      "bar": "The bar at The Hot Beer Garden"
+    },
+    "directions": {
+      "title": "Getting here",
+      "square": {
+        "name": "Lam Vien Square",
+        "car": "About 5 to 6 minutes by car · 2.0 km",
+        "walk": "About 29 minutes on foot"
+      },
+      "lake": {
+        "name": "Xuan Huong Lake",
+        "car": "About 6 minutes by car · 2.4 km",
+        "walk": "About 33 minutes on foot"
+      },
+      "market": {
+        "name": "Da Lat Market",
+        "car": "About 13 to 14 minutes by car · 3.7 km",
+        "walk": "About 45 minutes on foot"
+      },
+      "map": "Get directions on Google Maps"
+    },
+    "food": "Bar bites",
+    "groupCombos": "Group sets",
+    "comboGroup": "{count} people",
+    "viewCombos": "View group sets",
+    "drinks": "Beer & cider",
+    "upcoming": "Upcoming events",
+    "schedule": "Music and event schedule ·",
+    "pastArtists": "Past performers",
+    "faq": {
+      "title": "Frequently asked questions",
+      "hours": {
+        "question": "What are your opening hours?",
+        "answer": "From 16:30 to 24:00."
+      },
+      "seating": {
+        "question": "Is there outdoor seating?",
+        "answer": "Yes."
+      },
+      "booking": {
+        "question": "How do I book a table?",
+        "answer": "Use the online form, call 0967 539 939, or message the Facebook page for The Hot Beer Garden Đà Lạt."
+      },
+      "groups": {
+        "question": "Can I reserve a space for a large group?",
+        "answer": "Let us know in advance so we can arrange seating. You can choose an outdoor spot or a table near the stage."
+      },
+      "spend": {
+        "question": "How much do guests usually spend?",
+        "answer": "About 100.000 ₫ - 300.000 ₫."
+      },
+      "music": {
+        "question": "Is there live music?",
+        "answer": "Yes. See the performance schedule on the <home></home>.",
+        "link": "homepage"
+      }
+    },
+    "menuPrices": "View menu prices",
+    "call": "Call {phone}"
+  },
+  "about": {
+    "chapter": "THE HOT · MEET UP WITH FRIENDS",
+    "headline": {
+      "first": "Good friends.",
+      "second": "A good place to meet."
+    },
+    "editorial": "Get together after work, for a birthday, or just because it's been a while.",
+    "body": {
+      "first": "A night at The Hot Beer Garden starts with a message: \"Where are we going tonight?\" All you need is a table of bar bites, cold beer, and friends you get along with.",
+      "second": "Order for the whole table: something crispy to snack on, bold flavors to go with beer, and rice or noodles if you're hungry. Catch up over food and join in when the music starts.",
+      "third": "Meet your friends at {address}, from 16:30 to 24:00. Call 0967 539 939 or message us on Facebook to book before you come."
+    },
+    "experience": {
+      "name": "Good company makes the night",
+      "role": "The Hot Da Lat",
+      "image": "Guests and staff at The Hot Beer Garden",
+      "first": "Come as a pair or bring the whole group. Pick what you like and share it around the table. Catch up on your day or make weekend plans over dinner.",
+      "second": "Check the Facebook page for The Hot Beer Garden Đà Lạt for tonight's events and music schedule."
+    },
+    "hero": {
+      "image": "The stage and evening scene at The Hot"
+    },
+    "quote": {
+      "text": "Food hits the table. Friends get in the mood.",
+      "attribution": "The Hot Beer Garden"
+    },
+    "gallery": {
+      "stage": {
+        "alt": "A performance on stage at The Hot",
+        "caption": "/ music on"
+      },
+      "food": {
+        "alt": "Food served at The Hot",
+        "caption": "/ bar bites"
+      },
+      "bar": {
+        "alt": "Staff at the counter at The Hot",
+        "caption": "/ friends are here"
+      }
+    },
+    "numbers": {
+      "address": "/ Sương Nguyệt Ánh",
+      "hours": "/ open till late",
+      "menu": "/ menu pages to browse"
+    },
+    "closing": {
+      "title": "Get your friends together. Book a table.",
+      "book": "Book a table for your group →"
+    },
+    "sections": {
+      "experience": "The experience at The Hot",
+      "atmosphere": "The scene at The Hot",
+      "closing": "Meet at The Hot",
+      "numbers": "The Hot in numbers",
+      "opening": "About The Hot",
+      "quote": "Da Lat Chill Zone"
+    }
+  },
+  "reservation": {
+    "hero": {
+      "label": "BOOK A TABLE AT THE HOT",
+      "title": {
+        "first": "Get your friends together.",
+        "second": "Book a table."
+      },
+      "intro": "Fill in your date and group size below. The Hot will call you to confirm your booking.",
+      "scroll": "Start a group booking",
+      "policy": "Confirmed directly by The Hot",
+      "image": "Guests at The Hot Beer Garden in Da Lat",
+      "region": "Book a table at The Hot"
+    },
+    "loading": "Loading booking information…",
+    "form": {
+      "region": "Booking information",
+      "overflow": "For a larger group or a different time, call The Hot at 0967 539 939."
+    },
+    "steps": {
+      "when": {
+        "label": "Date & time",
+        "title": "Choose a date."
+      },
+      "who": {
+        "label": "Your details",
+        "title": "Tell The Hot your name."
+      },
+      "review": {
+        "label": "Review",
+        "title": "Review your booking."
+      },
+      "region": "Booking steps",
+      "heading": "Steps",
+      "progress": "Progress",
+      "counter": "Step {step} · {label}"
+    },
+    "fields": {
+      "date": {
+        "label": "Date",
+        "hint": "Preferred date"
+      },
+      "time": {
+        "label": "Time",
+        "hint": "Preferred time"
+      },
+      "guests": {
+        "label": "Number of guests",
+        "hint": "1 – 8",
+        "decrease": "Decrease number of guests",
+        "increase": "Increase number of guests"
+      },
+      "firstName": {
+        "label": "First name"
+      },
+      "lastName": {
+        "label": "Last name"
+      },
+      "email": {
+        "label": "Email (optional)",
+        "placeholder": "name@example.com"
+      },
+      "phone": {
+        "label": "Phone number"
+      },
+      "notes": {
+        "label": "Notes",
+        "placeholder": "Let us know about birthdays or food allergies…",
+        "hint": "Optional, up to 500 characters"
+      }
+    },
+    "errors": {
+      "required": "Please fill in this field.",
+      "emailFormat": "Enter a valid email address.",
+      "phoneFormat": "Enter a valid phone number.",
+      "dateMin": "Choose today or a future date.",
+      "timeRequired": "Choose a time.",
+      "guestsRange": "Choose 1 to 8 guests, or call us for a larger group.",
+      "notesLength": "Notes can be up to 500 characters long.",
+      "send": "We couldn't send your request. Call 0967 539 939 to book a table."
+    },
+    "actions": {
+      "next": "Continue",
+      "back": "Back",
+      "submit": "Send booking request",
+      "sending": "Sending"
+    },
+    "summary": {
+      "title": "Your booking request",
+      "date": "Date",
+      "time": "Time",
+      "guests": "Number of guests",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone number",
+      "notes": "Notes",
+      "guestsValue": "{count, plural, one {# guest} other {# guests}}",
+      "empty": "–",
+      "dateValue": "{weekday}, {D MMMM YYYY}"
+    },
+    "confirmation": {
+      "label": "Booking confirmation",
+      "policy": "Your booking is pending after you submit the form. The Hot will call to confirm it."
+    },
+    "success": {
+      "label": "REQUEST SENT",
+      "title": "Expect a call from The Hot.",
+      "subtitle": "The Hot will call your number to confirm your table.",
+      "call": "Call The Hot",
+      "facebook": "Message on Facebook →",
+      "another": "Make another booking"
+    }
+  },
+  "terms": {
+    "eyebrow": "THE HOT · BOOKING INFORMATION",
+    "title": "Booking information",
+    "updated": "7 November 2026",
+    "intro": "Book a table and discuss any requests directly with The Hot so the restaurant can confirm your booking.",
+    "image": "The service counter at The Hot Beer Garden",
+    "sections": {
+      "hours": {
+        "title": "Address and opening hours",
+        "body": "{address}. Opening hours: 16:30 – 24:00."
+      },
+      "book": {
+        "title": "How to book",
+        "body": "Use the online form, call 0967 539 939, or message the Facebook page for The Hot Beer Garden Đà Lạt."
+      },
+      "form": {
+        "title": "Online booking requests",
+        "body": "The details you submit through the form go to The Hot's inbox. Your booking is still pending after you submit the form."
+      },
+      "changes": {
+        "title": "Changing your booking",
+        "body": "To change the time or group size, or to cancel, call 0967 539 939 or message The Hot again on Facebook."
+      },
+      "groups": {
+        "title": "Large groups and special requests",
+        "body": "Contact the restaurant directly for large groups, special occasions, or food and seating requests. Tell the restaurant about any food allergies in advance."
+      },
+      "prices": {
+        "title": "Prices and offers",
+        "spend": "Guests typically spend around 100.000 ₫ - 300.000 ₫ each.",
+        "body": "Prices in the menu images are in VND and include VAT. {beerOffer} Contact The Hot to check the menu and offers for your visit."
+      }
+    }
+  },
+  "legal": {
+    "updated": "Updated: {date}",
+    "home": "← Back to home"
+  },
+  "privacy": {
+    "eyebrow": "THE HOT · PRIVACY INFORMATION",
+    "title": "Privacy policy",
+    "updated": "28 October 2026",
+    "intro": "This page explains how the current website uses information you enter and website traffic data.",
+    "image": "An evening at The Hot",
+    "sections": {
+      "form": {
+        "title": "Booking form",
+        "body": "The date, time, group size, name, phone number, email address, and notes you enter are sent to The Hot by email to confirm your booking. Your IP address is held temporarily in server memory for up to 1 hour to limit how often the form can be submitted."
+      },
+      "contact": {
+        "title": "Contact by phone and Facebook",
+        "body": "You choose what information to share with The Hot when you call or send a Facebook message. When you visit Facebook, your information is handled under Facebook's policies."
+      },
+      "payment": {
+        "title": "Payment information",
+        "body": "The website form does not ask for card numbers or payment information."
+      },
+      "cookies": {
+        "title": "Cookies and browser storage",
+        "withAnalytics": "The website stores only Google Analytics cookies in your browser (see Google Analytics). The logo intro plays each time a page loads, and your form entries stay on the open page.",
+        "withoutAnalytics": "The website sets no cookies and stores no information in your browser. The logo intro plays each time a page loads, and your form entries stay on the open page."
+      },
+      "umami": {
+        "title": "Website traffic statistics",
+        "body": "The website uses Umami for anonymous visit statistics: pages viewed, traffic sources such as Google or Facebook, device and browser types, approximate country and city, and clicks to contact us, book a table, or view events. When you complete the booking form, only the expected group size is recorded, without your name, phone number, or notes. Umami uses no cookies. Your IP address is used briefly to estimate location and recognize visits from the same device using an anonymous identifier that changes monthly. The IP address is not stored. Umami runs on the website's own server. The data is used only for internal statistics and is never used to identify you."
+      },
+      "ai": {
+        "title": "Visits from AI assistants",
+        "body": "The website uses Ansvisor to count visits from AI assistants such as ChatGPT, Gemini, or Copilot. When you click through from an AI assistant's answer, Ansvisor records the page viewed, the referring assistant, browser type, language, screen size, and approximate country. Visits from other sources are not sent. Ansvisor uses no cookies and stores nothing in your browser. Your IP address is used briefly to create an anonymous identifier that changes daily. The IP address is not stored. The data is stored in a Supabase database in Singapore and used only for internal statistics."
+      },
+      "ga": {
+        "title": "Google Analytics",
+        "body": "The website uses Google Analytics to measure pages viewed, traffic sources, device types, and clicks to contact us or book a table. It sets cookies beginning with _ga in your browser to recognize visits from the same device. Advertising features and Google account tracking (Google Signals) are disabled. The website does not send names, phone numbers, or anything you enter in the form. Google processes the data under its privacy policy and retains it for 14 months. To opt out, block cookies in your browser settings or install Google's Google Analytics Opt-out browser add-on."
+      },
+      "cloudflare": {
+        "title": "Cloudflare analytics",
+        "body": "Cloudflare delivers the website. Cloudflare automatically adds Cloudflare Web Analytics to count visits and measure page load speed without cookies. Cloudflare processes this data under its privacy policy."
+      },
+      "help": {
+        "title": "Support",
+        "body": "If you have questions about information you shared directly with the restaurant, call 0967 539 939 or message the Facebook page for The Hot Beer Garden Đà Lạt."
+      }
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "The Hot Beer Garden Da Lat | Cold beer",
+      "description": "Share bar bites and cold beer with friends over music at The Hot Beer Garden, 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30. Book at 0967 539 939.",
+      "socialTitle": "The Hot Beer Garden Da Lat | Da Lat lights up",
+      "socialDescription": "Share bar bites and cold beer with friends over music at The Hot Beer Garden, 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30. Book at 0967 539 939."
+    },
+    "menu": {
+      "title": "Menu | The Hot Beer Garden Da Lat",
+      "description": "Bar bites from 39,000₫, group sets for 4 or 6 with beer, hot pots, platters, spirits and beer towers. VAT included. Browse the menu and book a table."
+    },
+    "menuList": {
+      "title": "Menu prices | The Hot Beer Garden Da Lat",
+      "description": "Bar bites from 39,000₫ and sets for 4 or 6 with Tiger beer. See prices for hot pots, platters, pork, beef, chicken, prawns, spirits, and wine. VAT included."
+    },
+    "beerGarden": {
+      "title": "Outdoor beer garden in Da Lat | The Hot Beer Garden",
+      "description": "Outdoor seating, bar bites, cold beer and music for friends at 28 Sương Nguyệt Ánh, Lam Vien Ward, Da Lat. Open from 16:30 to 24:00."
+    },
+    "about": {
+      "title": "About The Hot Beer Garden Da Lat",
+      "description": "Meet friends at The Hot for outdoor seating, bar bites, cold beer, and music in Da Lat. Find us at 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30."
+    },
+    "reservation": {
+      "title": "Book a table | The Hot Beer Garden Da Lat",
+      "description": "Book a table for your group at The Hot Beer Garden in Da Lat. Choose a date, time, and group size, then send your request, or call 0967 539 939."
+    },
+    "terms": {
+      "title": "Hours & address | The Hot Beer Garden Da Lat",
+      "description": "Open from 16:30 at 28 Sương Nguyệt Ánh, Lam Vien Ward. See how to book a table for a group, check prices and beer offers, or call 0967 539 939."
+    },
+    "privacy": {
+      "title": "Privacy policy | The Hot Beer Garden Da Lat",
+      "description": "Read the privacy policy for The Hot Beer Garden in Da Lat, including how the site uses booking form details, cookies and analytics, and how to contact support."
+    },
+    "share": {
+      "innerAlt": "The Hot Beer Garden Da Lat | Da Lat lights up, The Hot comes alive.",
+      "homeAlt": "The Hot Beer Garden Da Lat | Da Lat lights up, The Hot comes alive."
+    },
+    "social": {
+      "locale": "en_GB"
+    }
+  },
+  "schema": {
+    "restaurant": {
+      "name": "The Hot Beer Garden",
+      "description": "The Hot Beer Garden at 28 Sương Nguyệt Ánh, Lam Vien Ward, Da Lat, serves food and beer with music for younger guests from 16:30 to 24:00.",
+      "cuisine": "Vietnamese",
+      "outdoor": "Outdoor seating",
+      "liveMusic": "Live music"
+    },
+    "website": {
+      "name": "The Hot Beer Garden",
+      "alternateName": {
+        "short": "The Hot Da Lat",
+        "full": "The Hot Beer Garden Da Lat"
+      },
+      "language": "en"
+    },
+    "event": {
+      "name": "{event title}",
+      "description": {
+        "fallback": "{detail} at The Hot Beer Garden."
+      }
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "menu": "Menu",
+      "menuList": "Price list",
+      "beerGarden": "Beer garden in Da Lat",
+      "about": "About The Hot",
+      "reservation": "Book a table",
+      "terms": "Hours & address",
+      "privacy": "Privacy policy"
+    }
+  }
+}

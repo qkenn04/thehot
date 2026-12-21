@@ -1,6 +1,6 @@
 # 002: SEO trên trang
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0005), [Lộ trình M1, M2](../../plan/roadmap.md#m2-on-page-và-dữ-liệu-có-cấu-trúc)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0005), [Lộ trình M1, M2](../../plan/roadmap.md#m2-on-page-và-dữ-liệu-có-cấu-trúc)
 
 Những gì Google, Facebook và Zalo đọc được từ chính các trang của https://thehot.vn: tiêu đề và mô tả trong kết quả tìm kiếm, ảnh khi chia sẻ link, dữ liệu có cấu trúc (JSON-LD) về quán, chữ alt của ảnh và phần chữ giới thiệu trên trang. Mục tiêu là để người tìm "quán nhậu chill Đà Lạt", "beer garden Đà Lạt" hay tên quán thấy đúng trang, với thông tin khớp Google Business Profile.
 
@@ -65,7 +65,7 @@ H1 và slogan trên giao diện không đổi.
 
 ### Phần B: ảnh chia sẻ (xong)
 
-Mọi trang có `og:image` là thẻ chia sẻ chung `/opengraph-image.png` (1200×630). Trang con có alt của ảnh là tiêu đề slogan. Ảnh riêng cho từng trang thuộc phần E.
+Tám cặp trang Việt và Anh dùng ảnh chia sẻ chung `/opengraph-image.png` (1200×630) cho `og:image` và `/twitter-image.png` cho `twitter:image`. Cả hai URL có mã phiên bản do bản build sinh từ nội dung ảnh. Ảnh riêng cho từng bài viết thuộc phần E.
 
 ### Phần C: dữ liệu có cấu trúc (đợt 1 xong, PR #10)
 
