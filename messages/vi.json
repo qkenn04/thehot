@@ -14,6 +14,9 @@
     "footer": "Các trang trong website",
     "skip": "Chuyển đến nội dung",
     "language": "VI / EN",
+    "languageLabel": "Ngôn ngữ",
+    "languageVi": "Tiếng Việt",
+    "languageEn": "English",
     "menuTrigger": "Menu"
   },
   "common": {

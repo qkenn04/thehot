@@ -12,6 +12,7 @@ import { addressForLocale, navMessage, site } from "../site";
 import { Stack } from "../ui";
 import { Backdrop } from "./Backdrop";
 import { BrandMark, LOGO_SIZES } from "./BrandMark";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { InfoItem } from "./SiteFooter";
 
 type NavItemProps = {
@@ -87,19 +88,22 @@ function LegalBar({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.6, delay: 0.5, ease: EASE_CINEMA }}
       className="section-pad section-pad-y-sm absolute inset-x-0 bottom-0 border-t border-border-subtle"
     >
-      <ul className="flex flex-wrap items-center gap-x-8 gap-y-2">
-        {site.legal.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              onClick={onClose}
-              className="type-label py-1.5 text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            >
-              {t(item.href === "/terms" ? "terms" : "privacy")}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+        <ul className="flex flex-wrap items-center gap-x-8 gap-y-2">
+          {site.legal.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={onClose}
+                className="type-label py-1.5 text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                {t(item.href === "/terms" ? "terms" : "privacy")}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <LanguageSwitch variant="menu" onNavigate={onClose} />
+      </div>
     </motion.div>
   );
 }
@@ -112,10 +116,11 @@ function SiteNavigation() {
   const pathname = usePathname();
   const reduce = useReducedMotion() ?? false;
 
-  // Close the dialog whenever the route changes (adjusting state during render, per React guidance).
-  const [lastPathname, setLastPathname] = useState(pathname);
-  if (pathname !== lastPathname) {
-    setLastPathname(pathname);
+  // Close the dialog whenever the route or locale changes (adjusting state during render, per React guidance).
+  const routeKey = `${locale}:${pathname}`;
+  const [lastRouteKey, setLastRouteKey] = useState(routeKey);
+  if (routeKey !== lastRouteKey) {
+    setLastRouteKey(routeKey);
     setOpen(false);
   }
 
@@ -163,8 +168,13 @@ function SiteNavigation() {
         initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
         animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.4, ease: EASE_CINEMA }}
-        className="section-pad section-pad-y pointer-events-none fixed inset-x-0 top-0 z-[60] flex justify-end"
+        className="section-pad section-pad-y pointer-events-none fixed inset-x-0 top-0 z-[60] flex items-center justify-end gap-4 sm:gap-6"
       >
+        <LanguageSwitch
+          variant="header"
+          onNavigate={() => setOpen(false)}
+          className="pointer-events-auto"
+        />
         <button
           type="button"
           aria-expanded={open}
