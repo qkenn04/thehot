@@ -43,19 +43,21 @@ const report = (ok, line) => {
   console.log(`${ok ? "ok  " : "FAIL"} ${line}`);
   if (!ok) failed = true;
 };
-const viPages = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy"];
+const viPages = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog"];
 const enPages = viPages.map((path) => path === "/" ? "/en" : `/en${path}`);
 const pairs = new Map(viPages.flatMap((path, index) => {
   const languages = { vi: path, en: enPages[index], "x-default": path };
   return [[path, languages], [enPages[index], languages]];
 }));
+const enBlogPosts = ["/en/blog/da-lat-beer-garden-guide", "/en/blog/da-lat-group-dinner-nhau"];
 const checks = [
-  ...[...viPages, ...enPages, "/blog", "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/sitemap.xml"].map((path) => [path, 200]),
+  ...[...viPages, ...enPages, ...enBlogPosts, "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/sitemap.xml"].map((path) => [path, 200]),
   ["/api/reservation", 405],
   ["/api/event-image/missing-poster.jpg", 404],
   ["/xyz", 404],
   ["/en/xyz", 404],
-  ["/en/blog", 404],
+  ["/blog/da-lat-beer-garden-guide", 404],
+  ["/blog/da-lat-group-dinner-nhau", 404],
   ["/en/blog/dalat-beer-guide", 404],
 ];
 // NEXT_PUBLIC_UMAMI_* are baked in at build time too. next/script (afterInteractive) adds the <script>
@@ -87,6 +89,9 @@ const exactAlternates = (tags, languages) => tags.length === 3 && Object.entries
 const notFoundHeadings = {
   "/xyz": { lang: "vi", heading: "Không tìm thấy trang này." },
   "/en/xyz": { lang: "en", heading: "Page not found." },
+  "/en/blog/dalat-beer-guide": { lang: "en", heading: "Page not found." },
+  "/blog/da-lat-beer-garden-guide": { lang: "vi", heading: "Không tìm thấy trang này." },
+  "/blog/da-lat-group-dinner-nhau": { lang: "vi", heading: "Không tìm thấy trang này." },
 };
 const metaContent = (html, key) => (html.match(/<meta\b[^>]*>/gi) ?? [])
   .find((tag) => tag.includes(`property="${key}"`) || tag.includes(`name="${key}"`))
@@ -119,6 +124,26 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
         const alternates = html.match(/<link\b[^>]*\shreflang="[^"]+"[^>]*>/gi) ?? [];
         report(exactAlternates(alternates, languages), `${path} has reciprocal vi, en and x-default links`);
         checkShareImages(path, html);
+      }
+      if (path === "/en/blog" || enBlogPosts.includes(path)) {
+        const title = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.replaceAll(/&(?:#\d+|\w+);/g, "_") ?? "";
+        const description = metaContent(html, "description") ?? "";
+        report(title.length > 0 && title.length < 60, `${path} title has fewer than 60 characters`);
+        report(description.length >= 120 && description.length <= 160, `${path} description has 120–160 characters`);
+      }
+      if (enBlogPosts.includes(path)) {
+        report(/<html\b[^>]*\slang="en"/i.test(html), `${path} has html lang="en"`);
+        report(!/<link\b[^>]*\shreflang=/i.test(html), `${path} has no article alternate`);
+        const articleHtml = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? "";
+        const actionLinks = [...articleHtml.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/gi)];
+        for (const [label, destination] of [["View menu", "/en/menu/list"], ["Book a table", "/en/reservation"]]) {
+          const link = actionLinks.find(([, , text]) => text.trim() === label);
+          report(hrefOf(link?.[1]) === destination, `${path} ${label} points to ${destination}`);
+        }
+        const article = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
+          .flatMap(([, value]) => JSON.parse(value)["@graph"] ?? [])
+          .find((node) => node["@type"] === "BlogPosting");
+        report(article?.inLanguage === "en" && article.url === sitePage(path), `${path} has English BlogPosting metadata`);
       }
       if (path === "/en/about") {
         report(/>The scene at The Hot</.test(html) && !/>Không khí The Hot</.test(html), "/en/about shows the English atmosphere label");

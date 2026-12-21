@@ -174,6 +174,44 @@
       ]
     },
     {
+      "path": "/en/blog",
+      "sources": [
+        "src/app/[locale]/blog/page.tsx",
+        "src/content/blog/index.json",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "messages/en.json",
+        "src/content/blog/da-lat-beer-garden-guide.md",
+        "src/content/blog/da-lat-group-dinner-nhau.md",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/friends.jpg"
+      ]
+    },
+    {
+      "path": "/en/blog/da-lat-beer-garden-guide",
+      "sources": [
+        "src/app/[locale]/blog/da-lat-beer-garden-guide/page.tsx",
+        "src/content/blog/index.json",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "messages/en.json",
+        "src/content/blog/da-lat-beer-garden-guide.md",
+        "public/sites/the-hot-beer-garden/images/night.jpg"
+      ]
+    },
+    {
+      "path": "/en/blog/da-lat-group-dinner-nhau",
+      "sources": [
+        "src/app/[locale]/blog/da-lat-group-dinner-nhau/page.tsx",
+        "src/content/blog/index.json",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "messages/en.json",
+        "src/content/blog/da-lat-group-dinner-nhau.md",
+        "public/sites/the-hot-beer-garden/images/friends.jpg"
+      ]
+    },
+    {
       "path": "/en",
       "sources": [
         "src/app/[locale]/page.tsx",

@@ -5,7 +5,7 @@ import sitemap from "../app/sitemap";
 import { menuGroups } from "@/components/sites/nokto/menu/data";
 import { pageAlternates } from "@/seo/alternates";
 
-const paths = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy"];
+const paths = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog"];
 
 it.each(paths)("links both versions of %s", (path) => {
   const english = path === "/" ? "/en" : `/en${path}`;
@@ -16,7 +16,7 @@ it.each(paths)("links both versions of %s", (path) => {
 
 it("lists every localized URL with reciprocal alternates", () => {
   const localized = sitemap().filter((entry) => entry.alternates?.languages);
-  expect(localized).toHaveLength(16);
+  expect(localized).toHaveLength(paths.length * 2);
   for (const path of paths) {
     const origin = new URL(localized[0].url).origin;
     const english = path === "/" ? "/en" : `/en${path}`;

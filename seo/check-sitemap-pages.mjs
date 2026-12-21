@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const configFile = "seo/sitemap-pages.json";
 const appDir = "src/app";
+const blogIndex = JSON.parse(readFileSync(join(root, "src/content/blog/index.json"), "utf8"));
 const errors = [];
 
 /** Maps a page file under src/app to its URL, or null when the folder is not routable on its own. */
@@ -59,11 +60,13 @@ for (const file of readdirSync(join(root, appDir), { recursive: true }).map((fil
   const route = routeOf(file);
   if (route === null) continue;
   const path = route.replace(/^\/\[locale\](?=\/|$)/, "") || "/";
-  const publicRoutes = path === route || path.includes("[")
-    ? [route]
-    : path === "/blog" || path.startsWith("/blog/")
-      ? [path]
-      : [path, path === "/" ? "/en" : `/en${path}`];
+  const english = path === "/" ? "/en" : `/en${path}`;
+  let publicRoutes = path === route || path.includes("[") ? [route] : [path, english];
+  if (path.startsWith("/blog/") && path !== route) {
+    const locale = blogIndex[path.slice("/blog/".length)]?.locale;
+    if (locale !== "vi" && locale !== "en") errors.push(`Missing valid blog locale for "${path}".`);
+    publicRoutes = [locale === "en" ? english : path];
+  }
   for (const publicRoute of publicRoutes) {
     pageFiles.set(publicRoute, [...(pageFiles.get(publicRoute) ?? []), `${appDir}/${file}`]);
   }

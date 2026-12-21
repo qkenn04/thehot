@@ -34,8 +34,8 @@ export function LanguageSwitch({
   const locale = useLocale();
   const pathname = usePathname();
   const t = useTranslations("nav");
-  const isVietnameseOnly = pathname === "/blog" || pathname.startsWith("/blog/");
-  const locales = isVietnameseOnly ? (["vi"] as const) : (["vi", "en"] as const);
+  const isBlogDetail = pathname.startsWith("/blog/");
+  const locales = ["vi", "en"] as const;
   const styles = VARIANT_CLASSES[variant];
 
   return (
@@ -49,6 +49,7 @@ export function LanguageSwitch({
         const active = locale === targetLocale;
         const { code, labelKey } = LOCALE_META[targetLocale];
         const SwitchLink = targetLocale === "vi" ? NextLink : Link;
+        const href = isBlogDetail && !active ? "/blog" : pathname;
         return (
           <Fragment key={targetLocale}>
             {index > 0 ? (
@@ -57,7 +58,7 @@ export function LanguageSwitch({
               </span>
             ) : null}
             <SwitchLink
-              href={pathname}
+              href={href}
               {...(targetLocale === "vi" ? {} : { locale: targetLocale })}
               prefetch={active ? undefined : false}
               lang={targetLocale}

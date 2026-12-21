@@ -9,6 +9,7 @@ export const localizedPages = {
   "/reservation": "reservation",
   "/terms": "terms",
   "/privacy": "privacy",
+  "/blog": "blog",
 } as const;
 
 export function isLocalizedPage(path: string): path is keyof typeof localizedPages {

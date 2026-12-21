@@ -176,15 +176,17 @@ function breadcrumbNode(items: { name: string; item: string }[], locale: Locale 
 }
 
 export function breadcrumbJsonLd(path: PagePath, locale: Locale = "vi"): string {
-  const name = locale === "en" && isLocalizedPage(path) ? en.schema.breadcrumb[localizedPages[path]] : pageMeta[path].title;
+  const name = locale === "en" && isLocalizedPage(path) ? (path === "/blog" ? en.nav.blog : en.schema.breadcrumb[localizedPages[path]]) : pageMeta[path].title;
   const parents = locale === "en" && path === "/menu/list" ? [{ name: pageMeta["/menu"].title, item: absolute(localizedPath("/menu", locale)) }] : [];
   return serialize([breadcrumbNode([...parents, { name, item: absolute(localizedPath(path, locale)) }], locale)]);
 }
 
 export function blogPostJsonLd(post: BlogArticle): string {
+  const { locale } = post;
   const url = absolute(post.href);
+  const blog = { name: locale === "en" ? en.nav.blog : pageMeta["/blog"].title, item: absolute(localizedPath("/blog", locale)) };
   return serialize([
-    breadcrumbNode([{ name: pageMeta["/blog"].title, item: absolute("/blog") }, { name: post.title, item: url }]),
+    breadcrumbNode([blog, { name: post.title, item: url }], locale),
     {
       "@type": "BlogPosting",
       headline: post.title,
@@ -192,7 +194,7 @@ export function blogPostJsonLd(post: BlogArticle): string {
       image: [absolute(post.image)],
       datePublished: post.published,
       dateModified: post.updated,
-      inLanguage: "vi-VN",
+      inLanguage: locale === "en" ? "en" : "vi-VN",
       url,
       mainEntityOfPage: url,
       publisher: { "@id": restaurantId },
