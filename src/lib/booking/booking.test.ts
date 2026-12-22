@@ -19,6 +19,11 @@ it.each([["16:30", true], ["20:00", true], ["20:30", false]])("checks today's sl
   expect(Boolean(validateWhen({ ...booking, date: "2026-12-22", time }).time)).toBe(expected);
 });
 
+it("rejects a slot at the exact current time and handles an empty date", () => {
+  expect(isPastSlot("", "19:00")).toBe(false);
+  expect(isPastSlot("2026-12-22", "20:02")).toBe(true);
+});
+
 it("accepts a future date and rejects past slots through bookingSchema", () => {
   expect(validateWhen({ ...booking, date: "2026-12-23", time: "16:30" }).time).toBeUndefined();
   expect(bookingSchema.safeParse({ ...booking, date: "2026-12-22", time: "16:30" }).success).toBe(false);

@@ -24,6 +24,7 @@ export const initialReservation: ReservationData = {
   notes: "",
 };
 
+// Same pattern as the source: Zod's email check.
 const EMAIL_PATTERN = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/;
 const PHONE_PATTERN = /^(?:0[1-9]\d{8,9}|(?:\+|00)?[1-9]\d{7,14})$/;
 
@@ -32,19 +33,13 @@ export function minimumReservationDate() {
 }
 
 export function isPastSlot(date: string, time: string): boolean {
-  const [year, month, day] = date.split("-").map(Number);
-  const [hour, minute] = time.split(":").map(Number);
-  const nowParts = new Intl.DateTimeFormat("en-CA", {
+  if (!date) return false;
+  const now = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Asia/Ho_Chi_Minh",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date());
-  const current = Object.fromEntries(nowParts.map(({ type, value }) => [type, Number(value)]));
-  return Date.UTC(year, month - 1, day, hour, minute) <= Date.UTC(current.year, current.month - 1, current.day, current.hour, current.minute);
+    dateStyle: "short",
+    timeStyle: "short",
+  }).format(new Date());
+  return `${date} ${time}` <= now;
 }
 
 /** Step 1: date (from today), a listed time slot, and 1–8 guests. */

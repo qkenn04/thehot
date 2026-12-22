@@ -41,8 +41,8 @@ Speed Index (5,6 s ngày 2026-10-14) và dung lượng tải trong 10 giây đ�
 | Mã | Yêu cầu | Cách kiểm | Trạng thái |
 |---|---|---|---|
 | PRIV-01 | Chỉ chuyển dữ liệu đặt bàn đến hộp thư quán, không ghi vào log hoặc analytics. Bộ đếm giữ IP tối đa một giờ | Kiểm Network, Mailpit và code | Kiểm lại trên production sau deploy |
-| PRIV-02 | Không tải script nào đặt cookie theo dõi trước khi khách đồng ý | DevTools → Network, Application → Cookies trên trang mới mở | Không áp dụng banner đồng ý: ADR 0011 quyết định tải GA4 cho mọi khách, tắt quảng cáo và Google Signals; Umami không dùng cookie |
-| PRIV-03 | Trang `/privacy` liệt kê mọi bên thứ ba nhận dữ liệu truy cập của khách | So danh sách request bên thứ ba trên trang với nội dung `/privacy` | Đạt: `/privacy` liệt kê Google Analytics, Umami, Ansvisor và Cloudflare Web Analytics cùng mục đích và dữ liệu xử lý |
+| PRIV-02 | GA4 tải cho mọi khách, không có banner đồng ý; tắt quảng cáo và Google Signals; Umami không dùng cookie | DevTools → Network, Application → Cookies trên trang mới mở | Áp dụng từ 2026-10-28 theo [ADR 0011](../adr/0011-load-ga4-without-consent-banner.md) |
+| PRIV-03 | Trang `/privacy` liệt kê mọi bên thứ ba nhận dữ liệu truy cập của khách | So danh sách request bên thứ ba trên trang với nội dung `/privacy` | Đạt (2026-12-22): `/privacy` liệt kê Google Analytics, Umami, Ansvisor và Cloudflare Web Analytics cùng mục đích và dữ liệu xử lý |
 | PRIV-04 | Không gửi tên, số điện thoại hay nội dung khách nhập vào công cụ analytics | Review code; danh sách tham số cho phép (`src/lib/analytics.ts`) | Áp dụng từ spec 004 PR A: `track()` chỉ gửi `method`, `location`, `mode`, `event_id`, `network`, `party_size`; form đặt bàn chỉ gửi `party_size` |
 
 ## 5. Sẵn sàng và phục hồi
