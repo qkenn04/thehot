@@ -638,11 +638,8 @@
         "decrease": "Giảm số khách",
         "increase": "Tăng số khách"
       },
-      "firstName": {
-        "label": "Tên"
-      },
-      "lastName": {
-        "label": "Họ"
+      "name": {
+        "label": "Họ tên"
       },
       "email": {
         "label": "Email (không bắt buộc)",

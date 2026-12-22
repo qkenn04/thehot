@@ -638,11 +638,8 @@
         "decrease": "Decrease number of guests",
         "increase": "Increase number of guests"
       },
-      "firstName": {
-        "label": "First name"
-      },
-      "lastName": {
-        "label": "Last name"
+      "name": {
+        "label": "Full name"
       },
       "email": {
         "label": "Email (optional)",

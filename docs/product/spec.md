@@ -73,7 +73,9 @@ Spec của từng tính năng:
 
 ## 7. Tiêu chí nghiệm thu cấp sản phẩm
 
-`POST /api/reservation` nhận JSON tối đa 4096 byte từ đúng Origin. `date` dạng YYYY-MM-DD từ hôm nay theo giờ Việt Nam, `time` theo khung nửa giờ từ 16:30 đến 21:00, `guests` là số nguyên 1–8. `firstName` và `lastName` tối đa 50 ký tự mỗi trường, `phone` bắt buộc. Có thể bỏ `email` và `notes` (tối đa 500 ký tự ghi chú).
+Form đặt bàn tắt các khung giờ đã đến hoặc đã qua theo giờ Việt Nam và bỏ giờ đã chọn nếu đổi ngày khiến khung giờ đó không còn hợp lệ. Form dùng một ô Họ tên. Khách có thể bấm số hotline khi chọn 8 khách hoặc khi gửi yêu cầu thất bại. Khi chuyển bước hoặc cuộn đến ô báo lỗi, form chừa khoảng trống phía trên để nút Menu không che nội dung.
+
+`POST /api/reservation` nhận JSON tối đa 4096 byte từ đúng Origin. `date` dạng YYYY-MM-DD từ hôm nay theo giờ Việt Nam, `time` theo khung nửa giờ từ 16:30 đến 21:00 và không được là giờ đã qua theo giờ Việt Nam, `guests` là số nguyên 1–8. `name` bắt buộc, không chỉ khoảng trắng và tối đa 100 ký tự. `phone` bắt buộc, sau khi bỏ khoảng trắng, chấm, gạch ngang và ngoặc tròn phải là số Việt Nam 10–11 chữ số hoặc số quốc tế 8–15 chữ số theo định dạng hỗ trợ. Có thể bỏ `email` và `notes` (tối đa 500 ký tự ghi chú).
 
 API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai, 413 khi vượt kích thước, 429 khi hết 5 lượt mỗi IP trong một giờ, 502 khi gửi lỗi hoặc quá 10 giây, 503 khi thiếu cấu hình.
 
@@ -84,7 +86,7 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 | AC-03 | Trang trong sitemap cho phép index và có đúng một canonical trỏ về chính nó. Trang 404 có một thẻ robots `noindex` và không có canonical | `curl -sI https://thehot.vn/` và xem nguồn trang; Search Console, URL Inspection |
 | AC-04 | Tên, địa chỉ, hotline, giờ mở cửa giống nhau ở footer, `/terms`, JSON-LD và Google Business Profile | Kiểm tay; https://search.google.com/test/rich-results |
 | AC-05 | Mọi trang có nút liên hệ nhanh (Messenger, Facebook, Zalo, Gọi) và nút Đặt bàn, không che nội dung chính trên điện thoại | Kiểm tay trên điện thoại thật |
-| AC-06 | Chỉ khi khách bấm gửi và SMTP nhận yêu cầu thì hiện thành công. Quán nhận đủ thông tin trong một phút, lỗi gửi hiện hotline, cùng IP gửi lần thứ 6 trong một giờ bị chặn | Mailpit, `npm test`, kiểm hộp thư sau deploy |
+| AC-06 | Form chặn khung giờ không còn hợp lệ và số điện thoại sai định dạng. Chỉ khi khách bấm gửi và SMTP nhận yêu cầu thì hiện thành công. Quán nhận đủ thông tin trong một phút, lỗi gửi hiện link gọi hotline, cùng IP gửi lần thứ 6 trong một giờ bị chặn | Mailpit, `npm test`, kiểm form trên cả hai ngôn ngữ, kiểm hộp thư sau deploy |
 | AC-07 | Ngân sách PERF-01 đến PERF-03 đạt trên PageSpeed Mobile của trang chủ | [Số đo](../dev/perf.md) |
 | AC-08 | Sự kiện từ Instagram lấy tên từ dòng nội dung đầu tiên của bài đăng. Bài thiếu tên sự kiện bị bỏ qua. | `npm run test -- scripts/events-worker/scrape.test.ts` |
 | AC-09 | Gallery `/beer-garden` có 7 thẻ chạy vòng, thẻ đang chọn luôn dừng giữa trang. Kéo ngang để đổi thẻ, vuốt dọc để cuộn trang. Có thể mở ảnh bằng Enter và đóng bằng Escape | Kiểm bằng Chrome với chuột, cảm ứng giả lập và bàn phím |

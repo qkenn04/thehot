@@ -8,12 +8,14 @@ import { track } from "@/lib/analytics";
 import { scaleVariants, slideVariants } from "../motion";
 import { Section, Stack, buttonClass } from "../ui";
 import { reservationContent, type StepNumber } from "./content";
+import { PhoneLinkedText } from "./fields";
 import { ReservationProgress } from "./ReservationProgress";
 import { ReservationSuccess } from "./ReservationSuccess";
 import { ConfirmStep, WhenStep, WhoStep, type UpdateField } from "./steps";
 import {
   hasErrors,
   initialReservation,
+  isPastSlot,
   validateWhen,
   validateWho,
   type FieldErrors,
@@ -36,8 +38,24 @@ export function ReservationForm() {
   const sending = delivery === "sending";
   const formRef = useRef<HTMLFormElement>(null);
 
+  const scrollIfObscured = useCallback(
+    (element: HTMLElement) => {
+      const topOffset = Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+      if (element.getBoundingClientRect().top < topOffset) {
+        element.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    },
+    [reduce],
+  );
+
   const updateField = useCallback<UpdateField>((field, value) => {
-    setData((current) => ({ ...current, [field]: value }));
+    setData((current) => {
+      const next = { ...current, [field]: value };
+      if (field === "date" && next.date && next.time && isPastSlot(next.date, next.time)) {
+        next.time = "";
+      }
+      return next;
+    });
     setErrors((current) => {
       if (!current[field]) return current;
       const next = { ...current };
@@ -47,13 +65,21 @@ export function ReservationForm() {
   }, []);
 
   /** Show the errors, then move focus to the first invalid control once it has rendered. */
-  const reportErrors = useCallback((found: FieldErrors) => {
-    setErrors((current) => ({ ...current, ...found }));
-    setShowErrors(true);
-    requestAnimationFrame(() => {
-      formRef.current?.querySelector<HTMLElement>('[data-error="true"], [aria-invalid="true"]')?.focus();
-    });
-  }, []);
+  const reportErrors = useCallback(
+    (found: FieldErrors) => {
+      setErrors((current) => ({ ...current, ...found }));
+      setShowErrors(true);
+      requestAnimationFrame(() => {
+        const target = formRef.current?.querySelector<HTMLElement>(
+          'input[aria-invalid="true"], textarea[aria-invalid="true"], [role="radiogroup"][aria-invalid="true"] button:not(:disabled)',
+        );
+        if (!target) return;
+        target.focus();
+        scrollIfObscured(target);
+      });
+    },
+    [scrollIfObscured],
+  );
 
   const goTo = useCallback((next: FormStep, nextDirection: 1 | -1) => {
     setDelivery("idle");
@@ -120,8 +146,8 @@ export function ReservationForm() {
       return;
     }
     const form = formRef.current;
-    if (form && form.getBoundingClientRect().top < 0) form.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [step]);
+    if (form) scrollIfObscured(form);
+  }, [scrollIfObscured, step]);
 
   const isSuccess = step === "success";
   const visibleErrors = showErrors ? errors : {};
@@ -135,7 +161,7 @@ export function ReservationForm() {
             ref={formRef}
             noValidate
             onSubmit={submit}
-            className="flex w-full flex-col"
+            className="flex w-full scroll-mt-[5.5rem] flex-col sm:scroll-mt-[6.5rem] md:scroll-mt-[7.5rem]"
           >
             <div className="relative">
               <AnimatePresence mode="wait" initial={false} custom={direction}>
@@ -162,7 +188,11 @@ export function ReservationForm() {
 
             {isSuccess ? null : (
               <div className="mt-12 border-t border-border-subtle pt-8">
-                {delivery === "error" && <p role="alert" className="mb-4 text-error">{reservation.errors.send}</p>}
+                {delivery === "error" && (
+                  <p role="alert" className="mb-4 text-error">
+                    <PhoneLinkedText text={reservation.errors.send} />
+                  </p>
+                )}
                 <div className="flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                   {step > 1 ? (
                     <button

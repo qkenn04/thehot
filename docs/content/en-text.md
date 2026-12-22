@@ -2,7 +2,7 @@
 
 Trạng thái: Đã duyệt 2026-12-21. Các mục "Cần người duyệt chọn" lấy phương án đề xuất; trang /en/menu giữ ảnh menu gốc, bảng giá tiếng Anh nằm ở /en/menu/list.
 
-Ngày soạn: 2026-12-21
+Ngày soạn: 2026-12-22
 
 Bảng này gom chữ khách gặp trên tám trang thehot.vn để duyệt bản tiếng Anh trước khi sửa code. Bản dịch hướng đến khách du lịch ở Đà Lạt tìm chỗ uống bia, ăn tối và đặt bàn theo nhóm.
 
@@ -421,8 +421,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `reservation.fields.guests.hint` | 1 – 8 | 1 – 8 |  |
 | `reservation.fields.guests.decrease` | Giảm số khách | Decrease number of guests |  |
 | `reservation.fields.guests.increase` | Tăng số khách | Increase number of guests |  |
-| `reservation.fields.firstName.label` | Tên | First name |  |
-| `reservation.fields.lastName.label` | Họ | Last name |  |
+| `reservation.fields.name.label` | Họ tên | Full name |  |
 | `reservation.fields.email.label` | Email (không bắt buộc) | Email (optional) |  |
 | `reservation.fields.email.placeholder` | ten@example.com | name@example.com |  |
 | `reservation.fields.phone.label` | Điện thoại | Phone number |  |
