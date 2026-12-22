@@ -118,7 +118,7 @@ Hai module mô tả cùng một menu giấy (bất biến I-07). Ảnh trang men
 | `title` | chuỗi | Tên sự kiện |
 | `subtitle` | chuỗi, tuỳ chọn | Phụ đề của sự kiện nhập tay |
 | `description` | chuỗi, tuỳ chọn | Hiển thị dưới phụ đề và có thể dùng trong JSON-LD |
-| `captionBody` | chuỗi, tuỳ chọn | Phần caption Instagram sau dòng ngày, dùng cho JSON-LD |
+| `captionBody` | chuỗi, tuỳ chọn | Phần caption Instagram sau tiêu đề và bỏ dòng ngày riêng, dùng cho JSON-LD |
 | `poster`, `posterAlt` | chuỗi | Ảnh thật của quán. Sitemap ảnh của `/` lấy poster từ danh sách nhập tay |
 | `tags` | mảng chuỗi | |
 | `timing` | `{ kind: "scheduled", startsAt, endsAt?, dateOnly? }` hoặc `{ kind: "announcement", dateLabel }` | `dateOnly: true` khi chỉ biết ngày, không biết giờ diễn |
@@ -127,7 +127,9 @@ Hai module mô tả cùng một menu giấy (bất biến I-07). Ảnh trang men
 
 Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 sự kiện sắp diễn ra dùng chung poster lịch tháng 12 và 2 sự kiện đã diễn ra với poster riêng).
 
-`events.json` chứa `fetchedAt` (ISO 8601 UTC) và tối đa 50 sự kiện với `id`, `title`, `startsAt` (giờ Việt Nam), `dateOnly`, `imageFile`, `sourceUrl` và `captionBody` (tuỳ chọn). Worker và web dùng chung [schema](../../src/lib/events/schema.ts). File thiếu, hỏng hoặc sai schema thì web lấy `homeEvents`. Khi trùng tên (bỏ qua hoa thường) và cùng ngày ở Việt Nam, dữ liệu Instagram được ưu tiên. Poster Instagram đi qua `/api/event-image/{name}`.
+`events.json` chứa `fetchedAt` (ISO 8601 UTC) và tối đa 50 sự kiện với `id`, `title`, `startsAt` (giờ Việt Nam), `dateOnly`, `imageFile`, `sourceUrl` và `captionBody` (tuỳ chọn). Worker và web dùng chung [schema](../../src/lib/events/schema.ts). File thiếu, hỏng hoặc sai schema thì web lấy `homeEvents`. Khi trùng ngày Việt Nam, giữ lịch, id, tiêu đề, phụ đề và tags nhập tay. Thẻ nhận poster, mô tả ảnh, caption và link nguồn từ bài Instagram đầu tiên của ngày đó. Ngày mới có một thẻ Instagram. Poster Instagram đi qua `/api/event-image/{name}`.
+
+Worker dùng `time[datetime]` của bài để xác định ngày đăng tại Việt Nam. Ngày sự kiện hợp lệ nằm từ ngày đăng đến 60 ngày sau, được suy năm khi caption chỉ ghi ngày/tháng. Giờ chỉ lấy từ dòng `Ngày: dd/mm/yyyy hh:mm`; trường hợp khác dùng `dateOnly`.
 
 ### 5.4 Ảnh và video
 

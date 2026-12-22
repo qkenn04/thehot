@@ -1,0 +1,6 @@
+[Unit]
+Description=Notify about The Hot events sync failure
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send "Sự kiện The Hot" "Đồng bộ Instagram thất bại. Xem nhật ký thehot-events-sync."

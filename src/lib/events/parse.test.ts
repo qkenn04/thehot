@@ -5,15 +5,16 @@ import { eventsFileSchema } from "./schema";
 const code = "DgzDgtzzgnn";
 const imageFile = "dgzdgtzzgnn.jpg";
 
-function parse(caption: string) {
-  return parseEventPost({ code, caption, imageFile });
+function parse(caption: string, postedAt = "2026-12-17T08:00:00Z") {
+  return parseEventPost({ code, caption, imageFile, postedAt });
 }
 
 describe("parseEventPost", () => {
-  it("reads a time and strips the leading emoji without losing Vietnamese letters", () => {
-    expect(parse("🔥 Đêm nhạc Đà Lạt\nNgày: 19/12/2026 20:00\n#sukien")).toEqual({
+  it("reads an explicit time and preserves Vietnamese letters and caption text", () => {
+    expect(parse("🔥 Đêm nhạc Đà Lạt\nNgày: 19/12/2026 20:00\n\nMời bạn ghé quán!")).toEqual({
       id: code,
       title: "Đêm nhạc Đà Lạt",
+      captionBody: "Mời bạn ghé quán!",
       startsAt: "2026-12-19T20:00:00+07:00",
       dateOnly: false,
       imageFile,
@@ -21,23 +22,28 @@ describe("parseEventPost", () => {
     });
   });
 
-  it("extracts the caption body after the date and strips the event marker", () => {
-    expect(parse("Đêm nhạc\r\nDòng trước ngày\r\nNgày: 19/12/2026 20:00\r\n\r\nNhạc sống tối nay.\r\nMời bạn ghé quán!\r\n#SuKien"))
-      .toMatchObject({ captionBody: "Nhạc sống tối nay.\r\nMời bạn ghé quán!" });
-  });
-
-  it("reads a date without a time and accepts mixed case in the hashtag", () => {
-    expect(parse("Đêm nhạc\nNgày: 29/02/2028\n#SuKien")).toMatchObject({
-      startsAt: "2028-02-29T00:00:00+07:00",
+  it("uses the date in Vietnam, rolls December into January and ignores opening hours", () => {
+    expect(parse("Đêm nhạc\nHẹn gặp bạn 03/01. Mở cửa 17h30.", "2026-12-31T18:00:00Z")).toMatchObject({
+      startsAt: "2027-01-03T00:00:00+07:00",
       dateOnly: true,
     });
+    expect(parse("Đêm nhạc 01/01", "2026-12-31T18:00:00Z")?.startsAt).toBe("2027-01-01T00:00:00+07:00");
+    expect(parse("Đêm nhạc 31/12", "2026-12-31T18:00:00Z")).toBeNull();
+  });
+
+  it("accepts the sixtieth day and a valid leap day", () => {
+    expect(parse("Đêm nhạc 15/02", "2026-12-17T08:00:00Z")?.startsAt).toBe("2027-02-15T00:00:00+07:00");
+    expect(parse("Đêm nhạc 29/02/2028", "2028-01-01T08:00:00Z")?.startsAt).toBe("2028-02-29T00:00:00+07:00");
   });
 
   it.each([
-    "Poster\nNgày: 31/02/2026\n#sukien",
-    "Poster\nNgày: 19/12/2026 25:00\n#sukien",
-    "Poster\nNgày: 19/12/2026",
-    "Poster\n19/12/2026\n#sukien",
+    "Poster\n32/13",
+    "Poster\n31/02/2027",
+    "Poster\nNgày: 19/12/2026 25:00",
+    "Poster\n16/12/2026",
+    "Poster\n16/02/2027",
+    "Poster\nHotline 0967 539 939 hoặc 0909/12/2026",
+    "Poster\nTối nay gặp nhau",
   ])("rejects %j", (caption) => {
     expect(parse(caption)).toBeNull();
   });
