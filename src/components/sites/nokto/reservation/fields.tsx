@@ -10,13 +10,34 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { trackAttrs } from "@/lib/analytics";
 import { EASE_CINEMA } from "../motion";
+import { site } from "../site";
 import { Stack, Text } from "../ui";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const lineInputClass = `w-full border-b border-border bg-transparent px-0 py-3 text-body text-foreground transition-colors duration-[var(--duration-fast)]`;
+const fieldScrollMargin = "scroll-mt-[7rem] sm:scroll-mt-[8rem] md:scroll-mt-[9rem]";
+const lineInputClass = `w-full border-b border-border bg-transparent px-0 py-3 text-body text-foreground transition-colors duration-[var(--duration-fast)] ${fieldScrollMargin}`;
 const inputStates = `focus:border-foreground focus:outline-none ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 data-[error=true]:border-error data-[error=true]:focus:border-error`;
+
+export function PhoneLinkedText({ text }: { text: string }) {
+  const index = text.indexOf(site.phone);
+  if (index === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, index)}
+      <a
+        href={site.phoneHref}
+        {...trackAttrs("contact_click", { method: "phone", location: "reservation" })}
+        className={`inline-block whitespace-nowrap py-3 -my-3 underline underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:text-accent ${focusRing}`}
+      >
+        {site.phone}
+      </a>
+      {text.slice(index + site.phone.length)}
+    </>
+  );
+}
 
 /** Error line used under fields: alert icon and a small red message. */
 export function ErrorMessage({ id, children }: { id?: string; children: ReactNode }) {
@@ -37,6 +58,7 @@ export function Field({
   hint,
   error,
   group = false,
+  className,
   children,
 }: {
   id: string;
@@ -44,13 +66,14 @@ export function Field({
   hint?: string;
   error?: string;
   group?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   const reduce = useReducedMotion() ?? false;
   const hidden = reduce ? { opacity: 0 } : { opacity: 0, y: -4 };
 
   return (
-    <Stack gap={2}>
+    <Stack gap={2} className={className}>
       <div className="flex items-baseline justify-between gap-3">
         {group ? (
           <span id={id} className="type-label text-foreground">{label}</span>
@@ -120,7 +143,7 @@ export function TextArea({
     <textarea
       data-error={invalid ? "true" : undefined}
       aria-invalid={invalid || undefined}
-      className={`w-full resize-none border border-border bg-transparent px-4 py-3 text-body text-foreground transition-colors duration-[var(--duration-fast)] placeholder:text-subtle ${inputStates}`}
+      className={`w-full resize-none border border-border bg-transparent px-4 py-3 text-body text-foreground transition-colors duration-[var(--duration-fast)] placeholder:text-subtle ${fieldScrollMargin} ${inputStates}`}
       {...rest}
     />
   );
@@ -201,7 +224,7 @@ export function GuestStepper({
       </div>
       {atMax && overflowNote ? (
         <Text variant="small" tone="muted">
-          {overflowNote}
+          <PhoneLinkedText text={overflowNote} />
         </Text>
       ) : null}
     </Stack>
@@ -216,6 +239,7 @@ export function TimeSlots({
   invalid = false,
   labelledBy,
   describedBy,
+  isDisabled,
 }: {
   times: readonly string[];
   value: string;
@@ -223,27 +247,30 @@ export function TimeSlots({
   invalid?: boolean;
   labelledBy?: string;
   describedBy?: string;
+  isDisabled?: (time: string) => boolean;
 }) {
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
-  const tabStop = Math.max(0, times.indexOf(value));
+  const enabled = times.filter((time) => !isDisabled?.(time));
+  const tabStop = enabled.includes(value) ? value : enabled[0];
 
   const moveTo = useCallback(
     (index: number) => {
-      const next = (index + times.length) % times.length;
-      buttons.current[next]?.focus();
-      onChange(times[next]);
+      const next = enabled[(index + enabled.length) % enabled.length];
+      buttons.current[times.indexOf(next)]?.focus();
+      onChange(next);
     },
-    [onChange, times],
+    [enabled, onChange, times],
   );
 
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, time: string) => {
+    const index = enabled.indexOf(time);
     const targets: Record<string, number> = {
       ArrowRight: index + 1,
       ArrowDown: index + 1,
       ArrowLeft: index - 1,
       ArrowUp: index - 1,
       Home: 0,
-      End: times.length - 1,
+      End: enabled.length - 1,
     };
     if (!(event.key in targets)) return;
     event.preventDefault();
@@ -260,7 +287,8 @@ export function TimeSlots({
       className="grid grid-cols-3 gap-2 sm:grid-cols-4"
     >
       {times.map((time, index) => {
-        const selected = time === value;
+        const disabled = Boolean(isDisabled?.(time));
+        const selected = !disabled && time === value;
         return (
           <button
             key={time}
@@ -269,12 +297,13 @@ export function TimeSlots({
             }}
             type="button"
             role="radio"
+            disabled={disabled}
             aria-checked={selected}
-            tabIndex={index === tabStop ? 0 : -1}
+            tabIndex={time === tabStop ? 0 : -1}
             data-selected={selected ? "true" : "false"}
             onClick={() => onChange(time)}
-            onKeyDown={(event) => onKeyDown(event, index)}
-            className={`border px-3 py-3 text-small tracking-[var(--tracking-label)] uppercase transition-colors duration-[var(--duration-fast)] ${focusRing} data-[selected=true]:border-accent data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[selected=false]:border-border data-[selected=false]:text-foreground/85 data-[selected=false]:hover:border-foreground`}
+            onKeyDown={(event) => onKeyDown(event, time)}
+            className={`border px-3 py-3 text-small tracking-[var(--tracking-label)] uppercase transition-colors duration-[var(--duration-fast)] ${fieldScrollMargin} ${focusRing} data-[selected=true]:border-accent data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[selected=false]:border-border data-[selected=false]:text-foreground/85 data-[selected=false]:hover:border-foreground disabled:cursor-not-allowed disabled:bg-surface/20 disabled:opacity-50 disabled:hover:border-border`}
           >
             {time}
           </button>

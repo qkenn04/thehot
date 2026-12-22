@@ -1,6 +1,6 @@
 # 004: Đo lường truy cập (Umami + GA4)
 
-> Trạng thái: Đề xuất · Cập nhật: 2026-12-16 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0007), [Lộ trình M4](../../plan/roadmap.md#m4-analytics)
+> Trạng thái: Đề xuất · Cập nhật: 2026-12-22 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0007), [Lộ trình M4](../../plan/roadmap.md#m4-analytics)
 
 Chủ quán cần biết bao nhiêu người vào web, họ đến từ đâu (Google, Maps, Facebook, Instagram, TikTok, QR tại quán) và bao nhiêu người bấm Gọi, Zalo, Messenger hay Đặt bàn. Quyết định ngày 2026-10-14 dùng hai công cụ:
 
@@ -104,7 +104,7 @@ Vị trí gắn:
 
 | Sự kiện | Component |
 |---|---|
-| `contact_click` | `FloatingContact` (4 nút), `SiteFooter` (hotline, Facebook), `PersistentChrome` (Facebook trong menu), `EventTimeline` ("Ghé Facebook The Hot"), `ReservationSuccess` (Gọi, Nhắn Facebook), `HomeIntro` (hotline trong khối giới thiệu) |
+| `contact_click` | `FloatingContact` (4 nút), `SiteFooter` (hotline, Facebook), `PersistentChrome` (Facebook trong menu), `EventTimeline` ("Ghé Facebook The Hot"), `ReservationSuccess` (Gọi, Nhắn Facebook), `PhoneLinkedText` (hotline trong form đặt bàn khi chọn 8 khách hoặc gửi thất bại; `method: phone`, `location: reservation`), `HomeIntro` (hotline trong khối giới thiệu) |
 | `booking_cta_click` | `HeroIntro` → `CheersButton`, `FloatingContact`, `PersistentChrome` (`NavItem` khi trỏ tới trang đặt bàn), `EventTimeline` (từng sự kiện, khối kết), `MenuBook` (trên, dưới), `AboutClosing`, `not-found.tsx`, `SiteFooter` (link "Đặt bàn" trong dòng link trang), `HomeIntro` ("đặt bàn trước" trong khối giới thiệu) |
 | `reservation_complete` | `ReservationForm`, ngay trước khi chuyển sang bước thành công |
 | `menu_view_mode` | `MenuViewSwitcher` |

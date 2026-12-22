@@ -7,6 +7,7 @@ import { reservationContent, type ReservationStep } from "./content";
 import { DateInput, Field, GuestStepper, TextArea, TextInput, TimeSlots } from "./fields";
 import {
   formatReservationDate,
+  isPastSlot,
   minimumReservationDate,
   type FieldErrors,
   type ReservationData,
@@ -94,6 +95,7 @@ export function WhenStep({ data, errors, onUpdate }: StepProps) {
           times={reservation.availableTimes}
           value={data.time}
           onChange={(value) => onUpdate("time", value)}
+          isDisabled={data.date ? (time) => isPastSlot(data.date, time) : undefined}
           invalid={Boolean(errors.time)}
           labelledBy={`${timeId}-label`}
           describedBy={describedBy(timeId, errors.time)}
@@ -148,7 +150,7 @@ export function WhoStep({ data, errors, onUpdate }: StepProps) {
             onChange={(event) => onUpdate("phone", event.target.value)}
           />
         </Field>
-        <Field id={emailId} label={fields.email.label} error={errors.email}>
+        <Field id={emailId} label={fields.email.label} error={errors.email} className="sm:col-span-2">
           <TextInput
             id={emailId}
             name="email"
