@@ -49,9 +49,9 @@ const pairs = new Map(viPages.flatMap((path, index) => {
   const languages = { vi: path, en: enPages[index], "x-default": path };
   return [[path, languages], [enPages[index], languages]];
 }));
-const enBlogPosts = ["/en/blog/da-lat-beer-garden-guide", "/en/blog/da-lat-group-dinner-nhau"];
+const enBlogPosts = ["/en/blog/da-lat-beer-garden-guide", "/en/blog/da-lat-group-dinner-nhau", "/en/blog/da-lat-evening-table-guide"];
 const checks = [
-  ...[...viPages, ...enPages, ...enBlogPosts, "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/sitemap.xml"].map((path) => [path, 200]),
+  ...[...viPages, ...enPages, ...enBlogPosts, "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/blog/dalat-evening-seating-guide", "/sitemap.xml"].map((path) => [path, 200]),
   ["/api/reservation", 405],
   ["/api/event-image/missing-poster.jpg", 404],
   ["/xyz", 404],

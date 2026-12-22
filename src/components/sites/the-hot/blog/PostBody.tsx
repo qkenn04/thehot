@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -7,6 +8,21 @@ import styles from "./PostBody.module.css";
 
 const components: Components = {
   h3: ({ children }) => <Heading as="h3" level="h3">{children}</Heading>,
+  p: ({ children, node }) => {
+    const nodes = node?.children ?? [];
+    const hasOnlyImages =
+      nodes.some((child) => child.type === "element" && child.tagName === "img") &&
+      nodes.every((child) => (child.type === "element" && child.tagName === "img") || (child.type === "text" && !child.value.trim()));
+    return hasOnlyImages ? <>{children}</> : <p>{children}</p>;
+  },
+  img: ({ src, alt }) => {
+    if (typeof src !== "string" || !src.startsWith("/") || src.startsWith("//")) return null;
+    return (
+      <div className={styles.photoFrame}>
+        <Image src={src} alt={alt ?? ""} fill sizes="(min-width: 768px) 44rem, (min-width: 640px) calc(100vw - 6rem), calc(100vw - 4rem)" className={styles.photo} />
+      </div>
+    );
+  },
   table: ({ children }) => <div className={styles.tableFrame}><table>{children}</table></div>,
   th: ({ children }) => <th scope="col" className={children === "Số lượng" ? styles.quantityHeader : undefined}>{children}</th>,
   tr: ({ children }) => {

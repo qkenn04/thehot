@@ -48,7 +48,10 @@ export function getPost(slug: PostSlug) {
 }
 
 export function getPosts(locale: Locale) {
-  return postSlugs.filter((slug) => postLocale(slug) === locale).map(getPost);
+  return postSlugs
+    .filter((slug) => postLocale(slug) === locale)
+    .map(getPost)
+    .sort((a, b) => b.published.localeCompare(a.published));
 }
 
 export type BlogArticle = ReturnType<typeof getPost>;
