@@ -42,7 +42,7 @@ export const site = {
   /** Map pin of the address above, supplied by the owner (structured data only). */
   geo: { latitude: 11.950599, longitude: 108.456165 },
   /** The venue's Google profile (Maps / Business Profile). */
-  mapHref: "https://www.google.com/maps/search/?api=1&query=The+Hot+Beer+Garden+28+Duong+Nguyet+Anh+Da+Lat",
+  mapHref: "https://www.google.com/maps/search/?api=1&query=The+Hot+Beer+Garden+28+Suong+Nguyet+Anh+Da+Lat",
   phone: "0967 539 939",
   phoneHref: "tel:+84967539939",
   social: "The Hot Beer Garden Đà Lạt",

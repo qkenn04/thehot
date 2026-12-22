@@ -51,7 +51,7 @@ The Hot mở cửa từ 16:30 đến 24:00 mỗi ngày. Với nhóm đi ăn tố
 
 ## Khách nói gì
 
-The Hot đang có 4,6 sao từ 457 đánh giá trên Google Maps (số liệu ngày 18/12/2026). Bạn có thể đọc đánh giá và xem ảnh khách chụp trên [Google Maps](https://www.google.com/maps/search/?api=1&query=The+Hot+Beer+Garden+28+Duong+Nguyet+Anh+Da+Lat) hoặc [Tripadvisor](https://www.tripadvisor.com.vn/Attraction_Review-g293922-d33307586-Reviews-The_Hot_Beer_Garden-Da_Lat_Lam_Dong_Province.html).
+The Hot đang có 4,6 sao từ 457 đánh giá trên Google Maps (số liệu ngày 18/12/2026). Bạn có thể đọc đánh giá và xem ảnh khách chụp trên [Google Maps](https://www.google.com/maps/search/?api=1&query=The+Hot+Beer+Garden+28+Suong+Nguyet+Anh+Da+Lat) hoặc [Tripadvisor](https://www.tripadvisor.com.vn/Attraction_Review-g293922-d33307586-Reviews-The_Hot_Beer_Garden-Da_Lat_Lam_Dong_Province.html).
 
 ## Câu hỏi thường gặp
 
