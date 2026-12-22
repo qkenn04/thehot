@@ -23,7 +23,6 @@ export function HomeReviews() {
           <Heading as="h2" level="h1" id="home-reviews-title" className={styles.sectionTitle}>
             {english ? t("title") : <>Ghé rồi <span className={cx(styles.titleSticker, styles.titleStickerCoral)}>kể lại.</span></>}
           </Heading>
-          <Text tone="muted" measure="comfort" className={styles.headerDescription}>{t("description")}</Text>
         </div>
       </motion.header>
 

@@ -139,7 +139,6 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `home.closing.note` | Chọn giờ, chốt bàn, kéo hội mình tới. | Pick a time, book a table, and bring your friends. |  |
 | `home.reviews.label` | 03 / Chuyện của hội mình | 03 / Guest reviews |  |
 | `home.reviews.title` | Ghé rồi kể lại. | What guests say. |  |
-| `home.reviews.description` | Trích nguyên văn từ các hội bạn từng ghé The Hot. Xem thêm các đánh giá khác trên Google Maps. | In the words of guests who visited The Hot. Read more reviews on Google Maps. |  |
 | `home.reviews.rating` | Đánh giá {rating} trên 5 sao | Rated {rating} out of 5 stars |  |
 | `home.reviews.month` | Tháng {month} | {month} | Với dữ liệu MM/YYYY, ví dụ 11/2026 → Nov 2026. |
 | `home.reviews.more` | Xem thêm trên Google Maps | Read more on Google Maps |  |
