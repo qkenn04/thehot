@@ -1,6 +1,6 @@
 # ADR 0013: Lấy sự kiện từ Instagram bằng Chrome đã đăng nhập
 
-> Trạng thái: Đề xuất · Cập nhật: 2026-12-22 · Liên quan: [Mô hình dữ liệu](../architecture/data-model.md), [Vận hành worker](../../README.md#sự-kiện-tự-động)
+> Trạng thái: Đề xuất · Cập nhật: 2026-12-23 · Liên quan: [Mô hình dữ liệu](../architecture/data-model.md), [Vận hành worker](../../README.md#sự-kiện-tự-động)
 
 ## Bối cảnh
 
@@ -21,11 +21,13 @@ Chrome chạy headless trên host với profile đăng nhập riêng và GNOME K
 
 Timer systemd user giữ lịch 20:00 hằng ngày, độ trễ tối đa 10 phút và chạy bù lịch đã lỡ. Mỗi lượt có giới hạn `MemoryMax=1536M` (lần chạy thật ngày 22/12/2026 dùng tối đa 854 MB với Chrome). Đọc thành công thì rsync ảnh, JSON, rồi dọn JPEG cũ. Trang đăng nhập, yêu cầu xác minh, giới hạn tuổi hoặc bảy ngày liên tiếp đọc được bài nhưng không nhận sự kiện dẫn tới thông báo desktop qua `OnFailure` và giữ bản trên VPS.
 
+Trang chủ tiếng Việt và tiếng Anh render theo từng request. `connection()` hoãn việc đọc `events.json` đến lúc có request. Vùng sự kiện và JSON-LD dùng cùng dữ liệu rồi được gửi qua `Suspense` trong response HTML. Request đầu sau deploy hoặc sau khi worker đồng bộ nhận dữ liệu đang có trên server.
+
 ## Hệ quả
 
 - Phiên Instagram là tài sản cần bảo vệ. Lộ profile hay máy dev có thể khiến người khác dùng quyền của tài khoản. Dùng tài khoản ít quyền và quản lý phiên đăng nhập như [T12](../security/threat-model.md#33-bảng-đe-doạ).
 - Meta yêu cầu sự cho phép rõ ràng cho việc thu thập hoặc truy cập tự động, kể cả sau khi đăng nhập. Meta có thể hạn chế tài khoản. Người vận hành cần xác nhận quyền trước khi bật lịch. Worker dừng khi Instagram yêu cầu đăng nhập hoặc xác minh. [Điều khoản Instagram](https://help.instagram.com/581066165581870), [Hạn chế tài khoản do thu thập tự động](https://help.instagram.com/740480200552298/)
-- Lượt chạy phụ thuộc vào keyring đã mở và phiên desktop để hiện thông báo. Giao diện Instagram có thể thay đổi. Trang đã cache có thể còn trỏ tới ảnh cũ đã được dọn.
+- Lượt chạy phụ thuộc vào keyring đã mở và phiên desktop để hiện thông báo. Giao diện Instagram có thể thay đổi. Trang Beer Garden dùng ISR 300 giây nên có thể còn trỏ tới ảnh cũ đã được dọn.
 
 ## Điều kiện xem lại
 
@@ -37,3 +39,4 @@ Khi chủ quán cấp quyền API, thay nguồn tại [scrape.ts](../../scripts/
 |---|---|
 | 2026-12-17 | Đề xuất đọc trang nhúng bằng Chromium |
 | 2026-12-22 | Đổi đề xuất sang Chrome trên host, đọc trang bài bằng phiên đăng nhập |
+| 2026-12-23 | Đọc dữ liệu sự kiện theo từng request trang chủ |
