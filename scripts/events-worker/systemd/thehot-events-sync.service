@@ -6,6 +6,6 @@ OnFailure=thehot-events-notify.service
 Type=oneshot
 EnvironmentFile=%h/.config/thehot-events/env
 ExecStart=/usr/bin/bash %h/.local/share/thehot-events/repo/scripts/events-worker/sync.sh
-MemoryMax=768M
+MemoryMax=1536M
 MemorySwapMax=0
 TimeoutStartSec=300

@@ -19,7 +19,7 @@ Lịch nhập tay cần triển khai lại khi có sự kiện mới. Quyền AP
 
 Chrome chạy headless trên host với profile đăng nhập riêng và GNOME Keyring, theo mẫu [ADR 0010](0010-check-rich-results-with-signed-in-chrome.md). Worker lấy tối đa 12 bài ảnh, đọc caption, thời điểm đăng và poster trên trang riêng của bài. Worker suy ngày hợp lệ từ caption trong khoảng 60 ngày kể từ ngày đăng. Thẻ trùng ngày dùng lịch nhập tay và poster, caption, link từ Instagram.
 
-Timer systemd user giữ lịch 20:00 hằng ngày, độ trễ tối đa 10 phút và chạy bù lịch đã lỡ. Mỗi lượt có giới hạn `MemoryMax=768M`. Đọc thành công thì rsync ảnh, JSON, rồi dọn JPEG cũ. Trang đăng nhập, yêu cầu xác minh, giới hạn tuổi hoặc bảy ngày liên tiếp đọc được bài nhưng không nhận sự kiện dẫn tới thông báo desktop qua `OnFailure` và giữ bản trên VPS.
+Timer systemd user giữ lịch 20:00 hằng ngày, độ trễ tối đa 10 phút và chạy bù lịch đã lỡ. Mỗi lượt có giới hạn `MemoryMax=1536M` (lần chạy thật ngày 22/12/2026 dùng tối đa 854 MB với Chrome). Đọc thành công thì rsync ảnh, JSON, rồi dọn JPEG cũ. Trang đăng nhập, yêu cầu xác minh, giới hạn tuổi hoặc bảy ngày liên tiếp đọc được bài nhưng không nhận sự kiện dẫn tới thông báo desktop qua `OnFailure` và giữ bản trên VPS.
 
 ## Hệ quả
 
