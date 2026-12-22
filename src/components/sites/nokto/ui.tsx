@@ -360,3 +360,7 @@ export function ButtonLink({
     </Link>
   );
 }
+
+export function SplitColumn({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cx("split-column", className)}>{children}</div>;
+}

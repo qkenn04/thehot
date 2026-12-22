@@ -16,14 +16,14 @@ export function AboutChef() {
 
   return (
     <Section aria-label={t("experience")} relative padY="lg" className="2xl:min-h-[110dvh]">
-      <div className="grid grid-cols-1 gap-y-12 2xl:grid-cols-12 2xl:gap-x-6 2xl:gap-y-0">
-        <motion.figure {...revealOnView(reduce, 0)} className="flex flex-col gap-4 2xl:col-start-2 2xl:col-end-7">
+      <div className="grid grid-cols-1 gap-y-12 2xl:grid-cols-2 2xl:items-end 2xl:gap-x-12 2xl:gap-y-0">
+        <motion.figure {...revealOnView(reduce, 0)} className="flex flex-col gap-4">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface 2xl:h-[75dvh] 2xl:aspect-auto">
             <Image
               src={about.experienceImage.src}
               alt={about.experienceImage.alt}
               fill
-              sizes="(max-width: 1536px) 100vw, 42vw"
+              sizes="(min-width: 2400px) 25rem, (min-width: 1536px) 23vw, (min-width: 1024px) 42vw, 100vw"
               className="object-cover"
             />
           </div>
@@ -31,7 +31,7 @@ export function AboutChef() {
             {`/ ${about.experience.name} · ${about.experience.role}`}
           </Text>
         </motion.figure>
-        <div className="flex flex-col gap-8 2xl:col-start-8 2xl:col-end-12 2xl:mt-[calc(40dvh+2.5rem)]">
+        <div className="flex flex-col gap-8">
           <motion.div {...revealOnView(reduce, 0.1)}>
             <Text variant="label" tone="muted">
               {t("atmosphere")}

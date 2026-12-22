@@ -53,14 +53,16 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
   return (
     <div className="relative z-10 w-full overflow-x-clip">
       <section className="relative isolate flex min-h-[70svh] flex-col justify-end overflow-hidden bg-background sm:min-h-[68dvh] lg:min-h-[78dvh]">
-        <Image
-          src={heroPhoto}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_30%]"
-        />
+        <div className="pointer-events-none absolute inset-y-0 left-0 right-0 min-[110rem]:left-1/2 min-[110rem]:right-auto min-[110rem]:w-[80rem] min-[110rem]:-translate-x-1/2 min-[110rem]:[mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]">
+          <Image
+            src={heroPhoto}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 110rem) 80rem, 100vw"
+            className="object-cover object-[center_30%] min-[110rem]:object-[center_24%]"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/75 via-background/35 to-background"

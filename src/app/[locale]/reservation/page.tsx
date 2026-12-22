@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/sites/nokto/chrome/SiteFooter";
 import { ReservationForm } from "@/components/sites/nokto/reservation/ReservationForm";
 import { ReservationHero } from "@/components/sites/nokto/reservation/ReservationHero";
 import { ReservationLoading } from "@/components/sites/nokto/reservation/ReservationLoading";
+import { SplitColumn } from "@/components/sites/nokto/ui";
 import { aboutVideo } from "@/components/sites/the-hot/videos";
 import { BreadcrumbJsonLd } from "@/seo/BreadcrumbJsonLd";
 import { pageMetadata } from "@/seo/page-meta";
@@ -21,10 +22,10 @@ export default async function ReservationPage(props: LocaleProps) {
         <main id="main-content" className="relative w-full">
           <BreadcrumbJsonLd path="/reservation" locale={locale} />
           <FixedVideo {...aboutVideo} preloadPoster={false} />
-          <div className="relative z-10 lg:w-1/2">
+          <SplitColumn>
             <ReservationHero />
             <ReservationForm />
-          </div>
+          </SplitColumn>
         </main>
         <SiteFooter />
       </>

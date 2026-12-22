@@ -8,6 +8,7 @@ import { AboutOpening } from "@/components/sites/nokto/about/AboutOpening";
 import { AboutQuote } from "@/components/sites/nokto/about/AboutQuote";
 import { FixedVideo } from "@/components/sites/nokto/chrome/FixedVideo";
 import { SiteFooter } from "@/components/sites/nokto/chrome/SiteFooter";
+import { SplitColumn } from "@/components/sites/nokto/ui";
 import { aboutVideo } from "@/components/sites/the-hot/videos";
 import { BreadcrumbJsonLd } from "@/seo/BreadcrumbJsonLd";
 import { pageMetadata } from "@/seo/page-meta";
@@ -23,7 +24,7 @@ export default async function AboutPage(props: LocaleProps) {
       <main id="main-content" className="relative w-full">
         <BreadcrumbJsonLd path="/about" locale={locale} />
         <FixedVideo {...aboutVideo} />
-        <div className="relative z-10 lg:w-1/2">
+        <SplitColumn>
           <AboutOpening />
           <AboutBody />
           <AboutChef />
@@ -31,7 +32,7 @@ export default async function AboutPage(props: LocaleProps) {
           <AboutGallery />
           <AboutNumbers />
           <AboutClosing />
-        </div>
+        </SplitColumn>
       </main>
       <SiteFooter />
     </>

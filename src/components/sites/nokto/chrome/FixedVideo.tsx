@@ -64,9 +64,9 @@ export function FixedVideo({ sources, poster, preloadPoster = true }: {
   return (
     <aside
       aria-hidden
-      className="pointer-events-none fixed top-0 right-0 isolate z-0 hidden h-dvh w-1/2 overflow-hidden lg:block"
+      className="split-panel pointer-events-none fixed top-0 isolate z-0 hidden h-dvh overflow-hidden lg:block"
     >
-      <Image src={poster} alt="" fill sizes="50vw" preload={preloadPoster} className="z-0 object-cover" />
+      <Image src={poster} alt="" fill sizes="(min-width: 2400px) 57rem, 50vw" preload={preloadPoster} className="z-0 object-cover" />
       <video
         ref={videoRef}
         muted

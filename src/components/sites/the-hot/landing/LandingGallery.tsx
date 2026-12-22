@@ -2,13 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { animate, motion, useMotionValue } from "motion/react";
+import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cx } from "@/components/sites/nokto/ui";
 import { ImageLightbox } from "@/components/sites/the-hot/home/ImageLightbox";
 import type { LandingPhoto } from "./content";
-import { clampIndex, snapIndexFromThrow } from "./galleryCarousel";
+import { snapFromThrow, wrapIndex, wrappedOffset } from "./galleryCarousel";
 import styles from "./LandingGallery.module.css";
 
 const cardWidth = 260;
@@ -34,50 +34,112 @@ function tiltCard(event: PointerEvent<HTMLButtonElement>) {
   card.dataset.tilt = "";
 }
 
+function GalleryCard({
+  photo,
+  index,
+  count,
+  virtualIndex,
+  isActive,
+  buttonRef,
+  onSelect,
+}: {
+  photo: LandingPhoto;
+  index: number;
+  count: number;
+  virtualIndex: MotionValue<number>;
+  isActive: boolean;
+  buttonRef: (element: HTMLButtonElement | null) => void;
+  onSelect: (button: HTMLButtonElement) => void;
+}) {
+  const x = useTransform(virtualIndex, (current) => wrappedOffset(index, current, count) * stepPx);
+
+  return (
+    <motion.div className={styles.slot} style={{ x }}>
+      <button
+        ref={buttonRef}
+        type="button"
+        tabIndex={isActive ? 0 : -1}
+        aria-current={isActive ? "true" : undefined}
+        aria-haspopup="dialog"
+        className={styles.card}
+        onPointerMove={tiltCard}
+        onPointerDown={(event) => { delete event.currentTarget.dataset.tilt; }}
+        onPointerLeave={(event) => { delete event.currentTarget.dataset.tilt; }}
+        onClick={(event) => onSelect(event.currentTarget)}
+      >
+        <span className={styles.face}>
+          <Image src={photo.src} alt={photo.alt} fill sizes={`${cardWidth}px`} draggable={false} className="object-cover" />
+        </span>
+      </button>
+    </motion.div>
+  );
+}
+
 export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) {
   const t = useTranslations();
   const count = photos.length;
-  const initialIndex = clampIndex(2, count);
+  const initialIndex = count <= 1 ? 0 : Math.min(2, count - 1);
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const cards = useRef<Array<HTMLButtonElement | null>>([]);
   const panOrigin = useRef<number | null>(null);
   const suppressClick = useRef(false);
-  const x = useMotionValue(-initialIndex * stepPx);
+  const targetRef = useRef(initialIndex);
+  const animRef = useRef<ReturnType<typeof animate> | null>(null);
+  const virtualIndex = useMotionValue(initialIndex);
 
-  const selectIndex = (index: number) => {
-    setActiveIndex(index);
-    const target = -index * stepPx;
+  const animateTo = (nextTarget: number) => {
+    targetRef.current = nextTarget;
+    setActiveIndex(wrapIndex(nextTarget, count));
+    animRef.current?.stop();
     if (prefersReducedMotion()) {
-      x.jump(target);
+      virtualIndex.jump(nextTarget);
+      animRef.current = null;
     } else {
-      void animate(x, target, { type: "spring", stiffness: 320, damping: 34 });
+      animRef.current = animate(virtualIndex, nextTarget, { type: "spring", stiffness: 320, damping: 34 });
     }
   };
 
-  const selectAndFocus = (index: number) => {
-    selectIndex(index);
-    cards.current[index]?.focus({ preventScroll: true });
+  const selectIndex = (index: number) => {
+    if (count <= 1) return;
+    const delta = wrappedOffset(index, targetRef.current, count);
+    animateTo(targetRef.current + delta);
   };
 
   const step = (delta: number) => {
-    const index = clampIndex(activeIndex + delta, count);
-    if (index === 0 || index === count - 1) selectAndFocus(index);
-    else selectIndex(index);
+    if (count <= 1) return;
+    animateTo(targetRef.current + delta);
+  };
+
+  const focusIndex = (index: number) => {
+    cards.current[index]?.focus({ preventScroll: true });
   };
 
   const handleKey = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    let index: number;
+    if (event.altKey || event.ctrlKey || event.metaKey || count <= 1) return;
+    let nextWrapped: number;
     switch (event.key) {
-      case "ArrowLeft": index = clampIndex(activeIndex - 1, count); break;
-      case "ArrowRight": index = clampIndex(activeIndex + 1, count); break;
-      case "Home": index = 0; break;
-      case "End": index = count - 1; break;
-      default: return;
+      case "ArrowLeft":
+        step(-1);
+        nextWrapped = wrapIndex(targetRef.current, count);
+        break;
+      case "ArrowRight":
+        step(1);
+        nextWrapped = wrapIndex(targetRef.current, count);
+        break;
+      case "Home":
+        selectIndex(0);
+        nextWrapped = 0;
+        break;
+      case "End":
+        selectIndex(count - 1);
+        nextWrapped = count - 1;
+        break;
+      default:
+        return;
     }
     event.preventDefault();
-    selectAndFocus(index);
+    focusIndex(nextWrapped);
   };
 
   if (count === 0) return null;
@@ -97,61 +159,62 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
             if (suppressClick.current && event.detail > 0) event.stopPropagation();
           }}
           onPan={(_, { offset }) => {
+            if (count <= 1) return;
             if (panOrigin.current === null) {
               if (Math.abs(offset.x) < 6 || Math.abs(offset.x) <= Math.abs(offset.y)) return;
               suppressClick.current = true;
-              x.stop();
-              panOrigin.current = x.get();
+              animRef.current?.stop();
+              virtualIndex.stop();
+              panOrigin.current = virtualIndex.get();
             }
-            const position = Math.min(0, Math.max(-(count - 1) * stepPx, panOrigin.current + offset.x));
-            x.set(position);
-            const index = clampIndex(Math.round(-position / stepPx), count);
-            if (index !== activeIndex) setActiveIndex(index);
+            const nextVirtual = panOrigin.current - offset.x / stepPx;
+            virtualIndex.set(nextVirtual);
+            const nextWrapped = wrapIndex(Math.round(nextVirtual), count);
+            if (nextWrapped !== activeIndex) setActiveIndex(nextWrapped);
           }}
           onPanEnd={(event, { velocity }) => {
             if (panOrigin.current === null) return;
             panOrigin.current = null;
-            selectIndex(snapIndexFromThrow({
-              scrollIndex: -x.get() / stepPx,
+            const { target } = snapFromThrow({
+              scrollIndex: virtualIndex.get(),
               velocityPxPerSec: event.type === "pointercancel" || prefersReducedMotion() ? 0 : velocity.x,
               stepPx,
               count,
-            }));
+            });
+            animateTo(target);
           }}
         >
-          <motion.div
-            className={styles.track}
-            style={{ x, gap: cardGap, left: `calc(50% - ${cardWidth / 2}px)` }}
+          <div
+            className={cx(
+              styles.viewport,
+              count >= 3 && styles.viewportMasked,
+              count === 2 && styles.viewportMaskedPair,
+            )}
+            style={{ width: count * stepPx }}
           >
-            {photos.map((photo, index) => (
-              <button
-                key={photo.src}
-                ref={(element) => { cards.current[index] = element; }}
-                type="button"
-                tabIndex={index === activeIndex ? 0 : -1}
-                aria-current={index === activeIndex ? "true" : undefined}
-                aria-haspopup="dialog"
-                className={styles.card}
-                style={{ width: cardWidth }}
-                onPointerMove={tiltCard}
-                onPointerDown={(event) => { delete event.currentTarget.dataset.tilt; }}
-                onPointerLeave={(event) => { delete event.currentTarget.dataset.tilt; }}
-                onClick={(event) => {
-                  selectIndex(index);
-                  event.currentTarget.focus({ preventScroll: true });
-                  setLightboxIndex(index);
-                }}
-              >
-                <span className={styles.face}>
-                  <Image src={photo.src} alt={photo.alt} fill sizes={`${cardWidth}px`} draggable={false} className="object-cover" />
-                </span>
-              </button>
-            ))}
-          </motion.div>
+            <div className={styles.track}>
+              {photos.map((photo, index) => (
+                <GalleryCard
+                  key={photo.src}
+                  photo={photo}
+                  index={index}
+                  count={count}
+                  virtualIndex={virtualIndex}
+                  isActive={index === activeIndex}
+                  buttonRef={(element) => { cards.current[index] = element; }}
+                  onSelect={(button) => {
+                    selectIndex(index);
+                    button.focus({ preventScroll: true });
+                    setLightboxIndex(index);
+                  }}
+                />
+              ))}
+            </div>
+          </div>
         </motion.div>
 
         <div className="mx-auto flex w-fit max-w-full items-center gap-1 px-1 pt-1">
-          <button type="button" aria-label={t("gallery.previous")} className={arrowClass} disabled={activeIndex === 0} onClick={() => step(-1)}>
+          <button type="button" aria-label={t("gallery.previous")} className={arrowClass} disabled={count <= 1} onClick={() => step(-1)}>
             <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
           </button>
 
@@ -174,7 +237,7 @@ export function LandingGallery({ photos }: { photos: readonly LandingPhoto[] }) 
             ))}
           </ul>
 
-          <button type="button" aria-label={t("gallery.next")} className={arrowClass} disabled={activeIndex === count - 1} onClick={() => step(1)}>
+          <button type="button" aria-label={t("gallery.next")} className={arrowClass} disabled={count <= 1} onClick={() => step(1)}>
             <ChevronRight aria-hidden size={20} strokeWidth={1.5} />
           </button>
         </div>

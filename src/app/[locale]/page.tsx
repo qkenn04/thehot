@@ -29,7 +29,7 @@ export default async function HomePage(props: LocaleProps) {
   return (
     <>
       <main id="main-content" className="relative w-full">
-        <div className="relative isolate flex min-h-svh flex-col lg:min-h-dvh lg:flex-row">
+        <div className="relative isolate flex min-h-svh flex-col lg:min-h-dvh lg:flex-row min-[110rem]:mx-auto min-[110rem]:max-w-[116rem]">
           <section className="pointer-events-none relative z-10 flex w-full flex-1 flex-col lg:pointer-events-auto lg:min-h-0 lg:w-[45%] lg:flex-none">
             <HeroIntro />
           </section>

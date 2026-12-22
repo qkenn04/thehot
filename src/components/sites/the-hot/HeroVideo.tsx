@@ -198,7 +198,7 @@ export function HeroVideo({ sources, poster }: { sources: readonly ProbedVideoSo
   }, [tick, shown]);
 
   return (
-    <div className="relative isolate h-full w-full bg-background">
+    <div className={cx("relative isolate h-full w-full bg-background", styles.frame)}>
       {/*
         Visible at once and kept underneath: it is all there is until the video plays, and stays if it never does.
         Eager with low fetch priority, so React does not preload it alongside the splash backdrop (ADR 0006).
@@ -209,7 +209,7 @@ export function HeroVideo({ sources, poster }: { sources: readonly ProbedVideoSo
         fill
         loading="eager"
         fetchPriority="low"
-        sizes="(max-width: 1023px) 100vw, 55vw"
+        sizes="(min-width: 110rem) 64rem, (max-width: 1023px) 100vw, 55vw"
         className="object-cover"
       />
       <video

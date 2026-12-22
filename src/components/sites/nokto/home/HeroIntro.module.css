@@ -240,3 +240,10 @@
     animation: none;
   }
 }
+
+@media (width >= 110rem) {
+  .backdrop {
+    -webkit-mask-image: linear-gradient(90deg, #0000 0%, #000 14%, #00000080 55%, #0000 95%);
+    mask-image: linear-gradient(90deg, #0000 0%, #000 14%, #00000080 55%, #0000 95%);
+  }
+}

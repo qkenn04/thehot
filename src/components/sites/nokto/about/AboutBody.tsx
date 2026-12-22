@@ -8,11 +8,10 @@ import { siteImage } from "../site";
 import { Section, Text, cx } from "../ui";
 import { aboutContent } from "./content";
 
-// From lg up the three paragraphs are pinned at staggered heights and offsets over the timeline.
 const paragraphPlacement = [
-  "lg:absolute lg:top-[22dvh] lg:left-[30%] lg:right-[12%] 2xl:left-[32%] 2xl:right-[14%]",
-  "lg:absolute lg:top-[43dvh] lg:left-[30%] lg:right-[12%] 2xl:left-[44%] 2xl:right-[8%]",
-  "lg:absolute lg:top-[66dvh] lg:left-[30%] lg:right-[12%] 2xl:left-[34%] 2xl:right-[12%]",
+  "lg:max-2xl:absolute lg:max-2xl:top-[22dvh] lg:max-2xl:left-[30%] lg:max-2xl:right-[12%] 2xl:w-[min(62%,34rem)] 2xl:ml-[30%]",
+  "lg:max-2xl:absolute lg:max-2xl:top-[43dvh] lg:max-2xl:left-[30%] lg:max-2xl:right-[12%] 2xl:w-[min(62%,34rem)] 2xl:ml-[36%]",
+  "lg:max-2xl:absolute lg:max-2xl:top-[66dvh] lg:max-2xl:left-[30%] lg:max-2xl:right-[12%] 2xl:w-[min(62%,34rem)] 2xl:ml-[30%]",
 ] as const;
 
 type TimelinePath = { file: string; width: number; height: number; className: string };
@@ -49,8 +48,8 @@ export function AboutBody() {
   };
 
   return (
-    <Section aria-label="Philosophy" relative padY="none" className="lg:min-h-[120dvh]">
-      <div className="flex flex-col gap-4 py-24 sm:py-32 md:py-40 lg:py-0">
+    <Section aria-label="Philosophy" relative padY="none" className="lg:max-2xl:min-h-[120dvh]">
+      <div className="flex flex-col gap-4 py-24 sm:py-32 md:py-40 lg:max-2xl:py-0 2xl:py-36">
         {timelinePaths.map((path) => (
           <motion.div key={path.file} aria-hidden {...pathReveal} className={path.className}>
             <Image
@@ -63,7 +62,7 @@ export function AboutBody() {
             />
           </motion.div>
         ))}
-        <div className="flex flex-col gap-y-16 lg:block">
+        <div className="flex flex-col gap-y-16 lg:max-2xl:block 2xl:gap-y-[4.5rem]">
           {about.body.map((paragraph, index) => (
             <motion.div
               key={paragraph}

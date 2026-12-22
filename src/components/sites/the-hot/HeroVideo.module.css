@@ -31,3 +31,10 @@
       );
   }
 }
+
+@media (width >= 110rem) {
+  .frame {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  }
+}
