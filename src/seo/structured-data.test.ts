@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { HomeEvent } from "@/components/sites/the-hot/home/events";
-import { breadcrumbJsonLd, composeEventDescription, homeEventsJsonLd } from "./structured-data";
+import { breadcrumbJsonLd, composeEventDescription, faqPageJsonLd, homeEventsJsonLd } from "./structured-data";
 
 describe("composeEventDescription", () => {
   it("combines a manual event's subtitle and the venue name", () => {
@@ -57,6 +57,40 @@ describe("homeEventsJsonLd", () => {
 
     expect(homeEventsJsonLd(events, Date.parse("2026-12-19T16:59:59Z"))).toContain('"name":"one night"');
     expect(homeEventsJsonLd(events, Date.parse("2026-12-19T17:00:00Z"))).toBeNull();
+  });
+});
+
+describe("faqPageJsonLd", () => {
+  it("emits a FAQPage node matching the provided questions and answers", () => {
+    const items = [
+      { question: "The Hot mở cửa mấy giờ?", answer: "Mỗi ngày từ 16:30 tới 24:00." },
+      { question: "The Hot ở đâu?", answer: "28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt." },
+    ];
+    const parsed = JSON.parse(faqPageJsonLd(items, "vi"));
+    expect(parsed["@graph"]).toEqual([
+      {
+        "@type": "FAQPage",
+        "@id": expect.stringMatching(/\/hoi-dap#faq$/),
+        url: expect.stringMatching(/\/hoi-dap$/),
+        inLanguage: "vi-VN",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "The Hot mở cửa mấy giờ?",
+            acceptedAnswer: { "@type": "Answer", text: "Mỗi ngày từ 16:30 tới 24:00." },
+          },
+          {
+            "@type": "Question",
+            name: "The Hot ở đâu?",
+            acceptedAnswer: { "@type": "Answer", text: "28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt." },
+          },
+        ],
+      },
+    ]);
+
+    const enParsed = JSON.parse(faqPageJsonLd([{ question: "Where is The Hot?", answer: "28 Suong Nguyet Anh, Lam Vien Ward, Da Lat." }], "en"));
+    expect(enParsed["@graph"][0].url).toMatch(/\/en\/faq$/);
+    expect(enParsed["@graph"][0].inLanguage).toBe("en");
   });
 });
 

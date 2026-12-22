@@ -3,12 +3,12 @@ import vi from "../../messages/vi.json";
 import en from "../../messages/en.json";
 import sitemap from "../app/sitemap";
 import { menuGroups } from "@/components/sites/nokto/menu/data";
-import { pageAlternates } from "@/seo/alternates";
+import { localizedPath, pageAlternates } from "@/seo/alternates";
 
-const paths = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog"];
+const paths = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog", "/hoi-dap"];
 
 it.each(paths)("links both versions of %s", (path) => {
-  const english = path === "/" ? "/en" : `/en${path}`;
+  const english = localizedPath(path, "en");
   const languages = { vi: path, en: english, "x-default": path };
   expect(pageAlternates(path, "vi")).toEqual({ canonical: path, languages });
   expect(pageAlternates(path, "en")).toEqual({ canonical: english, languages });
@@ -19,7 +19,7 @@ it("lists every localized URL with reciprocal alternates", () => {
   expect(localized).toHaveLength(paths.length * 2);
   for (const path of paths) {
     const origin = new URL(localized[0].url).origin;
-    const english = path === "/" ? "/en" : `/en${path}`;
+    const english = localizedPath(path, "en");
     const vi = path === "/" ? origin : origin + path;
     const en = origin + english;
     for (const url of [vi, en]) {

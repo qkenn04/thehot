@@ -17,6 +17,7 @@ const pageLinks = {
   landing: { label: "Quán nhậu Đà Lạt", href: "/beer-garden" },
   about: { label: "Về The Hot", href: "/about" },
   reservation: { label: "Đặt bàn", href: "/reservation" },
+  faq: { label: "Hỏi đáp", href: "/hoi-dap" },
   terms: { label: "Thông tin đặt bàn", href: "/terms" },
   privacy: { label: "Bảo mật thông tin", href: "/privacy" },
 } as const;
@@ -35,7 +36,7 @@ export const site = {
   tagline: "Đà Lạt Chill Zone",
   logo: { src: `${THE_HOT_ASSET_BASE}/images/logo.png`, width: 640, height: 479 },
   nav: [pageLinks.menu, pageLinks.about, pageLinks.reservation],
-  footerNav: [pageLinks.menu, pageLinks.menuList, pageLinks.landing, pageLinks.about, { label: "Bài viết", href: "/blog" }, pageLinks.reservation, pageLinks.terms, pageLinks.privacy],
+  footerNav: [pageLinks.menu, pageLinks.menuList, pageLinks.landing, pageLinks.about, { label: "Bài viết", href: "/blog" }, pageLinks.reservation, pageLinks.faq, pageLinks.terms, pageLinks.privacy],
   cta: { label: "Đặt bàn", href: "/reservation" },
   hours,
   address: { street: "28 Sương Nguyệt Ánh, P. Lâm Viên", city: "Đà Lạt", region: "Lâm Đồng", country: "VN", display: "28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt" },
@@ -109,6 +110,7 @@ export const navMessage = {
   "/about": "nav.about",
   "/blog": "nav.blog",
   "/reservation": "nav.reservation",
+  "/hoi-dap": "nav.faq",
   "/terms": "nav.terms",
   "/privacy": "nav.privacy",
 } as const;
