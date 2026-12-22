@@ -7,14 +7,13 @@ import { trackAttrs } from "@/lib/analytics";
 import { site } from "../../nokto/site";
 import { Heading, Section, Text, cx } from "../../nokto/ui";
 import { revealOnScroll } from "./motion";
-import { shownReviews } from "./reviews";
+import { homeReviews } from "./reviews";
 import styles from "./HomeContent.module.css";
 
 export function HomeReviews() {
   const english = useLocale() === "en";
   const t = useTranslations("home.reviews");
   const reduce = useReducedMotion() ?? false;
-  if (shownReviews.length === 0) return null;
 
   return (
     <Section id="reviews" padY="lg-tight" tone="background" relative isolate className={cx(styles.contentSection, styles.reviewsSection)} aria-labelledby="home-reviews-title">
@@ -29,7 +28,7 @@ export function HomeReviews() {
       </motion.header>
 
       <ul className={styles.reviewsGrid}>
-        {shownReviews.map((review, index) => (
+        {homeReviews.map((review, index) => (
           <motion.li key={`${review.author}-${review.month}`} {...revealOnScroll(reduce, index * 0.07, index % 2 === 0 ? -2 : 2)} className={styles.reviewItem}>
             <article className={styles.reviewCard}>
               <blockquote>{review.quote}</blockquote>
