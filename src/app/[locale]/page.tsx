@@ -1,7 +1,10 @@
-import { localizeHomeEvent } from "@/components/sites/the-hot/home/content";
+import { homeEvents, localizeHomeEvent } from "@/components/sites/the-hot/home/content";
 import { getTranslations } from "next-intl/server";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { homeMetadata } from "@/seo/page-meta";
 import { pageLocale, type LocaleProps } from "@/i18n/page-locale";
+import type { Locale } from "@/i18n/routing";
 import { ArrowDown } from "lucide-react";
 import { SiteFooter } from "@/components/sites/nokto/chrome/SiteFooter";
 import { HeroIntro } from "@/components/sites/nokto/home/HeroIntro";
@@ -14,18 +17,27 @@ import { heroVideo } from "@/components/sites/the-hot/videos";
 import { getEvents } from "@/lib/events/get-events";
 import { homeEventsJsonLd, webPageJsonLd } from "@/seo/structured-data";
 
-export const revalidate = 300;
-
 export async function generateMetadata(props: LocaleProps) {
   return homeMetadata(await pageLocale(props));
+}
+
+async function HomeEvents({ locale }: { locale: Locale }) {
+  await connection();
+  const events = (await getEvents()).map((event) => localizeHomeEvent(event, locale));
+  const eventsJsonLd = homeEventsJsonLd(events, undefined, locale);
+
+  return (
+    <>
+      <EventTimeline events={events} />
+      {eventsJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventsJsonLd }} />}
+    </>
+  );
 }
 
 // Video fills the mobile hero; desktop uses the intro and video side by side.
 export default async function HomePage(props: LocaleProps) {
   const locale = await pageLocale(props);
   const t = await getTranslations({ locale, namespace: "home.explore" });
-  const events = (await getEvents()).map((event) => localizeHomeEvent(event, locale));
-  const eventsJsonLd = homeEventsJsonLd(events, undefined, locale);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: webPageJsonLd("/", locale) }} />
@@ -47,9 +59,14 @@ export default async function HomePage(props: LocaleProps) {
         </div>
         <HomeIntro />
         <HomeGallery />
-        <EventTimeline events={events} />
+        <Suspense fallback={
+          <div aria-hidden inert className="invisible">
+            <EventTimeline events={homeEvents.map((event) => localizeHomeEvent(event, locale))} />
+          </div>
+        }>
+          <HomeEvents locale={locale} />
+        </Suspense>
         <HomeReviews />
-        {eventsJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventsJsonLd }} />}
       </main>
       <SiteFooter />
     </>
