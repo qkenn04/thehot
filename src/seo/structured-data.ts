@@ -5,7 +5,8 @@ import type { BlogArticle } from "@/components/sites/the-hot/blog/posts";
 import { pendingFacts, site } from "@/components/sites/nokto/site";
 import { galleryPhotos } from "@/components/sites/the-hot/home/content";
 import { getEventStatus, type HomeEvent } from "@/components/sites/the-hot/home/events";
-import { pageMeta, type PagePath } from "./page-meta";
+import { homeTitle, pageMeta, type PagePath } from "./page-meta";
+import { lastModifiedByPath } from "./sitemap-lastmod";
 
 // schema.org JSON-LD for search engines, read from the same data modules the pages render (no hand-typed values), so
 // every value matches the visible text. Facts the owner has not confirmed (pendingFacts in site.ts) are left out.
@@ -155,6 +156,18 @@ export function siteJsonLd(locale: Locale = "vi"): string {
   return serialize([restaurantNode(locale), websiteNode(locale)]);
 }
 
+export function webPageJsonLd(path: "/" | PagePath, locale: Locale): string {
+  const canonical = localizedPath(path, locale);
+  return serialize([{
+    "@type": "WebPage",
+    url: canonical === "/" ? homeUrl : absolute(canonical),
+    name: path === "/" ? (locale === "en" ? en.meta.home.title : homeTitle) : pageName(path, locale),
+    inLanguage: locale === "en" ? "en" : "vi-VN",
+    isPartOf: { "@id": websiteId },
+    dateModified: lastModifiedByPath()[canonical],
+  }]);
+}
+
 export function homeEventsJsonLd(events: readonly HomeEvent[], now = Date.now(), locale: Locale = "vi"): string | null {
   const nodes = events.flatMap((event) => {
     const dates = event.illustrative ? null : eventDates(event);
@@ -175,10 +188,13 @@ function breadcrumbNode(items: { name: string; item: string }[], locale: Locale 
   };
 }
 
+function pageName(path: PagePath, locale: Locale): string {
+  return locale === "en" && isLocalizedPage(path) ? (path === "/blog" ? en.nav.blog : en.schema.breadcrumb[localizedPages[path]]) : pageMeta[path].title;
+}
+
 export function breadcrumbJsonLd(path: PagePath, locale: Locale = "vi"): string {
-  const name = locale === "en" && isLocalizedPage(path) ? (path === "/blog" ? en.nav.blog : en.schema.breadcrumb[localizedPages[path]]) : pageMeta[path].title;
   const parents = locale === "en" && path === "/menu/list" ? [{ name: pageMeta["/menu"].title, item: absolute(localizedPath("/menu", locale)) }] : [];
-  return serialize([breadcrumbNode([...parents, { name, item: absolute(localizedPath(path, locale)) }], locale)]);
+  return serialize([breadcrumbNode([...parents, { name: pageName(path, locale), item: absolute(localizedPath(path, locale)) }], locale)]);
 }
 
 export function blogPostJsonLd(post: BlogArticle): string {
@@ -207,13 +223,15 @@ export function faqPageJsonLd(
   items: readonly { question: string; answer: string }[],
   locale: Locale = "vi",
 ): string {
-  const url = absolute(localizedPath("/hoi-dap", locale));
+  const path = localizedPath("/hoi-dap", locale);
+  const url = absolute(path);
   return serialize([
     {
       "@type": "FAQPage",
       "@id": `${url}#faq`,
       url,
       inLanguage: locale === "en" ? "en" : "vi-VN",
+      dateModified: lastModifiedByPath()[path],
       mainEntity: items.map((item) => ({
         "@type": "Question",
         name: item.question,

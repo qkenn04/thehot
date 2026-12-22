@@ -12,7 +12,7 @@ import { EventTimeline } from "@/components/sites/the-hot/home/EventTimeline";
 import { HomeReviews } from "@/components/sites/the-hot/home/HomeReviews";
 import { heroVideo } from "@/components/sites/the-hot/videos";
 import { getEvents } from "@/lib/events/get-events";
-import { homeEventsJsonLd } from "@/seo/structured-data";
+import { homeEventsJsonLd, webPageJsonLd } from "@/seo/structured-data";
 
 export const revalidate = 300;
 
@@ -28,6 +28,7 @@ export default async function HomePage(props: LocaleProps) {
   const eventsJsonLd = homeEventsJsonLd(events, undefined, locale);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: webPageJsonLd("/", locale) }} />
       <main id="main-content" className="relative w-full">
         <div className="relative isolate flex min-h-svh flex-col lg:min-h-dvh lg:flex-row min-[110rem]:mx-auto min-[110rem]:max-w-[116rem]">
           <section className="pointer-events-none relative z-10 flex w-full flex-1 flex-col lg:pointer-events-auto lg:min-h-0 lg:w-[45%] lg:flex-none">

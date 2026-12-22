@@ -1,32 +1,11 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { MetadataRoute } from "next";
 import config from "../../seo/sitemap-pages.json";
 import { isLocalizedPage, pageAlternates } from "@/seo/alternates";
 import { imagePaths, imagesFor } from "@/seo/sitemap-images";
+import { lastModifiedByPath } from "@/seo/sitemap-lastmod";
 
 // Public origin without trailing slashes, so a build arg of "https://thehot.vn/" never produces "//" in URLs.
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
-const datesFile = "src/generated/sitemap-lastmod.json";
-
-/** Per-page dates of the last commit touching the page, written by ci/sitemap-lastmod.sh (Jenkins runs it before the build). */
-function lastModifiedByPath(): Record<string, string> {
-  let dates: unknown;
-  try {
-    dates = JSON.parse(readFileSync(join(process.cwd(), datesFile), "utf8"));
-  } catch {
-    // Not generated (local build without the script): leave <lastmod> out rather than invent a date.
-    console.warn(`sitemap: cannot read ${datesFile}, <lastmod> omitted (run bash ci/sitemap-lastmod.sh).`);
-    return {};
-  }
-  const entries = typeof dates === "object" && dates !== null && !Array.isArray(dates) ? Object.entries(dates) : [];
-  const valid = entries.filter((entry): entry is [string, string] => typeof entry[1] === "string");
-  if (entries.length === 0 || valid.length < entries.length) {
-    // The script always writes { "<path>": "<ISO date>", ... }; anything else is a bug there, not a reason to fail the build.
-    console.warn(`sitemap: ${datesFile} is not an object of date strings, <lastmod> omitted where missing (run bash ci/sitemap-lastmod.sh).`);
-  }
-  return Object.fromEntries(valid);
-}
 
 /** The home page stays the bare origin ("https://thehot.vn"); other paths resolve against it. */
 function pageUrl(path: string): string {
