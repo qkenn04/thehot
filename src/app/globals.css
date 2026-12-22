@@ -54,6 +54,7 @@
     --anchor-inset: 3rem;
     --anchor-top: calc(var(--anchor-inset) + var(--text-small) * 1.5);
     --wide-inset: 0px;
+    --floating-contact-clearance: 1.5rem;
     background: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -64,9 +65,20 @@
     text-rendering: optimizeLegibility;
   }
 
+  @media (width < 40rem) {
+    :root:has([data-floating-contact]) {
+      --floating-contact-clearance: 5.25rem;
+      scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    }
+  }
+
   @media (width >= 40rem) {
     html {
       --anchor-inset: 4rem;
+    }
+
+    :root:has([data-floating-contact]) {
+      --floating-contact-clearance: 9rem;
     }
   }
 

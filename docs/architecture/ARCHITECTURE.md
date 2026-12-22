@@ -1,6 +1,6 @@
 # Kiến trúc The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
 
 Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ tầng ở mức đã thấy trong `Jenkinsfile`. Địa chỉ máy chủ, cổng nội bộ, đường dẫn trên máy chủ, cấu hình nginx và script deploy nằm ở repo riêng tư `qkenn04/infra-qkenn`.
 
@@ -175,7 +175,7 @@ Pipeline không chạy song song (`disableConcurrentBuilds`), timeout 30 phút. 
 
 ### 4.3 Khách đặt bàn
 
-1. Khách bấm "Đặt bàn" (nút nổi hoặc menu) → `/reservation`.
+1. Khách bấm "Đặt bàn" từ menu hoặc cụm liên hệ nhanh (thanh sát đáy trên điện thoại, cụm góc phải dưới trên màn hình rộng hơn) → `/reservation`. Cụm liên hệ nhanh ẩn trên trang đặt bàn.
 2. Khách nhập ngày, giờ, số khách và thông tin liên hệ. Đến bước 3, khách kiểm tra rồi bấm gửi.
 3. API kiểm Origin, hạn mức IP, kích thước và dữ liệu. SMTP nhận thư thì API trả 202, form chuyển sang màn chờ quán gọi. Nếu lỗi, khách có thể thử lại hoặc gọi hotline.
 

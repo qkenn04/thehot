@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { CalendarCheck, Phone } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { siFacebook, siMessenger, siZalo } from "simple-icons";
 import { trackAttrs } from "@/lib/analytics";
 import { site } from "../nokto/site";
@@ -26,11 +26,14 @@ const contactItems = [
 
 /** Fixed reservation CTA and quick contact bubbles for the restaurant's most useful channels. */
 export function FloatingContact() {
+  const pathname = usePathname();
   const t = useTranslations();
   const reduce = useReducedMotion() ?? false;
 
+  if (pathname === "/reservation") return null;
+
   return (
-    <aside className={styles.shell} aria-label={t("common.quickContact")}>
+    <aside className={styles.shell} aria-label={t("common.quickContact")} data-floating-contact="">
       <div className={styles.bubbles}>
         {contactItems.map(({ label, href, icon, className, method }, index) => (
           <motion.a
@@ -53,6 +56,7 @@ export function FloatingContact() {
         ))}
       </div>
       <motion.div
+        className={styles.bookingWrap}
         initial={reduce ? { opacity: 0 } : { opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: reduce ? 0.15 : 0.55, delay: reduce ? 0 : 0.28 }}

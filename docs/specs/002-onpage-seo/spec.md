@@ -1,6 +1,6 @@
 # 002: SEO trên trang
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0005), [Lộ trình M1, M2](../../plan/roadmap.md#m2-on-page-và-dữ-liệu-có-cấu-trúc)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0005), [Lộ trình M1, M2](../../plan/roadmap.md#m2-on-page-và-dữ-liệu-có-cấu-trúc)
 
 Những gì Google, Facebook và Zalo đọc được từ chính các trang của https://thehot.vn: tiêu đề và mô tả trong kết quả tìm kiếm, ảnh khi chia sẻ link, dữ liệu có cấu trúc (JSON-LD) về quán, chữ alt của ảnh và phần chữ giới thiệu trên trang. Mục tiêu là để người tìm "quán nhậu chill Đà Lạt", "beer garden Đà Lạt" hay tên quán thấy đúng trang, với thông tin khớp Google Business Profile.
 
@@ -123,7 +123,7 @@ Mỗi trang chính có ảnh chia sẻ 1200×630 riêng, làm từ ảnh ngang t
 
 - Menu điều hướng chỉ được render khi khách bấm nút "Menu" (`PersistentChrome.tsx`), nên HTML mà máy tìm kiếm nhận chỉ có link tới `/`, `/menu`, `/reservation`; `/about`, `/menu/list`, `/terms`, `/privacy` chỉ được biết qua sitemap.
 - Footer của mọi trang có dòng link tới 6 trang (`site.footerNav`): Thực đơn, Bảng giá món, Về The Hot, Đặt bàn, Thông tin đặt bàn, Bảo mật thông tin. `SiteFooter` là Server Component nên link nằm sẵn trong HTML, không cần bấm hay chạy JavaScript.
-- Footer có khoảng đệm dưới bằng chiều cao cụm nút liên hệ nổi (`FloatingContact`, che 120px trên điện thoại, 129px từ 768px trở lên) cộng `safe-area-inset-bottom`, để khi cuộn hết trang không link hay chữ nào của footer nằm dưới cụm nút. Đổi kích thước `FloatingContact` thì đo và sửa lại khoảng đệm này.
+- Để các nút liên hệ không che nội dung footer khi cuộn hết trang, khoảng đệm dưới là `5.25rem` khi thanh liên hệ nằm sát đáy (dưới `40rem`), `9rem` khi cụm nút nằm ở góc phải dưới và `1.5rem` khi cụm nút ẩn (trang đặt bàn). Cả ba mức đều cộng `safe-area-inset-bottom`.
 
 ## 4. Dữ liệu
 
