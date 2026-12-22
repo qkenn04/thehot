@@ -73,7 +73,7 @@ Spec của từng tính năng:
 
 ## 7. Tiêu chí nghiệm thu cấp sản phẩm
 
-`POST /api/reservation` nhận JSON tối đa 4096 byte từ đúng Origin. `date` dạng YYYY-MM-DD từ hôm nay theo giờ Việt Nam, `time` theo khung nửa giờ từ 16:30 đến 21:00, `guests` là số nguyên 1–8. `firstName` và `lastName` tối đa 50 ký tự mỗi trường, `phone` bắt buộc. Có thể bỏ `email` và `notes` (tối đa 500 ký tự ghi chú).
+`POST /api/reservation` nhận JSON tối đa 4096 byte từ đúng Origin. `date` dạng YYYY-MM-DD từ hôm nay theo giờ Việt Nam, `time` theo khung nửa giờ từ 16:30 đến 21:00 và không được là giờ đã qua theo giờ Việt Nam, `guests` là số nguyên 1–8. `name` bắt buộc, không chỉ khoảng trắng và tối đa 100 ký tự. `phone` bắt buộc, sau khi bỏ khoảng trắng, chấm, gạch ngang và ngoặc tròn phải là số Việt Nam 10–11 chữ số hoặc số quốc tế 8–15 chữ số theo định dạng hỗ trợ. Có thể bỏ `email` và `notes` (tối đa 500 ký tự ghi chú).
 
 API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai, 413 khi vượt kích thước, 429 khi hết 5 lượt mỗi IP trong một giờ, 502 khi gửi lỗi hoặc quá 10 giây, 503 khi thiếu cấu hình.
 

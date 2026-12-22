@@ -18,7 +18,7 @@ export const reservation = {
   image: { src: hotImage("friends.jpg"), alt: "Khách ghé The Hot Beer Garden Đà Lạt" },
   availableTimes: ["16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],
   guests: { min: 1, max: 8, initial: 2, overflowNote: `Kéo hội đông hơn hoặc muốn đến giờ khác? Gọi ${site.phone}, The Hot hỗ trợ nhé.` },
-  nameMaxLength: 50,
+  nameMaxLength: 100,
   notesMaxLength: 500,
   steps: [
     { number: 1, label: "Khi nào", title: "Đi hôm nào?" },
@@ -39,8 +39,7 @@ export const reservation = {
     date: { label: "Ngày", hint: "Ngày dự kiến" },
     time: { label: "Giờ", hint: "Giờ dự kiến" },
     guests: { label: "Số khách", hint: "1 – 8" },
-    firstName: { label: "Tên" },
-    lastName: { label: "Họ" },
+    name: { label: "Họ tên" },
     email: { label: "Email (không bắt buộc)", placeholder: "ten@example.com" },
     phone: { label: "Điện thoại" },
     notes: { label: "Ghi chú", placeholder: "Hội mình đi sinh nhật? Có ai dị ứng món nào? Ghi ở đây nhé…", hint: "Không bắt buộc, tối đa 500 ký tự" },

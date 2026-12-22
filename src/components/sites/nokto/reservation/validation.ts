@@ -5,8 +5,7 @@ export type ReservationData = {
   date: string;
   time: string;
   guests: number;
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   phone: string;
   notes: string;
@@ -19,19 +18,33 @@ export const initialReservation: ReservationData = {
   date: "",
   time: "",
   guests: reservation.guests.initial,
-  firstName: "",
-  lastName: "",
+  name: "",
   email: "",
   phone: "",
   notes: "",
 };
 
-// Same patterns as the source: Zod's email check and a loose phone format.
 const EMAIL_PATTERN = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/;
-const PHONE_PATTERN = /^[+0-9()\-\s.]{6,}$/;
+const PHONE_PATTERN = /^(?:0[1-9]\d{8,9}|(?:\+|00)?[1-9]\d{7,14})$/;
 
 export function minimumReservationDate() {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+}
+
+export function isPastSlot(date: string, time: string): boolean {
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute] = time.split(":").map(Number);
+  const nowParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+  const current = Object.fromEntries(nowParts.map(({ type, value }) => [type, Number(value)]));
+  return Date.UTC(year, month - 1, day, hour, minute) <= Date.UTC(current.year, current.month - 1, current.day, current.hour, current.minute);
 }
 
 /** Step 1: date (from today), a listed time slot, and 1–8 guests. */
@@ -40,22 +53,21 @@ export function validateWhen({ date, time, guests }: ReservationData, locale: "v
   const result: FieldErrors = {};
   if (!date) result.date = errors.required;
   else if (date < minimumReservationDate()) result.date = errors.dateMin;
-  if (!(reservation.availableTimes as readonly string[]).includes(time)) result.time = errors.timeRequired;
+  if (!(reservation.availableTimes as readonly string[]).includes(time) || isPastSlot(date, time)) result.time = errors.timeRequired;
   if (!Number.isInteger(guests) || guests < reservation.guests.min || guests > reservation.guests.max) {
     result.guests = errors.guestsRange;
   }
   return result;
 }
 
-export function validateWho({ firstName, lastName, email, phone, notes }: ReservationData, locale: "vi" | "en" = "vi"): FieldErrors {
+export function validateWho({ name, email, phone, notes }: ReservationData, locale: "vi" | "en" = "vi"): FieldErrors {
   const { errors } = reservationContent[locale];
   const result: FieldErrors = {};
-  if (!firstName.trim() || firstName.length > reservation.nameMaxLength) result.firstName = errors.required;
-  if (!lastName.trim() || lastName.length > reservation.nameMaxLength) result.lastName = errors.required;
+  if (!name.trim() || name.length > reservation.nameMaxLength) result.name = errors.required;
   const trimmedEmail = email.trim();
   if (trimmedEmail && !EMAIL_PATTERN.test(trimmedEmail)) result.email = errors.emailFormat;
   if (!phone.trim()) result.phone = errors.required;
-  else if (!PHONE_PATTERN.test(phone.trim())) result.phone = errors.phoneFormat;
+  else if (!PHONE_PATTERN.test(phone.replace(/[\s.()\-]/g, ""))) result.phone = errors.phoneFormat;
   if (notes.length > reservation.notesMaxLength) result.notes = errors.notesLength;
   return result;
 }

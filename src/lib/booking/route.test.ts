@@ -6,7 +6,7 @@ vi.mock("nodemailer", () => ({ createTransport: () => ({ sendMail }) }));
 
 const origin = "https://thehot.vn";
 const valid = JSON.stringify({
-  date: "2099-12-20", time: "19:00", guests: 4, firstName: "Lan", lastName: "Nguyễn", phone: "0901234567",
+  date: "2099-12-20", time: "19:00", guests: 4, name: "Nguyễn Lan", phone: "0901234567",
 });
 
 beforeEach(() => {

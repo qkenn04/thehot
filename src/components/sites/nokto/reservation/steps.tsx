@@ -113,8 +113,7 @@ export function WhoStep({ data, errors, onUpdate }: StepProps) {
   const locale = useLocale() === "en" ? "en" : "vi";
   const reservation = reservationContent[locale];
   const { fields, steps } = reservation;
-  const firstNameId = useId();
-  const lastNameId = useId();
+  const nameId = useId();
   const emailId = useId();
   const phoneId = useId();
   const notesId = useId();
@@ -123,30 +122,17 @@ export function WhoStep({ data, errors, onUpdate }: StepProps) {
     <Stack gap={10}>
       <StepHeader step={steps[1]} />
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-        <Field id={firstNameId} label={fields.firstName.label} error={errors.firstName}>
+        <Field id={nameId} label={fields.name.label} error={errors.name}>
           <TextInput
-            id={firstNameId}
-            name="firstName"
+            id={nameId}
+            name="name"
             type="text"
             maxLength={reservation.nameMaxLength}
-            autoComplete="given-name"
-            value={data.firstName}
-            invalid={Boolean(errors.firstName)}
-            aria-describedby={describedBy(firstNameId, errors.firstName)}
-            onChange={(event) => onUpdate("firstName", event.target.value)}
-          />
-        </Field>
-        <Field id={lastNameId} label={fields.lastName.label} error={errors.lastName}>
-          <TextInput
-            id={lastNameId}
-            name="lastName"
-            type="text"
-            maxLength={reservation.nameMaxLength}
-            autoComplete="family-name"
-            value={data.lastName}
-            invalid={Boolean(errors.lastName)}
-            aria-describedby={describedBy(lastNameId, errors.lastName)}
-            onChange={(event) => onUpdate("lastName", event.target.value)}
+            autoComplete="name"
+            value={data.name}
+            invalid={Boolean(errors.name)}
+            aria-describedby={describedBy(nameId, errors.name)}
+            onChange={(event) => onUpdate("name", event.target.value)}
           />
         </Field>
         <Field id={phoneId} label={fields.phone.label} error={errors.phone}>
@@ -203,7 +189,7 @@ export function ReservationSummary({ data }: { data: ReservationData }) {
   const t = useTranslations("reservation.summary");
   const empty = locale === "en" ? t("empty") : "\u2014";
   const labels = reservation.summary.fields;
-  const name = [data.lastName, data.firstName].filter(Boolean).join(" ");
+  const name = data.name;
   const rows: SummaryRow[] = [
     { label: labels.date, value: data.date ? (locale === "en" ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(data.date)) : formatReservationDate(data.date)) : empty },
     { label: labels.time, value: data.time || empty },

@@ -20,7 +20,7 @@ function Detail({ label, children, highlight }: { label: string; children: React
 }
 
 export async function buildBookingEmail(data: ReservationData) {
-  const name = `${data.lastName} ${data.firstName}`;
+  const name = data.name;
   const date = formatReservationDate(data.date);
   const tel = `tel:${data.phone.replace(/[^+0-9]/g, "")}`;
   const html = await render(
