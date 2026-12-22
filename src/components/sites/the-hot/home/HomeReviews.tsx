@@ -22,7 +22,7 @@ export function HomeReviews() {
         <div className={styles.headerCopy}>
           <Text variant="label" tone="accent" className={styles.sectionLabel}><Quote aria-hidden size={15} /> {t("label")}</Text>
           <Heading as="h2" level="h1" id="home-reviews-title" className={styles.sectionTitle}>
-            {english ? t("title") : <>Ghé rồi <span className={cx(styles.titleSticker, styles.titleStickerCoral)}>kể lại.</span></>}
+            {english ? t("title") : <>Khách nói gì về <span className={cx(styles.titleSticker, styles.titleStickerCoral)}>The Hot</span></>}
           </Heading>
         </div>
         <a {...mapLink} className={cx(styles.textLink, styles.reviewsHeaderLink)}>

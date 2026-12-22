@@ -202,3 +202,26 @@ export function blogPostJsonLd(post: BlogArticle): string {
     },
   ]);
 }
+
+export function faqPageJsonLd(
+  items: readonly { question: string; answer: string }[],
+  locale: Locale = "vi",
+): string {
+  const url = absolute(localizedPath("/hoi-dap", locale));
+  return serialize([
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      inLanguage: locale === "en" ? "en" : "vi-VN",
+      mainEntity: items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ]);
+}

@@ -28,7 +28,7 @@ export function HomeGallery() {
         <div className={styles.headerCopy}>
           <Text variant="label" tone="accent" className={styles.sectionLabel}><Camera aria-hidden size={14} /> {t("label")}</Text>
           <Heading as="h2" level="h1" id="home-gallery-title" className={styles.sectionTitle}>
-            {english ? t("title") : <>Hội mình <span className={styles.titleSticker}>ở đây.</span></>}
+            {english ? t("title") : <>Không gian <span className={styles.titleSticker}>quán</span></>}
           </Heading>
           <Text tone="muted" measure="comfort" className={styles.headerDescription}>{t("description")}</Text>
         </div>

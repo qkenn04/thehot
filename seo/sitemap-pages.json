@@ -126,6 +126,14 @@
       ]
     },
     {
+      "path": "/hoi-dap",
+      "sources": [
+        "src/app/[locale]/hoi-dap/page.tsx",
+        "src/app/[locale]/hoi-dap/FaqPage.tsx",
+        "public/sites/the-hot-beer-garden/images/welcome.jpg"
+      ]
+    },
+    {
       "path": "/blog",
       "sources": [
         "src/app/[locale]/blog/page.tsx",
@@ -366,7 +374,17 @@
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "messages/en.json"
       ]
+    },
+    {
+      "path": "/en/faq",
+      "sources": [
+        "src/app/[locale]/faq/page.tsx",
+        "src/app/[locale]/hoi-dap/FaqPage.tsx",
+        "public/sites/the-hot-beer-garden/images/welcome.jpg",
+        "messages/en.json"
+      ]
     }
   ],
+  "exclude": ["/en/hoi-dap", "/faq"],
   "dynamic": []
 }

@@ -127,6 +127,11 @@ export function HeroIntro() {
               </Text>
             </div>
             <HeroHeadline reduce={reduce} />
+            <div className={styles.enter} style={enter(14, 0.45, 0.8)}>
+              <Text tone="soft" measure="comfort" className={`max-lg:text-white/90 ${styles.body}`}>
+                {t("home.hero.summary")}
+              </Text>
+            </div>
             <div className={styles.enter} style={enter(16, 0.55, 0.8)}>
               <Text weight="semibold" tone="accent" tracking="normal" className={styles.editorial}>
                 {t("home.hero.editorial")}

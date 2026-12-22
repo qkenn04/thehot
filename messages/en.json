@@ -5,6 +5,7 @@
     "beerGarden": "Beer garden in Da Lat",
     "about": "About The Hot",
     "reservation": "Book a table",
+    "faq": "FAQ",
     "terms": "Booking information",
     "privacy": "Privacy policy",
     "blog": "Blog",
@@ -52,6 +53,7 @@
     "hero": {
       "label": "THE HOT DA LAT",
       "punchline": "comes alive.",
+      "summary": "Outdoor beer garden at 28 Suong Nguyet Anh, Da Lat. Open daily 16:30 to 24:00, bar snacks from 39,000 VND.",
       "editorial": "Bar bites. Cold beer. Music.",
       "body": "Come to The Hot with friends after work or on the weekend. Order a few dishes, have a drink, and catch up over a night in Da Lat.",
       "menu": "View the menu",
@@ -71,8 +73,8 @@
       "bookingLink": "book a table in advance"
     },
     "gallery": {
-      "label": "01 / Photo gallery",
-      "title": "Friends at The Hot.",
+      "label": "01 / Friends at The Hot.",
+      "title": "The space",
       "description": "Music, sharing plates, and friends around the table. Take a look around The Hot before making plans.",
       "eventsLink": "See upcoming events",
       "filterLabel": "Filter gallery photos",
@@ -137,8 +139,8 @@
         }
       },
       "sample": "Example event",
-      "label": "02 / What's on",
-      "title": "Events at The Hot.",
+      "label": "02 / Events at The Hot.",
+      "title": "Upcoming events",
       "description": "Look back at past events and make plans for the next one. Every night at The Hot is a story to share with friends.",
       "facebookSchedule": "Schedule on Facebook",
       "filterLabel": "Filter events by status",
@@ -173,8 +175,8 @@
       "note": "Pick a time, book a table, and bring your friends."
     },
     "reviews": {
-      "label": "03 / Guest reviews",
-      "title": "What guests say.",
+      "label": "03 / What guests say.",
+      "title": "What guests say about The Hot",
       "rating": "Rated {rating} out of 5 stars",
       "month": "{month}",
       "more": "Read more on Google Maps"
@@ -814,6 +816,10 @@
       "title": "Privacy policy | The Hot Beer Garden Da Lat",
       "description": "Read the privacy policy for The Hot Beer Garden in Da Lat, including how the site uses booking form details, cookies and analytics, and how to contact support."
     },
+    "faq": {
+      "title": "FAQ | The Hot Beer Garden Da Lat",
+      "description": "Answers about The Hot Beer Garden in Da Lat: opening hours 16:30 to 24:00, address at 28 Suong Nguyet Anh, table booking, and food prices from 39,000 VND."
+    },
     "share": {
       "innerAlt": "The Hot Beer Garden Da Lat | Da Lat lights up, The Hot comes alive.",
       "homeAlt": "The Hot Beer Garden Da Lat | Da Lat lights up, The Hot comes alive."
@@ -852,7 +858,29 @@
       "about": "About The Hot",
       "reservation": "Book a table",
       "terms": "Hours & address",
-      "privacy": "Privacy policy"
+      "privacy": "Privacy policy",
+      "faq": "FAQ"
+    }
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": {
+      "hours": {
+        "question": "What time is The Hot open?",
+        "answer": "Every day from 16:30 to 24:00."
+      },
+      "location": {
+        "question": "Where is The Hot?",
+        "answer": "28 Suong Nguyet Anh, Lam Vien Ward, Da Lat."
+      },
+      "booking": {
+        "question": "How do I book a table?",
+        "answer": "Book at thehot.vn/reservation and we call back to confirm, or call 0967 539 939."
+      },
+      "price": {
+        "question": "How much does food cost?",
+        "answer": "Bar snacks from 39,000 VND, with combos for 4 and 6 people including Tiger beer. Prices include VAT."
+      }
     }
   },
   "blog": {

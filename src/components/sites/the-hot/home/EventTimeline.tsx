@@ -63,7 +63,7 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
         <div className={styles.headerCopy}>
           <Text variant="label" tone="accent" className={styles.sectionLabel}><Ticket aria-hidden size={15} /> {t("label")}</Text>
           <Heading as="h2" level="h1" id="home-events-title" className={styles.sectionTitle}>
-            {locale === "en" ? t("title") : <>Lịch <span className={cx(styles.titleSticker, styles.titleStickerCoral)}>lên mood.</span></>}
+            {locale === "en" ? t("title") : <>Sự kiện <span className={cx(styles.titleSticker, styles.titleStickerCoral)}>sắp tới</span></>}
           </Heading>
           <Text tone="muted" measure="comfort" className={styles.headerDescription}>{t("description")}</Text>
         </div>

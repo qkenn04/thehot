@@ -49,7 +49,11 @@ export function LanguageSwitch({
         const active = locale === targetLocale;
         const { code, labelKey } = LOCALE_META[targetLocale];
         const SwitchLink = targetLocale === "vi" ? NextLink : Link;
-        const href = isBlogDetail && !active ? "/blog" : pathname;
+        const href =
+          isBlogDetail && !active ? "/blog"
+          : pathname === "/hoi-dap" && targetLocale === "en" ? "/faq"
+          : pathname === "/faq" && targetLocale === "vi" ? "/hoi-dap"
+          : pathname;
         return (
           <Fragment key={targetLocale}>
             {index > 0 ? (
