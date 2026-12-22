@@ -7,6 +7,13 @@ import index from "@/content/blog/index.json";
 import { localizedPath } from "@/seo/alternates";
 import { routing, type Locale } from "@/i18n/routing";
 
+const localeSchema = z.enum(routing.locales);
+const indexEntrySchema = z.object({
+  locale: localeSchema,
+  file: z.string().min(1),
+  heroPosition: z.string().min(1).optional(),
+});
+
 export type PostSlug = keyof typeof index;
 export const postSlugs = Object.keys(index) as PostSlug[];
 
@@ -14,7 +21,6 @@ export function postLocale(slug: PostSlug): Locale {
   return localeSchema.parse(index[slug].locale);
 }
 
-const localeSchema = z.enum(routing.locales);
 const partySize = z.number().int().positive();
 const frontMatterSchema = z.object({
   title: z.string().min(1),
@@ -35,20 +41,24 @@ export function getPost(slug: PostSlug) {
     return [line.slice(0, separator), JSON.parse(line.slice(separator + 1))];
   });
 
-  const locale = postLocale(slug);
+  const entry = indexEntrySchema.parse(index[slug]);
 
   return {
     ...frontMatterSchema.parse(Object.fromEntries(fields)),
     slug,
-    locale,
-    href: localizedPath(`/blog/${slug}`, locale),
-    image: hotImage(index[slug].file),
+    locale: entry.locale,
+    href: localizedPath(`/blog/${slug}`, entry.locale),
+    image: hotImage(entry.file),
+    heroPosition: entry.heroPosition ?? "center 24%",
     body: body.trimStart(),
   };
 }
 
 export function getPosts(locale: Locale) {
-  return postSlugs.filter((slug) => postLocale(slug) === locale).map(getPost);
+  return postSlugs
+    .filter((slug) => postLocale(slug) === locale)
+    .map(getPost)
+    .sort((a, b) => b.published.localeCompare(a.published));
 }
 
 export type BlogArticle = ReturnType<typeof getPost>;

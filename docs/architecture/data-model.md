@@ -1,6 +1,6 @@
 # Mô hình dữ liệu nội dung
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
 
 Site không có cơ sở dữ liệu. "Dữ liệu" là các module TypeScript, file JSON và file trong `public/` mà trang, metadata, JSON-LD và sitemap cùng đọc. Nguồn sự thật là chính các file đó (kiểu TypeScript là schema); file này giải thích điều code không nói: ai đọc gì, bất biến nào không được phá, và đổi dữ liệu thế nào. Tính tới 2026-10-14.
 
@@ -167,7 +167,7 @@ Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 s�
 
 ### 5.8 Bài blog
 
-[Danh mục blog](../../src/content/blog/index.json) ánh xạ slug tới `locale` và tên ảnh bìa. Bộ đọc bài lọc danh sách theo locale, còn bộ kiểm sitemap dùng cùng danh mục để xác định URL hợp lệ của từng bài. Tệp Markdown chứa tiêu đề, mô tả, ngày và nội dung, thêm số người cùng giá mỗi người khi bài có ví dụ mức chi cho nhóm. Xem [cách thêm bài](../dev/blog.md).
+[Danh mục blog](../../src/content/blog/index.json) ánh xạ slug tới `locale` và tên ảnh bìa. Bộ đọc bài lọc theo locale và xếp theo ngày đăng, giữ thứ tự trong danh mục khi trùng ngày. Bộ kiểm sitemap dùng danh mục để xác định URL hợp lệ của từng bài. Cấu hình `sources` của bài theo dõi cả ảnh bìa và ảnh dùng trong thân bài. Tệp Markdown chứa tiêu đề, mô tả, ngày và nội dung, thêm số người cùng giá mỗi người khi bài có ví dụ mức chi cho nhóm. Xem [cách thêm bài](../dev/blog.md).
 
 ## 6. Trường dẫn xuất
 

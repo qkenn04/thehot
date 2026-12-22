@@ -1,6 +1,6 @@
 # Đặc tả sản phẩm: The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-21 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
 
 ## 1. Tóm tắt một đoạn
 
@@ -59,7 +59,7 @@ Tính tới 2026-10-14:
 | Trang chủ | `/`: video hero, slogan, gallery ảnh quán, dòng sự kiện | [Mô hình dữ liệu](../architecture/data-model.md) |
 | Menu | `/menu` (sách lật, tab "Món ăn chơi" 10 trang và tab "Premium" 12 trang ảnh menu), `/menu/list` (bảng giá theo nhóm món, cùng hai tab; món Premium có tên tiếng Anh); `/the-hot/menu` chuyển hướng 308 về `/menu` | [Mô hình dữ liệu](../architecture/data-model.md#52-menu) |
 | Quán nhậu Đà Lạt | `/beer-garden`: thông tin quán, gallery 7 ảnh, đường đi, món và combo nổi bật, giá bia, sự kiện sắp tới, hỏi đáp và đặt bàn. Có liên kết ở chân trang | [Quy ước route](../dev/frontend.md) |
-| Blog | `/blog` và `/en/blog` có danh sách riêng theo ngôn ngữ. Hai bài tiếng Anh dùng dữ liệu menu thật, có liên kết đến menu và đặt bàn. | G2 |
+| Blog | `/blog` và `/en/blog` có danh sách riêng theo ngôn ngữ, xếp bài mới đăng lên đầu. Bài có ví dụ mức chi dùng giá từ menu. Bài tiếng Anh có nút xem menu và đặt bàn. | G2 |
 | Giới thiệu, đặt bàn | `/about`, `/reservation` (form 3 bước, gửi email cho quán), `/terms` ("Thông tin đặt bàn": địa chỉ, giờ, cách đặt), `/privacy` | NG2 |
 | Liên hệ | Nút liên hệ nổi và nút Đặt bàn trên mọi trang | G3 |
 | SEO | Sitemap tự động, tiêu đề và mô tả cho tìm kiếm, ảnh chia sẻ, JSON-LD `Restaurant` | Spec `001-sitemap-automation`, `002-onpage-seo` |
@@ -88,6 +88,7 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 | AC-07 | Ngân sách PERF-01 đến PERF-03 đạt trên PageSpeed Mobile của trang chủ | [Số đo](../dev/perf.md) |
 | AC-08 | Sự kiện từ Instagram lấy tên từ dòng nội dung đầu tiên của bài đăng. Bài thiếu tên sự kiện bị bỏ qua. | `npm run test -- scripts/events-worker/scrape.test.ts` |
 | AC-09 | Gallery `/beer-garden` hiển thị 7 thẻ, mỗi thẻ một ảnh. Kéo ngang để đổi thẻ, vuốt dọc để cuộn trang. Có thể mở ảnh bằng Enter và đóng bằng Escape | Kiểm bằng Chrome với chuột, cảm ứng giả lập và bàn phím |
+| AC-10 | Hai danh sách blog đưa bài mới nhất lên đầu theo ngày đăng. Bài cùng ngày giữ thứ tự khai báo trong danh mục | `npm test` kiểm URL và thứ tự cho cả hai ngôn ngữ |
 
 ## 8. Definition of Done
 

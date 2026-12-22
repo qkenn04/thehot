@@ -36,7 +36,9 @@ export function BlogPost({ post }: { post: BlogArticle }) {
       <main id="main-content" className="relative bg-background pb-20">
         <article>
           <Section as="header" padY="none" relative isolate className="pt-[8.5rem] pb-12 sm:pt-[9.5rem] lg:max-xl:pt-44 lg:pb-20">
-            <Image src={post.image} alt="" fill sizes="100vw" fetchPriority="high" loading="eager" quality={55} className="-z-20 object-cover" />
+            <div aria-hidden className={styles.heroBackdrop}>
+              <Image src={post.image} alt="" fill sizes="(min-width: 80rem) 1440px, 100vw" fetchPriority="high" loading="eager" quality={55} className="object-cover" style={{ objectPosition: post.heroPosition }} />
+            </div>
             <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-background/60 via-background/75 to-background" />
             <div className="max-w-[68ch] lg:mx-auto">
               <BlogBreadcrumb title={post.title} />
@@ -70,7 +72,7 @@ export function BlogPost({ post }: { post: BlogArticle }) {
           </div>
         </article>
         <Section padY="none" className="mt-[4.5rem]">
-          <div className="border-t border-border pt-12">
+          <div className="mx-auto max-w-[80rem] border-t border-border pt-12">
             <Heading className="mb-7">{t("relatedPosts")}</Heading>
             <BlogCards locale={post.locale} except={post.slug} />
           </div>

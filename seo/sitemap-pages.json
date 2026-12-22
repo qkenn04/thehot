@@ -134,7 +134,8 @@
         "src/seo/structured-data.ts",
         "public/sites/the-hot-beer-garden/images/space.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
-        "public/sites/the-hot-beer-garden/images/friends.jpg"
+        "public/sites/the-hot-beer-garden/images/friends.jpg",
+        "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg"
       ]
     },
     {
@@ -174,6 +175,20 @@
       ]
     },
     {
+      "path": "/blog/dalat-evening-seating-guide",
+      "sources": [
+        "src/app/[locale]/blog/dalat-evening-seating-guide/page.tsx",
+        "src/content/blog/index.json",
+        "src/content/blog/dalat-evening-seating-guide.md",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "messages/vi.json",
+        "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/space.jpg"
+      ]
+    },
+    {
       "path": "/en/blog",
       "sources": [
         "src/app/[locale]/blog/page.tsx",
@@ -183,8 +198,10 @@
         "messages/en.json",
         "src/content/blog/da-lat-beer-garden-guide.md",
         "src/content/blog/da-lat-group-dinner-nhau.md",
+        "src/content/blog/da-lat-evening-table-guide.md",
         "public/sites/the-hot-beer-garden/images/night.jpg",
-        "public/sites/the-hot-beer-garden/images/friends.jpg"
+        "public/sites/the-hot-beer-garden/images/friends.jpg",
+        "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg"
       ]
     },
     {
@@ -209,6 +226,20 @@
         "messages/en.json",
         "src/content/blog/da-lat-group-dinner-nhau.md",
         "public/sites/the-hot-beer-garden/images/friends.jpg"
+      ]
+    },
+    {
+      "path": "/en/blog/da-lat-evening-table-guide",
+      "sources": [
+        "src/app/[locale]/blog/da-lat-evening-table-guide/page.tsx",
+        "src/content/blog/index.json",
+        "src/content/blog/da-lat-evening-table-guide.md",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "messages/en.json",
+        "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/space.jpg"
       ]
     },
     {

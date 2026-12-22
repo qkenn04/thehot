@@ -61,14 +61,23 @@ describe("Blog menu prices", () => {
   });
 });
 
+it("lists the newest posts first per locale and keeps declaration order for ties", () => {
+  expect(getPosts("en").map(({ href }) => href)).toEqual([
+    "/en/blog/da-lat-evening-table-guide",
+    "/en/blog/da-lat-beer-garden-guide",
+    "/en/blog/da-lat-group-dinner-nhau",
+  ]);
+  expect(getPosts("vi").map(({ href }) => href)).toEqual([
+    "/blog/dalat-evening-seating-guide",
+    "/blog/dinner-with-friends-dalat",
+    "/blog/dalat-beer-guide",
+    "/blog/dalat-group-dining-combos",
+  ]);
+});
 
-it("keeps English articles in their own list with prices from the current menu", () => {
+it("checks English price tables against the current menu", () => {
   const beer = getPost("da-lat-beer-garden-guide");
   const dinner = getPost("da-lat-group-dinner-nhau");
-  expect(getPosts("en").map(({ href }) => href)).toEqual([beer.href, dinner.href]);
-  expect(getPosts("vi").map(({ href }) => href)).toEqual([
-    "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos",
-  ]);
   expect(beer.people).toBeUndefined();
   expect(beer.perPerson).toBeUndefined();
   const tables = [
