@@ -2,8 +2,8 @@
   "dinner-with-friends-dalat": { "locale": "vi", "file": "space.jpg" },
   "dalat-beer-guide": { "locale": "vi", "file": "night.jpg" },
   "dalat-group-dining-combos": { "locale": "vi", "file": "friends.jpg" },
-  "dalat-evening-seating-guide": { "locale": "vi", "file": "hero-video-poster.jpg" },
+  "dalat-evening-seating-guide": { "locale": "vi", "file": "hero-video-poster.jpg", "heroPosition": "center 58%" },
   "da-lat-beer-garden-guide": { "locale": "en", "file": "night.jpg" },
   "da-lat-group-dinner-nhau": { "locale": "en", "file": "friends.jpg" },
-  "da-lat-evening-table-guide": { "locale": "en", "file": "hero-video-poster.jpg" }
+  "da-lat-evening-table-guide": { "locale": "en", "file": "hero-video-poster.jpg", "heroPosition": "center 58%" }
 }

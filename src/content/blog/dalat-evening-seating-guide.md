@@ -17,7 +17,7 @@ Bạn có thể hỏi trước nhân viên xem tối đó có thể xếp bàn n
 
 Nếu nhóm bạn lên kế hoạch đi xem biểu diễn, điều đầu tiên cần tách bạch là giờ mở cửa của quán khác với lịch biểu diễn. Giờ mở cửa là khung giờ để hẹn nhau. Lịch trên trang chủ cho biết tối nào có chương trình được công bố.
 
-![Nhóm biểu diễn trên sân khấu The Hot](/sites/the-hot-beer-garden/images/night.jpg)
+![Nhóm biểu diễn trên sân khấu The Hot](/sites/the-hot-beer-garden/images/night.jpg) ![DJ và người biểu diễn trên sân khấu The Hot](/sites/the-hot-beer-garden/images/space.jpg)
 
 Vì vậy, trước khi chốt ngày hẹn, bạn nên vào trực tiếp mục [Lịch sự kiện](/#events) để xem tối dự định đi có chương trình gì không. Khi thấy có lịch phù hợp và cả nhóm đều muốn hướng mắt về sân khấu, bạn mới báo quán xếp vị trí gần sân khấu. Việc kiểm tra trước giúp nhóm chủ động sắp xếp lịch trình thay vì đến nơi rồi mới hỏi.
 

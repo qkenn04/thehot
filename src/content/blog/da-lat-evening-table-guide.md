@@ -17,7 +17,7 @@ Ask whether an outdoor table is available at the time you want. If you would rat
 
 The restaurant is open during its regular hours, but that does not mean there is a performance every night. Before you settle on a date, look at the [events section](/en#events) to see what has been announced.
 
-![Performers on stage at The Hot](/sites/the-hot-beer-garden/images/night.jpg)
+![Performers on stage at The Hot](/sites/the-hot-beer-garden/images/night.jpg) ![DJ and performer on stage at The Hot](/sites/the-hot-beer-garden/images/space.jpg)
 
 Once you find a night that suits your group, ask for a table near the stage when you book. If the performance is the main reason you are coming, check its start time too, and leave yourselves time to arrive and order.
 

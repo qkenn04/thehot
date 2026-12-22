@@ -31,9 +31,9 @@ export function BlogCards({ locale, except }: { locale: Locale; except?: PostSlu
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {getPosts(locale).filter((post) => post.slug !== except).map(({ slug, href, image, published, title, description }) => (
-        <NextLink key={slug} href={href} className="group flex min-w-0 flex-col gap-3">
+        <NextLink key={slug} href={href} className="group flex min-w-0 max-w-[27rem] flex-col gap-3">
           <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-surface">
-            <Image src={image} alt="" fill sizes="(min-width: 1280px) calc((100vw - 15rem) / 3), (min-width: 1024px) calc((100vw - 11.5rem) / 3), (min-width: 768px) calc((100vw - 9.5rem) / 2), (min-width: 640px) calc(100vw - 6rem), calc(100vw - 4rem)" className="object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" />
+            <Image src={image} alt="" fill sizes="(min-width: 1280px) 480px, (min-width: 1024px) calc((100vw - 11.5rem) / 3), (min-width: 768px) calc((100vw - 9.5rem) / 2), (min-width: 640px) calc(100vw - 6rem), calc(100vw - 4rem)" className="object-cover object-[center_24%] motion-safe:transition-transform motion-safe:group-hover:scale-105" />
           </div>
           <time dateTime={published} className="type-label text-xs! text-muted">{displayDate(published)}</time>
           <Heading as={except ? "h3" : "h2"} level="h3" balance={false} className="group-hover:text-accent">{title}</Heading>
