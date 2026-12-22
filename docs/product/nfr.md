@@ -1,6 +1,6 @@
 # Yêu cầu phi chức năng
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [Đặc tả sản phẩm](spec.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Số đo hiệu năng](../dev/perf.md), [Kiểm thử](../dev/testing.md), [Mô hình đe doạ](../security/threat-model.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Đặc tả sản phẩm](spec.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Số đo hiệu năng](../dev/perf.md), [Kiểm thử](../dev/testing.md), [Mô hình đe doạ](../security/threat-model.md), [Triển khai](../ops/deployment.md)
 
 File này là **ngân sách**: ngưỡng phải đạt và cách đo. Số đo thật nằm ở [dev/perf.md](../dev/perf.md); ở đây chỉ ghi kết quả gần nhất.
 
@@ -41,8 +41,8 @@ Speed Index (5,6 s ngày 2026-10-14) và dung lượng tải trong 10 giây đ�
 | Mã | Yêu cầu | Cách kiểm | Trạng thái |
 |---|---|---|---|
 | PRIV-01 | Chỉ chuyển dữ liệu đặt bàn đến hộp thư quán, không ghi vào log hoặc analytics. Bộ đếm giữ IP tối đa một giờ | Kiểm Network, Mailpit và code | Kiểm lại trên production sau deploy |
-| PRIV-02 | Không tải script nào đặt cookie theo dõi trước khi khách đồng ý | DevTools → Network, Application → Cookies trên trang mới mở | Đạt (2026-10-14: chưa có GA4); áp dụng cho GA4 theo [ADR 0007](../adr/0007-use-umami-and-consent-gated-ga4.md) |
-| PRIV-03 | Trang `/privacy` liệt kê mọi bên thứ ba nhận dữ liệu truy cập của khách | So danh sách request bên thứ ba trên trang với nội dung `/privacy` | Chưa đạt (2026-10-15): beacon Cloudflare Web Analytics chưa được nhắc trên production; spec 004 PR A thêm mục Cloudflare, mục Umami (hiện khi có tracker) và sửa mục "Tùy chọn hiển thị" (chờ duyệt, merge) |
+| PRIV-02 | Không tải script nào đặt cookie theo dõi trước khi khách đồng ý | DevTools → Network, Application → Cookies trên trang mới mở | Không áp dụng banner đồng ý: ADR 0011 quyết định tải GA4 cho mọi khách, tắt quảng cáo và Google Signals; Umami không dùng cookie |
+| PRIV-03 | Trang `/privacy` liệt kê mọi bên thứ ba nhận dữ liệu truy cập của khách | So danh sách request bên thứ ba trên trang với nội dung `/privacy` | Đạt: `/privacy` liệt kê Google Analytics, Umami, Ansvisor và Cloudflare Web Analytics cùng mục đích và dữ liệu xử lý |
 | PRIV-04 | Không gửi tên, số điện thoại hay nội dung khách nhập vào công cụ analytics | Review code; danh sách tham số cho phép (`src/lib/analytics.ts`) | Áp dụng từ spec 004 PR A: `track()` chỉ gửi `method`, `location`, `mode`, `event_id`, `network`, `party_size`; form đặt bàn chỉ gửi `party_size` |
 
 ## 5. Sẵn sàng và phục hồi
