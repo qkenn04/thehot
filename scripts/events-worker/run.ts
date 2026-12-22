@@ -4,7 +4,18 @@ import { join } from "node:path";
 import { getEventsDataDir } from "../../src/lib/events/config.ts";
 import { parseEventPost } from "../../src/lib/events/parse.ts";
 import { eventsFileSchema, type ParsedEvent } from "../../src/lib/events/schema.ts";
-import { fixturePosts, InstagramLoginRedirectError, scrapePosts } from "./scrape.ts";
+import { recordEmptyStreak } from "./empty-streak.ts";
+import { fixturePosts, InstagramReadError, login, scrapePosts } from "./scrape.ts";
+
+if (process.argv.includes("--login")) {
+  try {
+    await login();
+  } catch {
+    console.error("[events-worker] Không mở được Chrome để đăng nhập Instagram");
+    process.exit(1);
+  }
+  process.exit(0);
+}
 
 const dataDir = getEventsDataDir();
 if (!dataDir) {
@@ -16,7 +27,7 @@ const fixtureDir = process.env.EVENTS_FIXTURE_DIR?.trim();
 
 async function update(dir: string) {
   const started = performance.now();
-  const signal = AbortSignal.timeout(60_000);
+  const signal = AbortSignal.timeout(180_000);
   const events = new Map<string, ParsedEvent>();
   let postsRead = 0;
   let phase = "reading captions";
@@ -47,6 +58,11 @@ async function update(dir: string) {
 
     if (!postsRead) throw new Error("No posts read");
 
+    const streakFile = process.env.EVENTS_EMPTY_STREAK_FILE;
+    if (!fixtureDir && streakFile && await recordEmptyStreak(streakFile, events.size, Date.now())) {
+      throw new InstagramReadError("Đã đọc Instagram nhưng 7 ngày liên tiếp không nhận được sự kiện");
+    }
+
     phase = "publishing events";
     const snapshot = eventsFileSchema.parse({ fetchedAt: new Date().toISOString(), events: [...events.values()] });
     const tempFile = join(dir, "events.json.tmp");
@@ -54,7 +70,7 @@ async function update(dir: string) {
     signal.throwIfAborted();
     await rename(tempFile, join(dir, "events.json"));
   } catch (error) {
-    status = error instanceof InstagramLoginRedirectError ? error.message : signal.aborted ? "timeout" : `failed while ${phase}`;
+    status = error instanceof InstagramReadError ? error.message : signal.aborted ? "timeout" : `failed while ${phase}`;
   }
 
   const durationMs = Math.round(performance.now() - started);

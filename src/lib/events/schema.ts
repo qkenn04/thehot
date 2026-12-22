@@ -4,7 +4,7 @@ export const postCodePattern = /^[a-zA-Z0-9_-]{6,20}$/;
 export const eventImagePattern = /^[a-z0-9_-]{6,64}\.jpg$/;
 const instagramPostOrigin = "https://www.instagram.com/p/";
 
-export type RawPost = { code: string; caption: string; imageFile: string };
+export type RawPost = { code: string; caption: string; postedAt: string; imageFile: string };
 
 const eventSchema = z.strictObject({
   id: z.string().regex(postCodePattern),

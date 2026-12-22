@@ -1,13 +1,8 @@
 import { homeEvents } from "@/components/sites/the-hot/home/content";
 import type { HomeEvent } from "@/components/sites/the-hot/home/events";
 import type { ParsedEvent } from "./schema";
+import { vietnamDay } from "./parse";
 import { readEvents } from "./store";
-
-const localDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short" });
-
-function eventKey(title: string, start: number): string {
-  return `${localDay.format(start)}:${title.trim().normalize("NFC").toLocaleLowerCase("vi-VN")}`;
-}
 
 function toHomeEvent(event: ParsedEvent): HomeEvent {
   return {
@@ -30,13 +25,30 @@ function toHomeEvent(event: ParsedEvent): HomeEvent {
 export async function getEvents(): Promise<HomeEvent[]> {
   const posts = await readEvents();
   const scraped = [...new Map(posts.map((post) => [post.id, post])).values()];
-  const scrapedKeys = new Set(scraped.map((post) => eventKey(post.title, Date.parse(post.startsAt))));
+  const byDay = new Map<string, HomeEvent>();
+  for (const post of scraped) {
+    const day = vietnamDay(Date.parse(post.startsAt));
+    if (!byDay.has(day)) byDay.set(day, toHomeEvent(post));
+  }
 
-  const manual = homeEvents.filter((event) => {
-    if (event.timing.kind !== "scheduled") return true;
+  const manual = homeEvents.map((event) => {
+    if (event.timing.kind !== "scheduled") return event;
     const start = Date.parse(event.timing.startsAt);
-    return !Number.isFinite(start) || !scrapedKeys.has(eventKey(event.title, start));
+    if (!Number.isFinite(start)) return event;
+
+    const day = vietnamDay(start);
+    const post = byDay.get(day);
+    if (!post) return event;
+    byDay.delete(day);
+
+    return {
+      ...event,
+      poster: post.poster,
+      posterAlt: post.posterAlt,
+      captionBody: post.captionBody,
+      sourceHref: post.sourceHref,
+    };
   });
 
-  return [...manual, ...scraped.map(toHomeEvent)];
+  return [...manual, ...byDay.values()];
 }

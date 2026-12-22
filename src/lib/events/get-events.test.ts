@@ -10,13 +10,13 @@ import type { ParsedEvent } from "./schema";
 const post: ParsedEvent = {
   id: "DgzDgtzzgnn",
   title: "Chương trình mới",
-  startsAt: "2026-12-19T00:00:00+07:00",
+  startsAt: "2026-12-18T00:00:00+07:00",
   dateOnly: true,
   imageFile: "dgzdgtzzgnn.jpg",
   sourceUrl: "https://www.instagram.com/p/DgzDgtzzgnn/",
 };
 
-const eventDay = Date.parse("2026-12-19T16:30:00+07:00");
+const eventDay = Date.parse("2026-12-18T16:30:00+07:00");
 
 let dataDir: string;
 
@@ -45,7 +45,7 @@ describe("getEvents", () => {
 
     const events = await getEvents();
     expect(events.slice(0, -1)).toEqual(homeEvents);
-    expect(homeEventsJsonLd(events, eventDay)).toContain('"startDate":"2026-12-19","endDate":"2026-12-19"');
+    expect(homeEventsJsonLd(events, eventDay)).toContain('"startDate":"2026-12-18","endDate":"2026-12-18"');
     expect(events.at(-1)).toEqual({
       id: post.id,
       title: post.title,
@@ -57,7 +57,7 @@ describe("getEvents", () => {
         kind: "scheduled",
         startsAt: post.startsAt,
         dateOnly: true,
-        endsAt: "2026-12-19T17:00:00.000Z",
+        endsAt: "2026-12-18T17:00:00.000Z",
       },
     });
   });
@@ -70,23 +70,28 @@ describe("getEvents", () => {
     expect(homeEventsJsonLd(events, eventDay)).toContain('"description":"Nhạc sống tối nay.","url":"https://thehot.vn/#events"');
   });
 
-  it("keeps the latest duplicate ID and prefers the post over the manual event by local day and title", async () => {
+  it("keeps manual details and uses the latest duplicate post’s media on the same Vietnam day", async () => {
     await writeEvents([post, {
       ...post,
-      title: "HOT LIGHTS, HOT NIGHTS",
-      startsAt: "2026-12-19T20:00:00+07:00",
+      title: "Tên Instagram khác tên nhập tay",
+      startsAt: "2026-12-19T00:00:00+07:00",
+      captionBody: "Nhạc sống tối nay.",
+    }, {
+      ...post,
+      id: "OtherPost1",
+      startsAt: "2026-12-19T12:00:00+07:00",
       dateOnly: false,
     }]);
 
     const events = await getEvents();
-    expect(events.map((event) => event.id)).toEqual([
-      ...homeEvents.filter((event) => event.id !== "hot-lights-hot-nights").map((event) => event.id),
-      post.id,
-    ]);
-    expect(events.at(-1)?.timing).toEqual({
-      kind: "scheduled",
-      startsAt: "2026-12-19T20:00:00+07:00",
-      dateOnly: false,
+    const manual = homeEvents.find((event) => event.id === "hot-lights-hot-nights");
+    expect(events.map((event) => event.id)).toEqual(homeEvents.map((event) => event.id));
+    expect(events.find((event) => event.id === manual?.id)).toEqual({
+      ...manual,
+      poster: "/api/event-image/dgzdgtzzgnn.jpg",
+      posterAlt: "Poster Tên Instagram khác tên nhập tay",
+      captionBody: "Nhạc sống tối nay.",
+      sourceHref: post.sourceUrl,
     });
   });
 

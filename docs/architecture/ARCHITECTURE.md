@@ -16,7 +16,7 @@ Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ t�
 | Hỏng thành phần nào thì khách thấy gì? | VPS hoặc container ngừng: Cloudflare trả trang lỗi 5xx. Cloudflare sự cố: site không vào được. Máy CI tắt: site vẫn chạy, chỉ không deploy được |
 | Deploy thế nào? | Merge vào `main` → Jenkins poll (tối đa 5 phút) → Sitemap dates → Check → Build → Smoke test → Push lên Harbor → Sitemap snapshot → Deploy qua SSH → Purge Cloudflare cache → Notify search engines ([Triển khai](../ops/deployment.md)) |
 
-Máy dev chạy worker sự kiện mỗi ngày bằng Docker Playwright theo lịch systemd user. Lượt đọc Instagram thành công đồng bộ JPEG và `events.json` qua rsync và SSH tới VPS. Web đọc volume đã gắn chỉ đọc để dựng JSON-LD trang chủ sau chu kỳ cache năm phút và để trả poster. Khi nguồn lỗi, lần lấy thành công trước vẫn phục vụ được. [ADR 0013](../adr/0013-scrape-events-from-instagram.md)
+Máy dev chạy worker sự kiện mỗi ngày bằng Chrome trên host, dùng profile riêng đã đăng nhập theo lịch systemd user. Lượt đọc Instagram thành công đồng bộ JPEG và `events.json` qua rsync và SSH tới VPS. Web đọc volume đã gắn chỉ đọc để dựng JSON-LD trang chủ sau chu kỳ cache năm phút và để trả poster. Khi nguồn lỗi, lần lấy thành công trước vẫn phục vụ được. [ADR 0013](../adr/0013-scrape-events-from-instagram.md)
 
 Layout đặt thanh điều hướng trong `header` cùng cấp với nội dung `main` và chân trang `footer`. Link bỏ qua trỏ vào `#main-content`.
 
@@ -69,9 +69,9 @@ flowchart LR
     deploy["Script deploy<br/>[forced command SSH]<br/>Kéo image, healthcheck, tự rollback"]
   end
   subgraph DEV["Máy dev"]
-    worker["Worker sự kiện<br/>Docker Playwright, systemd user"]
+    worker["Worker sự kiện<br/>Chrome, systemd user"]
   end
-  instagram["Instagram · thehot.dalat"]
+  instagram["Instagram"]
   subgraph CI["Máy CI"]
     jenkins["Jenkins<br/>[Container: controller + agent docker]<br/>Chạy Jenkinsfile"]
     harbor[("Harbor<br/>[Container: registry]<br/>thehot/web:commit-sha")]
@@ -96,7 +96,7 @@ flowchart LR
 | Cloudflare | Dịch vụ ngoài | DNS, TLS phía khách, proxy, Always Use HTTPS, Web Analytics (beacon tự chèn), cache HTML theo `cache-control` khi bật rule | Cloudflare | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0007](../adr/0007-use-umami-and-consent-gated-ga4.md), [0014](../adr/0014-cache-html-at-cloudflare.md) |
 | nginx | nginx | TLS với chứng chỉ Cloudflare Origin CA; 301 tên miền cũ và `www`; chuyển tiếp tới container | VPS | Không | [0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [0003](../adr/0003-allow-search-indexing.md) |
 | Ứng dụng web | Next.js 16.3.5, React 19, Node 24 (`node:24.14.1-slim`), user `node` | Phục vụ 8 trang, `sitemap.xml`, `robots.txt`, `/_next/image`, file tĩnh trong `public/`; có Docker `HEALTHCHECK` | Container trên VPS, chỉ nghe trong máy | Nội dung build sẵn trong image | [0004](../adr/0004-automate-sitemap-from-page-config-and-git.md), [0005](../adr/0005-separate-search-titles-from-headings.md), [0006](../adr/0006-prioritize-lcp-with-fetchpriority.md) |
-| Worker sự kiện | Playwright 1.66.0, Docker, systemd user, rsync | Đọc Instagram hằng ngày và đồng bộ khi đọc thành công | Máy dev | Tập tin sự kiện trên VPS | [0013](../adr/0013-scrape-events-from-instagram.md) |
+| Worker sự kiện | Playwright 1.66.0, Chrome, systemd user, rsync | Đọc Instagram hằng ngày và đồng bộ khi đọc thành công | Máy dev | Tập tin sự kiện trên VPS | [0013](../adr/0013-scrape-events-from-instagram.md) |
 | Script deploy | Shell, Docker Compose | Kéo image theo commit SHA, đợi healthcheck, tự quay về image trước khi lỗi; giữ 3 image gần nhất | VPS (nguồn ở `qkenn04/infra-qkenn`) | Image đã kéo | — |
 | Jenkins | Jenkins Pipeline, agent nhãn `docker` | Chạy `Jenkinsfile`: tính ngày sitemap, kiểm, build, smoke test, push, deploy; sau deploy báo máy tìm kiếm trang nào đổi ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)); báo kết quả lên Discord | Máy CI (nguồn ở `qkenn04/infra-qkenn`) | Lịch sử build | — |
 | Harbor | Harbor | Lưu image `thehot/web:<commit sha>` | Máy CI | Image | — |

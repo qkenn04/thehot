@@ -47,16 +47,26 @@ GitHub main ──poll 5 min──▶ Jenkins (qkenn-ci, WSL) ──push──�
 
 ```mermaid
 flowchart LR
-  instagram["Instagram · thehot.dalat"] -->|"Bài công khai"| dev["Máy dev · systemd và Docker Playwright"]
+  instagram["Instagram"] -->|"Bài ảnh qua phiên Chrome"| dev["Máy dev · Chrome và systemd"]
   dev -->|"rsync qua SSH · ảnh trước, events.json sau"| vps["VPS · thư mục sự kiện"]
   vps -->|"Gắn chỉ đọc"| web["Next.js · trang chủ và poster"]
 ```
 
-Worker đọc tối đa 12 bài mỗi lượt chạy. Caption sự kiện bắt đầu bằng tiêu đề, có `#sukien` và một dòng như `Ngày: 19/12/2026 20:00`. Giờ là tuỳ chọn. Đọc được bài nhưng không có sự kiện hợp lệ vẫn đồng bộ danh sách rỗng. Lỗi đọc hoặc không đọc được bài nào giữ nguyên bản trên VPS. Ảnh thừa được dọn sau khi bản JSON mới đã lên.
+Worker đọc tối đa 12 bài ảnh từ Instagram. Caption có ngày `dd/mm` hoặc `dd/mm/yyyy` trong 60 ngày tính từ ngày đăng được xét làm sự kiện. Dùng giờ khi caption có dạng `Ngày: dd/mm/yyyy hh:mm`. Cùng ngày Việt Nam, thẻ nhập tay giữ nội dung lịch và dùng poster, chú thích, link bài Instagram.
+
+Timer chạy một lượt vào mỗi tối. Lỗi đọc hoặc bảy ngày liên tiếp đọc được bài mà không nhận sự kiện làm lượt đồng bộ thất bại, giữ bản trên VPS và gửi thông báo trên máy dev. Sáu ngày đầu có thể đồng bộ danh sách rỗng. Ảnh thừa được dọn sau khi JSON mới đã lên.
 
 ### Cài trên máy dev
 
-Cần Docker đã chạy và truy cập được từ user hiện tại, Bash, rsync, OpenSSH, util-linux (lệnh `flock`) và systemd user. Dùng checkout cố định và chạy các lệnh từ thư mục gốc của repo.
+Cần Google Chrome, Node.js 24+, GNOME Keyring mở khoá, `notify-send`, Bash, rsync, OpenSSH, `flock` và systemd user. Dùng checkout cố định và chạy từ thư mục gốc repo trong phiên desktop.
+
+```bash
+npm ci --omit=dev
+npm ci --prefix scripts/events-worker --omit=dev
+node scripts/events-worker/run.ts --login
+```
+
+Đăng nhập Instagram trong cửa sổ Chrome vừa mở, rồi đóng cửa sổ. Phiên giữ ở `~/.local/share/thehot-events/chrome-profile`. Nếu dùng `EVENTS_CHROME_PROFILE`, đặt cùng đường dẫn tuyệt đối lúc đăng nhập và trong cấu hình timer. Khi phiên hết hạn, chạy lại lệnh đăng nhập. Xem điều kiện cấp quyền truy cập tự động trong [ADR 0013](docs/adr/0013-scrape-events-from-instagram.md).
 
 1. Tạo khoá riêng cho đồng bộ tự động. Khoá không có passphrase để timer dùng được khi chưa đăng nhập. Chỉ chép file `.pub` lên VPS.
 
@@ -78,11 +88,11 @@ Cần Docker đã chạy và truy cập được từ user hiện tại, Bash, r
    ```bash
    mkdir -p ~/.config/systemd/user ~/.config/thehot-events ~/.local/share/thehot-events
    ln -sT "$PWD" ~/.local/share/thehot-events/repo
-   cp scripts/events-worker/systemd/thehot-events-sync.{service,timer} ~/.config/systemd/user/
+   cp scripts/events-worker/systemd/thehot-events-* ~/.config/systemd/user/
    install -m 600 scripts/events-worker/env.example ~/.config/thehot-events/env
    ```
 
-4. Bạn tự chạy `sudo loginctl enable-linger "$USER"` để systemd user khởi động cùng máy kể cả khi chưa đăng nhập. Sau đó bật timer.
+4. Bật timer từ phiên desktop có keyring đã mở khoá. Nếu Node đến từ trình quản lý phiên bản, điền kết quả `command -v node` vào `EVENTS_NODE` trong file env để systemd tìm được Node.
 
    ```bash
    systemctl --user daemon-reload
@@ -91,11 +101,14 @@ Cần Docker đã chạy và truy cập được từ user hiện tại, Bash, r
 
 ### Cập nhật trên máy dev
 
-Sau khi bản mới vào `main`, cập nhật checkout, chép lại hai unit và nạp lại cấu hình systemd. Với bản thêm `captionBody`, đợi web chạy bản mới rồi cập nhật worker vì web cũ từ chối snapshot có trường này.
+Sau khi bản mới vào `main`, cập nhật checkout, cài dependencies, chép unit và nạp lại cấu hình systemd. Với bản thêm `captionBody`, đợi web chạy bản mới rồi cập nhật worker vì web cũ từ chối snapshot có trường này.
 
 ```bash
-git -C ~/.local/share/thehot-events/repo pull
-cp ~/.local/share/thehot-events/repo/scripts/events-worker/systemd/thehot-events-sync.{service,timer} ~/.config/systemd/user/
+cd ~/.local/share/thehot-events/repo
+git pull
+npm ci --omit=dev
+npm ci --prefix scripts/events-worker --omit=dev
+cp scripts/events-worker/systemd/thehot-events-* ~/.config/systemd/user/
 systemctl --user daemon-reload
 ```
 
@@ -111,7 +124,7 @@ systemctl --user stop thehot-events-sync.service
 
 Ba lệnh đầu lần lượt xem lịch, chạy tay và xem số bài đã đọc cùng số sự kiện hợp lệ. Hai lệnh cuối dùng khi muốn dừng lịch và lượt đang chạy.
 
-Để thử với dữ liệu cục bộ, đặt caption UTF-8 trong `<post-code>.txt` theo định dạng trang nhúng: tên tài khoản, một dòng trống, rồi nội dung bài. Xem [caption mẫu](scripts/events-worker/fixtures/DgzDgtzzgnn.txt) có dòng ngày và hashtag thêm riêng để thử. Đặt JPEG tương ứng trong `<post-code>.jpg` và dùng thư mục đích dành riêng cho lần thử.
+Để thử cục bộ, đặt [caption nguyên văn](scripts/events-worker/fixtures/DgzDgtzzgnn.txt) trong `<post-code>.txt`, thời điểm đăng theo mã bài trong `posted-at.json` và JPEG trong `<post-code>.jpg`. Dùng thư mục đích riêng cho lần thử.
 
 ```bash
 EVENTS_SYNC_HOST= EVENTS_SYNC_REMOTE_DIR="$(mktemp -d)" \
