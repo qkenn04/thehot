@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { FixedPhoto } from "../chrome/FixedPhoto";
 import { SiteFooter } from "../chrome/SiteFooter";
-import { ButtonLink, Heading, Section, Stack, Text } from "../ui";
+import { ButtonLink, Heading, Section, SplitColumn, Stack, Text } from "../ui";
 import type { LegalDocument, LegalSection } from "./content";
 
 function LegalHeader({ content }: { content: LegalDocument }) {
@@ -55,7 +55,7 @@ export function LegalPage({ content }: { content: LegalDocument }) {
     <>
       <main id="main-content" className="relative w-full">
         <FixedPhoto src={content.image.src} alt={content.image.alt} />
-        <div className="relative z-10 lg:w-1/2">
+        <SplitColumn>
           <Section as="div" padY="none">
             <Stack gap={4} className="pt-32 pb-24 sm:pt-40 sm:pb-28 md:pt-44 md:pb-32 lg:pt-48 xl:pt-52">
               <article className="flex max-w-[68ch] flex-col">
@@ -79,7 +79,7 @@ export function LegalPage({ content }: { content: LegalDocument }) {
               </article>
             </Stack>
           </Section>
-        </div>
+        </SplitColumn>
       </main>
       <SiteFooter />
     </>

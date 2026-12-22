@@ -1189,3 +1189,9 @@
     transform: none;
   }
 }
+
+@media (width >= 110rem) {
+  .contentSection {
+    padding-inline: max(6rem, calc((100% - 96rem) / 2));
+  }
+}

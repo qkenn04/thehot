@@ -58,7 +58,20 @@ export function HomeGallery() {
               <motion.div key={photo.id} {...revealOnScroll(reduce, index * 0.07, index % 2 === 0 ? -3 : 3)} className={cx(styles.galleryFrame, featured && styles.galleryFeatured)}>
                 <button type="button" onClick={() => setOpenIndex(index)} aria-haspopup="dialog" className={styles.galleryPhoto}>
                   <span className={styles.photoWindow}>
-                    <Image src={photo.src} alt={photo.alt} aria-hidden fill sizes={featured ? "(max-width: 1023px) 85vw, 50vw" : "(max-width: 1023px) 45vw, 33vw"} className={styles.galleryImage} />
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      aria-hidden
+                      fill
+                      sizes={
+                        featured
+                          ? "(min-width: 110rem) 54rem, (max-width: 1023px) 85vw, 50vw"
+                          : category === "all"
+                            ? "(min-width: 110rem) 27rem, (max-width: 1023px) 45vw, 25vw"
+                            : "(min-width: 110rem) 36rem, (max-width: 1023px) 45vw, 33vw"
+                      }
+                      className={styles.galleryImage}
+                    />
                     <span className={styles.photoShade} aria-hidden />
                     <span className={styles.photoExpand} aria-hidden><Maximize2 size={16} strokeWidth={1.5} /></span>
                     {featured && <span className={styles.photoSticker}>{english ? t("sticker") : <>Đêm nay<br />phải vui!</>}</span>}

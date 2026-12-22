@@ -33,7 +33,7 @@ function HeroBackdrop() {
         src={siteImage("hero-backdrop.jpg")}
         alt=""
         fill
-        sizes="(max-width: 1024px) 100vw, 45vw"
+        sizes="(min-width: 110rem) 52rem, (max-width: 1024px) 100vw, 45vw"
         quality={55}
         className="object-cover object-left"
       />

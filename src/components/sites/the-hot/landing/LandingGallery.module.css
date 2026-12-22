@@ -1,19 +1,76 @@
 .stage {
   overflow: clip;
   touch-action: pan-y;
+}
+
+.viewport {
+  position: relative;
+  left: 50%;
   padding-block: 36px 28px;
+  transform: translateX(-50%);
+}
+
+.viewportMasked {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 132px,
+    #000 240px,
+    #000 calc(100% - 240px),
+    transparent calc(100% - 132px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 132px,
+    #000 240px,
+    #000 calc(100% - 240px),
+    transparent calc(100% - 132px),
+    transparent 100%
+  );
+}
+
+.viewportMaskedPair {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 120px,
+    #000 156px,
+    #000 calc(100% - 156px),
+    transparent calc(100% - 120px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 120px,
+    #000 156px,
+    #000 calc(100% - 156px),
+    transparent calc(100% - 120px),
+    transparent 100%
+  );
 }
 
 .track {
   position: relative;
-  display: flex;
-  width: max-content;
+  width: 100%;
+  height: calc(260px * 4 / 3);
+}
+
+.slot {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 130px);
+  width: 260px;
+  height: 100%;
 }
 
 .card {
   position: relative;
-  flex: none;
-  aspect-ratio: 3 / 4;
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 14px;
   opacity: 0.55;
   transform: scale(0.9);

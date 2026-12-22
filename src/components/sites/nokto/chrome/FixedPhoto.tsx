@@ -8,9 +8,9 @@ export function FixedPhoto({ src, alt = "" }: { src: string; alt?: string }) {
   return (
     <aside
       aria-hidden
-      className="pointer-events-none fixed top-0 right-0 z-0 hidden h-dvh w-1/2 overflow-hidden lg:block"
+      className="split-panel pointer-events-none fixed top-0 z-0 hidden h-dvh overflow-hidden lg:block"
     >
-      <Image src={src} alt={alt} fill sizes="50vw" preload className="object-cover" />
+      <Image src={src} alt={alt} fill sizes="(min-width: 2400px) 57rem, 50vw" preload className="object-cover" />
     </aside>
   );
 }
