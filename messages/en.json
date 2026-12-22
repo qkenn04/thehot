@@ -175,7 +175,7 @@
     "reviews": {
       "label": "03 / Guest reviews",
       "title": "What guests say.",
-      "description": "In the words of guests who visited The Hot. Read more reviews on Google Maps.",
+      "description": "Guest reviews, translated from Vietnamese. Read more reviews on Google Maps.",
       "rating": "Rated {rating} out of 5 stars",
       "month": "{month}",
       "more": "Read more on Google Maps"

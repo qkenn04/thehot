@@ -31,7 +31,7 @@ export function HomeReviews() {
         {homeReviews.map((review, index) => (
           <motion.li key={`${review.author}-${review.month}`} {...revealOnScroll(reduce, index * 0.07, index % 2 === 0 ? -2 : 2)} className={styles.reviewItem}>
             <article className={styles.reviewCard}>
-              <blockquote>{review.quote}</blockquote>
+              <blockquote>{english ? review.quoteEn : review.quote}</blockquote>
               <footer className={styles.reviewMeta}>
                 <span className={styles.reviewStars} aria-label={t("rating", { rating: review.rating })}>{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>
                 <strong>{review.author}</strong>
