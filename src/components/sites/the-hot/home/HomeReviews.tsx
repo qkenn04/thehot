@@ -14,6 +14,7 @@ export function HomeReviews() {
   const english = useLocale() === "en";
   const t = useTranslations("home.reviews");
   const reduce = useReducedMotion() ?? false;
+  const mapLink = { href: site.mapHref, target: "_blank", rel: "noreferrer", ...trackAttrs("social_click", { network: "google_maps" }) };
 
   return (
     <Section id="reviews" padY="lg-tight" tone="background" relative isolate className={cx(styles.contentSection, styles.reviewsSection)} aria-labelledby="home-reviews-title">
@@ -24,6 +25,9 @@ export function HomeReviews() {
             {english ? t("title") : <>Ghé rồi <span className={cx(styles.titleSticker, styles.titleStickerCoral)}>kể lại.</span></>}
           </Heading>
         </div>
+        <a {...mapLink} className={cx(styles.textLink, styles.reviewsHeaderLink)}>
+          {t("more")} <ArrowUpRight aria-hidden size={18} />
+        </a>
       </motion.header>
 
       <ul className={styles.reviewsGrid}>
@@ -42,7 +46,7 @@ export function HomeReviews() {
         ))}
       </ul>
 
-      <motion.a {...revealOnScroll(reduce, 0.18)} href={site.mapHref} target="_blank" rel="noreferrer" className={styles.textLink} {...trackAttrs("social_click", { network: "google_maps" })}>
+      <motion.a {...revealOnScroll(reduce, 0.18)} {...mapLink} className={cx(styles.textLink, styles.reviewsFooterLink)}>
         {t("more")} <ArrowUpRight aria-hidden size={18} />
       </motion.a>
     </Section>

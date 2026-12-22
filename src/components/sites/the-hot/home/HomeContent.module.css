@@ -516,6 +516,24 @@
   list-style: none;
 }
 
+.reviewsHeaderLink {
+  display: none;
+}
+
+@media (width >= 40rem) {
+  .reviewsHeaderLink {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+  }
+
+  .reviewsFooterLink {
+    display: none;
+  }
+}
+
 .reviewItem {
   min-width: 0;
 }
