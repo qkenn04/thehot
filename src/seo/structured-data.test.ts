@@ -1,6 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HomeEvent } from "@/components/sites/the-hot/home/events";
-import { breadcrumbJsonLd, composeEventDescription, faqPageJsonLd, homeEventsJsonLd } from "./structured-data";
+import { breadcrumbJsonLd, composeEventDescription, faqPageJsonLd, homeEventsJsonLd, webPageJsonLd } from "./structured-data";
 
 describe("composeEventDescription", () => {
   it("combines a manual event's subtitle and the venue name", () => {
@@ -60,7 +63,41 @@ describe("homeEventsJsonLd", () => {
   });
 });
 
-describe("faqPageJsonLd", () => {
+describe("page JSON-LD", () => {
+  let fixtureRoot: string;
+
+  beforeEach(() => {
+    fixtureRoot = mkdtempSync(join(tmpdir(), "thehot-lastmod-"));
+    vi.spyOn(process, "cwd").mockReturnValue(fixtureRoot);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    rmSync(fixtureRoot, { recursive: true });
+  });
+
+  it("uses the generated date of each localized page", () => {
+    const dates = {
+      "/": "2026-12-19T16:30:00+07:00",
+      "/en": "2026-12-20T16:30:00+07:00",
+      "/hoi-dap": "2026-12-21T16:30:00+07:00",
+      "/en/faq": "2026-12-22T16:30:00+07:00",
+    };
+    mkdirSync(join(fixtureRoot, "src/generated"), { recursive: true });
+    writeFileSync(join(fixtureRoot, "src/generated/sitemap-lastmod.json"), JSON.stringify(dates));
+
+    expect(JSON.parse(faqPageJsonLd([], "vi"))["@graph"][0].dateModified).toBe(dates["/hoi-dap"]);
+    expect(JSON.parse(faqPageJsonLd([], "en"))["@graph"][0].dateModified).toBe(dates["/en/faq"]);
+    expect(JSON.parse(webPageJsonLd("/", "vi"))["@graph"][0].dateModified).toBe(dates["/"]);
+    expect(JSON.parse(webPageJsonLd("/", "en"))["@graph"][0].dateModified).toBe(dates["/en"]);
+  });
+
+  it("omits dateModified when the dates file is absent", () => {
+    expect(JSON.parse(webPageJsonLd("/", "vi"))["@graph"][0]).not.toHaveProperty("dateModified");
+    expect(JSON.parse(faqPageJsonLd([], "en"))["@graph"][0]).not.toHaveProperty("dateModified");
+  });
+
   it("emits a FAQPage node matching the provided questions and answers", () => {
     const items = [
       { question: "The Hot mở cửa mấy giờ?", answer: "Mỗi ngày từ 16:30 tới 24:00." },
