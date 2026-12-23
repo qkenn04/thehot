@@ -81,13 +81,13 @@ describe("page JSON-LD", () => {
     const dates = {
       "/": "2026-12-19T16:30:00+07:00",
       "/en": "2026-12-20T16:30:00+07:00",
-      "/hoi-dap": "2026-12-21T16:30:00+07:00",
+      "/faq": "2026-12-21T16:30:00+07:00",
       "/en/faq": "2026-12-22T16:30:00+07:00",
     };
     mkdirSync(join(fixtureRoot, "src/generated"), { recursive: true });
     writeFileSync(join(fixtureRoot, "src/generated/sitemap-lastmod.json"), JSON.stringify(dates));
 
-    expect(JSON.parse(faqPageJsonLd([], "vi"))["@graph"][0].dateModified).toBe(dates["/hoi-dap"]);
+    expect(JSON.parse(faqPageJsonLd([], "vi"))["@graph"][0].dateModified).toBe(dates["/faq"]);
     expect(JSON.parse(faqPageJsonLd([], "en"))["@graph"][0].dateModified).toBe(dates["/en/faq"]);
     expect(JSON.parse(webPageJsonLd("/", "vi"))["@graph"][0].dateModified).toBe(dates["/"]);
     expect(JSON.parse(webPageJsonLd("/", "en"))["@graph"][0].dateModified).toBe(dates["/en"]);
@@ -107,8 +107,8 @@ describe("page JSON-LD", () => {
     expect(parsed["@graph"]).toEqual([
       {
         "@type": "FAQPage",
-        "@id": expect.stringMatching(/\/hoi-dap#faq$/),
-        url: expect.stringMatching(/\/hoi-dap$/),
+        "@id": expect.stringMatching(/\/faq#faq$/),
+        url: expect.stringMatching(/\/faq$/),
         inLanguage: "vi-VN",
         mainEntity: [
           {

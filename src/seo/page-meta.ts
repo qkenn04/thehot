@@ -60,7 +60,7 @@ export const pageMeta = {
     title: "Bảo mật thông tin",
     description: `Chính sách bảo mật của ${brandName}: thông tin trong biểu mẫu đặt bàn, cookie, thống kê truy cập và cách liên hệ hỗ trợ.`,
   },
-  "/hoi-dap": {
+  "/faq": {
     title: "Hỏi đáp",
     description: `Hỏi đáp về ${brandName}: giờ mở cửa ${site.hours.opens} tới ${site.hours.closes}, địa chỉ 28 Sương Nguyệt Ánh, cách đặt bàn và giá món từ 39.000đ.`,
   },

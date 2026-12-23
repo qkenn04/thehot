@@ -17,7 +17,7 @@ const pageLinks = {
   landing: { label: "Quán nhậu Đà Lạt", href: "/beer-garden" },
   about: { label: "Về The Hot", href: "/about" },
   reservation: { label: "Đặt bàn", href: "/reservation" },
-  faq: { label: "Hỏi đáp", href: "/hoi-dap" },
+  faq: { label: "Hỏi đáp", href: "/faq" },
   terms: { label: "Thông tin đặt bàn", href: "/terms" },
   privacy: { label: "Bảo mật thông tin", href: "/privacy" },
 } as const;
@@ -110,7 +110,7 @@ export const navMessage = {
   "/about": "nav.about",
   "/blog": "nav.blog",
   "/reservation": "nav.reservation",
-  "/hoi-dap": "nav.faq",
+  "/faq": "nav.faq",
   "/terms": "nav.terms",
   "/privacy": "nav.privacy",
 } as const;

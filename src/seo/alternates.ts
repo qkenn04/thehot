@@ -10,24 +10,20 @@ export const localizedPages = {
   "/terms": "terms",
   "/privacy": "privacy",
   "/blog": "blog",
-  "/hoi-dap": "faq",
+  "/faq": "faq",
 } as const;
 
 export function isLocalizedPage(path: string): path is keyof typeof localizedPages {
-  return path === "/faq" || Object.hasOwn(localizedPages, path);
+  return Object.hasOwn(localizedPages, path);
 }
 
 export function localizedPath(path: string, locale: Locale) {
-  if (path === "/hoi-dap" || path === "/faq") {
-    return locale === "vi" ? "/hoi-dap" : "/en/faq";
-  }
   return locale === "vi" ? path : path === "/" ? "/en" : `/en${path}`;
 }
 
 export function pageAlternates(path: string, locale: Locale) {
-  const viPath = path === "/faq" ? "/hoi-dap" : path;
   return {
-    canonical: localizedPath(viPath, locale),
-    languages: { vi: viPath, en: localizedPath(viPath, "en"), "x-default": viPath },
+    canonical: localizedPath(path, locale),
+    languages: { vi: path, en: localizedPath(path, "en"), "x-default": path },
   };
 }

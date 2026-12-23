@@ -223,7 +223,7 @@ export function faqPageJsonLd(
   items: readonly { question: string; answer: string }[],
   locale: Locale = "vi",
 ): string {
-  const path = localizedPath("/hoi-dap", locale);
+  const path = localizedPath("/faq", locale);
   const url = absolute(path);
   return serialize([
     {

@@ -82,7 +82,7 @@ export function SiteFooter() {
           {site.footerNav.map((item) => (
             <li key={item.href}>
               <Link
-                href={locale === "en" && item.href === "/hoi-dap" ? "/faq" : item.href}
+                href={item.href}
                 {...(item.href === site.cta.href ? trackAttrs("booking_cta_click", { location: "footer" }) : {})}
                 className="type-label inline-flex min-h-11 items-center sm:whitespace-nowrap text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
