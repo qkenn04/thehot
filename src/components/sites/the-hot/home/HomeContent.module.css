@@ -8,7 +8,7 @@
 
 .gallerySection {
   border-top: 0;
-  padding-top: clamp(3.5rem, 6vw, 5rem);
+  padding-bottom: 3rem;
 }
 
 .gallerySection::before {
@@ -759,8 +759,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
-  margin-top: 5rem;
-  padding-top: 3rem;
+  margin-top: 3.5rem;
+  padding-top: 3.5rem;
   border-top: 1px solid #4a3e33;
   color: var(--color-foreground);
 }
@@ -959,6 +959,15 @@
 }
 
 @media (width >= 40rem) {
+  .gallerySection {
+    padding-bottom: 3.5rem;
+  }
+
+  .homeClosing {
+    margin-top: 4rem;
+    padding-top: 4rem;
+  }
+
   .filter {
     padding-inline: 1.25rem;
     font-size: var(--text-small);
@@ -1157,11 +1166,16 @@
     padding: 2rem;
   }
 
+  .gallerySection {
+    padding-bottom: 4rem;
+  }
+
   .homeClosing {
     grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
     align-items: end;
     gap: 3rem;
-    margin-top: 6rem;
+    margin-top: 5rem;
+    padding-top: 5rem;
   }
 
   .closingCopy,

@@ -2,7 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { trackAttrs } from "@/lib/analytics";
 import { site } from "../../nokto/site";
-import { Heading, Section, Stack, Text } from "../../nokto/ui";
+import { Heading, Section, Stack, Text, cx } from "../../nokto/ui";
 import styles from "./HomeContent.module.css";
 
 const inlineLink =
@@ -14,7 +14,7 @@ export function HomeIntro() {
   return (
     <Section id="gioi-thieu" padY="lg-tight" tone="background" relative isolate className={styles.contentSection} aria-labelledby="home-intro-title">
       <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-16">
-        <header className={styles.sectionHeader}>
+        <header className={cx(styles.sectionHeader, "lg:mb-0!")}>
           <div className={styles.headerCopy}>
             <Text variant="label" tone="accent" className={styles.sectionLabel}>{t("common.siteLabel")}</Text>
             <Heading as="h2" level="h1" id="home-intro-title" className={styles.sectionTitle}>

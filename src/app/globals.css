@@ -215,30 +215,24 @@
 }
 
 @utility section-pad-y-lg {
-  padding-block: 6rem;
+  padding-block: 3.5rem;
 
   @media (width >= 40rem) {
-    padding-block: 8rem;
-  }
-  @media (width >= 48rem) {
-    padding-block: 10rem;
+    padding-block: 4rem;
   }
   @media (width >= 64rem) {
-    padding-block: 8rem;
+    padding-block: 5rem;
   }
 }
 
 @utility section-pad-y-lg-tight {
-  padding-block: 5rem;
+  padding-block: 2.5rem;
 
   @media (width >= 40rem) {
-    padding-block: 6rem;
-  }
-  @media (width >= 48rem) {
-    padding-block: 7rem;
+    padding-block: 3rem;
   }
   @media (width >= 64rem) {
-    padding-block: 6rem;
+    padding-block: 4rem;
   }
 }
 

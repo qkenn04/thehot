@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import { EASE_CINEMA, revealOnView } from "../motion";
-import { Heading, Section, Text, cx } from "../ui";
+import { Heading, Section, Text } from "../ui";
 import styles from "./About.module.css";
 import { aboutContent } from "./content";
 
@@ -15,8 +15,8 @@ export function AboutQuote() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label={t("quote")} relative padX={false} padY="none" className={styles.columnSection}>
-      <div className={cx("pt-16 pb-10 sm:pt-20 sm:pb-12 lg:pt-24 lg:pb-12", styles.measure)}>
+    <Section aria-label={t("quote")} relative padX={false} padY="lg-tight" className={styles.columnSection}>
+      <div className={styles.measure}>
         <blockquote>
           <motion.div {...revealOnView(reduce, 0)}>
             <Heading as="p" level="h1" className={styles.quoteHeading}>

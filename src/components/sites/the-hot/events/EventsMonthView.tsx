@@ -54,11 +54,11 @@ export function EventsMonthView({
   const gridClass = isSingle
     ? styles.eventsGridSingle
     : isDouble
-      ? styles.eventsGridDouble
-      : styles.eventsGrid;
+      ? cx(styles.eventsGridDouble, styles.cardRows)
+      : cx(styles.eventsGrid, styles.cardRows);
 
   const posterSizes = isSingle
-    ? "(min-width: 1024px) 320px, (min-width: 640px) 240px, 90vw"
+    ? "(min-width: 1024px) 416px, (min-width: 640px) 288px, 90vw"
     : isDouble
       ? "(min-width: 1024px) 240px, (min-width: 640px) 340px, 90vw"
       : "(min-width: 1024px) 380px, (min-width: 640px) 340px, 90vw";
@@ -184,7 +184,6 @@ export function EventsMonthView({
                       as="h2"
                       level="category"
                       italic
-                      balance={false}
                       id={`archive-event-${event.id}`}
                       className="leading-[1.2]!"
                     >
@@ -207,7 +206,7 @@ export function EventsMonthView({
                     </span>
 
                     {subtitle && (
-                      <Text variant="small" tone="accent">
+                      <Text variant="small" tone="accent" className={styles.archiveSubtitle}>
                         {subtitle}
                       </Text>
                     )}
@@ -216,6 +215,7 @@ export function EventsMonthView({
                       <span
                         className={cx(
                           homeStyles.eventStatus,
+                          styles.archiveStatus,
                           status === "live" && homeStyles.statusLive,
                           status === "upcoming" && homeStyles.statusUpcoming,
                         )}
@@ -239,9 +239,7 @@ export function EventsMonthView({
                               : styles.archiveCaption,
                         )}
                       >
-                        {isSingle
-                          ? event.captionBody
-                          : event.captionBody.replace(/\n(?:[ \t]*\n)+/g, "\n")}
+                        {event.captionBody.replace(/\n(?:[ \t]*\n)+/g, "\n")}
                       </Text>
                     )}
 

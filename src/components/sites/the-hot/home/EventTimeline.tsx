@@ -59,7 +59,7 @@ export function EventTimeline({ events, initialNow }: { events: HomeEvent[]; ini
   });
 
   return (
-    <Section id="events" padY="lg-tight" tone="background" relative isolate className={cx(styles.contentSection, styles.eventsSection)} aria-labelledby="home-events-title">
+    <Section id="events" padY="lg" tone="background" relative isolate className={cx(styles.contentSection, styles.eventsSection)} aria-labelledby="home-events-title">
       <motion.header {...revealOnScroll(reduce)} className={styles.sectionHeader}>
         <div className={styles.headerCopy}>
           <Text variant="label" tone="accent" className={styles.sectionLabel}><Ticket aria-hidden size={15} /> {t("label")}</Text>

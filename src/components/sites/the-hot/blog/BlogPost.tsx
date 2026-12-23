@@ -71,8 +71,8 @@ export function BlogPost({ post }: { post: BlogArticle }) {
             </div>
           </div>
         </article>
-        <Section padY="none" className="mt-[4.5rem]">
-          <div className="mx-auto max-w-[80rem] border-t border-border pt-12">
+        <Section padY="none" className="mt-10 lg:mt-12">
+          <div className="mx-auto max-w-[80rem] border-t border-border pt-10 lg:pt-12">
             <Heading className="mb-7">{t("relatedPosts")}</Heading>
             <BlogCards locale={post.locale} except={post.slug} />
           </div>

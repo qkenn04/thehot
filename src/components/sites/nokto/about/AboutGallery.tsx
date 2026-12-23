@@ -16,8 +16,8 @@ export function AboutGallery() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label={locale === "en" ? t("atmosphere") : "Fragments from the counter"} relative padX={false} padY="none" className={styles.columnSection}>
-      <div className={cx("pt-0 pb-16 sm:pb-20 lg:pb-24", styles.measure)}>
+    <Section aria-label={locale === "en" ? t("atmosphere") : "Fragments from the counter"} relative padX={false} padY="lg-tight" className={styles.columnSection}>
+      <div className={styles.measure}>
         <ul className="flex flex-col gap-y-14 lg:gap-y-16">
           {about.gallery.map((item, index) => (
             <motion.li

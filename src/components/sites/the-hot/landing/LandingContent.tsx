@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { localizeHomeEvent } from "../home/content";
 import Image from "next/image";
@@ -43,6 +44,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
 
   const primaryDetails = venueDetails.slice(1, 3);
   const secondaryDetails = [venueDetails[0], ...venueDetails.slice(3)];
+  const scheduleLabel = t("landing.schedule").replace(/\s*·\s*$/, "");
 
   const comboGroups = combos.reduce<Array<{ people: string; items: typeof combos }>>((groups, combo) => {
     const existing = groups.find((group) => group.people === combo.people);
@@ -83,19 +85,39 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
       <div className="flex flex-col gap-14 pt-4 pb-12 sm:pt-6 lg:gap-20">
         <div className="mx-auto w-full max-w-[61rem] px-8 sm:px-12 md:px-16 lg:px-6">
           <LandingReveal>
-            <dl className="grid grid-cols-1 gap-x-8 gap-y-6 border-y border-border py-6 sm:grid-cols-6">
-              {primaryDetails.map(({ label, value }) => (
-                <div className="flex flex-col gap-1.5 sm:col-span-3" key={label}>
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-6 border-y border-border py-6 sm:grid-cols-3">
+              {primaryDetails.map(({ label, value }, index) => (
+                <div className={cx("flex flex-col gap-1.5", index === 0 ? "sm:col-span-1" : "sm:col-span-2")} key={label}>
                   <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
                   <Heading as="dd" level="h2" family="display" balance={false} className="tabular-nums">{value ? formatNoBreak(value) : value}</Heading>
                 </div>
               ))}
-              {secondaryDetails.map(({ label, value }) => (
-                <div className="flex flex-col gap-1 border-t border-border-subtle pt-4 sm:col-span-2 sm:pt-5" key={label}>
-                  <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
-                  <Text as="dd" variant="small" tone="faded">{value ? formatNoBreak(value) : value}</Text>
-                </div>
-              ))}
+              {secondaryDetails.map(({ label, value }, index) => {
+                const formatted = value ? formatNoBreak(value) : value;
+                const parts = formatted && formatted.includes(" · ") ? formatted.split(" · ") : null;
+                return (
+                  <div
+                    className={cx(
+                      "flex flex-col gap-1 border-t border-border-subtle pt-4 sm:border-border sm:pt-6",
+                      index < secondaryDetails.length - 1 &&
+                        "sm:relative sm:after:absolute sm:after:-top-px sm:after:left-full sm:after:w-8 sm:after:border-t sm:after:border-border sm:after:content-['']",
+                    )}
+                    key={label}
+                  >
+                    <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
+                    <Text as="dd" tone="faded">
+                      {parts
+                        ? parts.map((part, partIndex) => (
+                            <Fragment key={part}>
+                              {partIndex > 0 && " · "}
+                              <span className="whitespace-nowrap">{part}</span>
+                            </Fragment>
+                          ))
+                        : formatted}
+                    </Text>
+                  </div>
+                );
+              })}
             </dl>
           </LandingReveal>
         </div>
@@ -241,8 +263,11 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
                 </ul>
               </Stack>
             )}
-            <Text className="flex flex-wrap items-center gap-x-1">
-              <span>{t("landing.schedule")}{" "}</span>
+            <Text className="flex flex-col items-start gap-x-1 sm:flex-row sm:flex-wrap sm:items-center">
+              <span>
+                {scheduleLabel}
+                <span aria-hidden="true" className="hidden sm:inline"> ·</span>
+              </span>
               <a className={textLink} href={site.socialHref}>Facebook {site.social}</a>
             </Text>
           </Stack>

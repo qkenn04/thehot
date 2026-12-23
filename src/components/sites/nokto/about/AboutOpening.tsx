@@ -47,7 +47,7 @@ export function AboutOpening() {
               ))}
             </Heading>
             <motion.div {...fadeUp(reduce, 24, 0.7)}>
-              <Text variant="body" leading="snug" tone="soft" measure="reading">
+              <Text variant="body" leading="snug" tone="soft" measure="reading" balance>
                 {about.editorial}
               </Text>
             </motion.div>

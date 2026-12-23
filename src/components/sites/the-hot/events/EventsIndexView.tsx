@@ -147,7 +147,6 @@ export function EventsIndexView({
                             level="h3"
                             family="display"
                             italic
-                            balance={false}
                             className={styles.upcomingTitle}
                           >
                             {event.title}

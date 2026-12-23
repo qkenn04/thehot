@@ -17,7 +17,7 @@ export function HomeReviews() {
   const mapLink = { href: site.mapHref, target: "_blank", rel: "noreferrer", ...trackAttrs("social_click", { network: "google_maps" }) };
 
   return (
-    <Section id="reviews" padY="lg-tight" tone="background" relative isolate className={cx(styles.contentSection, styles.reviewsSection)} aria-labelledby="home-reviews-title">
+    <Section id="reviews" padY="lg" tone="background" relative isolate className={cx(styles.contentSection, styles.reviewsSection)} aria-labelledby="home-reviews-title">
       <motion.header {...revealOnScroll(reduce)} className={styles.sectionHeader}>
         <div className={styles.headerCopy}>
           <Text variant="label" tone="accent" className={styles.sectionLabel}><Quote aria-hidden size={15} /> {t("label")}</Text>

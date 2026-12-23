@@ -26,7 +26,7 @@ function LegalHeader({ content }: { content: LegalDocument }) {
 
 function LegalSectionItem({ number, section }: { number: string; section: LegalSection }) {
   return (
-    <li className="border-b border-border-subtle">
+    <li className="border-b border-border-subtle first:pt-2 lg:first:pt-0">
       <Stack gap={4} className="py-8 lg:py-10">
         <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-[3rem_1fr] lg:gap-x-10">
           <Text as="span" variant="label" tone="accent">
@@ -55,7 +55,7 @@ export function LegalPage({ content }: { content: LegalDocument }) {
           <Section as="div" padY="none">
             <Stack gap={4} className="pt-32 pb-24 sm:pt-40 sm:pb-28 md:pt-44 md:pb-32 lg:pt-48 xl:pt-52">
               <article className="flex max-w-[68ch] flex-col">
-                <Stack gap={10}>
+                <Stack gap={0}>
                   <LegalHeader content={content} />
                   <ol className="flex flex-col">
                     {content.sections.map((section, index) => (
@@ -66,7 +66,7 @@ export function LegalPage({ content }: { content: LegalDocument }) {
                       />
                     ))}
                   </ol>
-                  <div className="pt-6">
+                  <div className="pt-16">
                     <ButtonLink href="/" variant="ghost">
                       {t("home")}
                     </ButtonLink>

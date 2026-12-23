@@ -330,6 +330,7 @@
   font-weight: 700;
   line-height: 1.15;
   text-transform: uppercase;
+  text-wrap: balance;
   transition: color var(--duration-fast);
 }
 
@@ -474,6 +475,10 @@
   white-space: pre-line;
 }
 
+.archiveCaptionSingle {
+  -webkit-line-clamp: 5;
+}
+
 .archiveActions {
   display: flex;
   width: 100%;
@@ -516,7 +521,7 @@
 
   .archiveCardHorizontal {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: 18rem minmax(0, 1fr);
     align-items: stretch;
   }
 
@@ -539,14 +544,82 @@
   }
 
   .archiveCardHorizontal .archiveBodyWithTicket {
+    justify-content: center;
     padding: 1.5rem;
   }
 
   .archiveCaptionSingle {
-    display: block;
-    overflow: visible;
     max-width: 70ch;
-    -webkit-line-clamp: unset;
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .cardRows {
+      row-gap: 0;
+      margin-bottom: -1.5rem;
+    }
+
+    .cardRows > li {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .cardRows .archiveCard {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      height: auto;
+    }
+
+    .cardRows .archivePosterWrap {
+      grid-row: 1;
+    }
+
+    .cardRows .archiveBody {
+      display: grid;
+      grid-row: 2 / -1;
+      grid-template-rows: subgrid;
+      justify-items: start;
+      align-content: stretch;
+      gap: 0;
+    }
+
+    .cardRows .archiveBody h2 {
+      grid-row: 1;
+    }
+
+    .cardRows .archiveBody .monthDateTicketInline,
+    .cardRows .archiveBody .archiveSubtitle,
+    .cardRows .archiveBody .archiveStatus,
+    .cardRows .archiveBody :is(.archiveCaption, .archiveCaptionDouble) {
+      margin-top: 0.75rem;
+    }
+
+    .cardRows .archiveBody .monthDateTicketInline {
+      grid-row: 2;
+    }
+
+    .cardRows .archiveBody .archiveSubtitle {
+      grid-row: 3;
+    }
+
+    .cardRows .archiveBody .archiveStatus {
+      grid-row: 4;
+    }
+
+    .cardRows .archiveBody :is(.archiveCaption, .archiveCaptionDouble) {
+      grid-row: 5;
+    }
+
+    .cardRows .archiveBody .archiveActions {
+      grid-row: 6;
+      align-self: end;
+      margin-top: 0;
+      padding-top: 1.25rem;
+    }
   }
 }
 
@@ -720,12 +793,17 @@
   }
 
   .archiveCardHorizontal {
-    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-columns: 26rem minmax(0, 1fr);
   }
 
   .archiveCardHorizontal .archiveBodyWithTicket {
-    padding: 2rem;
+    padding: 3rem;
     justify-content: center;
+  }
+
+  .archiveCaptionSingle {
+    font-size: 1rem;
+    -webkit-line-clamp: 6;
   }
 
   .archiveCardDouble {
@@ -763,6 +841,35 @@
 
   .archiveCaptionDouble {
     -webkit-line-clamp: 6;
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .eventsGridDouble {
+      grid-template-rows: repeat(5, auto) minmax(0, 1fr);
+    }
+
+    .eventsGridDouble > li {
+      grid-row: span 6;
+    }
+
+    .eventsGridDouble .archivePosterWrap {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+
+    .eventsGridDouble .archiveBody {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      gap: 0;
+    }
+
+    .eventsGridDouble .archiveBody :is(.monthDateTicketInline, .archiveSubtitle, .archiveStatus, .archiveCaptionDouble) {
+      margin-top: 0.5rem;
+    }
+
+    .eventsGridDouble .archiveBody .archiveActions {
+      padding-top: 1rem;
+    }
   }
 }
 

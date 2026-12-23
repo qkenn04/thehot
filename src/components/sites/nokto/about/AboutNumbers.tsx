@@ -40,8 +40,8 @@ export function AboutNumbers() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label={t("numbers")} relative padX={false} padY="none" className={styles.columnSection}>
-      <div className={cx("py-16 sm:py-20 lg:py-24", styles.measure)}>
+    <Section aria-label={t("numbers")} relative padX={false} padY="lg-tight" className={styles.columnSection}>
+      <div className={styles.measure}>
         <dl className={cx("@container w-full", styles.numbersGrid)}>
           {about.numbers.map((stat, index) => (
             <motion.div
