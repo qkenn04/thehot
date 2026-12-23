@@ -628,12 +628,10 @@
     },
     "fields": {
       "date": {
-        "label": "Ngày",
-        "hint": "Ngày dự kiến"
+        "label": "Ngày"
       },
       "time": {
-        "label": "Giờ",
-        "hint": "Giờ dự kiến"
+        "label": "Giờ"
       },
       "guests": {
         "label": "Số khách",

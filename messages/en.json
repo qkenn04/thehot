@@ -628,12 +628,10 @@
     },
     "fields": {
       "date": {
-        "label": "Date",
-        "hint": "Preferred date"
+        "label": "Date"
       },
       "time": {
-        "label": "Time",
-        "hint": "Preferred time"
+        "label": "Time"
       },
       "guests": {
         "label": "Number of guests",

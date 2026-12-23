@@ -19,7 +19,7 @@ import styles from "./HomeContent.module.css";
 
 const eventFilters: readonly EventFilter[] = ["all", "upcoming", "live", "past"];
 
-export function EventTimeline({ events }: { events: HomeEvent[] }) {
+export function EventTimeline({ events, initialNow }: { events: HomeEvent[]; initialNow?: number }) {
   const t = useTranslations("home.events");
   const closing = useTranslations("home.closing");
   const nav = useTranslations("nav");
@@ -28,8 +28,19 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
   const reduce = useReducedMotion() ?? false;
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 80%", "end 65%"] });
-  const now = useClientNow();
-  const [active, setActive] = useState<EventFilter>("all");
+  const clientNow = useClientNow();
+  const now = clientNow ?? initialNow ?? null;
+  const defaultFilter = ((): EventFilter => {
+    if (now === null) return "all";
+    const hasUpcoming = events.some((event) => getEventStatus(event, now) === "upcoming");
+    if (hasUpcoming) return "upcoming";
+    const hasLive = events.some((event) => getEventStatus(event, now) === "live");
+    return hasLive ? "live" : "all";
+  })();
+  const [active, setActive] = useState<EventFilter>(defaultFilter);
+  const visibleFilters = filters
+    .map((filter) => ({ ...filter, count: filterEvents(events, filter.value, now).length }))
+    .filter((filter) => filter.count > 0);
   const [selected, setSelected] = useState<HomeEvent | null>(null);
   const [brokenPosters, setBrokenPosters] = useState<Record<string, true>>({});
   // Counts opening a poster, not paging through others inside the lightbox.
@@ -69,17 +80,16 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
         </div>
       </motion.header>
 
-      <motion.nav {...revealOnScroll(reduce, 0.06)} className={styles.filters} aria-label={t("filterLabel")}>
-        {filters.map(filter => {
-          const count = filterEvents(events, filter.value, now).length;
-          return (
+      {visibleFilters.length > 0 && (
+        <motion.nav {...revealOnScroll(reduce, 0.06)} className={styles.filters} aria-label={t("filterLabel")}>
+          {visibleFilters.map(filter => (
             <button key={filter.value} type="button" aria-pressed={active === filter.value} className={cx(styles.filter, active === filter.value && styles.filterActive)} onClick={() => setActive(filter.value)}>
               {active === filter.value && <motion.span layoutId="event-filter" className={styles.filterIndicator} transition={{ duration: reduce ? 0 : 0.28, ease: EASE_CINEMA }} />}
-              <span className={styles.filterLabel}>{filter.label}</span><span className={styles.filterCount} aria-hidden>{count}</span>
+              <span className={styles.filterLabel}>{filter.label}</span><span className={styles.filterCount} aria-hidden>{filter.count}</span>
             </button>
-          );
-        })}
-      </motion.nav>
+          ))}
+        </motion.nav>
+      )}
 
       <div aria-live="polite" className="sr-only">{t("count", { count: visibleEvents.length, filter: t(active === "all" ? "filter.all" : `status.${active}`) })}</div>
       <div ref={timelineRef} className={styles.timelineScene}>
@@ -119,7 +129,6 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
                             </button>
                           )}
                           <div className={styles.eventBody}>
-                            <div className={styles.eventTicketMeta} aria-hidden="true"><span>The Hot / Good times</span><span>No. {String(index + 1).padStart(3, "0")}</span></div>
                             <div className={styles.eventBadges}>
                               <span className={cx(styles.eventStatus, status === "live" && styles.statusLive, status === "upcoming" && styles.statusUpcoming)}>
                                 <span aria-hidden />{status ? t(`status.${status}`) : t("announcement")}

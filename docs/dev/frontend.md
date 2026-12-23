@@ -17,9 +17,9 @@ src/
 │   │                             render khi build thiếu Website ID) — spec 004
 │   ├── sites/nokto/              khung và trang dựng từ template NOKTO (nội dung đã là của The Hot)
 │   │   ├── site.ts               thông tin quán: nguồn sự thật của tên, địa chỉ, hotline, giờ
-│   │   ├── ui.tsx, motion.ts     primitive (Section, Heading, Text, Stack, ButtonLink, cx) và giá trị hiệu ứng dùng chung
+│   │   ├── ui.tsx, motion.ts     primitive (Section, Heading, Text, Stack, ButtonLink, cx) và giá trị hiệu ứng dùng chung (nút `primary` bo tròn tại `buttonVariants`)
 │   │   ├── chrome/               khung mọi trang: menu điều hướng, Backdrop, BrandMark, Preloader, PageTransition,
-│   │   │                         SmoothScroll (Lenis), CustomCursor, SiteFooter, FixedPhoto, FixedVideo
+│   │   │                         SmoothScroll (Lenis), CustomCursor, SiteFooter, FixedPhoto (hỗ trợ `objectPosition` và `overlay`), FixedVideo
 │   │   └── home/, menu/, about/, reservation/, legal/   component và module dữ liệu của từng trang; menu/ có
 │   │                             MenuTabs (tab "Món ăn chơi" / "Premium", dùng chung cho bảng giá và sách lật)
 │   ├── sites/the-hot/            phần làm riêng cho The Hot: HeroVideo, BeerPour, FloatingContact, MenuBook (sách lật
@@ -53,7 +53,7 @@ Chưa có lint rule nào chặn các luật trên; giữ bằng review. Quy tắ
 3. **Class:** trong component của `sites/` dùng `cx` của `nokto/ui.tsx`, không dùng `cn`: tailwind-merge trong `cn` bỏ mất `text-h1` khi đi cùng `text-muted` (hai class token tuỳ biến bị coi là xung đột).
 4. **Ảnh:** dùng `next/image` với `sizes` khớp kích thước hiển thị. Ảnh đã đo là phần tử LCP dùng `loading="eager"` + `fetchPriority="high"` (prop `priority` của `Backdrop`) thay cho `preload`, vì link preload mà `preload` sinh ra không mang mức ưu tiên ([ADR 0006](../adr/0006-prioritize-lcp-with-fetchpriority.md)). Các ảnh lớn khác còn dùng `preload` (`FixedPhoto`, poster của `FixedVideo`, `HeroPhoto`, trang đầu của `MenuBook`) chưa được đo lại; đổi theo ADR 0006 khi số đo của trang đó cho thấy cần. `unoptimized` chỉ dùng cho trình xem toàn màn hình (lightbox, trang đọc của menu sách lật) và SVG trang trí (đường timeline trong `AboutBody`), nơi tối ưu ảnh không có lợi.
 5. **Hiệu ứng:** tôn trọng `prefers-reduced-motion` (`useReducedMotion` của `motion/react`; với video dùng `useMediaQuery` của `FixedVideo`, theo dõi liên tục). Hiệu ứng ở màn hình đầu ưu tiên CSS để chạy ngay từ lần vẽ đầu; trên điện thoại hydrate có thể đến chậm vài giây.
-6. **Thời gian hiện tại** không đọc lúc render phía server: dùng `useSyncExternalStore` với snapshot server là `null` (như `EventTimeline.tsx`), tránh lệch hydrate.
+6. **Thời gian hiện tại** không đọc lúc render tĩnh: `EventClock` dùng `useSyncExternalStore` với snapshot server là `null`, tránh lệch hydrate. Với vùng dynamic sau `await connection()` (`HomeEvents` trong `src/app/[locale]/page.tsx`), truyền `initialNow` (làm tròn phút) để HTML máy chủ và lần vẽ đầu khớp bộ lọc mặc định của `EventTimeline.tsx`, rồi `useClientNow()` tiếp tục cập nhật trên trình duyệt.
 7. **File trong `public/`:** đổi nội dung thì đổi tên file, để cache trình duyệt và Cloudflare không giữ bản cũ. Ví dụ: video hero `main.mp4` thành `main.v2.av1.mp4` và `main.v2.720.mp4` (PR #16).
 8. Form chỉ gửi thông tin tới `POST /api/reservation`. Logic SMTP nằm ở `src/lib/booking/`, chỉ import từ server. [ADR 0012](../adr/0012-send-reservations-by-email.md).
 9. **Sự kiện analytics** ([spec 004](../specs/004-analytics/spec.md)): link và nút gắn `{...trackAttrs("tên", { … })}` (dùng được trong Server Component, `ClickTracker` gửi khi bấm); sự kiện trạng thái (form xong, mở poster, đổi tab menu) gọi `track()` trong Client Component. Không dùng `data-umami-event` (tracker Umami chặn click rồi tự chuyển trang, làm trang tải lại và màn hình chờ chạy lại). Khoá thuộc tính ngoài danh sách cho phép bị bỏ trước khi gửi; thêm khoá hay sự kiện thì sửa spec 004 và `src/lib/analytics.ts` cùng PR.

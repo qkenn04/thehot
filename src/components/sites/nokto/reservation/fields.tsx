@@ -76,9 +76,9 @@ export function Field({
     <Stack gap={2} className={className}>
       <div className="flex items-baseline justify-between gap-3">
         {group ? (
-          <span id={id} className="type-label text-foreground">{label}</span>
+          <span id={id} className="type-label shrink-0 whitespace-nowrap text-foreground">{label}</span>
         ) : (
-          <label htmlFor={id} className="type-label text-foreground">{label}</label>
+          <label htmlFor={id} className="type-label shrink-0 whitespace-nowrap text-foreground">{label}</label>
         )}
         {hint ? (
           <div className="text-right">
@@ -208,7 +208,7 @@ export function GuestStepper({
         </button>
         <span
           aria-live="polite"
-          className="flex min-w-[4rem] items-center justify-center border-x border-border px-4 text-body text-foreground tabular-nums"
+          className="flex min-w-[4rem] flex-1 items-center justify-center border-x border-border px-4 text-body text-foreground tabular-nums"
         >
           {count}
         </span>

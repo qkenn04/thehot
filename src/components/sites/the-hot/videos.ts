@@ -26,7 +26,7 @@ export const heroVideo = {
   ],
 } satisfies { poster: string; sources: readonly ProbedVideoSource[] };
 
-/** Night at the venue, shared by the about and reservation pages. AV1 first, H.264 fallback. */
+/** Night at the venue on the about page. AV1 first, H.264 fallback. */
 export const aboutVideo = {
   poster: hotImage("about-video-poster.jpg"),
   sources: [
