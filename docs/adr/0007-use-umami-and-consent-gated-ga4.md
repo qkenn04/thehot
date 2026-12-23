@@ -69,7 +69,7 @@ Chấp nhận (Umami đã triển khai 2026-10-15; GA4 chưa triển khai).
 
 ## Liên quan
 
-- PRIV-02, PRIV-03, PRIV-04 ở [yêu cầu phi chức năng](../product/nfr.md#4-riêng-tư); T04, L7 ở [mô hình đe doạ](../security/threat-model.md); biến dự kiến ở [Cấu hình, mục 2.4](../dev/configuration.md#24-dự-kiến-chưa-có-trong-code)
+- PRIV-02, PRIV-03, PRIV-04 ở [yêu cầu phi chức năng](../product/nfr.md#4-riêng-tư); T04, L7 ở [mô hình đe doạ](../security/threat-model.md); biến GA4 ở [Cấu hình, mục 2.1](../dev/configuration.md#21-lúc-build-image-runner)
 - Spec: [004 Analytics](../specs/004-analytics/)
 
 ## Nguồn/bằng chứng

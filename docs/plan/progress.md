@@ -1,19 +1,20 @@
 # Tiến độ
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-11-07 · Liên quan: [Lộ trình](roadmap.md), [Việc sắp làm](tasks.md), [Mục lục spec](../specs/README.md), [Hiệu năng: số đo](../dev/perf.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Lộ trình](roadmap.md), [Việc sắp làm](tasks.md), [Mục lục spec](../specs/README.md), [Hiệu năng: số đo](../dev/perf.md), [Triển khai](../ops/deployment.md)
 
 Nguồn sự thật duy nhất về trạng thái SEO, tốc độ và đo lường của https://thehot.vn.
 
 ## Tóm tắt
 
-Tính tới 2026-10-15:
+Tính tới 2026-12-23:
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Mốc hiện tại | M1 gần xong (còn 2 ô: SSL Full (strict), đo lại PageSpeed); M2 đang làm (nhãn sự kiện, JSON-LD đợt 1 và `/favicon.ico` xong; phần còn lại chờ chủ quán); M3 đang làm (cache, video hero xong); M4 đang làm (Umami chạy, GA4 chưa làm); M5–M6 chưa bắt đầu |
-| Đang chạy ở đâu | https://thehot.vn, commit `4a61480`, Jenkins build #29 |
-| Đang bị chặn bởi | Câu trả lời và ảnh của chủ quán (M2); Measurement ID GA4 (M4) |
-| Quyết định đang chờ | Giờ đóng cửa, nhạc sống, khoảng giá, thanh toán, chuỗi địa chỉ, các câu hỏi analytics ([danh sách](tasks.md#câu-hỏi-chờ-chủ-quán)) |
+| Mốc hiện tại | M1 còn 2 ô (SSL Full (strict), đo lại PageSpeed). M2 chờ thông tin và ảnh của chủ quán. M3 đã cache HTML và giảm tải lúc mở trang, chưa đo lại PageSpeed. M4 chạy Umami và GA4. M5 có trang beer garden, blog, hỏi đáp, đánh giá và sự kiện tự động. M6 chưa ghi số theo tuần |
+| Đang chạy ở đâu | https://thehot.vn, commit mới nhất trên `main` (deploy tự động sau mỗi lần merge) |
+| Đang hỏng | Đồng bộ sự kiện từ Instagram bị chặn từ 2026-12-23 ([runbook 002](../ops/runbooks/002-events-sync-failed.md)). Web vẫn hiện các sự kiện đã có |
+| Đang bị chặn bởi | Câu trả lời và ảnh ngang của chủ quán (M2) |
+| Quyết định đang chờ | Nhạc sống, thanh toán, chuỗi địa chỉ, chỗ để xe, các câu hỏi về menu ([danh sách](tasks.md#câu-hỏi-chờ-chủ-quán)) |
 
 ## Theo mốc
 
@@ -22,10 +23,10 @@ Tính tới 2026-10-15:
 | Mốc | Ước lượng thô | Bắt đầu | Xong | Thực tế | Lệch | Bằng chứng | Ghi chú |
 |---|---|---|---|---|---|---|---|
 | M1 Nền tảng SEO | không ước lượng | 2026-10-14 | — | 2 ngày (tới nay) | — | `7af5058` (build #10), PR #3 (build #11), PR #4–#6 (build #16) | Còn: SSL Full (strict), đo lại PageSpeed. `/terms` đã index, Sitemaps 0 lỗi (kiểm qua API 2026-10-15); báo máy tìm kiếm sau deploy chạy từ build #29 (PR #18) |
-| M2 On-page và JSON-LD | chưa ước lượng | 2026-10-15 | — | — | — | PR #8 (`ed262e4`, build #17); PR #10 (`aafd52b`, build #20) | Nhãn sự kiện 16/10, 17/10 và link Facebook xong; JSON-LD đợt 1 + `/favicon.ico` trên production, Google đã đọc (Events PASS); giờ đóng, giá, thanh toán, nhạc sống chờ chủ quán |
-| M3 Tốc độ vòng 2 | 1,5–2 ngày công | 2026-10-15 | — | — | — | Cloudflare (chủ quán); PR #7 repo `qkenn04/infra-qkenn`; PR #9 (`6c246e1`, build #19) | Cache xong; video hero xong (PR #16, `06af464`, build #27; chủ quán chọn B1); chưa đo lại PageSpeed |
-| M4 Analytics | 2–2,5 ngày công (web) | | | | | | Hướng đã chốt 2026-10-14 |
-| M5 Local SEO / GBP + nội dung | liên tục | | | | | | Gấp: giờ mở cửa trên Google Maps |
+| M2 On-page và JSON-LD | chưa ước lượng | 2026-10-15 | — | — | — | PR #8, #10, #23, #24, #26, #48, #56, #64, #76 | Dữ liệu sự kiện và breadcrumb, giới thiệu, hỏi đáp, giờ mở cửa và khoảng giá xong. Còn thanh toán, nhạc sống và ảnh chia sẻ riêng, chờ chủ quán |
+| M3 Tốc độ vòng 2 | 1,5–2 ngày công | 2026-10-15 | — | — | — | PR #9, #16, #57, #58; PR #7 repo `qkenn04/infra-qkenn` | Cache ảnh, video hero, cache HTML tại Cloudflare và giảm tải chen với ảnh LCP xong; chưa đo lại PageSpeed |
+| M4 Analytics | 2–2,5 ngày công (web) | 2026-10-14 | — | — | — | PR #13, #14, #35, #36 | Umami, GA4 và đếm lượt vào từ công cụ AI đang chạy. GA4 tải cho mọi khách, không có banner ([ADR 0011](../adr/0011-load-ga4-without-consent-banner.md)) |
+| M5 Local SEO / GBP + nội dung | liên tục | 2026-12-16 | — | — | — | PR #42, #44, #50, #53, #65, #68, #69, #73, #81 | Đặt bàn qua email, sự kiện từ Instagram, trang beer garden, blog, bản tiếng Anh, đánh giá, kho sự kiện theo tháng. Phần Google Business Profile do chủ quán làm |
 | M6 Off-page + nhịp đo | liên tục | | | | | | |
 
 ## Theo spec
@@ -33,9 +34,9 @@ Tính tới 2026-10-15:
 | Spec | Mốc | Tài liệu | Hiện thực | Ghi chú |
 |---|---|---|---|---|
 | [`001-sitemap-automation`](../specs/001-sitemap-automation/spec.md) | M1 | Đang áp dụng | Xong (M1) | Việc tiếp theo: đổi tên ảnh, ảnh độ phân giải cao (chờ ảnh) |
-| [`002-onpage-seo`](../specs/002-onpage-seo/spec.md) | M1, M2 | Đang áp dụng | Đang làm | Phần A, B xong (M1); phần C: nhãn sự kiện xong (PR #8), JSON-LD đợt 1 xong (PR #10, build #20), trường chờ chủ quán còn trống; D–F chưa làm |
-| [`003-performance`](../specs/003-performance/spec.md) | M1, M3 | Đang áp dụng | Đang làm | Phần A xong (M1); C xong (2026-10-15); D một phần (`minimumCacheTTL` 7 ngày); B xong (PR #16, build #27); E–H chưa làm |
-| [`004-analytics`](../specs/004-analytics/spec.md) | M4 | Đề xuất | Đang làm | PR A (Umami, sự kiện, `/privacy`) là PR #13, merge 2026-10-15. Umami chạy, Website ID điền vào `Jenkinsfile` ở PR #14 (build #24); tracker có trên production (kiểm HTML 2026-10-15). PR B (GA4, banner) chưa làm |
+| [`002-onpage-seo`](../specs/002-onpage-seo/spec.md) | M1, M2 | Đang áp dụng | Đang làm | Phần A, B xong. Phần C còn thanh toán và nhạc sống. Alt ảnh (PR #27), link footer (PR #24), giới thiệu (PR #26) và hỏi đáp (PR #76) đã lên; ảnh chia sẻ riêng chờ ảnh ngang |
+| [`003-performance`](../specs/003-performance/spec.md) | M1, M3 | Đang áp dụng | Đang làm | Phần A, B, C xong; cache HTML thêm ở PR #57 ([ADR 0014](../adr/0014-cache-html-at-cloudflare.md)). D một phần. Màn hình chờ, font và đo INP chưa làm |
+| [`004-analytics`](../specs/004-analytics/spec.md) | M4 | Đề xuất | Đang làm | Umami (PR #13, #14) và GA4 (PR #36) đang chạy. Còn cấu hình trong tài khoản GA4 và kiểm nghiệm thu |
 
 ## Đo lường
 
@@ -66,7 +67,14 @@ Mới nhất ở trên. Giờ theo giờ Việt Nam (UTC+7).
 
 | Ngày | Việc | Bằng chứng |
 |---|---|---|
+| 2026-12-23 | Đồng bộ Instagram hỏng hai lượt (10:39, 20:08): Instagram trả 429 khi mở bài. Thêm runbook 002, 003 và kiểm link tự động | [Runbook 002](../ops/runbooks/002-events-sync-failed.md) |
+| 2026-12-23 | Trang hỏi đáp, kho sự kiện theo tháng, trang 404 mới, form đặt bàn ở màn đầu, sửa bố cục trang giới thiệu, bản đồ dự án cho agent, README mới | PR #76–#86 |
+| 2026-12-22 | Đánh giá từ Google Maps, chặn giờ đã qua và số điện thoại sai, worker đọc Instagram bằng Chrome đã đăng nhập, bài blog về chỗ ngồi buổi tối, sửa bố cục màn hình rộng và thanh liên hệ | PR #69–#75 |
+| 2026-12-21 | Bản tiếng Anh ở `/en` và blog tiếng Anh | PR #65–#68, [ADR 0015](../adr/0015-add-english-version-with-next-intl.md) |
+| 2026-12-18 đến 2026-12-19 | Cache HTML tại Cloudflare và xoá cache sau deploy, giảm tải chen với ảnh LCP, Content-Signal trong `robots.txt`, đồng bộ giờ mở cửa | PR #54–#64, [ADR 0014](../adr/0014-cache-html-at-cloudflare.md) |
+| 2026-12-16 đến 2026-12-18 | Gửi yêu cầu đặt bàn qua email, sự kiện từ Instagram, trang `/beer-garden`, blog, dữ liệu có cấu trúc cho sự kiện và breadcrumb | PR #42–#53, [ADR 0012](../adr/0012-send-reservations-by-email.md), [ADR 0013](../adr/0013-scrape-events-from-instagram.md) |
 | 2026-11-07 | Chủ quán xác nhận giờ mở cửa **16:30 – 24:00, mọi ngày** (thay quyết định 17:30 ngày 2026-10-14; Google Maps vốn ghi đúng) và khoảng giá 100.000 – 300.000 ₫ mỗi khách. `site.hours`, khung đặt bàn từ 16:30, `llms.txt`; JSON-LD có `openingHoursSpecification` và `priceRange`; `/terms` hiện khoảng giá | Nhánh `content/opening-hours-1630`, [Q1, Q3](tasks.md#câu-hỏi-chờ-chủ-quán) |
+| 2026-10-17 đến 2026-10-29 | Đổi tên repo và hạ tầng từ nokto sang thehot, footer link mọi trang, đoạn giới thiệu, Rich Results Test từ dòng lệnh, đếm lượt vào từ công cụ AI, GA4 không banner, `llms.txt`, tiêu đề tìm kiếm | PR #20–#39, [ADR 0010](../adr/0010-check-rich-results-with-signed-in-chrome.md), [ADR 0011](../adr/0011-load-ga4-without-consent-banner.md) |
 | 2026-10-15 12:55 | Báo máy tìm kiếm chạy thật: repo hạ tầng PR #10 merge và áp (`install.sh`, credential `gsc-service-account` có trong Jenkins); merge PR #18; build #29 deploy `4a61480`, cả 6 trang mang ngày `2026-10-15T06:45:20+07:00` (lần đầu có `page-meta.ts` trong `shared`), stage Notify search engines: Google `sitemaps.submit` HTTP 204, IndexNow 202 cho 6 URL. Google đọc lại `/` lúc 05:55 sau khi JSON-LD lên: Events PASS (3 sự kiện, cảnh báo thiếu `offers`, `performer`). `/reservation` Google chưa crawl lần nào (URL Inspection "URL is unknown to Google"), không có lỗi kỹ thuật; để Google tự crawl theo sitemap | Jenkins build #29, URL Inspection API |
 | 2026-10-15 | Báo máy tìm kiếm sau deploy: `ci/notify-search.sh`, stage `Sitemap snapshot` và `Notify search engines` (Google `sitemaps.submit` qua service account, IndexNow cho URL có `lastmod` đổi; lỗi chỉ làm stage vàng), khoá IndexNow trong `public/`, ADR 0009 Đề xuất; `src/seo/page-meta.ts` vào `shared` (PR #17 đã không đổi `lastmod` của `/menu`, `/menu/list`). Thử một lần `sitemaps.submit` thật: HTTP 204, Google tải lại sitemap sau khoảng 2 s. Search Console qua API: sitemap 6 URL trang, 37 ảnh, 0 lỗi; 5/6 trang đã index, `/reservation` "Discovered - currently not indexed". PR #18 chờ duyệt; credential Jenkins ở PR #10 của repo hạ tầng | [TK31](tasks.md), [001 tasks](../specs/001-sitemap-automation/tasks.md), [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md) |
 | 2026-10-15 | Mô tả trang `/menu` và `/menu/list` có combo, lẩu, mẹt, rượu (chủ quán duyệt bản xem thử); bỏ câu ưu đãi bia tới khi có câu trả lời Q16. Deploy PR #15, #16: WSL của máy CI lại tự khởi động lại lúc 05:47 khi build #26 (PR #16) đang chạy, build bị giết (`exit code -1`); lần này cache git không có object rỗng, chạy lại build #27 thành công | [002-T16](../specs/002-onpage-seo/tasks.md), [runbook 001](../ops/runbooks/001-jenkins-git-cache-corrupted.md#lịch-sử-sự-cố) |

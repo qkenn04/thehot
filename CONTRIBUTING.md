@@ -52,8 +52,7 @@ example), keep that change out of unrelated pull requests.
 4. **Run the checks:**
 
    ```bash
-   npm run check                       # lint + typecheck + sitemap check + production build
-   python3 scripts/check-links.py .    # when you changed any Markdown file
+   npm run check    # links + lint + typecheck + sitemap check + production build
    ```
 
    If you changed the `Dockerfile`, `ci/`, `next.config.ts` or anything that

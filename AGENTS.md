@@ -74,7 +74,7 @@ Short forms: `A/` = `src/app/[locale]/`, `N/` = `src/components/sites/nokto/`, `
 | Install | `npm ci` (Node.js 24, see `.nvmrc`) |
 | Dev server | `npm run dev` (another port: `npm run dev -- -p <port>`) |
 | Types, lint, tests | `npm run typecheck`, `npm run lint`, `npm test` |
-| Full check before a PR | `npm run check` (lint, typecheck, sitemap check, build; tests are not included) |
+| Full check before a PR | `npm run check` (links, lint, typecheck, sitemap check, build; tests are not included) |
 | Sitemap dates | `bash ci/sitemap-lastmod.sh` |
 | Smoke test an image | `ci/smoke-test.sh <image> [site-url] [umami-website-id]` |
 

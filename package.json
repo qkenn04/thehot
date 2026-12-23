@@ -29,7 +29,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check:sitemap": "node seo/check-sitemap-pages.mjs",
-    "check": "npm run lint && npm run typecheck && npm run check:sitemap && npm run build",
+    "check:links": "python3 scripts/check-links.py .",
+    "check": "npm run check:links && npm run lint && npm run typecheck && npm run check:sitemap && npm run build",
     "test": "vitest run"
   },
   "dependencies": {

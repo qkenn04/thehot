@@ -6,7 +6,8 @@
 // call to a forced command on the VPS (deploy.sh) that pulls the image by commit SHA,
 // waits for its healthcheck and rolls back to the previous image if it fails.
 // A failure before the Deploy stage never touches the VPS. After deploy, a Cloudflare cache purge must succeed
-// before search engines are told which pages changed (ci/notify-search.sh); that last stage can only turn yellow.
+// before search engines are told which pages changed (ci/notify-search.sh).
+// That stage and the Docs links stage after it can only turn yellow.
 
 import org.jenkinsci.plugins.credentialsbinding.impl.CredentialNotFoundException
 
@@ -202,13 +203,28 @@ pipeline {
         }
       }
     }
+
+    stage('Docs links') {
+      steps {
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+          script {
+            env.DOCS_LINKS_FAILED = 'true'
+            sh 'timeout 3m bash ci/check-links.sh'
+            env.DOCS_LINKS_FAILED = 'false'
+          }
+        }
+      }
+    }
   }
 
   post {
     success {
       script {
-        if (env.SEARCH_NOTIFY_FAILED == 'true') {
-          notifyDiscord('✅ Deploy thành công — thehot.vn (⚠️ chưa báo được công cụ tìm kiếm, xem log stage Notify)', 15105570)
+        def warnings = []
+        if (env.SEARCH_NOTIFY_FAILED == 'true') { warnings.add('chưa báo được công cụ tìm kiếm, xem log stage Notify') }
+        if (env.DOCS_LINKS_FAILED == 'true') { warnings.add('chưa kiểm được link tài liệu hoặc có link hỏng, xem log stage Docs links') }
+        if (warnings) {
+          notifyDiscord('✅ Deploy thành công — thehot.vn (⚠️ ' + warnings.join('; ') + ')', 15105570)
         } else {
           notifyDiscord('✅ Deploy thành công — thehot.vn', 3066993)
         }

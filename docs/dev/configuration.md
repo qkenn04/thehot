@@ -21,6 +21,8 @@ Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ đư�
 | `src/generated/sitemap-lastmod.json` (file, không phải biến) | có cho production | không có file | `{ "/": "2026-10-14T09:39:54+07:00" }` | không | `src/app/sitemap.ts` | Sinh bằng `bash ci/sitemap-lastmod.sh` trước `docker build` (cần `git`, `jq`, lịch sử git đầy đủ). Thiếu file: sitemap không có `<lastmod>` và smoke test báo lỗi ([ADR 0004](../adr/0004-automate-sitemap-from-page-config-and-git.md)) |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | không (có khi muốn đếm lượt truy cập) | trống: không tải tracker Umami, `/privacy` không có mục "Thống kê lượt truy cập" | `00000000-0000-0000-0000-000000000000` | không (nằm trong HTML) | `src/lib/analytics.ts` (`UMAMI_WEBSITE_ID`), `src/components/analytics/UmamiScript.tsx`, `src/components/sites/nokto/legal/content.ts` | Website ID trong Umami ([ADR 0007](../adr/0007-use-umami-and-consent-gated-ga4.md), [spec 004](../specs/004-analytics/spec.md)). Jenkins đặt `UMAMI_WEBSITE_ID` (đặt từ 2026-10-15) và truyền bằng `--build-arg`; smoke test nhận cùng giá trị để kiểm |
 | `NEXT_PUBLIC_UMAMI_SRC` | không | URL tracker trên tên miền con analytics của `thehot.vn` (mặc định trong `UmamiScript.tsx`) | `https://stats.thehot.vn/ht.js` | không (nằm trong HTML) | `src/components/analytics/UmamiScript.tsx` | Chỉ có tác dụng khi có Website ID. Jenkins đặt `UMAMI_SRC` |
+| `NEXT_PUBLIC_GA_ID` | không | trống: không tải GA4 | `G-XXXXXXXXXX` | không (nằm trong HTML) | `src/lib/analytics.ts`, `src/components/analytics/GoogleAnalytics.tsx` | Measurement ID của GA4, tải cho mọi khách, không có banner ([ADR 0011](../adr/0011-load-ga4-without-consent-banner.md)). Jenkins đặt `GA_ID` |
+| `NEXT_PUBLIC_AEO_TRACKING_CODE` | không | trống: không tải script | | không (nằm trong HTML) | `src/lib/analytics.ts`, `src/components/analytics/AiTrafficScript.tsx` | Mã đếm lượt vào từ công cụ AI. Jenkins đặt `AEO_TRACKING_CODE` |
 | `NEXT_TELEMETRY_DISABLED` | không | `1` trong `Dockerfile` | `1` | không | Next.js CLI | Tắt telemetry ẩn danh của Next.js |
 
 ### 2.2 Lúc chạy (container)
@@ -49,6 +51,8 @@ Các biến dưới đây đặt trong file cấu hình riêng của user. Xem [
 | `EVENTS_CHROME_PROFILE` | `~/.local/share/thehot-events/chrome-profile` | Đường dẫn tuyệt đối tới profile Chrome riêng của worker. Dùng cùng giá trị khi đăng nhập và chạy timer |
 | `EVENTS_NODE` | `node` | Đường dẫn tuyệt đối tới Node.js 24+ nếu PATH của systemd không có Node |
 | `EVENTS_FIXTURE_DIR` | tắt | Thư mục caption, `posted-at.json` và JPEG để kiểm cục bộ |
+| `EVENTS_FIXTURE_NOW` | giờ hiện tại | Mốc thời gian giả khi kiểm bằng `EVENTS_FIXTURE_DIR` |
+| `EVENTS_EMPTY_STREAK_FILE` | `sync.sh` tự đặt | File đếm số ngày liên tiếp không có sự kiện |
 
 ### 2.4 Chạy bằng `docker-compose.yml` trên máy dev
 
@@ -58,16 +62,6 @@ Các biến dưới đây đặt trong file cấu hình riêng của user. Xem [
 | `DEV_PORT` | `3001` | Cổng trên máy dev cho dịch vụ `dev` (`next dev` có hot reload) |
 
 `docker-compose.yml` đọc thêm `.env.local` và `.env` nếu có (cả hai bị git-ignore). File compose này chỉ dùng trên máy dev; production chạy bằng compose stack ở `qkenn04/infra-qkenn`.
-
-### 2.4 Dự kiến (chưa có trong code)
-
-Theo [ADR 0007](../adr/0007-use-umami-and-consent-gated-ga4.md), khi triển khai GA4 (spec 004, PR B):
-
-| Biến | Nghĩa | Ghi chú |
-|---|---|---|
-| `NEXT_PUBLIC_GA_ID` | Measurement ID của GA4 (`G-…`) | Không có thì không có banner đồng ý và không tải GA4 |
-
-Giá trị này công khai (nằm trong URL `gtag.js`), không phải bí mật. Khi thêm, cập nhật bảng 2.1, `Dockerfile` (`ARG`/`ENV` ở stage `builder`), `Jenkinsfile` và [Triển khai](../ops/deployment.md) trong cùng PR, như hai biến Umami.
 
 ### 2.5 Script báo máy tìm kiếm (`ci/notify-search.sh`, chạy trên agent Jenkins)
 
@@ -92,6 +86,13 @@ Không vào image, không chạy trong CI ([ADR 0010](../adr/0010-check-rich-res
 |---|---|---|---|
 | `RRT_PROFILE` | `~/.local/share/thehot-rrt/chrome-profile` | **có**: thư mục giữ phiên đăng nhập Google | Profile Chrome riêng của script, tách khỏi profile Chrome dùng hằng ngày; nằm ngoài repo, quyền `0700`. Tạo và đăng nhập bằng `check.mjs --login` |
 | `RRT_HEADLESS` | không đặt | không | `1`: chạy Chrome không cửa sổ; Google thường từ chối ("Something went wrong") |
+
+### 2.7 Xoá cache Cloudflare (`ci/purge-cache.sh`, chạy trên agent Jenkins)
+
+| Biến | Bí mật | Nghĩa |
+|---|---|---|
+| `CF_ZONE_ID` | không | Mã zone `thehot.vn`, đặt trong `Jenkinsfile`, truyền làm tham số của script |
+| `CF_PURGE_TOKEN` | **có** | Token chỉ để xoá cache, Jenkins nạp từ Credentials trong stage Purge Cloudflare cache |
 
 ## 3. Kiểm cấu hình
 

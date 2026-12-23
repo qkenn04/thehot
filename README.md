@@ -40,8 +40,7 @@ Open http://localhost:3000. No environment variables are needed to browse the si
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm test` | Run the unit tests |
-| `npm run check` | Lint, check types and the sitemap, then build |
-| `python3 scripts/check-links.py .` | Check links in the Markdown files |
+| `npm run check` | Check links, code style, types and the sitemap, then build (needs Python 3) |
 
 ## Pages
 
