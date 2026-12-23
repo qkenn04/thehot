@@ -217,7 +217,7 @@ thehot/
 ├── src/generated/           sitemap-lastmod.json do CI sinh (git-ignored)
 ├── seo/                     sitemap-pages.json (danh sách trang), check-sitemap-pages.mjs (guard chạy trong bước Check)
 ├── public/                  ảnh, video, font; sites/the-hot-beer-garden/, sites/nokto/; <khoá>.txt (khoá IndexNow, công khai)
-├── ci/                      sitemap-lastmod.sh, smoke-test.sh, purge-cache.sh, notify-search.sh (chạy trên agent Jenkins)
+├── ci/                      sitemap-lastmod.sh, smoke-test.sh, purge-cache.sh, notify-search.sh, check-links.sh (chạy trên agent Jenkins)
 ├── Dockerfile, Jenkinsfile  build nhiều stage (dependencies, check, builder, runner) và pipeline
 ├── docs/                    tài liệu (bắt đầu từ docs/README.md)
 └── scripts/                 check-links.py (kiểm link tài liệu), script tải tài sản template

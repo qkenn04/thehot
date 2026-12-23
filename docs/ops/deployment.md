@@ -79,8 +79,9 @@ Một pipeline duy nhất trong `Jenkinsfile`, chạy trên agent nhãn `docker`
 | Deploy | SSH tới VPS bằng khoá chỉ chạy được lệnh deploy, host key ghim: `deploy <commit sha>` | Script trên VPS tự quay về image trước; Discord báo "Deploy THẤT BẠI — VPS đã tự quay về bản cũ" |
 | Purge Cloudflare cache | `bash ci/purge-cache.sh "$CF_ZONE_ID"` gọi Purge API để xoá toàn bộ cache của zone ngay sau deploy ([mục 6.5](#65-cache-html-tại-cloudflare)) | Build đỏ, bỏ qua Notify search engines; Discord báo deploy đã xong và yêu cầu bấm Purge Everything |
 | Notify search engines | `bash ci/notify-search.sh notify` (tối đa 5 phút): đợi sitemap production khớp ngày của build này, so với bản chụp; có trang đổi thì gửi lại sitemap cho Google (Search Console API) và gửi URL đổi qua IndexNow ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)) | Chỉ stage này vàng (`UNSTABLE`), build vẫn xanh; Discord báo "Deploy thành công … chưa báo được công cụ tìm kiếm" |
+| Docs links | `bash ci/check-links.sh`: kiểm link trong mọi file Markdown của commit | Stage vàng, bản deploy vẫn giữ; Discord ghi thêm cảnh báo |
 
-Thông báo Discord: thành công; thành công nhưng chưa báo được máy tìm kiếm (stage Notify search engines vàng); "Build THẤT BẠI — VPS không bị đụng" khi hỏng trước stage Deploy; "Deploy THẤT BẠI" khi hỏng ở stage Deploy. Nếu deploy xong mà purge lỗi, Discord hướng dẫn bấm Purge Everything.
+Thông báo Discord: thành công; thành công kèm cảnh báo (stage Notify search engines hoặc Docs links vàng); "Build THẤT BẠI — VPS không bị đụng" khi hỏng trước stage Deploy; "Deploy THẤT BẠI" khi hỏng ở stage Deploy. Nếu deploy xong mà purge lỗi, Discord hướng dẫn bấm Purge Everything.
 
 ## 6. Deploy
 

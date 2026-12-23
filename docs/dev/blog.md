@@ -7,7 +7,7 @@
 3. Thêm route và nguồn vào [sitemap-pages.json](../../seo/sitemap-pages.json), rồi thêm route vào [smoke-test.sh](../../ci/smoke-test.sh).
 4. Cập nhật danh sách URL theo locale trong [posts.test.ts](../../src/components/sites/the-hot/blog/posts.test.ts). Với bài có bảng giá, thêm ca kiểm giá từng món, tổng bảng và mức chi mỗi người với dữ liệu menu. Chạy `npm test` và `npm run check` trước khi mở PR.
 
-Dùng `python3 scripts/check-links.py . --exclude src/content/blog` để kiểm tài liệu. Link bắt đầu bằng `/` trong bài viết là route của app. Kiểm các link này bằng cách mở bài trên bản chạy ở máy.
+Dùng `npm run check:links` để kiểm link. Trong bài viết, link bắt đầu bằng `/` phải là một trang trong [sitemap-pages.json](../../seo/sitemap-pages.json) hoặc một file trong `public/`.
 
 ## Thứ tự bài
 

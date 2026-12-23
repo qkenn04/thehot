@@ -7,6 +7,8 @@ Dùng:
 Kiểm gì:
   - Link Markdown dạng [chữ](đích) và ![alt](đích), cùng định nghĩa tham chiếu [id]: đích.
   - Đích tương đối (hoặc bắt đầu bằng "/" = tính từ gốc repo) phải tồn tại.
+  - Trong src/content/, đích bắt đầu bằng "/" là đường dẫn của site: phải là một trang trong
+    seo/sitemap-pages.json hoặc một file trong public/.
   - Đích có "#anchor" trỏ tới file .md: anchor phải khớp một heading (cách GitHub sinh slug)
     hoặc một <a name|id="...">. "#anchor" đơn lẻ được kiểm trong chính file đó.
   - Bỏ qua: link ngoài (http:, https:, mailto:, ...), khối code (``` và ~~~), code trong dòng,
@@ -23,6 +25,7 @@ Mã thoát: 0 khi không có lỗi, 1 khi có lỗi, 2 khi sai tham số.
 """
 import argparse
 import fnmatch
+import json
 import os
 import re
 import sys
@@ -144,6 +147,13 @@ class Repo:
         self.root = os.path.abspath(root)
         self.excludes = excludes
         self._anchors = {}
+        self._site_pages = None
+
+    def has_site_path(self, path):
+        if self._site_pages is None:
+            with open(os.path.join(self.root, "seo", "sitemap-pages.json"), encoding="utf-8") as fh:
+                self._site_pages = {page["path"] for page in json.load(fh)["pages"]}
+        return path in self._site_pages or os.path.isfile(os.path.join(self.root, "public", path.lstrip("/")))
 
     def rel(self, path):
         return os.path.relpath(path, self.root).replace(os.sep, "/")
@@ -229,6 +239,10 @@ def check_file(repo, path, problems):
                 continue
             path_part, _, anchor = target.partition("#")
             path_part = unquote(path_part)
+            if path_part.startswith("/") and rel.startswith("src/content/"):
+                if not repo.has_site_path(path_part):
+                    problems.append(f"{where}: không có trang {target}")
+                continue
             if path_part == "":
                 dest = path
             elif path_part.startswith("/"):

@@ -95,6 +95,6 @@ EVENTS_SYNC_HOST= EVENTS_STAGING_DIR="$(mktemp -d)" EVENTS_SYNC_REMOTE_DIR="$(mk
 
 Timer chạy lúc 20:00 theo giờ máy dev, trễ ngẫu nhiên thêm tối đa 10 phút. Lần đầu bật timer, nếu chưa có mốc lưu, systemd chờ lịch kế tiếp. Sau đó, nếu máy tắt và lỡ lịch, `Persistent=true` cho chạy bù một lượt khi bật lại, vẫn áp dụng độ trễ ngẫu nhiên.
 
-Service có thể khởi chạy trước khi mạng sẵn sàng. Khi lỗi, systemd đợi 10 phút sau mỗi lần thất bại. Giới hạn 5 lượt khởi chạy trong 2 giờ tính cả lượt đầu, tức tối đa 4 lần thử lại. Chấp nhận dùng cùng giới hạn khi Instagram chuyển sang trang đăng nhập. Hết lượt thử, timer vẫn chạy theo lịch hằng ngày.
+Service có thể khởi chạy trước khi mạng sẵn sàng. Khi lỗi, máy dev hiện thông báo và lượt đó dừng, không tự thử lại; timer chạy lại vào ngày hôm sau. Xử lý theo [runbook 002](runbooks/002-events-sync-failed.md).
 
 Khi máy và mạng hoạt động, độ trễ thường khoảng một ngày cộng năm phút cache trang chủ, có thể thêm độ trễ của timer và thời gian đồng bộ. Trang chủ cập nhật khi có request sau mốc revalidation. Next.js cần quyền ghi thư mục `.next` của chính nó để lưu bản dựng lại.

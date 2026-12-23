@@ -20,11 +20,11 @@ Chạy từ gốc repo. Cần Node.js 24 trở lên (`.nvmrc`).
 | Việc | Lệnh |
 |---|---|
 | Cài phụ thuộc | `npm ci` |
-| Toàn bộ kiểm trên máy (lint, typecheck, guard sitemap, build) | `npm run check` |
+| Toàn bộ kiểm trên máy (link, lint, typecheck, guard sitemap, build) | `npm run check` |
 | Từng bước | `npm run lint` · `npm run typecheck` · `npm run check:sitemap` · `npm run build` |
 | Tính ngày sitemap như CI | `bash ci/sitemap-lastmod.sh` (cần `git`, `jq`, lịch sử git đầy đủ) |
 | Chạy lại đúng các bước Jenkins bằng Docker | xem khối lệnh dưới bảng |
-| Kiểm link tài liệu | `python3 scripts/check-links.py .` |
+| Kiểm link tài liệu và bài blog (cần Python 3) | `npm run check:links` |
 | Chạy thử báo máy tìm kiếm, không gửi gì | xem mục 3.1 |
 | Rich Results Test cho production, đọc kết quả thành JSON (máy dev có Chrome) | xem mục 3.2 |
 

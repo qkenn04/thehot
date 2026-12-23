@@ -120,7 +120,7 @@ Khi tách: chép file mẫu từ bộ khuôn (docs-template) để có đủ m�
 
 | Khi | Làm gì |
 |---|---|
-| Mỗi PR | Theo [Definition of Done cho tài liệu](#definition-of-done-cho-tài-liệu); chạy lệnh kiểm link ở mục [Quy ước](#quy-ước) trên máy (Jenkins chưa chạy lệnh này, vì `.dockerignore` loại `docs/` khỏi bước Check) |
+| Mỗi PR | Theo [Definition of Done cho tài liệu](#definition-of-done-cho-tài-liệu); `npm run check` kiểm cả link; Jenkins kiểm lại ở stage Docs links |
 | Đóng một mốc | Cập nhật `plan/progress.md`; rà quyết định nào chưa thành ADR, chỗ `[CẦN XÁC NHẬN]` và "Chưa xác định" nào đã có câu trả lời |
 | Mỗi tháng hoặc mỗi mốc | Liệt kê file theo ngày cập nhật (lệnh dưới); file cũ mà code liên quan đã đổi thì sửa hoặc chuyển "Lưu trữ" |
 | Có sự cố P1/P2 | Postmortem trong 5 ngày làm việc; sửa runbook |
