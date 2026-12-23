@@ -68,3 +68,21 @@ describe("eventsFileSchema", () => {
     expect(eventsFileSchema.safeParse({ ...file, events: [{ ...event, ...fields }] }).success).toBe(false);
   });
 });
+
+it("reads a dotted date from the Burning Sound caption", () => {
+  expect(parse("🔥 THE HOT BURNING SOUND #1: Thợ Hát DUY MẠNH | 16.08 🔥\nMở màn chuỗi đêm nhạc Burning Sound", "2025-08-08T08:31:40Z")?.startsAt)
+    .toBe("2025-08-16T00:00:00+07:00");
+});
+
+it("normalizes styled letters and resolves a Saturday in Vietnam", () => {
+  expect(parse("𝗧𝗵𝘂̛́ 7 này, The Hot lên nhạc với dàn line-up cực cháy:\nDJ Peter | DJ Forte | DJ Lofear")?.startsAt)
+    .toBe("2026-12-19T00:00:00+07:00");
+  expect(parse("Thứ 7 này, 05/12, The Hot lên nhạc với dàn line-up cực cháy", "2026-12-01T09:00:00Z")?.startsAt)
+    .toBe("2026-12-05T00:00:00+07:00");
+});
+
+it("leaves relative announcements and closures out of publication", () => {
+  expect(parse("VINA HOT TỐI NAY\nDJ Peter")).toBeNull();
+  expect(parse("29/09: THE HOT TẠM OFF 1 NGÀY!", "2026-09-29T00:00:00Z")).toBeNull();
+  expect(parse("DJ Peter\nGiá 19.12k, mở cửa 19.12:00")).toBeNull();
+});
