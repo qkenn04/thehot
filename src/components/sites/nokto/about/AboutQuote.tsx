@@ -3,7 +3,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import { EASE_CINEMA, revealOnView } from "../motion";
-import { Heading, Section, Text } from "../ui";
+import { Heading, Section, Text, cx } from "../ui";
+import styles from "./About.module.css";
 import { aboutContent } from "./content";
 
 /** The Hot's tagline at h1 size with its accent attribution. */
@@ -14,16 +15,11 @@ export function AboutQuote() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section
-      aria-label={t("quote")}
-      relative
-      padY="lg-loose"
-      className="flex items-center lg:min-h-[90dvh]"
-    >
-      <div className="grid w-full grid-cols-1 lg:grid-cols-12 lg:gap-x-6">
-        <blockquote className="lg:col-start-2 lg:col-end-10">
+    <Section aria-label={t("quote")} relative padX={false} padY="none" className={styles.columnSection}>
+      <div className={cx("pt-16 pb-10 sm:pt-20 sm:pb-12 lg:pt-24 lg:pb-12", styles.measure)}>
+        <blockquote>
           <motion.div {...revealOnView(reduce, 0)}>
-            <Heading as="p" level="h1">
+            <Heading as="p" level="h1" className={styles.quoteHeading}>
               {about.quote.text}
             </Heading>
           </motion.div>
@@ -32,9 +28,9 @@ export function AboutQuote() {
             whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20% 0px" }}
             transition={{ duration: 0.8, delay: 0.15, ease: EASE_CINEMA }}
-            className="mt-[120px]"
+            className="mt-6 sm:mt-8"
           >
-            <Text variant="label" tone="accent-70">
+            <Text variant="label" tone="accent-80" className={styles.labelDesktop}>
               {about.quote.attribution}
             </Text>
           </motion.footer>
