@@ -39,7 +39,7 @@ export const reservation = {
     name: { label: "Họ tên" },
     email: { label: "Email (không bắt buộc)", placeholder: "ten@example.com" },
     phone: { label: "Điện thoại" },
-    notes: { label: "Ghi chú", placeholder: "Hội mình đi sinh nhật? Có ai dị ứng món nào? Ghi ở đây nhé…", hint: "Không bắt buộc, tối đa 500 ký tự" },
+    notes: { label: "Ghi chú (không bắt buộc)", placeholder: "Hội mình đi sinh nhật? Có ai dị ứng món nào? Ghi ở đây nhé…" },
   },
   actions: { next: "Tiếp tục", back: "Quay lại", submit: "Gửi đặt bàn", sending: "Đang gửi" },
   summary: {

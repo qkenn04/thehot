@@ -160,7 +160,7 @@ export function WhoStep({ data, errors, onUpdate }: StepProps) {
           />
         </Field>
       </div>
-      <Field id={notesId} label={fields.notes.label} hint={fields.notes.hint} error={errors.notes}>
+      <Field id={notesId} label={fields.notes.label} error={errors.notes}>
         <TextArea
           id={notesId}
           name="notes"

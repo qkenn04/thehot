@@ -650,9 +650,8 @@
         "label": "Phone number"
       },
       "notes": {
-        "label": "Notes",
-        "placeholder": "Let us know about birthdays or food allergies…",
-        "hint": "Optional, up to 500 characters"
+        "label": "Notes (optional)",
+        "placeholder": "Let us know about birthdays or food allergies…"
       }
     },
     "errors": {
