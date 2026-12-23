@@ -4,7 +4,8 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { menu } from "@/components/sites/nokto/menu/data";
 import { site } from "@/components/sites/nokto/site";
-import { ButtonLink, Heading, Stack, Text } from "@/components/sites/nokto/ui";
+import { ButtonLink, Heading, Stack, Text, cx } from "@/components/sites/nokto/ui";
+import { formatNoBreak } from "@/components/sites/the-hot/blog/noBreak";
 import { getEventDate, type HomeEvent } from "@/components/sites/the-hot/home/events";
 import { EventPosterButton } from "./EventPosterButton";
 import { LandingGallery } from "./LandingGallery";
@@ -71,28 +72,28 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent"
         />
-        <div className="relative z-10 mx-auto w-full max-w-[61rem] px-4 pt-36 pb-10 sm:px-6 sm:pt-44 sm:pb-12 lg:pt-52 lg:pb-16">
-          <Stack gap={3}>
+        <div className="relative z-10 mx-auto w-full max-w-[61rem] px-8 pt-36 pb-10 sm:px-12 sm:pt-44 sm:pb-12 md:px-16 lg:px-6 lg:pt-52 lg:pb-16">
+          <Stack gap={6}>
             <Heading as="h1" level="display">{title}</Heading>
             <Text tone="soft" measure="wide">{intro}</Text>
           </Stack>
         </div>
       </section>
 
-      <div className="flex flex-col gap-10 pt-4 pb-12 sm:pt-6">
-        <div className="mx-auto w-full max-w-[61rem] px-4 sm:px-6">
+      <div className="flex flex-col gap-14 pt-4 pb-12 sm:pt-6 lg:gap-20">
+        <div className="mx-auto w-full max-w-[61rem] px-8 sm:px-12 md:px-16 lg:px-6">
           <LandingReveal>
             <dl className="grid grid-cols-1 gap-x-8 gap-y-6 border-y border-border py-6 sm:grid-cols-6">
               {primaryDetails.map(({ label, value }) => (
                 <div className="flex flex-col gap-1.5 sm:col-span-3" key={label}>
                   <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
-                  <Heading as="dd" level="h2" family="display" balance={false} className="tabular-nums">{value}</Heading>
+                  <Heading as="dd" level="h2" family="display" balance={false} className="tabular-nums">{value ? formatNoBreak(value) : value}</Heading>
                 </div>
               ))}
               {secondaryDetails.map(({ label, value }) => (
                 <div className="flex flex-col gap-1 border-t border-border-subtle pt-4 sm:col-span-2 sm:pt-5" key={label}>
                   <dt className={`${sectionGroupLabel} text-muted`}>{label}</dt>
-                  <Text as="dd" variant="small" tone="faded">{value}</Text>
+                  <Text as="dd" variant="small" tone="faded">{value ? formatNoBreak(value) : value}</Text>
                 </div>
               ))}
             </dl>
@@ -101,7 +102,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
 
         <LandingGallery photos={photos} />
 
-        <Stack className="mx-auto w-full max-w-[61rem] px-4 sm:px-6" gap={10}>
+        <div className="mx-auto flex w-full max-w-[61rem] flex-col gap-14 px-8 sm:px-12 md:px-16 lg:gap-20 lg:px-6">
 
         <LandingReveal as="section">
           <Stack gap={3}>
@@ -124,8 +125,9 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
             <Heading as="h2" level="h2">{t("landing.food")}</Heading>
             <ul className={dishGrid}>
               {dishes.map(({ displayName: name, price }) => (
-                <li className={card} key={name}>
-                  <Text><strong>{name}</strong> · <span className="whitespace-nowrap">{price}</span></Text>
+                <li className={cx(card, "flex items-baseline justify-between gap-3")} key={name}>
+                  <Text as="span" weight="semibold" className="min-w-0">{name}</Text>
+                  <Text as="span" nowrap className="shrink-0 tabular-nums">{price}</Text>
                 </li>
               ))}
             </ul>
@@ -265,7 +267,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
                   <Text as="dd" tone="faded">
                     {link && locale === "en" ? t.rich("landing.faq.music.answer", {
                       home: () => <Link className={inlineLink} href={link.href}>{link.label}</Link>,
-                    }) : <>{answer}{link && <><Link className={inlineLink} href={link.href}>{link.label}</Link>.</>}</>}
+                    }) : <>{answer ? formatNoBreak(answer) : answer}{link && <><Link className={inlineLink} href={link.href}>{link.label}</Link>.</>}</>}
                   </Text>
                 </div>
               ))}
@@ -282,7 +284,7 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
             </div>
           </Stack>
         </LandingReveal>
-        </Stack>
+        </div>
       </div>
     </div>
   );

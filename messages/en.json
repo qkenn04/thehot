@@ -54,7 +54,7 @@
     "hero": {
       "label": "THE HOT DA LAT",
       "punchline": "comes alive.",
-      "summary": "Outdoor beer garden at 28 Suong Nguyet Anh, Da Lat. Open daily 16:30 to 24:00, bar snacks from 39,000 VND.",
+      "summary": "Outdoor beer garden at 28 Sương Nguyệt Ánh, Da Lat. Open daily 16:30 to 24:00, bar snacks from 39,000\u00A0₫.",
       "editorial": "Bar bites. Cold beer. Music.",
       "body": "Come to The Hot with friends after work or on the weekend. Order a few dishes, have a drink, and catch up over a night in Da Lat.",
       "menu": "View the menu",
@@ -67,7 +67,7 @@
     "intro": {
       "title": "An outdoor beer garden for friends in Da Lat.",
       "venue": "The Hot Beer Garden is an outdoor beer garden at 28 Sương Nguyệt Ánh, Lam Vien Ward, Da Lat, open from 16:30. Bring friends after work or on the weekend, grab a spot outdoors or near the stage, and enjoy sharing plates, cold beer, and music.",
-      "menu": "Bar bites start at 39,000₫. The menu has salads, pork, beef, chicken, squid, prawns, frog, and hot pots and platters to share. Sets for 4 or 6 include Tiger beer. There are also cider, soju, wine, apricot wine, and beer towers for a round of toasts. Menu prices include VAT.",
+      "menu": "Bar bites start at 39,000\u00A0₫. The menu has salads, pork, beef, chicken, squid, prawns, frog, and hot pots and platters to share. Sets for 4 or 6 include Tiger beer. There are also cider, soju, wine, apricot wine, and beer towers for a round of toasts. Menu prices include VAT.",
       "plans": "Meet at The Hot after work, for a birthday, or to catch up. Give us a heads-up for large groups. Check the <menu></menu> to pick your dishes, browse the <events></events> to see what's on, then <book></book> or call <phone></phone> to save a spot for your group.",
       "menuLink": "menu prices",
       "eventsLink": "event schedule",
@@ -222,7 +222,7 @@
         "second": "Pick your dishes."
       },
       "intro": "Bar bites and cold beer, with something for everyone at the table.",
-      "pricesFrom": "Bar bites from 39,000₫ · Beer from 19,000₫*",
+      "pricesFrom": "Bar bites from 39,000\u00A0₫ · Beer from 19,000\u00A0₫*",
       "bookGroup": "Book a table for your group →",
       "vat": "Prices in VND, including VAT. * {beerOffer}",
       "availability": "Message The Hot to ask what's available and what's on offer when you visit.",
@@ -521,7 +521,7 @@
       },
       "spend": {
         "question": "How much do guests usually spend?",
-        "answer": "About 100.000 ₫ - 300.000 ₫."
+        "answer": "About 100,000 ₫ - 300,000 ₫."
       },
       "music": {
         "question": "Is there live music?",
@@ -726,7 +726,7 @@
       },
       "prices": {
         "title": "Prices and offers",
-        "spend": "Guests typically spend around 100.000 ₫ - 300.000 ₫ each.",
+        "spend": "Guests typically spend around 100,000 ₫ - 300,000 ₫ each.",
         "body": "Prices in the menu images are in VND and include VAT. {beerOffer} Contact The Hot to check the menu and offers for your visit."
       }
     }
@@ -790,11 +790,11 @@
     },
     "menu": {
       "title": "Menu | The Hot Beer Garden Da Lat",
-      "description": "Bar bites from 39,000₫, group sets for 4 or 6 with beer, hot pots, platters, spirits and beer towers. VAT included. Browse the menu and book a table."
+      "description": "Bar bites from 39,000\u00A0₫, group sets for 4 or 6 with beer, hot pots, platters, spirits and beer towers. VAT included. Browse the menu and book a table."
     },
     "menuList": {
       "title": "Menu prices | The Hot Beer Garden Da Lat",
-      "description": "Bar bites from 39,000₫ and sets for 4 or 6 with Tiger beer. See prices for hot pots, platters, pork, beef, chicken, prawns, spirits, and wine. VAT included."
+      "description": "Bar bites from 39,000\u00A0₫ and sets for 4 or 6 with Tiger beer. See prices for hot pots, platters, pork, beef, chicken, prawns, spirits, and wine. VAT included."
     },
     "beerGarden": {
       "title": "Outdoor beer garden in Da Lat | The Hot Beer Garden",
@@ -818,11 +818,11 @@
     },
     "faq": {
       "title": "FAQ | The Hot Beer Garden Da Lat",
-      "description": "Answers about The Hot Beer Garden in Da Lat: opening hours 16:30 to 24:00, address at 28 Suong Nguyet Anh, table booking, and food prices from 39,000 VND."
+      "description": "Answers about The Hot Beer Garden in Da Lat: opening hours 16:30 to 24:00, address at 28 Sương Nguyệt Ánh, table booking, and food prices from 39,000\u00A0₫."
     },
     "events": {
       "title": "Events | The Hot Beer Garden Da Lat",
-      "description": "Event archive and past nights at The Hot Beer Garden in Da Lat, 28 Suong Nguyet Anh, Lam Vien Ward."
+      "description": "Event archive and past nights at The Hot Beer Garden in Da Lat, 28 Sương Nguyệt Ánh, Lam Vien Ward."
     },
     "share": {
       "innerAlt": "The Hot Beer Garden Da Lat | Da Lat lights up, The Hot comes alive.",
@@ -885,7 +885,7 @@
       },
       "location": {
         "question": "Where is The Hot?",
-        "answer": "28 Suong Nguyet Anh, Lam Vien Ward, Da Lat."
+        "answer": "28 Sương Nguyệt Ánh, Lam Vien Ward, Da Lat."
       },
       "booking": {
         "question": "How do I book a table?",
@@ -893,7 +893,7 @@
       },
       "price": {
         "question": "How much does food cost?",
-        "answer": "Bar snacks from 39,000 VND, with combos for 4 and 6 people including Tiger beer. Prices include VAT."
+        "answer": "Bar snacks from 39,000\u00A0₫, with combos for 4 and 6 people including Tiger beer. Prices include VAT."
       }
     }
   },

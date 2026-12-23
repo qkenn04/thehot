@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import styles from "./HomeContent.module.css";
 
-export type LightboxImage = { src: string; alt: string; title: string; caption?: string };
+export type LightboxImage = { src: string; alt: string; title: string; caption?: string; meta?: string };
 
 export function ImageLightbox({ images, index, onIndexChange, onClose }: {
   images: LightboxImage[];
@@ -29,7 +29,7 @@ export function ImageLightbox({ images, index, onIndexChange, onClose }: {
 
   const move = (direction: number) => onIndexChange((activeIndex + direction + images.length) % images.length);
   const handleKey = (event: KeyboardEvent<HTMLDialogElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || images.length < 2) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       move(event.key === "ArrowLeft" ? -1 : 1);
@@ -42,12 +42,22 @@ export function ImageLightbox({ images, index, onIndexChange, onClose }: {
 
   if (!photo) return null;
 
+  const headerMeta = [
+    "The Hot",
+    photo.meta,
+    images.length >= 2
+      ? `${String(activeIndex + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
     <dialog ref={dialogRef} className={styles.lightbox} aria-label={t("openPhoto", { title: photo.title })} onClose={onClose} onKeyDown={handleKey} data-lenis-prevent>
       <div className={styles.lightboxLayout}>
         <header className={styles.lightboxHeader}>
           <div>
-            <p className="type-label text-muted">The Hot · {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</p>
+            <p className="type-label text-muted">{headerMeta}</p>
             <h2 className={styles.lightboxTitle}>{photo.title}</h2>
           </div>
           <button type="button" className={styles.iconButton} aria-label={t("close")} onClick={() => dialogRef.current?.close()}>
@@ -74,13 +84,17 @@ export function ImageLightbox({ images, index, onIndexChange, onClose }: {
           <Image src={photo.src} alt={photo.alt} fill sizes="100vw" unoptimized className="object-contain" />
         </div>
         <footer className={styles.lightboxFooter}>
-          <button type="button" className={styles.iconButton} aria-label={t("previous")} disabled={images.length < 2} onClick={() => move(-1)}>
-            <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
-          </button>
-          <p>{photo.caption?.trim() || t("fallback")}</p>
-          <button type="button" className={styles.iconButton} aria-label={t("next")} disabled={images.length < 2} onClick={() => move(1)}>
-            <ChevronRight aria-hidden size={20} strokeWidth={1.5} />
-          </button>
+          {images.length >= 2 && (
+            <button type="button" className={styles.iconButton} aria-label={t("previous")} onClick={() => move(-1)}>
+              <ChevronLeft aria-hidden size={20} strokeWidth={1.5} />
+            </button>
+          )}
+          <p className={images.length < 2 ? "mx-auto" : undefined}>{photo.caption?.trim() || t("fallback")}</p>
+          {images.length >= 2 && (
+            <button type="button" className={styles.iconButton} aria-label={t("next")} onClick={() => move(1)}>
+              <ChevronRight aria-hidden size={20} strokeWidth={1.5} />
+            </button>
+          )}
         </footer>
       </div>
     </dialog>

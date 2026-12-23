@@ -19,10 +19,13 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import type { MenuGroupId } from "../nokto/menu/data";
+import { menu, type MenuGroupId } from "../nokto/menu/data";
+import { findMenuAnchor } from "../nokto/menu/menuAnchor";
+import { MenuGroupPanel } from "../nokto/menu/MenuList";
 import { MenuTabs } from "../nokto/menu/MenuTabs";
 import { MenuViewSwitcher } from "../nokto/menu/MenuViewSwitcher";
 import { EASE_CINEMA } from "../nokto/motion";
@@ -707,6 +710,18 @@ function FlipBook({ book, preloadFirst }: { book: MenuBookData; preloadFirst: bo
   );
 }
 
+const narrowMedia = "(width < 40rem)";
+
+function subscribeNarrow(onStoreChange: () => void) {
+  const query = window.matchMedia(narrowMedia);
+  query.addEventListener("change", onStoreChange);
+  return () => query.removeEventListener("change", onStoreChange);
+}
+
+function getNarrowSnapshot() {
+  return window.matchMedia(narrowMedia).matches;
+}
+
 export function MenuBook() {
   const t = useTranslations();
   const books = menuBooks.map((book) => ({
@@ -719,13 +734,48 @@ export function MenuBook() {
     }),
   }));
   const reduce = useReducedMotion() ?? false;
+  const isNarrow = useSyncExternalStore(subscribeNarrow, getNarrowSnapshot, () => false);
   const [bookId, setBookId] = useState<MenuGroupId>(menuBooks[0].id);
+  const [premiumView, setPremiumView] = useState<"book" | "list" | null>(null);
+  const [jumpAnchor, setJumpAnchor] = useState<string | null>(null);
   const book = books.find((candidate) => candidate.id === bookId) ?? books[0];
+  const premiumGroup = menu.groups.find((group) => group.id === "premium") ?? menu.groups[1];
+  const showPremiumList = bookId === "premium" && (premiumView ?? (isNarrow ? "list" : "book")) === "list";
+
+  useEffect(() => {
+    const openHash = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      if (hash === "#premium") {
+        setBookId("premium");
+        return;
+      }
+      const target = findMenuAnchor(hash);
+      if (!target) return;
+      setBookId(target.groupId);
+      if (target.groupId === "premium") setPremiumView("list");
+      setJumpAnchor(target.anchor);
+    };
+    const initial = requestAnimationFrame(openHash);
+    window.addEventListener("hashchange", openHash);
+    return () => {
+      cancelAnimationFrame(initial);
+      window.removeEventListener("hashchange", openHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (showPremiumList && jumpAnchor) {
+      document.getElementById(jumpAnchor)?.scrollIntoView();
+    }
+  }, [showPremiumList, jumpAnchor]);
 
   const selectBook = (id: MenuGroupId) => {
     if (id === bookId) return;
+    setJumpAnchor(null);
+    setPremiumView(null);
     setBookId(id);
-    track("menu_tab_select", { tab: id, mode: "book" });
+    track("menu_tab_select", { tab: id, mode: id === "premium" && isNarrow ? "list" : "book" });
   };
 
   return (
@@ -740,7 +790,18 @@ export function MenuBook() {
               <span className="block text-accent">{t("menu.book.title.second")}</span>
             </Heading>
             <Text variant="body" tone="muted" measure="comfort">{t("menu.book.intro")}</Text>
-            <MenuViewSwitcher active="book" />
+            <MenuViewSwitcher
+              active={showPremiumList ? "list" : "book"}
+              onSelect={
+                bookId === "premium" && (showPremiumList || isNarrow)
+                  ? (value) => {
+                      setJumpAnchor(null);
+                      setPremiumView(value);
+                      track("menu_view_mode", { mode: value });
+                    }
+                  : undefined
+              }
+            />
             <div className={styles.introNote}>
               <Text variant="small" tone="muted">{t("menu.book.pricesFrom")}</Text>
               <ButtonLink href={site.cta.href} variant="link" {...trackAttrs("booking_cta_click", { location: "menu_top" })}>{t("menu.book.bookGroup")}</ButtonLink>
@@ -752,7 +813,16 @@ export function MenuBook() {
           <div className={styles.tabs}>
             <MenuTabs label={t("menu.tabs.label")} tabs={books} active={book.id} onSelect={selectBook} idPrefix={TAB_ID_PREFIX} controls={() => PANEL_ID} />
           </div>
-          <FlipBook key={book.id} book={book} preloadFirst={book.id === menuBooks[0].id} />
+          {showPremiumList ? (
+            <MenuGroupPanel
+              group={premiumGroup}
+              hidden={false}
+              panelElementId={PANEL_ID}
+              labelledBy={`${TAB_ID_PREFIX}-premium`}
+            />
+          ) : (
+            <FlipBook key={book.id} book={book} preloadFirst={book.id === menuBooks[0].id} />
+          )}
         </motion.div>
       </div>
 
@@ -761,7 +831,6 @@ export function MenuBook() {
           <Text variant="small" tone="muted">{t("menu.book.vat", { beerOffer: t("common.beerOffer") })}</Text>
           <Text variant="small" tone="subtle">{t("menu.book.availability")}</Text>
         </Stack>
-        <ButtonLink href={site.cta.href} className="shrink-0 whitespace-nowrap" {...trackAttrs("booking_cta_click", { location: "menu_bottom" })}>{t("menu.book.book")}</ButtonLink>
       </div>
     </Section>
   );

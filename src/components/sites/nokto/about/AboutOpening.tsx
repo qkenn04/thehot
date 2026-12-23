@@ -18,12 +18,12 @@ export function AboutOpening() {
   const tick = usePageTick();
 
   return (
-    <Section aria-label={t("opening")} relative padX={false} padY="none" minH="100dvh" className="isolate">
+    <Section aria-label={t("opening")} relative padX={false} padY="none" minH={{ lg: "100dvh" }} className="isolate">
       <Fragment key={tick}>
         <div
           className={cx(
             styles.columnSection,
-            "flex min-h-[100dvh] flex-col gap-10 pt-32 pb-[calc(var(--floating-contact-clearance)+0.75rem+env(safe-area-inset-bottom))] sm:pt-40 sm:pb-12 md:pt-44 md:pb-16 lg:pt-48 lg:pb-20 xl:pt-52 xl:pb-24",
+            "flex flex-col gap-16 pt-32 pb-8 sm:pt-40 sm:pb-12 md:gap-24 md:pt-44 md:pb-16 lg:min-h-[100dvh] lg:gap-10 lg:pt-48 lg:pb-20 xl:pt-52 xl:pb-24",
           )}
         >
           <motion.div {...fadeUp(reduce, 12, 0.1)} className={styles.measure}>
@@ -31,7 +31,7 @@ export function AboutOpening() {
               {about.chapter}
             </Text>
           </motion.div>
-          <div className={cx("mt-auto flex flex-col gap-6 md:gap-7 lg:gap-8", styles.measure)}>
+          <div className={cx("flex flex-col gap-6 md:gap-7 lg:mt-auto lg:gap-8", styles.measure)}>
             <Heading as="h1" level="display" className={styles.displayHeading}>
               {about.headline.map((line, index) => (
                 <motion.span
@@ -47,7 +47,7 @@ export function AboutOpening() {
               ))}
             </Heading>
             <motion.div {...fadeUp(reduce, 24, 0.7)}>
-              <Text variant="small" leading="snug" tone="muted" measure="reading" className={styles.labelDesktop}>
+              <Text variant="body" leading="snug" tone="soft" measure="reading">
                 {about.editorial}
               </Text>
             </motion.div>

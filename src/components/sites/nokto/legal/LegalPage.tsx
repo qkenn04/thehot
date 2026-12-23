@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { formatNoBreak } from "../../the-hot/blog/noBreak";
 import { FixedPhoto } from "../chrome/FixedPhoto";
 import { SiteFooter } from "../chrome/SiteFooter";
 import { ButtonLink, Heading, Section, SplitColumn, Stack, Text } from "../ui";
@@ -9,19 +10,14 @@ function LegalHeader({ content }: { content: LegalDocument }) {
   return (
     <div className="border-b border-border-subtle">
       <Stack gap={6} className="pb-10">
-        <div className="flex items-baseline justify-between gap-6">
-          <Text variant="label" tone="muted">
-            {content.eyebrow}
-          </Text>
-          <Text as="span" variant="small" tone="subtle">
-            {t("updated", { date: content.updated })}
-          </Text>
-        </div>
         <Heading as="h1" level="h1">
           {content.title}
         </Heading>
+        <Text variant="small" tone="subtle">
+          {t("updated", { date: content.updated })}
+        </Text>
         <Text variant="editorial" leading="snug" tone="faded">
-          {content.intro}
+          {formatNoBreak(content.intro)}
         </Text>
       </Stack>
     </div>
@@ -40,7 +36,7 @@ function LegalSectionItem({ number, section }: { number: string; section: LegalS
             <Heading as="h2" level="h3">
               {section.title}
             </Heading>
-            <Text tone="soft">{section.body}</Text>
+            <Text tone="soft">{formatNoBreak(section.body)}</Text>
           </Stack>
         </div>
       </Stack>

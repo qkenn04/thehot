@@ -22,6 +22,10 @@
   margin-block: 3rem 1.25rem;
 }
 
+.body h3 {
+  margin-block: 2rem 0.625rem;
+}
+
 .body p {
   margin-bottom: 1.25rem;
 }
@@ -72,14 +76,15 @@
 }
 
 .tableFrame {
+  position: relative;
   overflow-x: auto;
   margin-block: 1.5rem;
 }
 
 .tableFrame table {
-  min-width: 100%;
+  width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-small);
+  font-size: 0.9375rem;
 }
 
 .tableFrame :is(th, td) {
@@ -106,10 +111,6 @@
   color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: var(--tracking-label);
-}
-
-.tableFrame table:not(:has(.quantityHeader)) {
-  min-width: max(100%, 35rem);
 }
 
 .tableFrame table:has(.quantityHeader) :is(th, td) {
@@ -142,12 +143,14 @@
 }
 
 .faq h3 {
+  margin-top: 0;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-border);
   margin-bottom: 0.625rem;
 }
 
 .faq p {
+  margin-bottom: 0;
   padding-bottom: 1.25rem;
   color: var(--color-muted);
 }
@@ -157,8 +160,142 @@
 }
 
 @media (width < 40rem) {
+  .tableFrame :is(th, td) {
+    padding: 0.625rem 0.375rem;
+  }
+
   .tableFrame table:has(.quantityHeader) :is(th, td):nth-child(n+2):nth-child(-n+3) {
     display: none;
+  }
+
+  .tableFrame table:has(th:nth-child(5)) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tableFrame table:has(th:nth-child(5)) tbody {
+    display: block;
+  }
+
+  .tableFrame table:has(th:nth-child(5)) tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.375rem 0.75rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tableFrame table:has(th:nth-child(5)) tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .tableFrame table:has(th:nth-child(5)) tbody td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .tableFrame table:has(th:nth-child(5)) tbody td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-weight: 600;
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+
+  .tableFrame table:has(th:nth-child(5)) tbody td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .tableFrame table:has(th:nth-child(5)) tbody td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .tableFrame table:has(th:nth-child(5)) tbody td:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    color: var(--color-foreground);
+  }
+}
+
+@media (width < 24rem) {
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) tbody {
+    display: block;
+  }
+
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.375rem 0.75rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) tbody td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) tbody td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-weight: 600;
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) tbody td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) tbody td:nth-child(2)::before {
+    content: attr(data-label) ": ";
+  }
+
+  .tableFrame table:has(th:nth-child(4)):not(:has(.quantityHeader)):not(:has(th:nth-child(5))) tbody td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+    font-size: var(--text-small);
+    color: var(--color-muted);
   }
 }
 
@@ -175,7 +312,7 @@
 
 .article,
 .toc {
-  max-width: 68ch;
+  max-width: 52ch;
 }
 
 .toc {
@@ -249,7 +386,7 @@
 @media (width >= 1440px) {
   .content {
     display: grid;
-    grid-template-columns: 1fr minmax(0, 68ch) 1fr;
+    grid-template-columns: 1fr minmax(0, 52ch) 1fr;
   }
 
   .article {

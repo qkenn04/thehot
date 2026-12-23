@@ -25,7 +25,7 @@ export function BlogPost({ post }: { post: BlogArticle }) {
     ...(post.people && post.perPerson !== undefined
       ? [
           [t("groupSize"), `${post.people.join(" - ")} ${t("peopleUnit")}`],
-          [t("perPerson"), `${post.people.length > 1 ? t("fromPrefix") : ""}${currency.format(post.perPerson)} ₫`],
+          [t("perPerson"), `${post.people.length > 1 ? t("fromPrefix") : ""}${currency.format(post.perPerson)}\u00A0₫`],
         ]
       : []),
   ];
@@ -35,14 +35,14 @@ export function BlogPost({ post }: { post: BlogArticle }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: blogPostJsonLd(post) }} />
       <main id="main-content" className="relative bg-background pb-20">
         <article>
-          <Section as="header" padY="none" relative isolate className="pt-[8.5rem] pb-12 sm:pt-[9.5rem] lg:max-xl:pt-44 lg:pb-20">
+          <Section as="header" padY="none" relative isolate className="pt-[8.5rem] pb-12 sm:pt-44 lg:pt-48 xl:pt-52 lg:pb-20">
             <div aria-hidden className={styles.heroBackdrop}>
               <Image src={post.image} alt="" fill sizes="(min-width: 80rem) 1440px, 100vw" fetchPriority="high" loading="eager" quality={55} className="object-cover" style={{ objectPosition: post.heroPosition }} />
             </div>
             <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-background/60 via-background/75 to-background" />
-            <div className="max-w-[68ch] lg:mx-auto">
+            <div className="max-w-[52ch] lg:mx-auto">
               <BlogBreadcrumb title={post.title} />
-              <Heading as="h1" level="h1" balance={false} className="mb-4 max-w-[18ch] leading-display! tracking-tight!">{post.title}</Heading>
+              <Heading as="h1" level="h1" className="mb-4 max-w-[18ch] tracking-tight!">{post.title}</Heading>
               {post.updated ? (
                 <time dateTime={post.updated} className="type-label text-xs! mb-8 block text-muted">{t("updated")} {displayDate(post.updated)}</time>
               ) : null}
@@ -63,10 +63,10 @@ export function BlogPost({ post }: { post: BlogArticle }) {
               {post.locale === "en" ? (
                 <div className="mt-10 flex flex-wrap gap-3">
                   <ButtonLink href="/menu/list" variant="ghost" className="min-h-11 rounded-full">{t("viewMenu")}</ButtonLink>
-                  <ButtonLink href={site.cta.href} className="min-h-11 rounded-full">{t("bookTable")}</ButtonLink>
+                  <ButtonLink href={site.cta.href} className="min-h-11">{t("bookTable")}</ButtonLink>
                 </div>
               ) : (
-                <ButtonLink href={site.cta.href} className="mt-10 min-h-11 rounded-full">{site.cta.label}</ButtonLink>
+                <ButtonLink href={site.cta.href} className="mt-10 min-h-11">{site.cta.label}</ButtonLink>
               )}
             </div>
           </div>

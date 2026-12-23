@@ -20,17 +20,8 @@ export function MenuItemRow({ item }: { item: MenuItem }) {
       <div className="flex min-w-0 flex-col gap-1.5">
         <Heading as="h3" level="h3" family="sans">
           {english ? item.en.name : item.name}
-          {!english && item.subtitle ? (
-            <>
-              {" "}
-              <span className="ml-1" lang="en">
-                <Text as="span" variant="body" tone="muted">
-                  {item.subtitle}
-                </Text>
-              </span>
-            </>
-          ) : null}
         </Heading>
+        {!english && item.subtitle ? <Text variant="small" tone="muted" lang="en">{item.subtitle}</Text> : null}
         {english && <Text variant="small" tone="muted" lang="vi">{item.name}</Text>}
         {description && <Text variant="small" tone="low">{description}</Text>}
       </div>
@@ -38,7 +29,7 @@ export function MenuItemRow({ item }: { item: MenuItem }) {
         aria-label={`${item.price} ${site.currency.symbol}`}
         className="shrink-0 text-body tabular-nums text-foreground"
       >
-        {new Intl.NumberFormat(english ? "en-GB" : "vi-VN").format(item.price)}{site.currency.symbol}
+        {new Intl.NumberFormat(english ? "en-GB" : "vi-VN").format(item.price)}{"\u00A0"}{site.currency.symbol}
       </span>
     </li>
   );

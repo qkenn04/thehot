@@ -17,11 +17,7 @@ export function BlogBreadcrumb({ title }: { title?: string }) {
       <Link href="/" className="inline-flex items-center py-3.5 -my-3.5 hover:text-foreground">{t("home")}</Link>
       <span aria-hidden>/</span>
       {title ? (
-        <>
-          <Link href="/blog" className="inline-flex items-center py-3.5 -my-3.5 hover:text-foreground">{t("blog")}</Link>
-          <span aria-hidden>/</span>
-          <span aria-current="page" className="text-foreground">{title}</span>
-        </>
+        <Link href="/blog" className="inline-flex items-center py-3.5 -my-3.5 text-foreground hover:text-accent">{t("blog")}</Link>
       ) : <span aria-current="page" className="text-foreground">{t("blog")}</span>}
     </nav>
   );

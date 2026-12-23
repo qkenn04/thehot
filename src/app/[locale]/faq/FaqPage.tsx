@@ -3,6 +3,7 @@ import vi from "../../../../messages/vi.json";
 import { FixedPhoto } from "@/components/sites/nokto/chrome/FixedPhoto";
 import { SiteFooter } from "@/components/sites/nokto/chrome/SiteFooter";
 import { hotImage } from "@/components/sites/nokto/site";
+import { formatNoBreak } from "@/components/sites/the-hot/blog/noBreak";
 import { ButtonLink, Heading, Section, SplitColumn, Stack, Text } from "@/components/sites/nokto/ui";
 import type { Locale } from "@/i18n/routing";
 import { BreadcrumbJsonLd } from "@/seo/BreadcrumbJsonLd";
@@ -43,7 +44,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
                                 {item.question}
                               </Heading>
                               <Text tone="soft" measure="wide">
-                                {item.answer}
+                                {formatNoBreak(item.answer)}
                               </Text>
                             </Stack>
                           </div>

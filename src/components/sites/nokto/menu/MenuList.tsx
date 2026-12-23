@@ -21,7 +21,17 @@ const panelId = (id: MenuGroupId) => `menu-list-panel-${id}`;
  * One group's category filter and categories. Both groups stay in the HTML (the other one `hidden`), so every dish
  * and price is in the page for search engines and one tab away for visitors; each keeps its own filter.
  */
-function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }) {
+export function MenuGroupPanel({
+  group,
+  hidden,
+  panelElementId = panelId(group.id),
+  labelledBy = `${TAB_ID_PREFIX}-${group.id}`,
+}: {
+  group: MenuGroup;
+  hidden: boolean;
+  panelElementId?: string;
+  labelledBy?: string;
+}) {
   const reduce = useReducedMotion();
   const t = useTranslations("menu");
   const locale = useLocale();
@@ -39,7 +49,7 @@ function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }
   );
 
   return (
-    <div role="tabpanel" id={panelId(group.id)} aria-labelledby={`${TAB_ID_PREFIX}-${group.id}`} hidden={hidden}>
+    <div role="tabpanel" id={panelElementId} aria-labelledby={labelledBy} hidden={hidden}>
       <div className="border-b border-border-subtle">
         <Stack className="py-5">
           <MenuFilter filters={filters} active={active} onChange={setActive} />
