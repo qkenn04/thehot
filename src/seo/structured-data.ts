@@ -197,6 +197,18 @@ export function breadcrumbJsonLd(path: PagePath, locale: Locale = "vi"): string 
   return serialize([breadcrumbNode([...parents, { name: pageName(path, locale), item: absolute(localizedPath(path, locale)) }], locale)]);
 }
 
+export function eventMonthBreadcrumbJsonLd(slug: string, label: string, locale: Locale = "vi"): string {
+  return serialize([
+    breadcrumbNode(
+      [
+        { name: pageName("/events", locale), item: absolute(localizedPath("/events", locale)) },
+        { name: label, item: absolute(localizedPath(`/events/${slug}`, locale)) },
+      ],
+      locale,
+    ),
+  ]);
+}
+
 export function blogPostJsonLd(post: BlogArticle): string {
   const { locale } = post;
   const url = absolute(post.href);

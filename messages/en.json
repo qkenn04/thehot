@@ -9,6 +9,7 @@
     "terms": "Booking information",
     "privacy": "Privacy policy",
     "blog": "Blog",
+    "events": "Events",
     "close": "Close",
     "primary": "Main navigation",
     "pages": "Pages",
@@ -154,6 +155,7 @@
       "viewPoster": "View poster",
       "source": "Event post",
       "book": "Book a table",
+      "pastEvents": "Past events",
       "facebookLink": "Visit The Hot on Facebook",
       "timeFrom": "From {time}",
       "timeOvernight": "(next day)",
@@ -820,6 +822,10 @@
       "title": "FAQ | The Hot Beer Garden Da Lat",
       "description": "Answers about The Hot Beer Garden in Da Lat: opening hours 16:30 to 24:00, address at 28 Suong Nguyet Anh, table booking, and food prices from 39,000 VND."
     },
+    "events": {
+      "title": "Events | The Hot Beer Garden Da Lat",
+      "description": "Event archive and past nights at The Hot Beer Garden in Da Lat, 28 Suong Nguyet Anh, Lam Vien Ward."
+    },
     "share": {
       "innerAlt": "The Hot Beer Garden Da Lat | Da Lat lights up, The Hot comes alive.",
       "homeAlt": "The Hot Beer Garden Da Lat | Da Lat lights up, The Hot comes alive."
@@ -859,8 +865,16 @@
       "reservation": "Book a table",
       "terms": "Hours & address",
       "privacy": "Privacy policy",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "events": "Events"
     }
+  },
+  "eventsArchive": {
+    "title": "Events",
+    "breadcrumbLabel": "Events navigation",
+    "count": "{count, plural, one {# event} other {# events}}",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
   },
   "faq": {
     "title": "FAQ",

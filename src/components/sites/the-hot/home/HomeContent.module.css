@@ -415,6 +415,12 @@
   position: relative;
 }
 
+.timelineFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
 .timelineRail {
   position: absolute;
   top: 1.4rem;

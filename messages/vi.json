@@ -9,6 +9,7 @@
     "terms": "Thông tin đặt bàn",
     "privacy": "Bảo mật thông tin",
     "blog": "Bài viết",
+    "events": "Sự kiện",
     "close": "Đóng",
     "primary": "Điều hướng chính",
     "pages": "Các trang",
@@ -154,6 +155,7 @@
       "viewPoster": "Xem poster",
       "source": "Bài sự kiện",
       "book": "Chốt bàn",
+      "pastEvents": "Sự kiện đã qua",
       "facebookLink": "Ghé Facebook The Hot",
       "timeFrom": "Từ {time}",
       "timeOvernight": "(hôm sau)",
@@ -820,6 +822,10 @@
       "title": "Hỏi đáp | The Hot Beer Garden Đà Lạt",
       "description": "Hỏi đáp về The Hot Beer Garden Đà Lạt: giờ mở cửa 16:30 tới 24:00, địa chỉ 28 Sương Nguyệt Ánh, cách đặt bàn và giá món từ 39.000đ."
     },
+    "events": {
+      "title": "Sự kiện | The Hot Beer Garden Đà Lạt",
+      "description": "Lịch sự kiện và các đêm nhạc đã qua tại The Hot Beer Garden Đà Lạt, 28 Sương Nguyệt Ánh, P. Lâm Viên."
+    },
     "share": {
       "innerAlt": "The Hot Beer Garden Đà Lạt | Đà Lạt lên đèn, The Hot lên mood.",
       "homeAlt": "The Hot Beer Garden Đà Lạt &#8212; Đà Lạt lên đèn, The Hot lên mood."
@@ -859,8 +865,16 @@
       "reservation": "Đặt bàn quán nhậu cho hội bạn",
       "terms": "Giờ mở cửa & địa chỉ",
       "privacy": "Bảo mật thông tin",
-      "faq": "Hỏi đáp"
+      "faq": "Hỏi đáp",
+      "events": "Sự kiện"
     }
+  },
+  "eventsArchive": {
+    "title": "Sự kiện",
+    "breadcrumbLabel": "Điều hướng sự kiện",
+    "count": "{count} sự kiện",
+    "previousMonth": "Tháng trước",
+    "nextMonth": "Tháng sau"
   },
   "faq": {
     "title": "Hỏi đáp",

@@ -10,6 +10,7 @@ export const localizedPages = {
   "/terms": "terms",
   "/privacy": "privacy",
   "/blog": "blog",
+  "/events": "events",
   "/faq": "faq",
 } as const;
 

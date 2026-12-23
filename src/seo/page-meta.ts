@@ -64,6 +64,10 @@ export const pageMeta = {
     title: "Hỏi đáp",
     description: `Hỏi đáp về ${brandName}: giờ mở cửa ${site.hours.opens} tới ${site.hours.closes}, địa chỉ 28 Sương Nguyệt Ánh, cách đặt bàn và giá món từ 39.000đ.`,
   },
+  "/events": {
+    title: "Sự kiện",
+    description: `Lịch sự kiện và các đêm nhạc đã qua tại ${brandName}, 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt.`,
+  },
 } as const satisfies Record<string, PageMeta>;
 
 export type PagePath = keyof typeof pageMeta;
@@ -140,5 +144,30 @@ export function blogPostMetadata(post: BlogArticle): Metadata {
     description,
     alternates: { canonical: href },
     openGraph: { title, description, url: href, type: "article", locale: locale === "en" ? en.meta.social.locale : "vi_VN", images: [image], publishedTime: published, modifiedTime: updated },
+  };
+}
+
+export function eventMonthMetadata(slug: string, label: string, locale: Locale = "vi"): Metadata {
+  const path = `/events/${slug}`;
+  const alternates = pageAlternates(path, locale);
+  const description = locale === "en"
+    ? `Events at ${site.name} Da Lat in ${label}.`
+    : `Các sự kiện tại ${brandName} trong ${label}.`;
+  return {
+    title: label,
+    description,
+    alternates,
+    twitter: {
+      card: "summary_large_image",
+      images: [twitterImage(locale === "en" ? en.meta.share.innerAlt : vietnameseHomeAlt)],
+    },
+    openGraph: {
+      title: `${label} | ${brandName}`,
+      description,
+      url: alternates.canonical,
+      type: "website",
+      locale: locale === "en" ? en.meta.social.locale : "vi_VN",
+      images: [openGraphImage(locale === "en" ? en.meta.share.innerAlt : site.rootTitle)],
+    },
   };
 }

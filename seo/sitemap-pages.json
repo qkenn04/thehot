@@ -134,6 +134,16 @@
       ]
     },
     {
+      "path": "/events",
+      "sources": [
+        "src/app/[locale]/events/page.tsx",
+        "src/components/sites/the-hot/events",
+        "src/lib/events/archive.ts",
+        "src/lib/events/archive-sample.json",
+        "public/sites/the-hot-beer-garden/images/events-2026-12.jpg"
+      ]
+    },
+    {
       "path": "/blog",
       "sources": [
         "src/app/[locale]/blog/page.tsx",
@@ -383,8 +393,19 @@
         "public/sites/the-hot-beer-garden/images/welcome.jpg",
         "messages/en.json"
       ]
+    },
+    {
+      "path": "/en/events",
+      "sources": [
+        "src/app/[locale]/events/page.tsx",
+        "src/components/sites/the-hot/events",
+        "src/lib/events/archive.ts",
+        "src/lib/events/archive-sample.json",
+        "public/sites/the-hot-beer-garden/images/events-2026-12.jpg",
+        "messages/en.json"
+      ]
     }
   ],
   "exclude": [],
-  "dynamic": []
+  "dynamic": ["/[locale]/events/[month]"]
 }
