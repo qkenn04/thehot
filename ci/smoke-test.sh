@@ -67,8 +67,8 @@ const checks = [
 ];
 // NEXT_PUBLIC_UMAMI_* are baked in at build time too. next/script (afterInteractive) adds the <script>
 // tag in the browser after hydration, so the server HTML has its props (src first, then the website
-// ID and data attributes) in the React payload and a <link rel="preload" as="script"> for its src.
-const checkTracker = (path, rawHtml) => {
+// ID and data attributes) in the React payload. A 404 can omit the preload for the script.
+const checkTracker = (path, status, rawHtml) => {
   const html = rawHtml.replaceAll("\\\"", "\"");
   if (!umamiId) {
     report(!html.includes("\"data-website-id\""), `${path} has no Umami tracker (built without a website ID)`);
@@ -81,7 +81,7 @@ const checkTracker = (path, rawHtml) => {
     props[0].includes("\"data-domains\":\"thehot.vn\"") &&
     props[0].includes("\"data-exclude-hash\":\"true\"") &&
     !props[0].includes("data-exclude-search") &&
-    html.includes(`<link rel="preload" href="${props[1]}" as="script"`);
+    (status === 404 || html.includes(`<link rel="preload" href="${props[1]}" as="script"`));
   report(ok, `${path} loads the Umami tracker` + (props ? ` (${props[1]}, website ID ${props[2]})` : " (no tracker props in the HTML)"));
 };
 const canonicalTags = (html) => html.match(/<link\b[^>]*\srel="canonical"[^>]*>/gi) ?? [];
@@ -119,7 +119,7 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
     if (path.startsWith("/api/") || path.endsWith(".xml")) await response.body?.cancel();
     else {
       const html = await response.text();
-      checkTracker(path, html);
+      checkTracker(path, response.status, html);
       if (path === "/") {
         const footer = [...html.matchAll(/<footer\b[^>]*>([\s\S]*?)<\/footer>/gi)]
           .find(([, content]) => /<nav\b/i.test(content))?.[1] ?? "";

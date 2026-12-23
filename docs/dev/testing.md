@@ -1,6 +1,6 @@
 # Kiểm thử
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
 
 Chạy `npm test` để kiểm dữ liệu, API với SMTP giả và mẫu thư bằng Vitest. Lớp bảo vệ là các bước kiểm tĩnh (lint, typecheck, guard sitemap), build, và **smoke test trên chính image sẽ được deploy**. Hiệu năng, SEO và giao diện được kiểm tay, có ghi lại. Tính tới 2026-10-14.
 
@@ -28,13 +28,24 @@ Chạy từ gốc repo. Cần Node.js 24 trở lên (`.nvmrc`).
 | Chạy thử báo máy tìm kiếm, không gửi gì | xem mục 3.1 |
 | Rich Results Test cho production, đọc kết quả thành JSON (máy dev có Chrome) | xem mục 3.2 |
 
+Lấy các giá trị build công khai từ [Jenkinsfile](../../Jenkinsfile). Dùng cùng Website ID khi build image và khi chạy smoke test.
+
 ```bash
 # Giống Jenkins: Sitemap dates → Check → Build → Smoke test
+UMAMI_WEBSITE_ID=8834d3ef-90e0-40e5-b6ca-2932a0fea7d8
 bash ci/sitemap-lastmod.sh
 docker build --target check .
-docker build --target runner --build-arg NEXT_PUBLIC_SITE_URL=https://thehot.vn -t thehot:local .
-ci/smoke-test.sh thehot:local
+docker build --target runner \
+  --build-arg NEXT_PUBLIC_SITE_URL=https://thehot.vn \
+  --build-arg NEXT_PUBLIC_UMAMI_WEBSITE_ID="$UMAMI_WEBSITE_ID" \
+  --build-arg NEXT_PUBLIC_UMAMI_SRC=https://stats.thehot.vn/ht.js \
+  --build-arg NEXT_PUBLIC_AEO_TRACKING_CODE=61c11e5e796cfcbc4da48eff3da25ab1 \
+  --build-arg NEXT_PUBLIC_GA_ID=G-KS04WRVLZW \
+  -t thehot:local .
+ci/smoke-test.sh thehot:local https://thehot.vn "$UMAMI_WEBSITE_ID"
 ```
+
+Để kiểm image không có Umami, build lại với tag riêng, bỏ build arg `NEXT_PUBLIC_UMAMI_WEBSITE_ID` và bỏ đối số Website ID khi chạy smoke test.
 
 ## 3. Smoke test kiểm gì
 
@@ -45,7 +56,7 @@ ci/smoke-test.sh thehot:local
 3. `robots.txt` chứa `<site-url>/sitemap.xml` (bắt lỗi quên build arg `NEXT_PUBLIC_SITE_URL`).
 4. `sitemap.xml` có ít nhất một `<url>` và số `<lastmod>` bằng số `<url>` (bắt lỗi build thiếu file ngày).
 5. Mọi `<loc>` và `<image:loc>` là URL tuyệt đối trên đúng origin của site, trả 200 khi gọi không theo chuyển hướng; ảnh có `content-type` bắt đầu bằng `image/`. Mỗi trang trong sitemap có đúng một canonical trỏ về chính nó và không có `noindex`. Trang 404 có đúng một thẻ robots `noindex` và không có canonical.
-6. Tracker Umami ([spec 004](../specs/004-analytics/spec.md)), trên mọi trang HTML ở bước 2 kể cả trang 404: có Website ID thì HTML phải có tracker với đúng ID, `data-domains="thehot.vn"`, `data-exclude-hash="true"`, không `data-exclude-search`, kèm `<link rel="preload" as="script">` tới URL tracker; không có ID thì không trang nào có tracker. `next/script` (`afterInteractive`) chỉ chèn thẻ `<script>` trên trình duyệt sau khi hydrate, nên bước này đọc thuộc tính của nó trong payload React của HTML. Jenkins truyền cùng `UMAMI_WEBSITE_ID` cho build và cho bước này.
+6. Tracker Umami ([spec 004](../specs/004-analytics/spec.md)). Khi có Website ID, mọi trang HTML được kiểm đều phải có URL tracker, đúng ID, `data-domains="thehot.vn"`, `data-exclude-hash="true"` và không có `data-exclude-search`. Trang trả 200 phải có thêm `<link rel="preload" as="script">` tới URL tracker. Trang trả 404 có thể thiếu thẻ tải sớm này. `next/script` (`afterInteractive`) chèn thẻ `<script>` trên trình duyệt sau khi hydrate, tức khi React làm trang tương tác được. Smoke test đọc thuộc tính tracker trong payload React của HTML. Image build không có Website ID phải trả HTML không chứa tracker.
 
 7. Chín route có trang tương ứng dưới `/en` trả 200. Trên 18 trang, kiểm `lang`, canonical và hreflang vi, en, x-default đối xứng giữa HTML và sitemap.
 8. `/vi/menu` trả 308 về `/menu`. `/menu` gửi `Accept-Language: en` vẫn trả HTML tiếng Việt. `/blog` và `/en/blog` trả 200 và khai hreflang hai chiều. Bài blog chỉ trả 200 ở locale đã khai. URL của bài ở sai locale dùng trang 404 toàn cục. Trong image production, kiểm trang 404 theo ngôn ngữ URL, và tracker khi build với Website ID.
