@@ -4,7 +4,7 @@
 
 ## 1. Tóm tắt một đoạn
 
-https://thehot.vn là website chính thức của The Hot Beer Garden, một beer garden (quán nhậu, bia, nhạc) ở 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt. Người dùng chính là khách đang tìm chỗ đi chơi buổi tối ở Đà Lạt, phần lớn mở trang trên điện thoại từ Google, Google Maps hoặc Facebook. Site giúp họ tìm thấy quán, xem không gian và menu kèm giá, rồi liên hệ chốt bàn qua hotline, Facebook/Messenger hoặc Zalo. Site là một ứng dụng Next.js dựng từ bản clone template NOKTO, đã thay toàn bộ nội dung bằng nội dung của quán (2026-10-13) và chuyển sang domain chính `thehot.vn`, cho Google index từ 2026-10-14 ([ADR 0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [ADR 0003](../adr/0003-allow-search-indexing.md)).
+https://thehot.vn là website chính thức của The Hot Beer Garden, một beer garden (quán nhậu, bia, nhạc) ở 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt. Người dùng chính là khách đang tìm chỗ đi chơi buổi tối ở Đà Lạt, phần lớn mở trang trên điện thoại từ Google, Google Maps hoặc Facebook. Site giúp họ tìm thấy quán, xem không gian và menu kèm giá, rồi liên hệ chốt bàn qua hotline, Facebook/Messenger hoặc Zalo. Site là một ứng dụng Next.js, chạy ở domain chính `thehot.vn`, cho Google index từ 2026-10-14 ([ADR 0002](../adr/0002-use-thehot-vn-as-primary-domain.md), [ADR 0003](../adr/0003-allow-search-indexing.md)).
 
 ## 2. Bối cảnh và vấn đề
 
@@ -19,7 +19,6 @@ Tính tới 2026-10-14:
 | Video đầu trang chủ nặng khoảng 80 MB | Tốn dữ liệu di động của khách | Sửa ở PR #16: bản AV1 26,8 MB hoặc H.264 720p 31,5 MB, chỉ tải sau khi trang tải xong và qua màn hình chờ ([ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)) |
 | Google Maps ghi giờ mở cửa 16:30–00:00, site ghi "từ 17:30" (đã sửa 2026-11-07: site ghi 16:30 – 24:00) | Thông tin quán không nhất quán, ảnh hưởng SEO địa phương và lòng tin của khách | Mục 10, câu hỏi 1 |
 | Chưa có công cụ đo lượt truy cập ngoài Cloudflare Web Analytics | Không biết khách đến từ đâu, bấm liên hệ bao nhiêu | [ADR 0007](../adr/0007-use-umami-and-consent-gated-ga4.md) |
-| Ảnh nền `hero-backdrop.jpg` của template NOKTO vẫn hiện trên mọi trang | Ảnh thuộc chủ template | [ADR 0003](../adr/0003-allow-search-indexing.md), mục Hệ quả |
 
 ## 3. Người dùng
 
@@ -120,7 +119,7 @@ Một thay đổi được coi là xong khi:
 2. Quán có nhạc sống mỗi tối, chỉ cuối tuần, hay chỉ DJ/playlist? Chưa xác định — cần chủ quán xác nhận. Ảnh hưởng: nội dung SEO, thuộc tính Google Business Profile.
 3. Khoảng giá phổ biến (`priceRange`)? **Trả lời 2026-11-07: 100.000 – 300.000 ₫ mỗi khách.**
 4. Lịch sự kiện thật thay cho 4 chương trình minh hoạ ở trang chủ? Chưa xác định — cần chủ quán xác nhận. Ảnh hưởng: G7, NG4.
-5. Thay ảnh nền template `hero-backdrop.jpg` bằng ảnh của quán hay gradient CSS, và khi nào? Chủ quán chọn giữ tạm ([ADR 0003](../adr/0003-allow-search-indexing.md)); thời hạn thay: Chưa xác định — cần chủ quán xác nhận.
+5. Thay ảnh nền `hero-backdrop.jpg` bằng ảnh của quán hay gradient CSS, và khi nào? Chủ quán chọn giữ tạm ([ADR 0003](../adr/0003-allow-search-indexing.md)); thời hạn thay: Chưa xác định — cần chủ quán xác nhận.
 6. Đoạn video hero dùng lâu dài? Chưa xác định — cần chủ quán xác nhận (hiện giữ đủ 103 s). Trên điện thoại: vẫn phát video, hoãn tải (chủ quán, 2026-10-15; [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)).
 7. Site có cần bản tiếng Anh cho khách du lịch không? Có, bản tiếng Anh ở /en, duyệt 2026-12-21.
 

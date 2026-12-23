@@ -1,6 +1,6 @@
 # Mô hình đe doạ
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Triển khai](../ops/deployment.md), [Runbook](../ops/runbooks/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Triển khai](../ops/deployment.md), [Runbook](../ops/runbooks/README.md)
 
 Bản ngắn (tầng T2) cho một site giới thiệu có API đặt bàn công khai. Repo công khai: file này không ghi địa chỉ, tên bí mật hay chi tiết khai thác được; cấu hình bảo vệ phía máy chủ nằm ở `qkenn04/infra-qkenn`. Tính tới 2026-10-15.
 
@@ -129,7 +129,6 @@ Ranh giới cần giữ:
 
 | Rủi ro | Vì sao chấp nhận | Người chấp nhận | Xem lại khi |
 |---|---|---|---|
-| Dùng ảnh nền `hero-backdrop.jpg` và vài SVG của template NOKTO trên site công khai, đã index | Chưa có ảnh thay; chủ quán chọn giữ giao diện hiện tại | Chủ quán ([ADR 0003](../adr/0003-allow-search-indexing.md)) | Có ảnh của quán hoặc phương án gradient được duyệt |
 | Một VPS, không bản dự phòng | Site giới thiệu, chi phí thấp | `[CẦN XÁC NHẬN: chủ repo và chủ quán]` | Khi có yêu cầu sẵn sàng cao hơn (AVAIL-01) |
 | Khoá IndexNow nằm công khai ở `https://thehot.vn/<khoá>.txt` (T10) | IndexNow bắt buộc như vậy; khoá chỉ dùng được cho URL trên `thehot.vn` | Chủ repo, khi chấp nhận [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md) `[CẦN XÁC NHẬN]` | IndexNow trả 429 hoặc 403 không rõ lý do |
 | Repo công khai, `Jenkinsfile` lộ tên máy CI trong mạng riêng | Repo được chọn để công khai (2026-10-10); máy CI và VPS chỉ nhận kết nối deploy từ mạng riêng | Chủ repo chọn công khai; việc chấp nhận phần lộ trong `Jenkinsfile`: `[CẦN XÁC NHẬN]` | Khi đổi kiến trúc mạng |

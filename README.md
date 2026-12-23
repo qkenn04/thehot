@@ -110,4 +110,4 @@ This repository is public. Do not commit secrets, server addresses or server pat
 
 ## License
 
-[MIT](LICENSE). Some media files belong to third parties: see [CONTRIBUTING.md](CONTRIBUTING.md#rules-for-this-repository).
+The source code is under the [MIT License](LICENSE).

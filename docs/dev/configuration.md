@@ -1,6 +1,6 @@
 # Cấu hình
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
 
 Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ được đọc ở server khi xử lý yêu cầu đặt bàn.
 

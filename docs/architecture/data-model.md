@@ -1,6 +1,6 @@
 # Mô hình dữ liệu nội dung
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
 
 Site không có cơ sở dữ liệu. "Dữ liệu" là các module TypeScript, file JSON và file trong `public/` mà trang, metadata, JSON-LD và sitemap cùng đọc. Nguồn sự thật là chính các file đó (kiểu TypeScript là schema); file này giải thích điều code không nói: ai đọc gì, bất biến nào không được phá, và đổi dữ liệu thế nào. Tính tới 2026-10-14.
 
@@ -12,7 +12,7 @@ Site không có cơ sở dữ liệu. "Dữ liệu" là các module TypeScript, 
 | Schema | Kiểu TypeScript trong từng module (`MenuContent`, `HomeEvent`, `GalleryPhoto`, `SiteVideo`…); `tsc --noEmit` ở chế độ strict kiểm |
 | Cấu hình SEO | `seo/sitemap-pages.json` (kiểm bằng `seo/check-sitemap-pages.mjs`), `src/seo/page-meta.ts`, `src/seo/sitemap-images.ts` |
 | Dữ liệu sinh lúc CI | `src/generated/sitemap-lastmod.json` (git-ignored, do `ci/sitemap-lastmod.sh` ghi) |
-| File tĩnh | `public/sites/the-hot-beer-garden/` (ảnh, font, logo của quán), `public/videos/`, `public/images/`; `public/sites/nokto/` là tài sản của template NOKTO |
+| File tĩnh | `public/sites/the-hot-beer-garden/` (ảnh, font, logo của quán), `public/videos/`, `public/images/`, `public/sites/nokto/` (ảnh nền, SVG trang trí) |
 | Thay đổi dữ liệu | Sửa file, mở PR, merge; Jenkins build và deploy. Không có thao tác sửa trên máy chủ |
 
 ## 2. Nguyên tắc thiết kế

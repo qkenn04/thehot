@@ -1,6 +1,6 @@
 # Kiến trúc The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
 
 Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ tầng ở mức đã thấy trong `Jenkinsfile`. Địa chỉ máy chủ, cổng nội bộ, đường dẫn trên máy chủ, cấu hình nginx và script deploy nằm ở repo riêng tư `qkenn04/infra-qkenn`.
 
@@ -211,12 +211,12 @@ API đặt bàn công khai nhận dữ liệu khách và cần mật khẩu SMTP
 ```text
 thehot/
 ├── src/app/                 route Next.js: 8 trang, layout (metadata, JSON-LD, màn hình chờ), sitemap.ts, robots.txt/route.ts, ảnh OG
-├── src/components/sites/    giao diện và dữ liệu nội dung: nokto/ (khung dựng từ template) và the-hot/ (phần riêng của quán)
+├── src/components/sites/    giao diện và dữ liệu nội dung: nokto/ (khung và các trang chính) và the-hot/ (phần riêng của quán)
 ├── src/components/analytics/, src/lib/analytics.ts   tracker Umami, listener click, track() (spec 004)
 ├── src/seo/                 page-meta.ts (tiêu đề, mô tả), sitemap-images.ts (sitemap ảnh)
 ├── src/generated/           sitemap-lastmod.json do CI sinh (git-ignored)
 ├── seo/                     sitemap-pages.json (danh sách trang), check-sitemap-pages.mjs (guard chạy trong bước Check)
-├── public/                  ảnh, video, font; sites/the-hot-beer-garden/ (của quán), sites/nokto/ (của template); <khoá>.txt (khoá IndexNow, công khai)
+├── public/                  ảnh, video, font; sites/the-hot-beer-garden/, sites/nokto/; <khoá>.txt (khoá IndexNow, công khai)
 ├── ci/                      sitemap-lastmod.sh, smoke-test.sh, purge-cache.sh, notify-search.sh (chạy trên agent Jenkins)
 ├── Dockerfile, Jenkinsfile  build nhiều stage (dependencies, check, builder, runner) và pipeline
 ├── docs/                    tài liệu (bắt đầu từ docs/README.md)
@@ -245,7 +245,6 @@ Chạy `npm test` để kiểm form, API và email trước khi mở PR. Lớp b
 - **Không có staging và deploy tự động sau merge.** Một PR đã merge lên production sau khoảng 10 phút (ước lượng thô); đường lùi là revert và deploy lại, hoặc quay image trên VPS.
 - **Deploy theo tag commit SHA, chưa theo digest;** pipeline chưa ký image hay tạo SBOM, chưa chặn theo kết quả quét lỗ hổng ([CI/CD core, mục 0](../ops/ci-cd-core.md#0-áp-dụng-ở-dự-án-này)).
 - **Video nằm thẳng trong git** (từ PR #16 video hero là hai bản 26,8 MB và 31,5 MB; bản 83,7 MB cũ vẫn nằm trong lịch sử git), làm repo và image nặng ([ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)).
-- **Còn dùng tài sản của template NOKTO:** ảnh nền `hero-backdrop.jpg` trên mọi trang và vài SVG trang trí ([ADR 0003](../adr/0003-allow-search-indexing.md)).
 - **Cache ảnh của Next.js nằm trong container** nên mất sau mỗi lần deploy; Cloudflare chưa cache `/_next/image` (spec hiệu năng).
 - **Máy CI là một máy WSL;** khởi động lại không sạch từng làm hỏng cache git của Jenkins ([runbook 001](../ops/runbooks/001-jenkins-git-cache-corrupted.md)).
 
