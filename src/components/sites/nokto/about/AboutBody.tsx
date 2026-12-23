@@ -16,13 +16,13 @@ const timelinePaths: TimelinePath[] = [
     file: "path2.svg",
     width: 20,
     height: 565,
-    className: "pointer-events-none absolute hidden lg:-left-16 lg:top-[0.35rem] lg:bottom-[4.5rem] lg:block xl:-left-20 2xl:hidden",
+    className: "pointer-events-none absolute hidden lg:left-0 lg:top-[0.35rem] lg:bottom-[4.5rem] lg:block 2xl:hidden",
   },
   {
     file: "path.svg",
     width: 230,
     height: 565,
-    className: "pointer-events-none absolute hidden 2xl:-left-[5.75rem] 2xl:top-[0.2rem] 2xl:bottom-[5.5rem] 2xl:block",
+    className: "pointer-events-none absolute hidden 2xl:left-0 2xl:top-[0.2rem] 2xl:bottom-[5.25rem] 2xl:block 2xl:origin-left 2xl:scale-x-90",
   },
 ];
 
@@ -63,13 +63,14 @@ export function AboutBody() {
               whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-15% 0px" }}
               transition={{ duration: 0.6, delay: 0.08 * index, ease: EASE_CINEMA }}
-              className={cx("relative flex flex-col gap-2 lg:block", index === 1 && styles.bodyMiddleItem)}
+              className={cx("relative flex flex-col gap-2 lg:block", styles.bodyItem, index === 1 && styles.bodyMiddleItem)}
             >
               <span
                 aria-hidden
                 className={cx(
-                  "type-label text-accent lg:absolute lg:-left-10 lg:top-[0.35em] xl:-left-11",
+                  "type-label text-accent lg:absolute lg:top-[0.35em]",
                   styles.labelDesktop,
+                  styles.bodyNumber,
                 )}
               >
                 {String(index + 1).padStart(2, "0")}

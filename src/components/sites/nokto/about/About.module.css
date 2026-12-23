@@ -48,7 +48,7 @@
 
 @media (width >= 80rem) {
   .bodyMeasure {
-    width: min(42rem, calc(100vw - 8rem));
+    width: min(44rem, calc(100vw - 8rem));
   }
 }
 
@@ -58,17 +58,35 @@
   }
 }
 
+@media (width >= 64rem) {
+  .bodyItem {
+    margin-left: 72px;
+  }
+
+  .bodyNumber {
+    left: -40px;
+  }
+}
+
 .bodyParagraph {
   width: 100%;
 }
 
 @media (width >= 96rem) {
+  .bodyNumber {
+    left: -28px;
+  }
+
   .bodyParagraph {
-    max-width: min(42rem, 100%);
+    max-width: 42rem;
   }
 
   .bodyMiddleItem {
-    margin-left: 8.5rem;
+    margin-left: 216px;
+  }
+
+  .bodyMiddleItem .bodyNumber {
+    left: -40px;
   }
 }
 
