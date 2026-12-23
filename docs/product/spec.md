@@ -93,6 +93,7 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 | AC-09 | Gallery `/beer-garden` có 7 thẻ chạy vòng, thẻ đang chọn luôn dừng giữa trang. Kéo ngang để đổi thẻ, vuốt dọc để cuộn trang. Có thể mở ảnh bằng Enter và đóng bằng Escape | Kiểm bằng Chrome với chuột, cảm ứng giả lập và bàn phím |
 | AC-10 | Hai danh sách blog đưa bài mới nhất lên đầu theo ngày đăng. Bài cùng ngày giữ thứ tự khai báo trong danh mục | `npm test` kiểm URL và thứ tự cho cả hai ngôn ngữ |
 | AC-11 | Trên màn rất rộng, nội dung trang chủ và bố cục chia đôi có giới hạn bề rộng. Từ 2400px, logo trang trong thẳng hàng với logo trang chủ, riêng menu sách lật giữ logo sát mép trái | Đo vị trí ở 3400px, 2400px và 2399px theo [quy ước front-end](../dev/frontend.md) |
+| AC-12 | Trang 404 có đĩa than quay ở số 0, nút Về trang chủ và hai ô Thực đơn, Sự kiện. Thanh nổi có nút Đặt bàn. Đĩa đứng yên khi thiết bị bật chế độ giảm chuyển động | Mở `/xyz` và `/en/xyz`, thử các liên kết và bật chế độ giảm chuyển động |
 
 ## 8. Definition of Done
 

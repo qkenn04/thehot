@@ -18,7 +18,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `nav.menuList` | Bảng giá món | Menu prices |  |
 | `nav.beerGarden` | Quán nhậu Đà Lạt | Beer garden in Da Lat |  |
 | `nav.about` | Về The Hot | About The Hot |  |
-| `nav.reservation` | Đặt bàn | Book a table | Dùng cả cho nút nổi, nhãn sự kiện và nút 404. |
+| `nav.reservation` | Đặt bàn | Book a table | Dùng cho nút nổi và nhãn sự kiện. |
 | `nav.terms` | Thông tin đặt bàn | Booking information |  |
 | `nav.privacy` | Bảo mật thông tin | Privacy policy |  |
 | `nav.blog` | Bài viết | Blog | Nhãn ở footer. Trang đích vẫn là /blog tiếng Việt. |
@@ -42,7 +42,6 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `common.facebook` | Nhắn Facebook → | Message on Facebook → |  |
 | `common.beerOffer` | Giá bia trong menu áp dụng từ Chủ nhật đến thứ Năm hằng tuần. | Listed beer prices apply Sunday through Thursday. |  |
 | `notFound.title` | Không tìm thấy trang này. | Page not found. |  |
-| `notFound.body` | Hẹn bạn ở The Hot. | See you at The Hot. |  |
 | `error.title` | Trang chưa tải được. | This page couldn't load. |  |
 | `error.body` | Vui lòng thử lại hoặc quay về trang chủ The Hot. | Try again or return to The Hot homepage. |  |
 | `error.retry` | Thử lại | Try again |  |

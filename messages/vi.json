@@ -38,8 +38,7 @@
     "beerOffer": "Giá bia trong menu áp dụng từ Chủ nhật đến thứ Năm hằng tuần."
   },
   "notFound": {
-    "title": "Không tìm thấy trang này.",
-    "body": "Hẹn bạn ở The Hot."
+    "title": "Không tìm thấy trang này."
   },
   "error": {
     "title": "Trang chưa tải được.",
