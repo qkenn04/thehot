@@ -61,7 +61,7 @@ Không có staging. Smoke test chạy trên chính image sẽ deploy, ngay trên
 - Deploy theo **tag commit SHA**, chưa theo digest; pipeline chưa ký image, chưa tạo SBOM ([CI/CD core, mục 0](ci-cd-core.md#0-áp-dụng-ở-dự-án-này)).
 - Sau mỗi build, Jenkins xoá image khỏi Docker của máy CI (đã nằm trong Harbor) và dọn build cache cũ hơn 7 ngày.
 
-Worker sự kiện chạy theo lịch riêng trên máy dev và chuyển dữ liệu qua SSH. Sau khi đổi unit, cập nhật checkout và nạp lại cấu hình systemd theo hướng dẫn [Sự kiện tự động](../../README.md#sự-kiện-tự-động).
+Worker sự kiện chạy theo lịch riêng trên máy dev và chuyển dữ liệu qua SSH. Sau khi đổi unit, cập nhật checkout và nạp lại cấu hình systemd theo hướng dẫn [Đồng bộ sự kiện](events-sync.md).
 
 ## 5. CI
 

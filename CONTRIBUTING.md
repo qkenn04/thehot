@@ -110,7 +110,7 @@ example), keep that change out of unrelated pull requests.
   must stay out of the repository.
 - **Template assets.** Files under `public/sites/nokto/` belong to the owner of
   the NOKTO template. Do not use them for anything new (see the
-  [README](README.md#notes)).
+  [ADR 0003](docs/adr/0003-allow-search-indexing.md)).
 - **No secrets, no generated files, no infrastructure details.** This
   repository is public. Never commit `.env` files, tokens, keys or passwords,
   server addresses, internal host names or ports, or server paths. Do not commit

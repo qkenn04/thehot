@@ -2,7 +2,7 @@
   "name": "thehot",
   "version": "0.6.1",
   "private": true,
-  "description": "Next.js recreation of the NOKTO restaurant template, built and deployed through Jenkins + Harbor",
+  "description": "Official website of The Hot Beer Garden, Da Lat",
   "author": "JCodesMore",
   "license": "MIT",
   "repository": {
@@ -14,14 +14,10 @@
     "url": "https://github.com/qkenn04/thehot/issues"
   },
   "keywords": [
-    "claude-code",
-    "website-clone",
-    "reverse-engineering",
     "nextjs",
-    "ai",
-    "template",
-    "tailwindcss",
-    "shadcn-ui"
+    "restaurant",
+    "beer-garden",
+    "da-lat"
   ],
   "engines": {
     "node": ">=24"

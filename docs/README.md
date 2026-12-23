@@ -1,8 +1,8 @@
 # Tài liệu The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-16 · Liên quan: [README repo](../README.md), [AGENTS.md](../AGENTS.md), [Đặc tả sản phẩm](product/spec.md), [Kiến trúc](architecture/ARCHITECTURE.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [README repo](../README.md), [AGENTS.md](../AGENTS.md), [Đặc tả sản phẩm](product/spec.md), [Kiến trúc](architecture/ARCHITECTURE.md)
 
-Bộ tài liệu của website https://thehot.vn, trang chính thức của quán The Hot Beer Garden Đà Lạt. Site là một ứng dụng Next.js 16 dựng từ bản clone template NOKTO, đã thay nội dung bằng nội dung thật của quán từ 2026-10-13. Tài liệu theo khung phân tầng của docs-template (hồ sơ STANDARD): mỗi thư mục trả lời một câu hỏi, mỗi loại thông tin có đúng một nơi là nguồn sự thật.
+Bộ tài liệu của website https://thehot.vn, trang chính thức của quán The Hot Beer Garden Đà Lạt. Site là một ứng dụng Next.js 16. Tài liệu theo khung phân tầng của docs-template (hồ sơ STANDARD): mỗi thư mục trả lời một câu hỏi, mỗi loại thông tin có đúng một nơi là nguồn sự thật.
 
 **Repo này công khai.** Tài liệu chỉ mô tả hạ tầng ở mức đã thấy trong `Jenkinsfile`; địa chỉ máy chủ, cổng nội bộ, đường dẫn trên máy chủ, tên bí mật, quy trình quản trị và sao lưu nằm ở repo riêng tư `qkenn04/infra-qkenn`.
 
@@ -29,6 +29,7 @@ Bộ tài liệu của website https://thehot.vn, trang chính thức của quá
 | Rủi ro bảo mật và riêng tư ở đâu? | [security/threat-model.md](security/threat-model.md) | T2 |
 | Làm theo thứ tự nào, tới đâu rồi? Từng tính năng làm thế nào? | [Kế hoạch và spec tính năng](#kế-hoạch-và-spec-tính-năng) (`docs/plan/`, `docs/specs/`) | T2 |
 | Code đi lên production thế nào, lùi lại thế nào? | [ops/deployment.md](ops/deployment.md); chính sách CI/CD: [ops/ci-cd-core.md](ops/ci-cd-core.md), [Jenkins + registry](ops/providers/jenkins-registry.md), [VPS + Docker Compose](ops/runtimes/vps-docker-compose.md) | T2 |
+| Sự kiện từ Instagram lên web thế nào? | [ops/events-sync.md](ops/events-sync.md): cài, cập nhật, kiểm và dừng worker | T2 |
 | Xử lý sự cố thế nào? | [Runbook](ops/runbooks/README.md) (T2); [postmortem](ops/postmortems/README.md) sau mỗi sự cố P1/P2 (T1\*) | T2 |
 
 Tầng: **T1** bắt buộc · **T1\*** bắt buộc có điều kiện · **T2** nên có khi dự án có khía cạnh đó. Ô không dùng ở dự án này: `api/` (API đặt bàn ghi trong [đặc tả](product/spec.md)), `dev/design-system.md` (token nằm trong `src/app/globals.css`, chưa tách tài liệu), `design/` (RFC, T3).
@@ -46,7 +47,7 @@ Trạng thái dự án (mốc nào xong, việc nào đang làm) chỉ ghi ở `
 
 | Thư mục | Trả lời câu hỏi | Ghi chú |
 |---|---|---|
-| [archify/](archify/nokto-architecture.html) | Sơ đồ trình bày (HTML) của kiến trúc và luồng CI/CD; [luồng CI/CD](archify/nokto-cicd.html) | Cập nhật lần cuối 2026-10-13, trước khi đổi domain: còn ghi `thehot.k2-tech.dev` và header `noindex`. Bản đúng hiện tại là Mermaid trong [ARCHITECTURE.md](architecture/ARCHITECTURE.md). Sửa file `*.json` cạnh HTML rồi chạy lại Archify (lệnh trong [README repo](../README.md#cicd)) |
+| [archify/](archify/nokto-architecture.html) | Sơ đồ trình bày (HTML) của kiến trúc và luồng CI/CD; [luồng CI/CD](archify/nokto-cicd.html) | Cập nhật lần cuối 2026-10-13, trước khi đổi domain: còn ghi `thehot.k2-tech.dev` và header `noindex`. Bản đúng hiện tại là Mermaid trong [ARCHITECTURE.md](architecture/ARCHITECTURE.md). Sửa file `*.json` cạnh HTML rồi chạy trong `docs/archify/`: `node ~/.claude/skills/archify/bin/archify.mjs finalize <architecture\|workflow> <spec.json> <out.html> --quality showcase` |
 | [research/nokto/brief.md](research/nokto/brief.md) | Ghi chép khảo sát template NOKTO lúc dựng bản clone (2026-10-10) | Lịch sử; nội dung site hiện nay là của The Hot |
 | [design-references/nokto/](design-references/nokto/) | Ảnh chụp template NOKTO gốc để so sánh lúc clone | Ảnh thuộc chủ template; chỉ dùng để tham chiếu, không đưa lên site |
 
