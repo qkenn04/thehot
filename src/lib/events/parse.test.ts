@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseEventPost } from "./parse";
+import { needsEventReview, parseEventPost } from "./parse";
 import { eventsFileSchema } from "./schema";
 
 const code = "DgzDgtzzgnn";
@@ -85,4 +85,15 @@ it("leaves relative announcements and closures out of publication", () => {
   expect(parse("VINA HOT TỐI NAY\nDJ Peter")).toBeNull();
   expect(parse("29/09: THE HOT TẠM OFF 1 NGÀY!", "2026-09-29T00:00:00Z")).toBeNull();
   expect(parse("DJ Peter\nGiá 19.12k, mở cửa 19.12:00")).toBeNull();
+});
+
+it.each(["Điểm 9.12", "Giờ mở cửa 20.12"])("does not publish a dotted number in %s", (line) => {
+  const caption = `DJ tối nay\n${line}`;
+  expect(parse(caption, "2026-12-08T00:00:00Z")).toBeNull();
+  expect(needsEventReview(caption)).toBe(true);
+});
+
+it("normalizes the title and body of an event caption", () => {
+  expect(parse("𝐇𝐀𝐋𝐋𝐎𝐖𝐄𝐄𝐍 𝐍𝐈𝐆𝐇𝐓\nNgày: 31/10/2026\n𝐃𝐉 Peter", "2026-10-24T00:00:00Z"))
+    .toMatchObject({ title: "HALLOWEEN NIGHT", captionBody: "DJ Peter" });
 });

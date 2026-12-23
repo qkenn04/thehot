@@ -14,6 +14,13 @@ export function needsEventReview(caption: string): boolean {
 const dateLine = /^Ngày:[ \t]*\d{2}\/\d{2}\/\d{4}(?:[ \t]+([01]\d|2[0-3]):([0-5]\d))?[ \t]*$/iu;
 const dayMs = 86_400_000;
 
+function hasDottedDateContext(before: string, after: string): boolean {
+  return /(?:📅|🗓️?|\|)\s*$/u.test(before) ||
+    /(?:^|[^\p{L}])(?:ngày|tối(?: nay)?|đêm(?: nay)?)\s*:?\s*$/iu.test(before) ||
+    /^\s*(?:này\b|\(\s*mùng\b)/iu.test(after) ||
+    (/^[^\p{L}\p{N}]*$/u.test(before) && /^\s*[-–—]\s*\p{L}/u.test(after));
+}
+
 export function vietnamDay(timestamp: number): string {
   return new Date(timestamp + 7 * 3_600_000).toISOString().slice(0, 10);
 }
@@ -28,7 +35,7 @@ export function parseEventPost(post: RawPost): ParsedEvent | null {
   const normalized = post.caption.normalize("NFKC");
   if (excludedCaption.test(normalized)) return null;
   const hasSignal = eventSignal.test(normalized);
-  const [titleLine, ...lines] = post.caption.split(/\r?\n/);
+  const [titleLine, ...lines] = normalized.split(/\r?\n/);
   const title = titleLine.replace(/^[^\p{L}\p{N}]+/u, "").trim();
   if (!title || title.length > 120 || dateLine.test(titleLine.trim()) || titleLine.trim().startsWith("#")) return null;
 
@@ -49,12 +56,18 @@ export function parseEventPost(post: RawPost): ParsedEvent | null {
   for (const match of normalized.matchAll(dateToken)) {
     const [token, day, separator, month, year] = match;
     const lineStart = normalized.lastIndexOf("\n", match.index - 1) + 1;
-    const line = normalized.slice(lineStart).split(/\r?\n/, 1)[0].trim();
+    const rawLine = normalized.slice(lineStart).split(/\r?\n/, 1)[0];
+    const line = rawLine.trim();
     const explicit = dateLine.exec(line);
     if (/^Ngày:[ \t]*\d{2}\/\d{2}\/\d{4}[ \t]+\d{1,2}:/iu.test(line) && !explicit) continue;
     const legacy = /^\d{2}\/\d{2}(?:\/\d{4})?$/.test(token);
     if (!hasSignal && !explicit && !legacy) continue;
-    if (separator === "." && /^(?:\s*(?:[%₫đk]|vnd)\b|\s*[%₫])/iu.test(normalized.slice(match.index + token.length))) continue;
+    if (separator === ".") {
+      const offset = match.index - lineStart;
+      const after = rawLine.slice(offset + token.length);
+      if (/^\s*(?:[%₫]|(?:đ|k|vnd)\b)/iu.test(after)) continue;
+      if (!year && !hasDottedDateContext(rawLine.slice(0, offset), after)) continue;
+    }
 
     const years = year ? [Number(year) + (year.length === 2 ? 2000 : 0)] : [postedYear, postedYear + 1];
     for (const candidate of years) {

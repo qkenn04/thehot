@@ -16,20 +16,22 @@ const reviewSchema = z.array(z.strictObject({
 
 export type ReviewItem = z.infer<typeof reviewSchema>[number];
 
-export async function updateReview(root: string, items: ReviewItem[], signal: AbortSignal) {
-  if (!items.length) return 0;
-  const path = join(root, "review.json");
-  let stored: ReviewItem[] = [];
+export async function readReview(root: string): Promise<ReviewItem[]> {
   try {
-    stored = reviewSchema.parse(JSON.parse(await readFile(path, "utf8")));
+    return reviewSchema.parse(JSON.parse(await readFile(join(root, "review.json"), "utf8")));
   } catch (error) {
-    if (!isMissingFile(error)) throw error;
+    if (isMissingFile(error)) return [];
+    throw error;
   }
+}
+
+export async function updateReview(root: string, stored: ReviewItem[], items: ReviewItem[], signal: AbortSignal) {
+  if (!items.length) return 0;
   const byCode = new Map(stored.map((item) => [item.code, item]));
   const before = byCode.size;
   for (const item of items) if (!byCode.has(item.code)) byCode.set(item.code, item);
   const added = byCode.size - before;
-  if (added) await writeAtomic(path, JSON.stringify([...byCode.values()], null, 2) + "\n", signal);
+  if (added) await writeAtomic(join(root, "review.json"), JSON.stringify([...byCode.values()], null, 2) + "\n", signal);
   return added;
 }
 

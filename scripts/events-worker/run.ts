@@ -10,7 +10,7 @@ import { fixturePosts, InstagramReadError, login, scrapePosts } from "./scrape.t
 import { archiveMonthDir, isMissingFile, readArchive } from "../../src/lib/events/archive-store.ts";
 import { mergeArchive } from "../../src/lib/events/merge-archive.ts";
 import { backupArchive, writeAtomic } from "./archive-files.ts";
-import { notifyEvents, updateReview, type ReviewItem } from "./review.ts";
+import { notifyEvents, readReview, updateReview, type ReviewItem } from "./review.ts";
 
 if (process.argv.includes("--login")) {
   try {
@@ -44,6 +44,8 @@ async function update(dir: string) {
     const today = vietnamDay(Date.parse(now));
     phase = "validating archive";
     const stored = await readArchive(root);
+    phase = "validating review";
+    const storedReview = await readReview(root);
     const saved = [...stored.values()].flatMap((month) => month.events);
     const byCode = new Map(saved.map((event) => [event.sourceUrl.split("/").filter(Boolean).at(-1), event]));
     const hidden = new Set(saved.filter((event) => event.hidden).map((event) => event.startsAt.slice(0, 10)));
@@ -62,7 +64,7 @@ async function update(dir: string) {
           code: post.code,
           link: `https://www.instagram.com/p/${post.code}/`,
           postedDay: vietnamDay(Date.parse(post.postedAt)),
-          firstLine: post.caption.split(/\r?\n/, 1)[0],
+          firstLine: post.caption.normalize("NFKC").split(/\r?\n/, 1)[0],
         });
       }
     }
@@ -72,15 +74,17 @@ async function update(dir: string) {
     const imagesDir = join(dir, "images");
     await mkdir(imagesDir, { recursive: true });
     const posters = new Map<string, Uint8Array>();
+    const repairs = new Map<string, Uint8Array>();
     const postedAtById = new Map<string, number>();
     for (const { event, postedAt, loadImage } of candidates) {
       postedAtById.set(event.id, postedAt);
       const cached = byCode.get(event.id);
+      const cachedPath = cached && join(archiveMonthDir(root, cached.startsAt.slice(0, 7)), "images", cached.imageFile);
       let image: Uint8Array | undefined;
       let imageFile = cached?.imageFile;
-      if (cached) {
+      if (cachedPath) {
         try {
-          image = await readFile(join(archiveMonthDir(root, cached.startsAt.slice(0, 7)), "images", cached.imageFile), { signal });
+          image = await readFile(cachedPath, { signal });
         } catch (error) {
           if (!isMissingFile(error)) throw error;
         }
@@ -89,6 +93,12 @@ async function update(dir: string) {
         image = await loadImage();
         const hash = createHash("sha256").update(event.id).update(image).digest("hex").slice(0, 16);
         imageFile = `${event.id.toLowerCase()}-${hash}.jpg`;
+        if (cached && cachedPath) {
+          if (imageFile === cached.imageFile) repairs.set(cachedPath, image);
+          else if (cached.startsAt.slice(0, 10) < today) {
+            console.warn(`[events-worker] Missing archived poster for ${event.id}: downloaded bytes differ`);
+          }
+        }
       }
       if (image.length < 4 || image[0] !== 0xff || image[1] !== 0xd8) throw new Error("Invalid JPEG");
       posters.set(imageFile, image);
@@ -101,16 +111,17 @@ async function update(dir: string) {
     }
 
     phase = "publishing events";
-    const snapshot = eventsFileSchema.parse({
-      fetchedAt: now,
-      events: [...events.values()].filter((event) => !hidden.has(event.startsAt.slice(0, 10))),
-    });
     const newestFirst = [...events.values()].sort((a, b) =>
       (postedAtById.get(b.id) ?? 0) - (postedAtById.get(a.id) ?? 0),
     );
+    const snapshot = eventsFileSchema.parse({
+      fetchedAt: now,
+      events: newestFirst.filter((event) => !hidden.has(event.startsAt.slice(0, 10))),
+    });
     const changes = mergeArchive(stored, newestFirst, today, now);
     const publish = [...changes].map(([slug, file]) => [slug, parseArchiveMonth(file, slug)] as const);
-    if (publish.length) await backupArchive(root, today, stored.keys());
+    if (publish.length || repairs.size) await backupArchive(root, today, stored.keys());
+    for (const [path, image] of repairs) await writeAtomic(path, image, signal);
     for (const [slug, file] of publish) {
       const folder = archiveMonthDir(root, slug);
       const previous = new Set(stored.get(slug)?.events.map((event) => event.imageFile));
@@ -125,7 +136,7 @@ async function update(dir: string) {
       if (image) await writeAtomic(join(imagesDir, event.imageFile), image, signal);
     }
     await writeAtomic(join(dir, "events.json"), JSON.stringify(snapshot), signal);
-    const toReview = await updateReview(root, review, signal);
+    const toReview = await updateReview(root, storedReview, review, signal);
     const added = publish.reduce((count, [slug, file]) => count + file.events.length - (stored.get(slug)?.events.length ?? 0), 0);
     await notifyEvents(added, toReview);
   } catch (error) {

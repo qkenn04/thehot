@@ -11,6 +11,10 @@ for (const event of homeEvents) {
   if (event.timing.kind === "scheduled") manual.set(vietnamDay(Date.parse(event.timing.startsAt)), event);
 }
 
+function monthSlugs(archived: Iterable<string>) {
+  return [...new Set([...archived, ...[...manual.keys()].map((day) => day.slice(0, 7))])].sort().reverse();
+}
+
 function visibleEvents(slug: string, stored: readonly ArchiveEvent[]): HomeEvent[] {
   const byDay = new Map<string, HomeEvent>();
   for (const [day, event] of manual) if (day.startsWith(slug)) byDay.set(day, event);
@@ -51,8 +55,7 @@ function toMonth(slug: string, events: HomeEvent[], previousSlug: string | null 
 
 export async function getArchiveMonths(): Promise<ArchiveMonth[]> {
   const archive = await readArchive(getEventsDataDir());
-  const slugs = new Set([...archive.keys(), ...[...manual.keys()].map((day) => day.slice(0, 7))]);
-  return [...slugs].sort().reverse().flatMap((slug) => {
+  return monthSlugs(archive.keys()).flatMap((slug) => {
     const month = toMonth(slug, visibleEvents(slug, archive.get(slug)?.events ?? []));
     return month ? [month] : [];
   });
@@ -62,16 +65,19 @@ export async function getArchiveMonth(slug: string, navigation = false): Promise
   if (!archiveSlugPattern.test(slug)) return;
   const root = getEventsDataDir();
   const file = await readArchiveMonth(root, slug);
-  if (!file?.events.length) return;
-  const events = visibleEvents(slug, file.events);
+  const events = visibleEvents(slug, file?.events ?? []);
   if (!events.length) return;
   if (!navigation) return toMonth(slug, events);
 
-  const slugs = await listArchiveMonths(root);
+  const slugs = monthSlugs(await listArchiveMonths(root));
   async function nearest(candidates: string[]) {
     for (const neighbor of candidates) {
-      const candidate = await readArchiveMonth(root, neighbor).catch(() => undefined);
-      if (candidate?.events.length && visibleEvents(neighbor, candidate.events).length) return neighbor;
+      try {
+        const candidate = await readArchiveMonth(root, neighbor);
+        if (visibleEvents(neighbor, candidate?.events ?? []).length) return neighbor;
+      } catch {
+        continue;
+      }
     }
     return null;
   }

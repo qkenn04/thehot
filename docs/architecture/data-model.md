@@ -131,7 +131,7 @@ Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 s�
 
 Kho lâu dài nằm ở `archive/YYYY/MM/events.json`, chứa `updatedAt` (ISO 8601 UTC) và danh sách sự kiện của tháng theo ngày bắt đầu tại Việt Nam. Mỗi ngày có một sự kiện. `id` duy nhất dùng làm đoạn neo trong link trang tháng. Sự kiện thêm được `subtitle`, `endsAt` và `hidden: true`. Kho đặt poster trong `archive/YYYY/MM/images/` và phục vụ qua `/api/event-image/{year}/{month}/{name}`. Tên file gồm mã viết thường, dấu gạch nối và 16 ký tự hex.
 
-Trang `/events` dùng lịch nhập tay khi kho vắng. Ngày trùng dùng tiêu đề nhập tay và dữ liệu truyền thông từ kho. Ngày ẩn bị loại. Trang tháng thiếu dữ liệu trả 404. JSON sai schema làm trang tương ứng báo lỗi và worker dừng trước khi ghi. Sitemap tháng xuất hai bản ngôn ngữ và lấy ngày sửa từ `updatedAt`.
+Trang `/events` dùng lịch nhập tay khi kho vắng. Ngày trùng dùng tiêu đề nhập tay và dữ liệu truyền thông từ kho. Ngày ẩn bị loại. Trang tháng dùng lịch nhập tay nếu thiếu file kho. Tháng không có sự kiện hiện được trả 404. JSON sai schema làm trang tương ứng báo lỗi và worker dừng trước khi ghi. Sitemap tháng xuất hai bản ngôn ngữ và lấy ngày sửa từ `updatedAt`.
 
 Worker dùng `time[datetime]` của bài để xác định ngày đăng tại Việt Nam. Ngày sự kiện hợp lệ nằm từ ngày đăng đến 60 ngày sau, được suy năm khi caption chỉ ghi ngày/tháng. Giờ chỉ lấy từ dòng `Ngày: dd/mm/yyyy hh:mm`; trường hợp khác dùng `dateOnly`.
 

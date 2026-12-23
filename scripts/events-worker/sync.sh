@@ -32,6 +32,6 @@ rsync "${rsync_args[@]}" --ignore-times -- "$run_dir/events.json" "$destination"
 rsync "${rsync_args[@]}" --delete --existing --ignore-existing --include='/*.jpg' --exclude='*' -- "$run_dir/images/" "${destination}images/"
 
 if [[ -d "$staging_dir/archive" ]]; then
-  rsync "${rsync_args[@]}" --include='*/' --include='*.jpg' --exclude='*' -- "$staging_dir/archive/" "${destination}archive/"
-  rsync "${rsync_args[@]}" --include='*/' --include='events.json' --exclude='*' -- "$staging_dir/archive/" "${destination}archive/"
+  rsync "${rsync_args[@]}" --size-only --include='*/' --include='*.jpg' --exclude='*' -- "$staging_dir/archive/" "${destination}archive/"
+  rsync "${rsync_args[@]}" --ignore-times --include='*/' --include='events.json' --exclude='*' -- "$staging_dir/archive/" "${destination}archive/"
 fi
