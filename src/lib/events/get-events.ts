@@ -2,6 +2,8 @@ import { homeEvents } from "@/components/sites/the-hot/home/content";
 import type { HomeEvent } from "@/components/sites/the-hot/home/events";
 import type { ParsedEvent } from "./schema";
 import { vietnamDay } from "./parse";
+import { readArchiveMonth } from "./archive-store";
+import { getEventsDataDir } from "./config";
 import { readEvents } from "./store";
 
 function toHomeEvent(event: ParsedEvent): HomeEvent {
@@ -31,12 +33,26 @@ export async function getEvents(): Promise<HomeEvent[]> {
     if (!byDay.has(day)) byDay.set(day, toHomeEvent(post));
   }
 
-  const manual = homeEvents.map((event) => {
+  const manualMonths = new Set(homeEvents.flatMap((event) =>
+    event.timing.kind === "scheduled" ? [event.timing.startsAt.slice(0, 7)] : [],
+  ));
+  const archive = await Promise.all([...manualMonths].map((slug) =>
+    readArchiveMonth(getEventsDataDir(), slug).catch(() => undefined),
+  ));
+  const hidden = new Set(archive.flatMap((file) => file?.events.flatMap((event) =>
+    event.hidden ? [event.startsAt.slice(0, 10)] : [],
+  ) ?? []));
+
+  const manual = homeEvents.flatMap((event) => {
     if (event.timing.kind !== "scheduled") return event;
     const start = Date.parse(event.timing.startsAt);
     if (!Number.isFinite(start)) return event;
 
     const day = vietnamDay(start);
+    if (hidden.has(day)) {
+      byDay.delete(day);
+      return [];
+    }
     const post = byDay.get(day);
     if (!post) return event;
     byDay.delete(day);

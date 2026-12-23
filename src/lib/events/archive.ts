@@ -1,7 +1,6 @@
 import { localizeHomeEvent } from "@/components/sites/the-hot/home/content";
 import { getEventStatus, type EventStatus, type HomeEvent } from "@/components/sites/the-hot/home/events";
 import type { Locale } from "@/i18n/routing";
-import archiveSample from "./archive-sample.json";
 
 export type ArchiveMonth = {
   slug: string;
@@ -11,35 +10,6 @@ export type ArchiveMonth = {
   previousSlug: string | null;
   nextSlug: string | null;
 };
-
-type RawArchiveMonth = {
-  slug: string;
-  events: HomeEvent[];
-};
-
-const rawMonths = (archiveSample as { months: RawArchiveMonth[] }).months
-  .slice()
-  .sort((a, b) => b.slug.localeCompare(a.slug));
-
-const months: ArchiveMonth[] = rawMonths.map((entry, index) => {
-  const leadEvent = entry.events.at(-1) ?? entry.events[0];
-  return {
-    slug: entry.slug,
-    events: entry.events,
-    coverPoster: leadEvent?.poster ?? "/sites/the-hot-beer-garden/images/events-2026-12.jpg",
-    coverPosterAlt: leadEvent?.posterAlt ?? entry.slug,
-    previousSlug: rawMonths[index + 1]?.slug ?? null,
-    nextSlug: rawMonths[index - 1]?.slug ?? null,
-  };
-});
-
-export function getArchiveMonths(): readonly ArchiveMonth[] {
-  return months;
-}
-
-export function getArchiveMonth(slug: string): ArchiveMonth | undefined {
-  return months.find((month) => month.slug === slug);
-}
 
 export function localizeArchiveMonth(month: ArchiveMonth, locale: Locale): ArchiveMonth {
   const localizedEvents = month.events.map((event) => localizeHomeEvent(event, locale));
@@ -96,7 +66,7 @@ export type EventsIndexGrouping = {
   pastMonths: EventsIndexPastMonth[];
 };
 
-export function getEventsIndexMonths(locale: Locale): EventsIndexMonth[] {
+export function getEventsIndexMonths(months: readonly ArchiveMonth[], locale: Locale): EventsIndexMonth[] {
   return months.map((month) => {
     const localized = localizeArchiveMonth(month, locale);
     return {

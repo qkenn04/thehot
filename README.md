@@ -48,11 +48,16 @@ GitHub main ──poll 5 min──▶ Jenkins (qkenn-ci, WSL) ──push──�
 ```mermaid
 flowchart LR
   instagram["Instagram"] -->|"Bài ảnh qua phiên Chrome"| dev["Máy dev · Chrome và systemd"]
-  dev -->|"rsync qua SSH · ảnh trước, events.json sau"| vps["VPS · thư mục sự kiện"]
-  vps -->|"Gắn chỉ đọc"| web["Next.js · trang chủ và poster"]
+  dev -->|"rsync qua SSH · poster trước, JSON sau"| vps["VPS · thư mục sự kiện"]
+  vps -->|"Gắn chỉ đọc"| web["Next.js · trang chủ, kho sự kiện và poster"]
 ```
 
-Worker đọc tối đa 12 bài ảnh từ Instagram. Caption có ngày `dd/mm` hoặc `dd/mm/yyyy` trong 60 ngày tính từ ngày đăng được xét làm sự kiện. Dùng giờ khi caption có dạng `Ngày: dd/mm/yyyy hh:mm`. Cùng ngày Việt Nam, thẻ nhập tay giữ nội dung lịch và dùng poster, chú thích, link bài Instagram.
+Worker đọc tối đa 12 bài ảnh từ Instagram. Caption có ngày trong 60 ngày kể từ ngày đăng được xét làm sự kiện. Các dạng như `5.12`, `5/12` và “Thứ 7 này” cần dấu hiệu như DJ hoặc line-up. Dùng giờ khi caption có dạng `Ngày: dd/mm/yyyy hh:mm`. Cùng ngày Việt Nam, thẻ nhập tay giữ tiêu đề và dùng poster, caption, link bài Instagram.
+
+- `events.json` và `images/` phục vụ trang chủ. `archive/YYYY/MM/events.json` và `archive/YYYY/MM/images/` giữ các sự kiện theo tháng bắt đầu tại Việt Nam. Hai khu vực đều đồng bộ poster trước JSON. Chỉ poster thừa của trang chủ được dọn.
+- Sửa `title` hoặc `subtitle` trong JSON của tháng để chỉnh tên hoặc phụ đề. Với ngày có sẵn trong `homeEvents`, tiêu đề nhập tay trong code được ưu tiên. Đặt `"hidden": true` để ẩn hoặc xóa trường đó để hiện lại. Giữ `id` để link đến sự kiện tiếp tục mở đúng mục.
+- `review.json` trên máy dev giữ link, ngày đăng và dòng đầu của bài có dấu hiệu sự kiện nhưng chỉ ghi “tối nay”, “ngày mai” hoặc tương tự. Worker báo một lần cho mỗi lượt có sự kiện mới hoặc bài mới cần xem.
+- Trước lần ghi kho đầu tiên trong ngày, worker sao lưu JSON vào `archive-backups/YYYY-MM-DD/archive/YYYY/MM/events.json` và giữ 14 ngày sao lưu gần nhất. Để phục hồi, dừng lịch đồng bộ, lấy JSON tháng cần phục hồi từ bản sao và chép lại vào `archive/YYYY/MM/events.json` trên máy dev. Poster trong kho vẫn còn. Nếu bản sao có trước khi tháng được tạo, bỏ file JSON của tháng đó ở cả hai nơi trong lần phục hồi có kiểm soát vì đồng bộ kho không xóa file đích. Mở lại lịch sau khi kiểm tra kho trên bản chạy cục bộ.
 
 Timer chạy một lượt vào mỗi tối. Lỗi đọc hoặc bảy ngày liên tiếp đọc được bài mà không nhận sự kiện làm lượt đồng bộ thất bại, giữ bản trên VPS và gửi thông báo trên máy dev. Sáu ngày đầu có thể đồng bộ danh sách rỗng. Ảnh thừa được dọn sau khi JSON mới đã lên.
 
@@ -127,7 +132,7 @@ Ba lệnh đầu lần lượt xem lịch, chạy tay và xem số bài đã đ�
 Để thử cục bộ, đặt [caption nguyên văn](scripts/events-worker/fixtures/DgzDgtzzgnn.txt) trong `<post-code>.txt`, thời điểm đăng theo mã bài trong `posted-at.json` và JPEG trong `<post-code>.jpg`. Dùng thư mục đích riêng cho lần thử.
 
 ```bash
-EVENTS_SYNC_HOST= EVENTS_SYNC_REMOTE_DIR="$(mktemp -d)" \
+EVENTS_SYNC_HOST= EVENTS_STAGING_DIR="$(mktemp -d)" EVENTS_SYNC_REMOTE_DIR="$(mktemp -d)" \
   EVENTS_FIXTURE_DIR=/path/to/fixtures scripts/events-worker/sync.sh
 ```
 

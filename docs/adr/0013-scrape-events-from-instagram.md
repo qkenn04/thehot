@@ -19,9 +19,11 @@ Lịch nhập tay cần triển khai lại khi có sự kiện mới. Quyền AP
 
 Chrome chạy headless trên host với profile đăng nhập riêng và GNOME Keyring, theo mẫu [ADR 0010](0010-check-rich-results-with-signed-in-chrome.md). Worker lấy tối đa 12 bài ảnh, đọc caption, thời điểm đăng và poster trên trang riêng của bài. Worker suy ngày hợp lệ từ caption trong khoảng 60 ngày kể từ ngày đăng. Thẻ trùng ngày dùng lịch nhập tay và poster, caption, link từ Instagram.
 
-Timer systemd user giữ lịch 20:00 hằng ngày, độ trễ tối đa 10 phút và chạy bù lịch đã lỡ. Mỗi lượt có giới hạn `MemoryMax=1536M` (lần chạy thật ngày 22/12/2026 dùng tối đa 854 MB với Chrome). Đọc thành công thì rsync ảnh, JSON, rồi dọn JPEG cũ. Trang đăng nhập, yêu cầu xác minh, giới hạn tuổi hoặc bảy ngày liên tiếp đọc được bài nhưng không nhận sự kiện dẫn tới thông báo desktop qua `OnFailure` và giữ bản trên VPS.
+Timer systemd user giữ lịch 20:00 hằng ngày, độ trễ tối đa 10 phút và chạy bù lịch đã lỡ. Mỗi lượt có giới hạn `MemoryMax=1536M` (lần chạy thật ngày 22/12/2026 dùng tối đa 854 MB với Chrome). Đọc thành công thì rsync ảnh và JSON trang chủ, dọn JPEG cũ trong `images/`, rồi gửi ảnh và JSON của kho theo tháng. Poster của kho được giữ để phục hồi và đọc lại các tháng cũ. Trang đăng nhập, yêu cầu xác minh, giới hạn tuổi hoặc bảy ngày liên tiếp đọc được bài nhưng không nhận sự kiện dẫn tới thông báo desktop qua `OnFailure` và giữ bản trên VPS.
 
 Trang chủ tiếng Việt và tiếng Anh render theo từng request. `connection()` hoãn việc đọc `events.json` đến lúc có request. Vùng sự kiện và JSON-LD dùng cùng dữ liệu rồi được gửi qua `Suspense` trong response HTML. Request đầu sau deploy hoặc sau khi worker đồng bộ nhận dữ liệu đang có trên server.
+
+Kho sự kiện dùng ngày Việt Nam để gộp bài. Ngày đã qua giữ nguyên, ngày hiện tại và ngày tương lai có thể nhận poster, caption và link mới. Bài thiếu ngày đủ rõ được lưu vào danh sách cần xem trên máy dev. Các trang sự kiện và sitemap tháng đọc kho theo request. Cách sửa, ẩn và phục hồi nằm trong [hướng dẫn vận hành](../../README.md#sự-kiện-tự-động).
 
 ## Hệ quả
 

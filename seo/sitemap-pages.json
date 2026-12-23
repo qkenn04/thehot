@@ -139,7 +139,7 @@
         "src/app/[locale]/events/page.tsx",
         "src/components/sites/the-hot/events",
         "src/lib/events/archive.ts",
-        "src/lib/events/archive-sample.json",
+        "src/lib/events/archive-pages.ts",
         "public/sites/the-hot-beer-garden/images/events-2026-12.jpg"
       ]
     },
@@ -400,7 +400,7 @@
         "src/app/[locale]/events/page.tsx",
         "src/components/sites/the-hot/events",
         "src/lib/events/archive.ts",
-        "src/lib/events/archive-sample.json",
+        "src/lib/events/archive-pages.ts",
         "public/sites/the-hot-beer-garden/images/events-2026-12.jpg",
         "messages/en.json"
       ]

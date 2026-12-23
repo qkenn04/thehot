@@ -43,7 +43,7 @@ const report = (ok, line) => {
   console.log(`${ok ? "ok  " : "FAIL"} ${line}`);
   if (!ok) failed = true;
 };
-const viPages = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog"];
+const viPages = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog", "/events"];
 const enPages = viPages.map((path) => path === "/" ? "/en" : `/en${path}`);
 const pairs = new Map(viPages.flatMap((path, index) => {
   const languages = { vi: path, en: enPages[index], "x-default": path };
@@ -51,9 +51,12 @@ const pairs = new Map(viPages.flatMap((path, index) => {
 }));
 const enBlogPosts = ["/en/blog/da-lat-beer-garden-guide", "/en/blog/da-lat-group-dinner-nhau", "/en/blog/da-lat-evening-table-guide"];
 const checks = [
-  ...[...viPages, ...enPages, ...enBlogPosts, "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/blog/dalat-evening-seating-guide", "/sitemap.xml"].map((path) => [path, 200]),
+  ...[...viPages, ...enPages, ...enBlogPosts, "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/blog/dalat-evening-seating-guide", "/sitemap.xml", "/sitemap-events.xml"].map((path) => [path, 200]),
   ["/api/reservation", 405],
   ["/api/event-image/missing-poster.jpg", 404],
+  ["/api/event-image/2026/12/missing-0123456789abcdef.jpg", 404],
+  ["/events/2026-12", 404],
+  ["/en/events/2026-12", 404],
   ["/xyz", 404],
   ["/en/xyz", 404],
   ["/blog/da-lat-beer-garden-guide", 404],
@@ -176,6 +179,9 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
   const sitemap = `${site}/sitemap.xml`;
   const robots = await (await fetch(base + "/robots.txt")).text();
   report(robots.includes(sitemap), `robots.txt points to ${sitemap}`);
+  report(robots.includes(`${site}/sitemap-events.xml`), "robots.txt points to the events sitemap");
+  const eventSitemap = await (await fetch(base + "/sitemap-events.xml")).text();
+  report(eventSitemap.includes("<urlset") && !eventSitemap.includes("<url>"), "events sitemap is empty without archive data");
 
   // Sitemap: every URL dated (CI always generates the dates) and every listed page and image served.
   const xml = await (await fetch(base + "/sitemap.xml")).text();
