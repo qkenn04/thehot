@@ -48,7 +48,7 @@ Người làm: **Chủ quán** (chủ quán hoặc người quản lý) · **Dev
 - [x] TK30 Menu Premium: tab thứ hai ở `/menu` (12 trang ảnh) và `/menu/list` (104 món kèm giá, tên tiếng Anh) · M2 · PR #15 merge 2026-10-15, deploy build #25; mô tả mới áp dụng 2026-10-15; còn chờ chủ quán trả lời Q16–Q24 ([002-T16](../specs/002-onpage-seo/tasks.md))
 - [x] TK31 Báo máy tìm kiếm sau mỗi deploy: gửi lại sitemap cho Google (Search Console API), URL đổi qua IndexNow; `page-meta.ts` vào `shared` · M1 · [001-T50 đến T56](../specs/001-sitemap-automation/tasks.md), [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md) · xong 2026-10-15: PR #18 merge `4a61480`, Jenkins build #29; credential ở PR #10 của repo hạ tầng (merge, đã áp lên Jenkins trước); lần chạy đầu: 6 trang đổi, Google HTTP 204, IndexNow 202 (lần đầu IndexNow còn xác minh khoá)
 - [ ] TK29 Theo dõi kết quả tìm tên quán "the hot beer garden đà lạt": vị trí của `thehot.vn`, tiêu đề mới, biểu tượng The Hot thay quả địa cầu (dịch vụ favicon của Google đã trả logo từ 2026-10-15) · M2, M6 · [002-T60, 002-T63](../specs/002-onpage-seo/tasks.md)
-- [ ] TK32 Worker sự kiện: ghi mã HTTP vào log và chỉ mở bài chưa có trong kho, để Instagram không chặn · M5 · xong khi: một lượt chạy khi không có bài mới không mở trang bài nào
+- [x] TK32 Worker sự kiện: ghi mã HTTP vào log, dùng lại bài đã đọc và mở lại khi thiếu poster · M5 · xong khi: lượt có đủ bài và poster đã lưu mở 0 trang bài
 - [ ] TK33 Diễn tập [runbook 002](../ops/runbooks/002-events-sync-failed.md) và [003](../ops/runbooks/003-booking-email-failed.md), rồi chuyển sang "Đang áp dụng"
 
 ### Để sau

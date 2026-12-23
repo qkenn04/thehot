@@ -9,10 +9,11 @@ flowchart LR
   vps -->|"Gắn chỉ đọc"| web["Next.js · trang chủ, kho sự kiện và poster"]
 ```
 
-Worker đọc tối đa 12 bài ảnh từ Instagram. Caption có ngày trong 60 ngày kể từ ngày đăng được xét làm sự kiện. Các dạng như `5.12`, `5/12` và “Thứ 7 này” cần dấu hiệu như DJ hoặc line-up. Dùng giờ khi caption có dạng `Ngày: dd/mm/yyyy hh:mm`. Cùng ngày Việt Nam, thẻ nhập tay giữ tiêu đề và dùng poster, caption, link bài Instagram.
+Worker lấy tối đa 12 mã bài ảnh từ trang Instagram của quán. Worker mở bài mới và mở lại bài có sự kiện khi thiếu poster dùng được. Caption có ngày trong 60 ngày kể từ ngày đăng được xét làm sự kiện. Các dạng như `5.12`, `5/12` và “Thứ 7 này” cần dấu hiệu như DJ hoặc line-up. Dùng giờ khi caption có dạng `Ngày: dd/mm/yyyy hh:mm`. Cùng ngày Việt Nam, thẻ nhập tay giữ tiêu đề và dùng poster, caption, link bài Instagram.
 
 - `events.json` và `images/` phục vụ trang chủ. `archive/YYYY/MM/events.json` và `archive/YYYY/MM/images/` giữ các sự kiện theo tháng bắt đầu tại Việt Nam. Hai khu vực đều đồng bộ poster trước JSON. Chỉ poster thừa của trang chủ được dọn.
 - Sửa `title` hoặc `subtitle` trong JSON của tháng để chỉnh tên hoặc phụ đề. Với ngày có sẵn trong `homeEvents`, tiêu đề nhập tay trong code được ưu tiên. Đặt `"hidden": true` để ẩn hoặc xóa trường đó để hiện lại. Giữ `id` để link đến sự kiện tiếp tục mở đúng mục.
+- `posts.json` trong `EVENTS_STAGING_DIR` giữ mã bài, caption và thời điểm đăng. Worker ghi sau mỗi bài đọc thành công và dọn các bài đã rời danh sách sau khi đọc xong. Thư mục `posts/` giữ JPEG để tái sử dụng khi kho không có poster dùng được cho bài đó, ví dụ bài thứ hai cùng ngày. Hai nơi này chỉ nằm trên máy dev. Nếu sửa caption trên Instagram sau khi worker đã đọc, xóa mục theo mã bài trong `posts.json` để worker đọc lại ở lượt sau.
 - `review.json` trên máy dev giữ link, ngày đăng và dòng đầu của bài có dấu hiệu sự kiện nhưng chỉ ghi “tối nay”, “ngày mai” hoặc tương tự. Worker báo một lần cho mỗi lượt có sự kiện mới hoặc bài mới cần xem.
 - Trước lần ghi kho đầu tiên trong ngày, worker sao lưu JSON vào `archive-backups/YYYY-MM-DD/archive/YYYY/MM/events.json` và giữ 14 ngày sao lưu gần nhất. Để phục hồi, dừng lịch đồng bộ, lấy JSON tháng cần phục hồi từ bản sao và chép lại vào `archive/YYYY/MM/events.json` trên máy dev. Poster trong kho vẫn còn. Nếu bản sao có trước khi tháng được tạo, bỏ file JSON của tháng đó ở cả hai nơi trong lần phục hồi có kiểm soát vì đồng bộ kho không xóa file đích. Mở lại lịch sau khi kiểm tra kho trên bản chạy cục bộ.
 
@@ -84,7 +85,7 @@ systemctl --user disable --now thehot-events-sync.timer
 systemctl --user stop thehot-events-sync.service
 ```
 
-Ba lệnh đầu lần lượt xem lịch, chạy tay và xem số bài đã đọc cùng số sự kiện hợp lệ. Hai lệnh cuối dùng khi muốn dừng lịch và lượt đang chạy.
+Ba lệnh đầu lần lượt xem lịch, chạy tay và xem số bài đã đọc (`postsRead`), số trang bài worker mở (`postsOpened`) và số sự kiện hợp lệ. `postsRead` tính cả bài lấy từ bộ nhớ. Hai lệnh cuối dùng khi muốn dừng lịch và lượt đang chạy.
 
 Để thử cục bộ, đặt [caption nguyên văn](../../scripts/events-worker/fixtures/DgzDgtzzgnn.txt) trong `<post-code>.txt`, thời điểm đăng theo mã bài trong `posted-at.json` và JPEG trong `<post-code>.jpg`. Dùng thư mục đích riêng cho lần thử.
 
