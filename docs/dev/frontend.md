@@ -1,6 +1,6 @@
 # Front-end: cấu trúc và quy ước
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Kiểm thử](testing.md), [Số đo hiệu năng](perf.md), [AGENTS.md](../../AGENTS.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Kiểm thử](testing.md), [Số đo hiệu năng](perf.md), [AGENTS.md](../../AGENTS.md)
 
 Site là một ứng dụng Next.js 16 (App Router, React 19, TypeScript strict, Tailwind CSS 4) có API đặt bàn và bộ đếm lượt gửi phía server. File này trả lời: file mới đặt ở đâu, module nào được import module nào, và các quy tắc đã rút ra từ những lần sửa trước. Mẫu front-end lớn của docs-template (React có API, state) không áp dụng cho site này. Tính tới 2026-10-15.
 
@@ -10,11 +10,14 @@ Site là một ứng dụng Next.js 16 (App Router, React 19, TypeScript strict,
 
 ```text
 src/
-├── app/                          route: page.tsx mỗi trang, layout.tsx, sitemap.ts, robots.txt/route.ts, error.tsx, not-found.tsx,
-│                                 icon, ảnh Open Graph/Twitter, globals.css (design token), fonts.css
+├── app/
+│   ├── [locale]/                 route: page.tsx mỗi trang, layout.tsx, error.tsx, not-found.tsx
+│   ├── api/                      reservation/ (POST đặt bàn), event-image/ (poster sự kiện)
+│   └── (gốc)                     global-not-found.tsx, sitemap.ts, sitemap-events.xml/, robots.txt/, icon,
+│                                 globals.css (design token), fonts.css
 ├── components/
 │   ├── analytics/                ClickTracker (một listener click đọc data-track*), UmamiScript (next/script; không
-│   │                             render khi build thiếu Website ID) — spec 004
+│   │                             render khi build thiếu Website ID), GoogleAnalytics, AiTrafficScript — spec 004
 │   ├── sites/nokto/              khung và trang dựng từ template NOKTO (nội dung đã là của The Hot)
 │   │   ├── site.ts               thông tin quán: nguồn sự thật của tên, địa chỉ, hotline, giờ
 │   │   ├── ui.tsx, motion.ts     primitive (Section, Heading, Text, Stack, ButtonLink, cx) và giá trị hiệu ứng dùng chung (nút `primary` bo tròn tại `buttonVariants`)
@@ -24,11 +27,18 @@ src/
 │   │                             MenuTabs (tab "Món ăn chơi" / "Premium", dùng chung cho bảng giá và sách lật)
 │   ├── sites/the-hot/            phần làm riêng cho The Hot: HeroVideo, BeerPour, FloatingContact, MenuBook (sách lật
 │   │                             hai tab; mỗi tab một FlipBook mới), menuPages.ts (menuBooks), videos.ts,
-│   │                             home/ (gallery, dòng sự kiện, lightbox, dữ liệu trang chủ)
+│   │                             home/ (gallery, dòng sự kiện, lightbox, dữ liệu trang chủ), landing/ (trang
+│   │                             /beer-garden), blog/, events/ (trang lưu trữ sự kiện)
 │   └── ui/                       primitive shadcn/ui (button)
+├── content/blog/                 bài viết Markdown và index.json
+├── i18n/                         routing, request, navigation (next-intl); chữ dịch ở messages/ ngoài src/
+├── proxy.ts                      định tuyến ngôn ngữ (chuyển hướng 308)
 ├── lib/utils.ts                  cn() của shadcn
 ├── lib/analytics.ts              track(), trackAttrs(), danh sách thuộc tính cho phép, UMAMI_WEBSITE_ID (spec 004)
-├── seo/                          page-meta.ts (tiêu đề, mô tả), sitemap-images.ts (sitemap ảnh)
+├── lib/booking/                  kiểm dữ liệu đặt bàn và gửi thư, chỉ chạy ở server
+├── lib/events/                   đọc và lưu trữ sự kiện
+├── seo/                          page-meta.ts (tiêu đề, mô tả), sitemap-images.ts (sitemap ảnh), sitemap-lastmod.ts,
+│                                 alternates.ts, structured-data.ts, BreadcrumbJsonLd.tsx
 └── generated/                    sitemap-lastmod.json do CI sinh (git-ignored)
 ```
 
