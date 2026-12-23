@@ -42,6 +42,36 @@
   }
 }
 
+.bodyMeasure {
+  width: 100%;
+}
+
+@media (width >= 80rem) {
+  .bodyMeasure {
+    width: min(42rem, calc(100vw - 8rem));
+  }
+}
+
+@media (width >= 96rem) {
+  .bodyMeasure {
+    width: 100%;
+  }
+}
+
+.bodyParagraph {
+  width: 100%;
+}
+
+@media (width >= 96rem) {
+  .bodyParagraph {
+    max-width: min(42rem, 100%);
+  }
+
+  .bodyMiddleItem {
+    margin-left: 8.5rem;
+  }
+}
+
 .mediaFrame {
   width: 100%;
   max-width: 720px;
