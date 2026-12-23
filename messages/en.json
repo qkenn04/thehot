@@ -38,8 +38,7 @@
     "beerOffer": "Listed beer prices apply Sunday through Thursday."
   },
   "notFound": {
-    "title": "Page not found.",
-    "body": "See you at The Hot."
+    "title": "Page not found."
   },
   "error": {
     "title": "This page couldn't load.",
