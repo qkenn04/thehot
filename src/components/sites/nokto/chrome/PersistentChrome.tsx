@@ -59,7 +59,7 @@ function NavItem({ label, href, index, isActive, delay, reduce }: NavItemProps) 
           isActive ? "text-accent" : "text-foreground hover:text-accent"
         }`}
       >
-        <span className="type-label shrink-0 text-muted">{String(index).padStart(2, "0")}</span>
+        <span className="type-label min-w-6 shrink-0 tabular-nums text-muted">{String(index).padStart(2, "0")}</span>
         <span
           className="flex flex-1 items-center gap-3 font-display text-[clamp(2.25rem,min(6.2vh,10vw),2.75rem)] font-bold uppercase tracking-[-0.02em] leading-[1.15] md:text-[clamp(2.75rem,7vh,4rem)] lg:text-[clamp(2.75rem,8.8vh,5.5rem)]"
         >
@@ -160,14 +160,14 @@ function SiteNavigation() {
         transition={{ duration: 0.6, delay: 0.4, ease: EASE_CINEMA }}
         className="section-pad section-pad-y pointer-events-none fixed inset-x-0 top-0 z-[60] flex items-center justify-end"
       >
-        <div className="pointer-events-auto inline-flex items-center gap-4 rounded-full border border-border bg-background/90 px-4 py-2 backdrop-blur-sm sm:gap-6">
+        <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-border bg-background/90 px-2 py-2 backdrop-blur-sm sm:gap-6 sm:px-4">
           <LanguageSwitch onNavigate={() => setOpen(false)} />
           <button
             type="button"
             aria-expanded={open}
             aria-controls="primary-menu"
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex items-center gap-3 py-2 -my-2 text-small uppercase tracking-[var(--tracking-label)] text-foreground transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-0 py-2 -my-2 text-small uppercase tracking-[var(--tracking-label)] text-foreground transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:gap-3 sm:px-1"
           >
             {open ? (
               <>
@@ -176,7 +176,7 @@ function SiteNavigation() {
               </>
             ) : (
               <>
-                <span aria-hidden className="block h-px w-8 bg-current" />
+                <span aria-hidden className="hidden h-px w-8 bg-current sm:block" />
                 <span>{t("nav.menuTrigger")}</span>
               </>
             )}
@@ -200,51 +200,53 @@ function SiteNavigation() {
             className="fixed inset-0 z-50 bg-background focus:outline-none"
           >
             <Backdrop position="absolute" />
-            <div className="relative z-10 flex h-full flex-col overflow-y-auto">
-              <div className="section-pad shrink-0 pt-8 sm:pt-12 md:pt-16 lg:pt-20 xl:pt-24">
+            <div className="relative z-10 flex h-full flex-col">
+              <div className="section-pad shrink-0 pt-8 pb-3 [@media(height<44rem)]:pt-6 [@media(height<44rem)]:pb-3 max-[22.5rem]:[&_img]:h-12 sm:pt-12 sm:pb-0 md:pt-16 lg:pt-20 xl:pt-24">
                 <BrandMark onNavigate={() => setOpen(false)} />
               </div>
-              <div className="section-pad grid grid-cols-1 items-start gap-6 pb-6 pt-[clamp(0.75rem,2.4vh,2rem)] md:pt-8 lg:grid-cols-[1fr_minmax(220px,auto)] lg:gap-20 lg:pb-8 lg:pt-[clamp(0.75rem,2.8vh,2rem)]">
-                <nav aria-label={t("nav.pages")}>
-                  <ul className="flex flex-col">
-                    {site.nav.map((item, index) => (
-                      <NavItem
-                        key={item.href}
-                        href={item.href}
-                        label={t(navMessage[item.href])}
-                        index={index + 1}
-                        isActive={pathname === item.href || pathname.startsWith(`${item.href}/`)}
-                        delay={0.1 + 0.08 * index}
-                        reduce={reduce}
+              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                <div className="section-pad grid grid-cols-1 items-start gap-6 [@media(height<44rem)]:gap-4 pb-6 pt-[clamp(0.75rem,2.4vh,2rem)] md:pt-8 lg:grid-cols-[1fr_minmax(220px,auto)] lg:gap-20 lg:pb-8 lg:pt-[clamp(0.75rem,2.8vh,2rem)]">
+                  <nav aria-label={t("nav.pages")}>
+                    <ul className="flex flex-col">
+                      {site.nav.map((item, index) => (
+                        <NavItem
+                          key={item.href}
+                          href={item.href}
+                          label={t(navMessage[item.href])}
+                          index={index + 1}
+                          isActive={pathname === item.href || pathname.startsWith(`${item.href}/`)}
+                          delay={0.1 + 0.08 * index}
+                          reduce={reduce}
+                        />
+                      ))}
+                    </ul>
+                  </nav>
+                  <motion.aside
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.45, ease: EASE_CINEMA }}
+                    className="self-start lg:pt-[clamp(0.5rem,1.9vh,1.4rem)]"
+                  >
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-8 md:gap-y-5 lg:grid-cols-1 lg:gap-[clamp(1rem,2.4vh,1.75rem)]">
+                      <InfoItem label={t("common.addressLabel")} value={addressForLocale(locale)} />
+                      <InfoItem label={t("common.hoursLabel")} value={site.hours.display} />
+                      <InfoItem
+                        label={t("common.phoneLabel")}
+                        value={site.phone}
+                        href={site.phoneHref}
+                        tracking={trackAttrs("contact_click", { method: "phone", location: "nav" })}
                       />
-                    ))}
-                  </ul>
-                </nav>
-                <motion.aside
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.45, ease: EASE_CINEMA }}
-                  className="self-start lg:pt-[clamp(0.5rem,1.9vh,1.4rem)]"
-                >
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-8 md:gap-y-5 lg:grid-cols-1 lg:gap-[clamp(1rem,2.4vh,1.75rem)]">
-                    <InfoItem label={t("common.addressLabel")} value={addressForLocale(locale)} />
-                    <InfoItem label={t("common.hoursLabel")} value={site.hours.display} />
-                    <InfoItem
-                      label={t("common.phoneLabel")}
-                      value={site.phone}
-                      href={site.phoneHref}
-                      tracking={trackAttrs("contact_click", { method: "phone", location: "nav" })}
-                    />
-                    <InfoItem
-                      label="Facebook"
-                      value={site.social}
-                      href={site.socialHref}
-                      tracking={trackAttrs("contact_click", { method: "facebook", location: "nav" })}
-                    />
-                  </div>
-                </motion.aside>
+                      <InfoItem
+                        label="Facebook"
+                        value={site.social}
+                        href={site.socialHref}
+                        tracking={trackAttrs("contact_click", { method: "facebook", location: "nav" })}
+                      />
+                    </div>
+                  </motion.aside>
+                </div>
+                <LegalBar onClose={() => setOpen(false)} />
               </div>
-              <LegalBar onClose={() => setOpen(false)} />
             </div>
           </motion.div>
         ) : null}
@@ -253,10 +255,10 @@ function SiteNavigation() {
   );
 }
 
-/** Logo pinned top-left on inner pages; it fades out over the first 220px of scrolling. */
+/** Logo pinned top-left on inner pages; it fades out over the first 90px of scrolling. */
 function FixedBrand({ inset }: { inset: boolean }) {
   const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 220], [1, 0], { clamp: true });
+  const opacity = useTransform(scrollY, [0, 90], [1, 0], { clamp: true });
   return (
     <motion.div
       style={{ opacity }}

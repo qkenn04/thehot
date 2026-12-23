@@ -9,13 +9,10 @@ type SuccessCta =
 
 export const reservation = {
   hero: {
-    label: "CHỐT KÈO Ở THE HOT",
     headline: ["Rủ đủ hội.", "Chốt bàn thôi."],
     intro: "Đi hôm nào, mấy người? Điền thông tin bên dưới, The Hot sẽ gọi lại để chốt bàn.",
-    scrollCta: "Lên kèo cho hội mình",
-    policy: [site.hours.display, site.phone, "Xác nhận trực tiếp với The Hot"],
   },
-  image: { src: hotImage("friends.jpg"), alt: "Khách ghé The Hot Beer Garden Đà Lạt" },
+  image: { src: hotImage("reservation-venue.jpg"), alt: "Không gian The Hot Beer Garden Đà Lạt" },
   availableTimes: ["16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],
   guests: { min: 1, max: 8, initial: 2, overflowNote: `Kéo hội đông hơn hoặc muốn đến giờ khác? Gọi ${site.phone}, The Hot hỗ trợ nhé.` },
   nameMaxLength: 100,
@@ -36,13 +33,13 @@ export const reservation = {
     send: `Chưa gửi được. Gọi ${site.phone} để đặt bàn.`,
   },
   fields: {
-    date: { label: "Ngày", hint: "Ngày dự kiến" },
-    time: { label: "Giờ", hint: "Giờ dự kiến" },
+    date: { label: "Ngày" },
+    time: { label: "Giờ" },
     guests: { label: "Số khách", hint: "1 – 8" },
     name: { label: "Họ tên" },
     email: { label: "Email (không bắt buộc)", placeholder: "ten@example.com" },
     phone: { label: "Điện thoại" },
-    notes: { label: "Ghi chú", placeholder: "Hội mình đi sinh nhật? Có ai dị ứng món nào? Ghi ở đây nhé…", hint: "Không bắt buộc, tối đa 500 ký tự" },
+    notes: { label: "Ghi chú (không bắt buộc)", placeholder: "Hội mình đi sinh nhật? Có ai dị ứng món nào? Ghi ở đây nhé…" },
   },
   actions: { next: "Tiếp tục", back: "Quay lại", submit: "Gửi đặt bàn", sending: "Đang gửi" },
   summary: {
@@ -69,12 +66,8 @@ const english = en.reservation;
 const reservationEn = {
   ...reservation,
   hero: {
-    ...reservation.hero,
-    label: english.hero.label,
     headline: [english.hero.title.first, english.hero.title.second],
     intro: english.hero.intro,
-    scrollCta: english.hero.scroll,
-    policy: [site.hours.display, site.phone, english.hero.policy],
   },
   guests: { ...reservation.guests, overflowNote: english.form.overflow },
   steps: [

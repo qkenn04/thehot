@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useId, useSyncExternalStore } from "react";
 import { Heading, Stack, Text } from "../ui";
 import { reservationContent, type ReservationStep } from "./content";
-import { DateInput, Field, GuestStepper, TextArea, TextInput, TimeSlots } from "./fields";
+import { DateInput, ErrorMessage, Field, GuestStepper, TextArea, TextInput, TimeSlots } from "./fields";
 import {
   formatReservationDate,
   isPastSlot,
@@ -33,14 +33,14 @@ function useMinimumDate() {
 function StepHeader({ step }: { step: ReservationStep }) {
   const t = useTranslations("reservation.steps");
   return (
-    <Stack gap={3}>
-      <Text variant="label" tone="muted">
+    <div>
+      <span className="sr-only">
         {t("counter", { step: String(step.number).padStart(2, "0"), label: step.label })}
-      </Text>
+      </span>
       <Heading as="h2" level="h2">
         {step.title}
       </Heading>
-    </Stack>
+    </div>
   );
 }
 
@@ -58,7 +58,7 @@ export function WhenStep({ data, errors, onUpdate }: StepProps) {
     <Stack gap={10}>
       <StepHeader step={steps[0]} />
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-        <Field id={dateId} label={fields.date.label} hint={fields.date.hint} error={errors.date}>
+        <Field id={dateId} label={fields.date.label} error={errors.date}>
           <DateInput
             id={dateId}
             name="date"
@@ -87,9 +87,6 @@ export function WhenStep({ data, errors, onUpdate }: StepProps) {
           <span id={`${timeId}-label`} className="type-label text-foreground">
             {fields.time.label}
           </span>
-          <Text as="span" variant="label" tone="subtle">
-            {fields.time.hint}
-          </Text>
         </div>
         <TimeSlots
           times={reservation.availableTimes}
@@ -101,9 +98,7 @@ export function WhenStep({ data, errors, onUpdate }: StepProps) {
           describedBy={describedBy(timeId, errors.time)}
         />
         {errors.time ? (
-          <Text variant="small" tone="error" leading="tight" id={`${timeId}-error`}>
-            {errors.time}
-          </Text>
+          <ErrorMessage id={`${timeId}-error`}>{errors.time}</ErrorMessage>
         ) : null}
       </Stack>
     </Stack>
@@ -165,7 +160,7 @@ export function WhoStep({ data, errors, onUpdate }: StepProps) {
           />
         </Field>
       </div>
-      <Field id={notesId} label={fields.notes.label} hint={fields.notes.hint} error={errors.notes}>
+      <Field id={notesId} label={fields.notes.label} error={errors.notes}>
         <TextArea
           id={notesId}
           name="notes"
@@ -215,7 +210,7 @@ export function ReservationSummary({ data }: { data: ReservationData }) {
             key={row.label}
             className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
           >
-            <Text as="dt" variant="label" tone="muted">
+            <Text as="dt" variant="label" tone="muted" nowrap className="shrink-0">
               {row.label}
             </Text>
             <dd className="text-body wrap-anywhere text-foreground/90 sm:text-right">{row.value}</dd>

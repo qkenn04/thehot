@@ -1,4 +1,5 @@
 import { homeEvents, localizeHomeEvent } from "@/components/sites/the-hot/home/content";
+import { currentEventMinute } from "@/components/sites/the-hot/home/events";
 import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -23,12 +24,13 @@ export async function generateMetadata(props: LocaleProps) {
 
 async function HomeEvents({ locale }: { locale: Locale }) {
   await connection();
+  const now = currentEventMinute();
   const events = (await getEvents()).map((event) => localizeHomeEvent(event, locale));
-  const eventsJsonLd = homeEventsJsonLd(events, undefined, locale);
+  const eventsJsonLd = homeEventsJsonLd(events, now, locale);
 
   return (
     <>
-      <EventTimeline events={events} />
+      <EventTimeline events={events} initialNow={now} />
       {eventsJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventsJsonLd }} />}
     </>
   );
@@ -49,7 +51,7 @@ export default async function HomePage(props: LocaleProps) {
           <aside className="absolute inset-0 z-0 overflow-hidden lg:relative lg:inset-auto lg:min-h-0 lg:w-[55%] lg:flex-none">
             <HeroVideo sources={heroVideo.sources} poster={heroVideo.poster} />
           </aside>
-          <div className="section-pad pointer-events-none absolute inset-x-0 bottom-6 z-20">
+          <div className="section-pad pointer-events-none absolute inset-x-0 bottom-[calc(var(--floating-contact-clearance)+0.5rem)] z-20 hidden sm:block lg:bottom-6">
             <a href="#gallery" className="pointer-events-auto inline-flex min-h-11 items-center gap-3 text-small font-semibold text-accent transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
               <ArrowDown aria-hidden size={18} strokeWidth={1.5} />
               <span className="sm:hidden">{t("mobile")}</span>

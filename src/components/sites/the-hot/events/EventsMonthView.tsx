@@ -18,6 +18,7 @@ import { getEventDate, getEventStatus, type HomeEvent } from "../home/events";
 import homeStyles from "../home/HomeContent.module.css";
 import { ImageLightbox } from "../home/ImageLightbox";
 import { useClientNow } from "./EventClock";
+import { findLightboxEventIndex, selectLightboxEvents, toEventLightboxImage } from "./lightbox";
 import styles from "./EventsArchive.module.css";
 
 export function EventsMonthView({
@@ -47,31 +48,17 @@ export function EventsMonthView({
     track("event_view", { event_id: event.id });
   };
 
-  const byPoster = new Map(
-    orderedEvents
-      .filter((event) => !brokenPosters[event.poster])
-      .map((event) => [event.poster, event]),
-  );
-  if (selected && !brokenPosters[selected.poster]) {
-    byPoster.set(selected.poster, selected);
-  }
-  const posters = [...byPoster.values()];
-  const images = posters.map((event) => {
-    const subtitle = event.subtitle?.trim();
-    const caption =
-      [event.illustrative ? tHome("sample") : "", subtitle].filter(Boolean).join(" · ") ||
-      undefined;
-    return { src: event.poster, alt: event.posterAlt, title: event.title, caption };
-  });
+  const posters = selectLightboxEvents(orderedEvents, brokenPosters);
+  const images = posters.map((event) => toEventLightboxImage(event, locale, tHome("sample")));
 
   const gridClass = isSingle
     ? styles.eventsGridSingle
     : isDouble
-      ? styles.eventsGridDouble
-      : styles.eventsGrid;
+      ? cx(styles.eventsGridDouble, styles.cardRows)
+      : cx(styles.eventsGrid, styles.cardRows);
 
   const posterSizes = isSingle
-    ? "(min-width: 1024px) 320px, (min-width: 640px) 240px, 90vw"
+    ? "(min-width: 1024px) 416px, (min-width: 640px) 288px, 90vw"
     : isDouble
       ? "(min-width: 1024px) 240px, (min-width: 640px) 340px, 90vw"
       : "(min-width: 1024px) 380px, (min-width: 640px) 340px, 90vw";
@@ -197,26 +184,29 @@ export function EventsMonthView({
                       as="h2"
                       level="category"
                       italic
-                      balance={false}
                       id={`archive-event-${event.id}`}
                       className="leading-[1.2]!"
                     >
                       {event.title}
                     </Heading>
 
-                    {posterMissing && (
-                      <span className={cx(homeStyles.dateTicket, styles.monthDateTicketInline)}>
-                        {event.timing.kind === "scheduled" ? (
-                          <time dateTime={event.timing.startsAt}>{date.label}</time>
-                        ) : (
-                          <span>{date.label}</span>
-                        )}
-                        {date.year && <span>{date.year}</span>}
-                      </span>
-                    )}
+                    <span
+                      className={cx(
+                        homeStyles.dateTicket,
+                        styles.monthDateTicketInline,
+                        !posterMissing && styles.monthDateTicketHorizontalOnly,
+                      )}
+                    >
+                      {event.timing.kind === "scheduled" ? (
+                        <time dateTime={event.timing.startsAt}>{date.label}</time>
+                      ) : (
+                        <span>{date.label}</span>
+                      )}
+                      {date.year && <span>{date.year}</span>}
+                    </span>
 
                     {subtitle && (
-                      <Text variant="small" tone="accent">
+                      <Text variant="small" tone="accent" className={styles.archiveSubtitle}>
                         {subtitle}
                       </Text>
                     )}
@@ -225,6 +215,7 @@ export function EventsMonthView({
                       <span
                         className={cx(
                           homeStyles.eventStatus,
+                          styles.archiveStatus,
                           status === "live" && homeStyles.statusLive,
                           status === "upcoming" && homeStyles.statusUpcoming,
                         )}
@@ -238,6 +229,7 @@ export function EventsMonthView({
                       <Text
                         variant="small"
                         tone="muted"
+                        lang={locale === "en" ? "vi" : undefined}
                         className={cx(
                           "leading-relaxed",
                           isSingle
@@ -247,7 +239,7 @@ export function EventsMonthView({
                               : styles.archiveCaption,
                         )}
                       >
-                        {event.captionBody}
+                        {event.captionBody.replace(/\n(?:[ \t]*\n)+/g, "\n")}
                       </Text>
                     )}
 
@@ -267,7 +259,7 @@ export function EventsMonthView({
                         {(status === "live" || status === "upcoming") && (
                           <ButtonLink
                             href={site.cta.href}
-                            className={cx(homeStyles.eventBook, "min-h-11")}
+                            className="min-h-11"
                             {...trackAttrs("booking_cta_click", { location: "event" })}
                           >
                             {tHome("book")} <ArrowUpRight aria-hidden size={16} />
@@ -285,7 +277,7 @@ export function EventsMonthView({
 
       <ImageLightbox
         images={images}
-        index={selected ? posters.indexOf(selected) : null}
+        index={findLightboxEventIndex(posters, selected)}
         onIndexChange={(index) => setSelected(posters[index])}
         onClose={() => setSelected(null)}
       />

@@ -1,7 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import { cx } from "../../nokto/ui";
 import styles from "./MoodStamp.module.css";
 
 // Seconds after the stamp starts falling until it hits the page.
@@ -51,6 +52,7 @@ function beerVariants(reduce: boolean): Variants {
 /** Rubber stamp that presses onto the page once in view; "Mood đầy." then fills up like a pint. */
 export function MoodStamp() {
   const t = useTranslations("home.stamp");
+  const isEn = useLocale() === "en";
   const reduce = useReducedMotion() ?? false;
 
   return (
@@ -60,7 +62,7 @@ export function MoodStamp() {
       initial="hidden"
       whileInView="stamped"
       viewport={{ once: true, amount: 0.8 }}
-      className={styles.stamp}
+      className={cx(styles.stamp, isEn && styles.stampEn)}
     >
       <motion.div
         whileHover={reduce ? undefined : { rotate: [0, -7, 6, -3, 0], scale: 1.05, transition: { duration: 0.6 } }}

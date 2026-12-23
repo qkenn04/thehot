@@ -75,6 +75,10 @@ export function getEventTimeRange(event: HomeEvent, locale = "vi"): string | nul
   return `${hours.format(start)} – ${hours.format(end)}${overnight ? ` ${nextDay}` : ""}`;
 }
 
+export function currentEventMinute(): number {
+  return Math.floor(Date.now() / 60_000) * 60_000;
+}
+
 export function filterEvents(events: HomeEvent[], filter: EventFilter, now: number | null) {
   return events
     .filter(event => filter === "all" || (now !== null && getEventStatus(event, now) === filter))

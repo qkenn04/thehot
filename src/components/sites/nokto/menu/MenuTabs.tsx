@@ -4,7 +4,7 @@ import { cx } from "../ui";
 export type MenuTab<T extends string> = { id: T; label: string; summary?: string };
 
 const tabBase =
-  "relative flex min-h-14 min-w-0 flex-1 flex-col items-start justify-center gap-1 py-3 pr-3 text-left transition-colors duration-[var(--duration-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent after:content-[''] after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent after:origin-left after:transition-transform after:duration-500 after:ease-cinema motion-reduce:after:transition-none";
+  "relative flex min-h-14 min-w-0 flex-1 flex-col items-start justify-start gap-1 py-3 pr-3 text-left transition-colors duration-[var(--duration-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent after:content-[''] after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent after:origin-left after:transition-transform after:duration-500 after:ease-cinema motion-reduce:after:transition-none";
 
 /**
  * The menu's groups as tabs (WAI-ARIA tabs with automatic activation): one tab stop, the arrow keys move and select,

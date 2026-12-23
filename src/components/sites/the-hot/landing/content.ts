@@ -89,7 +89,7 @@ export const landingContent: Record<"vi" | "en", {
     venueDetails: [
       { label: en.common.addressLabel, value: addressForLocale("en") },
       { label: en.common.hoursLabel, value: site.hours.display },
-      { label: english.details.spend, value: pendingFacts.priceRange },
+      { label: english.details.spend, value: pendingFacts.priceRange?.replaceAll(".", ",") },
       { label: english.details.seating, value: english.details.outdoors },
       { label: english.details.occasions, value: english.details.occasionsValue },
     ],

@@ -42,8 +42,8 @@ export function AboutBody() {
 
   return (
     <Section aria-label="Philosophy" relative padX={false} padY="none" className={styles.columnSection}>
-      <div className={cx("py-16 sm:py-20 md:py-24 lg:py-24", styles.bodyMeasure)}>
-        <div className="relative flex flex-col gap-y-[64px]">
+      <div className={cx("pt-6 pb-10 sm:pb-12 lg:py-16 lg:pt-24", styles.bodyMeasure)}>
+        <div className="relative flex flex-col gap-y-10 lg:gap-y-[64px]">
           {timelinePaths.map((path) => (
             <motion.div key={path.file} aria-hidden {...pathReveal} className={path.className}>
               <Image

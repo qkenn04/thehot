@@ -1,5 +1,6 @@
 import { about } from "@/components/sites/nokto/about/content";
 import { terms } from "@/components/sites/nokto/legal/content";
+import { reservation } from "@/components/sites/nokto/reservation/content";
 import { galleryPhotos, homeEvents as manualEvents } from "@/components/sites/the-hot/home/content";
 import { menuBooks, menuPageSrc } from "@/components/sites/the-hot/menuPages";
 import { aboutVideo, heroVideo, kitchenVideo } from "@/components/sites/the-hot/videos";
@@ -15,8 +16,7 @@ const imagesByPath = new Map<string, readonly string[]>([
   ["/menu/list", [kitchenVideo.poster]],
   // about.heroImage is left out: no about component renders it.
   ["/about", [aboutVideo.poster, about.experienceImage.src, ...about.gallery.map((item) => item.src)]],
-  // <FixedVideo {...aboutVideo} /> shows the poster behind the video.
-  ["/reservation", [aboutVideo.poster]],
+  ["/reservation", [reservation.image.src]],
   // LegalPage pins the document's photo beside the text.
   ["/terms", [terms.image.src]],
 ]);

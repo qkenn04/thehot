@@ -1,12 +1,12 @@
 import { pageLocale, type LocaleProps } from "@/i18n/page-locale";
 import { Suspense } from "react";
-import { FixedVideo } from "@/components/sites/nokto/chrome/FixedVideo";
+import { FixedPhoto } from "@/components/sites/nokto/chrome/FixedPhoto";
 import { SiteFooter } from "@/components/sites/nokto/chrome/SiteFooter";
 import { ReservationForm } from "@/components/sites/nokto/reservation/ReservationForm";
 import { ReservationHero } from "@/components/sites/nokto/reservation/ReservationHero";
 import { ReservationLoading } from "@/components/sites/nokto/reservation/ReservationLoading";
+import { reservation } from "@/components/sites/nokto/reservation/content";
 import { SplitColumn } from "@/components/sites/nokto/ui";
-import { aboutVideo } from "@/components/sites/the-hot/videos";
 import { BreadcrumbJsonLd } from "@/seo/BreadcrumbJsonLd";
 import { pageMetadata } from "@/seo/page-meta";
 
@@ -21,7 +21,7 @@ export default async function ReservationPage(props: LocaleProps) {
       <>
         <main id="main-content" className="relative w-full">
           <BreadcrumbJsonLd path="/reservation" locale={locale} />
-          <FixedVideo {...aboutVideo} preloadPoster={false} />
+          <FixedPhoto src={reservation.image.src} objectPosition="center 4%" overlay="reservation" priority />
           <SplitColumn>
             <ReservationHero />
             <ReservationForm />

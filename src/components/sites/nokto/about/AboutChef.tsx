@@ -16,8 +16,8 @@ export function AboutChef() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label={t("experience")} relative padX={false} padY="none" className={styles.columnSection}>
-      <div className={cx("flex flex-col gap-12 py-16 sm:py-20 lg:py-24", styles.measure)}>
+    <Section aria-label={t("experience")} relative padX={false} padY="lg-tight" className={styles.columnSection}>
+      <div className={cx("flex flex-col gap-12", styles.measure)}>
         <motion.figure {...revealOnView(reduce, 0)} className={cx("flex flex-col gap-4", styles.mediaFrame)}>
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface">
             <Image

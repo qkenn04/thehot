@@ -19,6 +19,7 @@ import { getEventDate, getEventStatus, type HomeEvent } from "../home/events";
 import homeStyles from "../home/HomeContent.module.css";
 import { ImageLightbox } from "../home/ImageLightbox";
 import { useClientNow } from "./EventClock";
+import { findLightboxEventIndex, selectLightboxEvents, toEventLightboxImage } from "./lightbox";
 import styles from "./EventsArchive.module.css";
 
 function asHomeEvent(event: EventsIndexEvent): HomeEvent {
@@ -50,19 +51,8 @@ export function EventsIndexView({
   const leadUpcomingEvent =
     upcoming.find((event) => !brokenPosters[event.poster]) ?? upcoming[0] ?? null;
 
-  const byPoster = new Map(
-    upcoming
-      .filter((event) => !brokenPosters[event.poster])
-      .map((event) => [event.poster, event]),
-  );
-  if (selected && !brokenPosters[selected.poster]) {
-    byPoster.set(selected.poster, selected);
-  }
-  const posters = [...byPoster.values()];
-  const lightboxImages = posters.map((event) => {
-    const caption = event.subtitle?.trim() || undefined;
-    return { src: event.poster, alt: event.posterAlt, title: event.title, caption };
-  });
+  const posters = selectLightboxEvents(upcoming, brokenPosters);
+  const lightboxImages = posters.map((event) => toEventLightboxImage(event, locale));
 
   const upcomingPosterSizes = "(min-width: 1024px) 256px, (min-width: 768px) 280px, 90vw";
   const pastPosterSizes = "(min-width: 1024px) 245px, (min-width: 640px) 240px, 44vw";
@@ -157,7 +147,6 @@ export function EventsIndexView({
                             level="h3"
                             family="display"
                             italic
-                            balance={false}
                             className={styles.upcomingTitle}
                           >
                             {event.title}
@@ -178,7 +167,7 @@ export function EventsIndexView({
                         <div className={styles.upcomingAction}>
                           <ButtonLink
                             href={site.cta.href}
-                            className={cx(homeStyles.eventBook, styles.upcomingBook, "min-h-11")}
+                            className={cx(styles.upcomingBook, "min-h-11")}
                             {...trackAttrs("booking_cta_click", { location: "event" })}
                           >
                             {tHome("book")} <ArrowUpRight aria-hidden size={16} />
@@ -258,13 +247,30 @@ export function EventsIndexView({
                             as="span"
                             variant="small"
                             tone="muted"
-                            className={styles.pastCountFullShown}
+                            className={styles.pastCountDesktopOnly}
                           >
                             {countText}
                           </Text>
                           <Link
                             href={`/events/${month.slug}`}
-                            className={cx(styles.pastCountLink, styles.pastCountTabletOnly)}
+                            className={cx(styles.pastCountLink, styles.pastCountBelowDesktop)}
+                          >
+                            {countText} <ArrowUpRight aria-hidden size={15} />
+                          </Link>
+                        </>
+                      ) : totalPastCount === 3 ? (
+                        <>
+                          <Text
+                            as="span"
+                            variant="small"
+                            tone="muted"
+                            className={styles.pastCountFromTablet}
+                          >
+                            {countText}
+                          </Text>
+                          <Link
+                            href={`/events/${month.slug}`}
+                            className={cx(styles.pastCountLink, styles.pastCountMobileOnly)}
                           >
                             {countText} <ArrowUpRight aria-hidden size={15} />
                           </Link>
@@ -343,7 +349,7 @@ export function EventsIndexView({
 
       <ImageLightbox
         images={lightboxImages}
-        index={selected ? posters.indexOf(selected) : null}
+        index={findLightboxEventIndex(posters, selected)}
         onIndexChange={(index) => setSelected(posters[index])}
         onClose={() => setSelected(null)}
       />

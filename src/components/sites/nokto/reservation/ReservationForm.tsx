@@ -37,6 +37,7 @@ export function ReservationForm() {
   const [delivery, setDelivery] = useState<"idle" | "sending" | "error">("idle");
   const sending = delivery === "sending";
   const formRef = useRef<HTMLFormElement>(null);
+  const stepsContainerRef = useRef<HTMLDivElement>(null);
 
   const scrollIfObscured = useCallback(
     (element: HTMLElement) => {
@@ -138,30 +139,33 @@ export function ReservationForm() {
     goTo(1, -1);
   }, [goTo]);
 
-  // After a step change, bring the form back into view if its top has scrolled above the viewport.
+  // After a step change, bring the progress bar and form back into view if scrolled above the viewport.
   const firstStep = useRef(true);
   useEffect(() => {
     if (firstStep.current) {
       firstStep.current = false;
       return;
     }
-    const form = formRef.current;
-    if (form) scrollIfObscured(form);
+    const container = stepsContainerRef.current;
+    if (container) scrollIfObscured(container);
   }, [scrollIfObscured, step]);
 
   const isSuccess = step === "success";
   const visibleErrors = showErrors ? errors : {};
 
   return (
-    <Section as="section" id="reservation-form" aria-label={t("region")} relative tone="background" padY="lg">
-      <div className="border-t border-border-subtle">
-        <Stack gap={12} className="pt-12 lg:gap-16">
+    <Section as="section" id="reservation-form" aria-label={t("region")} relative padY="none" className="pb-20 sm:pb-24 lg:pb-28">
+      <div
+        ref={stepsContainerRef}
+        className="scroll-mt-[6.5rem] sm:scroll-mt-[8.5rem] md:scroll-mt-[9.5rem] lg:scroll-mt-[10.5rem] xl:scroll-mt-[11.5rem]"
+      >
+        <Stack gap={8} className="lg:gap-10">
           <ReservationProgress current={isSuccess ? 3 : step} />
           <form
             ref={formRef}
             noValidate
             onSubmit={submit}
-            className="flex w-full scroll-mt-[5.5rem] flex-col sm:scroll-mt-[6.5rem] md:scroll-mt-[7.5rem]"
+            className="flex w-full flex-col"
           >
             <div className="relative">
               <AnimatePresence mode="wait" initial={false} custom={direction}>
@@ -200,7 +204,7 @@ export function ReservationForm() {
                       disabled={sending}
                       onClick={goBack}
                       aria-label={reservation.actions.back}
-                      className={buttonClass("ghost")}
+                      className={buttonClass("ghost", "justify-center")}
                     >
                       <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.5} />
                       <span>{reservation.actions.back}</span>
@@ -209,7 +213,7 @@ export function ReservationForm() {
                     <span aria-hidden />
                   )}
                   {step < 3 ? (
-                    <button type="button" onClick={goForward} className={buttonClass("primary")}>
+                    <button type="button" onClick={goForward} className={buttonClass("primary", "justify-center")}>
                       <span>{reservation.actions.next}</span>
                       <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={1.5} />
                     </button>
@@ -218,7 +222,7 @@ export function ReservationForm() {
                       key="submit"
                       type="submit"
                       disabled={sending}
-                      className={buttonClass("primary")}
+                      className={buttonClass("primary", "justify-center")}
                     >
                       <span>{sending ? reservation.actions.sending : reservation.actions.submit}</span>
                       <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={1.5} />

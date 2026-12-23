@@ -1,0 +1,16 @@
+.headline {
+  font-size: clamp(2.25rem, 12vw, 3.375rem);
+  line-height: 1.15;
+}
+
+@media (width >= 40rem) {
+  .headline {
+    font-size: clamp(2.25rem, 5.8vw, 3.5rem);
+  }
+}
+
+@media (width >= 64rem) {
+  .headline {
+    font-size: clamp(2.125rem, 3.4vw, 3.25rem);
+  }
+}

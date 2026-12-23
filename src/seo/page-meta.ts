@@ -31,12 +31,12 @@ export const pageMeta = {
     title: "Menu",
     absoluteTitle: `Thực đơn quán nhậu ${site.location} | ${site.name}`,
     description:
-      "Menu The Hot Beer Garden Đà Lạt: mồi từ 39K, combo cho 4 và 6 người kèm bia, lẩu, mẹt, rượu và tháp bia. Giá đã gồm VAT. Lật menu, chốt món rồi đặt bàn.",
+      "Menu The Hot Beer Garden Đà Lạt: mồi từ 39.000\u00A0₫, combo cho 4 và 6 người kèm bia, lẩu, mẹt, rượu và tháp bia. Giá đã gồm VAT. Lật menu, chốt món rồi đặt bàn.",
   },
   "/menu/list": {
     title: "Bảng giá món nhậu & bia",
     description:
-      "Bảng giá The Hot Đà Lạt: mồi từ 39.000₫, combo cho 4 và 6 người kèm bia Tiger, lẩu, mẹt, món heo, bò, gà, tôm, rượu và vang. Giá đã gồm VAT.",
+      "Bảng giá The Hot Đà Lạt: mồi từ 39.000\u00A0₫, combo cho 4 và 6 người kèm bia Tiger, lẩu, mẹt, món heo, bò, gà, tôm, rượu và vang. Giá đã gồm VAT.",
   },
   "/beer-garden": {
     title: landingTitle,
@@ -62,7 +62,7 @@ export const pageMeta = {
   },
   "/faq": {
     title: "Hỏi đáp",
-    description: `Hỏi đáp về ${brandName}: giờ mở cửa ${site.hours.opens} tới ${site.hours.closes}, địa chỉ 28 Sương Nguyệt Ánh, cách đặt bàn và giá món từ 39.000đ.`,
+    description: `Hỏi đáp về ${brandName}: giờ mở cửa ${site.hours.opens} tới ${site.hours.closes}, địa chỉ 28 Sương Nguyệt Ánh, cách đặt bàn và giá món từ 39.000\u00A0₫.`,
   },
   "/events": {
     title: "Sự kiện",

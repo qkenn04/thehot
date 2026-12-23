@@ -16,8 +16,8 @@ export function AboutClosing() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label={t("closing")} relative padX={false} padY="none" className={styles.columnSection}>
-      <div className={cx("py-16 sm:py-20 lg:py-24", styles.measure)}>
+    <Section aria-label={t("closing")} relative padX={false} padY="lg-tight" className={styles.columnSection}>
+      <div className={styles.measure}>
         <div className="flex flex-col">
           <motion.div {...revealOnView(reduce, 0)}>
             <Heading as="h2" level="closing" className={styles.closingHeading}>

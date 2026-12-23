@@ -21,7 +21,17 @@ const panelId = (id: MenuGroupId) => `menu-list-panel-${id}`;
  * One group's category filter and categories. Both groups stay in the HTML (the other one `hidden`), so every dish
  * and price is in the page for search engines and one tab away for visitors; each keeps its own filter.
  */
-function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }) {
+export function MenuGroupPanel({
+  group,
+  hidden,
+  panelElementId = panelId(group.id),
+  labelledBy = `${TAB_ID_PREFIX}-${group.id}`,
+}: {
+  group: MenuGroup;
+  hidden: boolean;
+  panelElementId?: string;
+  labelledBy?: string;
+}) {
   const reduce = useReducedMotion();
   const t = useTranslations("menu");
   const locale = useLocale();
@@ -39,7 +49,7 @@ function MenuGroupPanel({ group, hidden }: { group: MenuGroup; hidden: boolean }
   );
 
   return (
-    <div role="tabpanel" id={panelId(group.id)} aria-labelledby={`${TAB_ID_PREFIX}-${group.id}`} hidden={hidden}>
+    <div role="tabpanel" id={panelElementId} aria-labelledby={labelledBy} hidden={hidden}>
       <div className="border-b border-border-subtle">
         <Stack className="py-5">
           <MenuFilter filters={filters} active={active} onChange={setActive} />
@@ -129,13 +139,13 @@ export function MenuList() {
 
   return (
     <Section as="div" padY="none">
-      <Stack className="pt-32 sm:pt-40 md:pt-44 lg:pt-48 xl:pt-52">
+      <Stack gap={0} className="pt-32 sm:pt-40 md:pt-44 lg:pt-48 xl:pt-52">
         <motion.header
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE_CINEMA }}
         >
-          <Stack gap={6} className="pb-12">
+          <Stack gap={6} className="pb-16">
             <Text variant="label" tone="muted">
               {t("menu.list.label")}
             </Text>
@@ -153,7 +163,7 @@ export function MenuList() {
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: EASE_CINEMA }}
-          className="border-t border-border-subtle"
+          className="mb-4 border-t border-border-subtle"
         >
           <MenuTabs label={t("menu.tabs.label")} tabs={groupTabs} active={groupId} onSelect={selectGroup} idPrefix={TAB_ID_PREFIX} controls={panelId} />
         </motion.div>
@@ -162,11 +172,11 @@ export function MenuList() {
           <MenuGroupPanel key={`${group.id}-${resetKeys[group.id] ?? 0}`} group={group} hidden={group.id !== groupId} />
         ))}
 
-        <Stack className="py-12">
-          <Text variant="body" leading="snug" tone="faded">
+        <Stack className="pb-12">
+          <Text variant="body" leading="snug" tone="faded" balance>
             {t("common.beerOffer")}
           </Text>
-          <Text variant="small" tone="subtle" measure="wide">
+          <Text variant="small" tone="subtle" measure="wide" balance>
             {t("menu.list.footnote")}
           </Text>
         </Stack>

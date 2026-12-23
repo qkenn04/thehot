@@ -23,7 +23,7 @@ export function pickLandingItems(menu: MenuContent, english = false) {
   function pick(name: string) {
     const item = items.find((item) => item.name === name);
     if (!item) throw new Error(`Missing landing menu item: ${name}`);
-    return { ...item, displayName: english ? item.en.name : item.name, price: `${numberFormat.format(item.price)} ${site.currency.symbol}` };
+    return { ...item, displayName: english ? item.en.name : item.name, price: `${numberFormat.format(item.price)}\u00A0${site.currency.symbol}` };
   }
 
   return {
