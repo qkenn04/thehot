@@ -5,7 +5,7 @@ import sitemap from "../app/sitemap";
 import { menuGroups } from "@/components/sites/nokto/menu/data";
 import { localizedPath, pageAlternates } from "@/seo/alternates";
 
-const paths = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog", "/hoi-dap"];
+const paths = ["/", "/menu", "/menu/list", "/beer-garden", "/about", "/reservation", "/terms", "/privacy", "/blog", "/faq"];
 
 it.each(paths)("links both versions of %s", (path) => {
   const english = localizedPath(path, "en");

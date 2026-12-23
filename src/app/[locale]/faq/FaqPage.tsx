@@ -17,7 +17,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <BreadcrumbJsonLd path="/hoi-dap" locale={locale} />
+      <BreadcrumbJsonLd path="/faq" locale={locale} />
       <main id="main-content" className="relative w-full">
         <FixedPhoto src={hotImage("welcome.jpg")} alt={messages.terms.image} />
         <SplitColumn>

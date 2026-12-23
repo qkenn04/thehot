@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     return [
       // The flip-book used to live here; keep the old URL working for existing links.
       { source: "/the-hot/menu", destination: "/menu", permanent: true },
+      { source: "/hoi-dap", destination: "/faq", statusCode: 301 },
     ];
   },
 };
