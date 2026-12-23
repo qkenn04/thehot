@@ -120,6 +120,14 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
     else {
       const html = await response.text();
       checkTracker(path, html);
+      if (path === "/") {
+        const footer = [...html.matchAll(/<footer\b[^>]*>([\s\S]*?)<\/footer>/gi)]
+          .find(([, content]) => /<nav\b/i.test(content))?.[1] ?? "";
+        report(/<a\b[^>]*\bhref="\/events"/i.test(footer), "home footer links to /events");
+      }
+      if (path === "/events/2026-12") {
+        report(html.includes("<title>Sự kiện tháng 12/2026 | The Hot Beer Garden Đà Lạt</title>"), "December events page has the Vietnamese title");
+      }
       const languages = pairs.get(path);
       if (languages) {
         const lang = path === languages.en ? "en" : "vi";

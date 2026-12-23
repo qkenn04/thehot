@@ -29,6 +29,7 @@
     "footerLine": "The Hot · Đà Lạt Chill Zone",
     "addressLabel": "Địa chỉ",
     "hoursLabel": "Giờ mở cửa",
+    "phoneLabel": "Điện thoại",
     "bookingPhone": "Hotline đặt bàn",
     "socialLabel": "Mạng xã hội",
     "call": "Gọi The Hot",
@@ -871,6 +872,8 @@
   },
   "eventsArchive": {
     "title": "Sự kiện",
+    "upcomingTitle": "Sự kiện <neon>sắp diễn ra</neon>",
+    "pastTitle": "Sự kiện <off>đã qua</off>",
     "breadcrumbLabel": "Điều hướng sự kiện",
     "count": "{count} sự kiện",
     "previousMonth": "Tháng trước",

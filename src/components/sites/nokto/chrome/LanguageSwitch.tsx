@@ -11,39 +11,18 @@ const LOCALE_META = {
   en: { code: "EN", labelKey: "languageEn" },
 } as const;
 
-const VARIANT_CLASSES = {
-  header: {
-    link: "min-h-6 min-w-6 px-1 py-3 -my-3 leading-none text-small uppercase tracking-[var(--tracking-label)]",
-    separator: "leading-none text-small",
-  },
-  menu: {
-    link: "type-label h-8 min-w-6 px-1 leading-none",
-    separator: "type-label leading-none",
-  },
-} as const;
-
-export function LanguageSwitch({
-  variant = "header",
-  onNavigate,
-  className,
-}: {
-  variant?: keyof typeof VARIANT_CLASSES;
-  onNavigate?: () => void;
-  className?: string;
-}) {
+export function LanguageSwitch({ onNavigate }: { onNavigate?: () => void }) {
   const locale = useLocale();
   const pathname = usePathname();
   const t = useTranslations("nav");
   const isBlogDetail = pathname.startsWith("/blog/");
   const locales = ["vi", "en"] as const;
-  const styles = VARIANT_CLASSES[variant];
 
   return (
     <div
       role="group"
       aria-label={t("languageLabel")}
-      data-language-switch={variant}
-      className={cx("inline-flex items-center gap-0.5", variant === "menu" && "-mx-1", className)}
+      className="inline-flex items-center gap-0.5"
     >
       {locales.map((targetLocale, index) => {
         const active = locale === targetLocale;
@@ -53,7 +32,7 @@ export function LanguageSwitch({
         return (
           <Fragment key={targetLocale}>
             {index > 0 ? (
-              <span aria-hidden="true" className={cx("select-none text-muted", styles.separator)}>
+              <span aria-hidden="true" className="select-none text-muted leading-none text-small">
                 /
               </span>
             ) : null}
@@ -67,7 +46,7 @@ export function LanguageSwitch({
               onClick={onNavigate}
               className={cx(
                 "inline-flex items-center justify-center transition-colors duration-[var(--duration-fast)] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
-                styles.link,
+                "min-h-6 min-w-6 px-1 py-3 -my-3 leading-none text-small uppercase tracking-[var(--tracking-label)]",
                 active ? "font-semibold text-foreground" : "text-muted",
               )}
             >

@@ -77,19 +77,19 @@ export function EventsIndexView({
       )}
     >
       <div className="mx-auto max-w-[80rem]">
-        <Heading as="h1" level="h1" className="mb-4 leading-[1.15]! tracking-tight!">
-          {tArchive("title")}
-        </Heading>
-
-        {upcoming.length > 0 && (
+        {upcoming.length > 0 ? (
           <section aria-labelledby="upcoming-events-heading">
             <Heading
-              as="h2"
-              level="h2"
+              as="h1"
+              level="h1"
               id="upcoming-events-heading"
-              className="mb-4 leading-[1.15]! tracking-tight!"
+              italic
+              balance={false}
+              className={styles.pageHeading}
             >
-              {tHome("status.upcoming")}
+              {tArchive.rich("upcomingTitle", {
+                neon: (chunks) => <span className={styles.neonText}>{chunks}</span>,
+              })}
             </Heading>
 
             <div className={styles.upcomingPanel}>
@@ -191,6 +191,16 @@ export function EventsIndexView({
               </ol>
             </div>
           </section>
+        ) : (
+          <Heading
+            as="h1"
+            level="h1"
+            italic
+            balance={false}
+            className={styles.pageHeading}
+          >
+            {tArchive("title")}
+          </Heading>
         )}
 
         {pastMonths.length > 0 && (
@@ -202,9 +212,13 @@ export function EventsIndexView({
               as="h2"
               level="h2"
               id="past-events-heading"
-              className="mb-8 leading-[1.15]! tracking-tight!"
+              italic
+              balance={false}
+              className={styles.pastHeading}
             >
-              {tHome("pastEvents")}
+              {tArchive.rich("pastTitle", {
+                off: (chunks) => <span className={styles.offText}>{chunks}</span>,
+              })}
             </Heading>
 
             <div className={styles.pastMonths}>
@@ -223,9 +237,12 @@ export function EventsIndexView({
                       <Heading
                         as="h3"
                         level="h3"
+                        family="display"
+                        italic
+                        weight="bold"
                         id={`past-month-${month.slug}`}
                         balance={false}
-                        className="leading-[1.2]!"
+                        className={styles.pastMonthHeading}
                       >
                         <Link href={`/events/${month.slug}`} className={styles.pastMonthLink}>
                           {formatArchiveMonthLabel(month.slug, locale)}

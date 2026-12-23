@@ -150,11 +150,12 @@ export function blogPostMetadata(post: BlogArticle): Metadata {
 export function eventMonthMetadata(slug: string, label: string, locale: Locale = "vi"): Metadata {
   const path = `/events/${slug}`;
   const alternates = pageAlternates(path, locale);
+  const title = locale === "en" ? `${label} events` : `Sự kiện ${label.toLowerCase()}`;
   const description = locale === "en"
     ? `Events at ${site.name} Da Lat in ${label}.`
-    : `Các sự kiện tại ${brandName} trong ${label}.`;
+    : `Các sự kiện tại ${brandName} trong ${label.toLowerCase()}.`;
   return {
-    title: label,
+    title,
     description,
     alternates,
     twitter: {
@@ -162,7 +163,7 @@ export function eventMonthMetadata(slug: string, label: string, locale: Locale =
       images: [twitterImage(locale === "en" ? en.meta.share.innerAlt : vietnameseHomeAlt)],
     },
     openGraph: {
-      title: `${label} | ${brandName}`,
+      title: `${title} | ${brandName}`,
       description,
       url: alternates.canonical,
       type: "website",

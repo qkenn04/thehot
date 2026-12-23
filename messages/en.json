@@ -29,6 +29,7 @@
     "footerLine": "The Hot · Da Lat Chill Zone",
     "addressLabel": "Address",
     "hoursLabel": "Opening hours",
+    "phoneLabel": "Phone",
     "bookingPhone": "Booking phone",
     "socialLabel": "Social media",
     "call": "Call The Hot",
@@ -871,6 +872,8 @@
   },
   "eventsArchive": {
     "title": "Events",
+    "upcomingTitle": "<neon>Upcoming</neon> events",
+    "pastTitle": "<off>Past</off> events",
     "breadcrumbLabel": "Events navigation",
     "count": "{count, plural, one {# event} other {# events}}",
     "previousMonth": "Previous month",

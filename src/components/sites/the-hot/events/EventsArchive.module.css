@@ -2,13 +2,75 @@
   --hot-coral: #ff815f;
 }
 
+.pageHeading {
+  margin-bottom: 1.75rem;
+  font-size: clamp(3.4rem, 1.75rem + 6.77vw, 7rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.neonText {
+  color: var(--color-accent);
+  white-space: nowrap;
+  text-shadow:
+    0 0 0.1em color-mix(in srgb, var(--color-accent) 35%, transparent),
+    0 0 0.38em color-mix(in srgb, var(--hot-coral) 40%, transparent);
+  animation: neon-flicker 0.7s linear 0.45s 1 both;
+}
+
+:global([data-splash="wait"]) .neonText,
+:global([data-splash="play"]) .neonText {
+  animation-play-state: paused;
+}
+
+:global([data-splash-root]:not([data-splash])) .neonText {
+  animation-delay: 3.05s;
+}
+
+@keyframes neon-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.6;
+  }
+  42% {
+    opacity: 0.96;
+  }
+  62% {
+    opacity: 0.68;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+
+.pastHeading {
+  margin-bottom: 2rem;
+  font-size: 3rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.offText {
+  color: #b8a598;
+  white-space: nowrap;
+}
+
+.pastMonthHeading {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
 .upcomingPanel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  border: 1px solid #36302b;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
   border-radius: 0.75rem;
   background: #1a1816;
+  box-shadow: 0 0 40px -14px color-mix(in srgb, var(--hot-coral) 35%, transparent);
 }
 
 .upcomingPoster {
@@ -468,6 +530,24 @@
 }
 
 @media (width >= 48rem) {
+  .pageHeading {
+    margin-bottom: 2rem;
+  }
+
+  .pastHeading {
+    font-size: 4rem;
+  }
+
+  .offText {
+    color: transparent;
+    -webkit-text-stroke: 2px #b8a598;
+    text-shadow: 0 0.03em 0.06em #000;
+  }
+
+  .pastMonthHeading {
+    font-size: 2rem;
+  }
+
   .upcomingPanel {
     grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
     align-items: stretch;
@@ -521,6 +601,18 @@
 }
 
 @media (width >= 64rem) {
+  .pageHeading {
+    margin-bottom: 2.5rem;
+  }
+
+  .pastHeading {
+    font-size: 5rem;
+  }
+
+  .pastMonthHeading {
+    font-size: 2.25rem;
+  }
+
   .upcomingPanel {
     grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
   }
@@ -631,6 +723,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .neonText {
+    animation: none;
+  }
+
   .archiveCard,
   .pastCardPoster,
   .pastCardTitle,
