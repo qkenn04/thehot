@@ -4,7 +4,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { revealOnView } from "../motion";
-import { Heading, Section, Stack, Text } from "../ui";
+import { Heading, Section, Stack, Text, cx } from "../ui";
+import styles from "./About.module.css";
 import { aboutContent } from "./content";
 
 /** The Hot atmosphere with a caption and introduction. */
@@ -15,25 +16,25 @@ export function AboutChef() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label={t("experience")} relative padY="lg" className="2xl:min-h-[110dvh]">
-      <div className="grid grid-cols-1 gap-y-12 2xl:grid-cols-2 2xl:items-end 2xl:gap-x-12 2xl:gap-y-0">
-        <motion.figure {...revealOnView(reduce, 0)} className="flex flex-col gap-4">
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface 2xl:h-[75dvh] 2xl:aspect-auto">
+    <Section aria-label={t("experience")} relative padX={false} padY="none" className={styles.columnSection}>
+      <div className={cx("flex flex-col gap-12 py-16 sm:py-20 lg:py-24", styles.measure)}>
+        <motion.figure {...revealOnView(reduce, 0)} className={cx("flex flex-col gap-4", styles.mediaFrame)}>
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface">
             <Image
               src={about.experienceImage.src}
               alt={about.experienceImage.alt}
               fill
-              sizes="(min-width: 2400px) 25rem, (min-width: 1536px) 23vw, (min-width: 1024px) 42vw, 100vw"
+              sizes="(min-width: 1280px) 720px, (min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
           </div>
-          <Text as="figcaption" variant="label" tone="accent-60">
+          <Text as="figcaption" variant="label" tone="accent-80" className={styles.labelDesktop}>
             {`/ ${about.experience.name} · ${about.experience.role}`}
           </Text>
         </motion.figure>
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6 sm:gap-8">
           <motion.div {...revealOnView(reduce, 0.1)}>
-            <Text variant="label" tone="muted">
+            <Text variant="label" tone="muted" className={styles.labelDesktop}>
               {t("atmosphere")}
             </Text>
           </motion.div>

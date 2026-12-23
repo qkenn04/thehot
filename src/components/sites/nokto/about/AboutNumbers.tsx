@@ -5,9 +5,8 @@ import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransf
 import { useEffect, useRef } from "react";
 import { EASE_CINEMA } from "../motion";
 import { Heading, Section, Text, cx } from "../ui";
+import styles from "./About.module.css";
 import { aboutContent } from "./content";
-
-const statPlacement = ["lg:col-start-2 lg:col-end-4", "lg:col-start-6 lg:col-end-8", "lg:col-start-10 lg:col-end-12"];
 
 /** Counts from 0 up to `target` once the number scrolls into view. */
 function CountUp({ target, delay = 0 }: { target: number; delay?: number }) {
@@ -41,31 +40,28 @@ export function AboutNumbers() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section
-      aria-label={t("numbers")}
-      relative
-      padY="lg-tight"
-      className="flex items-center lg:min-h-[60dvh]"
-    >
-      <dl className="@container grid w-full grid-cols-1 items-baseline gap-y-12 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0">
-        {about.numbers.map((stat, index) => (
-          <motion.div
-            key={stat.label}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-15% 0px" }}
-            transition={{ duration: 0.6, delay: 0.08 * index, ease: EASE_CINEMA }}
-            className={cx("flex flex-col gap-3", statPlacement[index])}
-          >
-            <Heading as="dt" level="stat" family="display" className="lg:text-[length:min(var(--text-stat),calc((100cqi_-_3rem)/5))]">
-              <CountUp target={stat.value} delay={0.12 * index} />{stat.suffix}
-            </Heading>
-            <Text as="dd" variant="label" tone="muted">
-              {stat.label}
-            </Text>
-          </motion.div>
-        ))}
-      </dl>
+    <Section aria-label={t("numbers")} relative padX={false} padY="none" className={styles.columnSection}>
+      <div className={cx("py-16 sm:py-20 lg:py-24", styles.measure)}>
+        <dl className={cx("@container w-full", styles.numbersGrid)}>
+          {about.numbers.map((stat, index) => (
+            <motion.div
+              key={stat.label}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
+              whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-15% 0px" }}
+              transition={{ duration: 0.6, delay: 0.08 * index, ease: EASE_CINEMA }}
+              className="flex flex-col gap-3"
+            >
+              <Heading as="dt" level="stat" family="display" className={styles.statValue}>
+                <CountUp target={stat.value} delay={0.12 * index} />{stat.suffix}
+              </Heading>
+              <Text as="dd" variant="label" tone="muted" className={styles.labelDesktop}>
+                {stat.label}
+              </Text>
+            </motion.div>
+          ))}
+        </dl>
+      </div>
     </Section>
   );
 }

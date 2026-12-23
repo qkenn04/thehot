@@ -1,0 +1,160 @@
+.columnSection {
+  padding-inline: 2rem;
+}
+
+@media (width >= 40rem) {
+  .columnSection {
+    padding-inline: 3rem;
+  }
+}
+
+@media (width >= 48rem) {
+  .columnSection {
+    padding-inline: 4rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .columnSection {
+    padding-inline: 5rem 1.5rem;
+  }
+}
+
+@media (width >= 80rem) {
+  .columnSection {
+    padding-inline: 6rem 1.5rem;
+  }
+}
+
+.measure {
+  width: 100%;
+}
+
+@media (width >= 80rem) {
+  .measure {
+    width: min(42rem, calc(100vw - 8rem));
+  }
+}
+
+@media (width >= 96rem) {
+  .measure {
+    width: min(42rem, 100%);
+  }
+}
+
+.bodyMeasure {
+  width: 100%;
+}
+
+@media (width >= 80rem) {
+  .bodyMeasure {
+    width: min(44rem, calc(100vw - 8rem));
+  }
+}
+
+@media (width >= 96rem) {
+  .bodyMeasure {
+    width: 100%;
+  }
+}
+
+@media (width >= 64rem) {
+  .bodyItem {
+    margin-left: 72px;
+  }
+
+  .bodyNumber {
+    left: -40px;
+  }
+}
+
+.bodyParagraph {
+  width: 100%;
+}
+
+@media (width >= 96rem) {
+  .bodyItem {
+    margin-left: 132px;
+  }
+
+  .bodyNumber {
+    left: -48px;
+  }
+
+  .bodyParagraph {
+    width: 42rem;
+    max-width: none;
+  }
+
+  .bodyMiddleItem {
+    margin-left: 260px;
+  }
+
+  .bodyMiddleItem .bodyParagraph {
+    width: 38rem;
+  }
+
+  .bodyMiddleItem .bodyNumber {
+    left: -48px;
+  }
+}
+
+.mediaFrame {
+  width: 100%;
+  max-width: 720px;
+}
+
+.displayHeading {
+  line-height: 1.15;
+}
+
+.quoteHeading {
+  line-height: 1.15;
+}
+
+.closingHeading {
+  line-height: 1.15;
+}
+
+.labelDesktop {
+  line-height: 1.45;
+}
+
+@media (width >= 64rem) {
+  .labelDesktop {
+    font-size: max(0.875rem, 14px);
+    line-height: 1.45;
+  }
+}
+
+.numbersGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 3rem;
+}
+
+@media (width >= 40rem) {
+  .numbersGrid {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    align-items: baseline;
+    column-gap: 3rem;
+    row-gap: 0;
+  }
+}
+
+@media (width >= 80rem) {
+  .numbersGrid {
+    column-gap: 3.5rem;
+  }
+}
+
+.statValue {
+  white-space: nowrap;
+}
+
+@media (width >= 64rem) {
+  .statValue {
+    font-size: min(var(--text-stat), calc((100cqi - 7rem) / 5.5));
+  }
+}
