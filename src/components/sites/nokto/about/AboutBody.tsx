@@ -22,7 +22,7 @@ const timelinePaths: TimelinePath[] = [
     file: "path.svg",
     width: 230,
     height: 565,
-    className: "pointer-events-none absolute hidden 2xl:left-0 2xl:top-[0.2rem] 2xl:bottom-[5.25rem] 2xl:block 2xl:origin-left 2xl:scale-x-90",
+    className: "pointer-events-none absolute hidden 2xl:left-0 2xl:top-[0.2rem] 2xl:bottom-[5.25rem] 2xl:block",
   },
 ];
 

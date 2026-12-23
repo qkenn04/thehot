@@ -73,20 +73,29 @@
 }
 
 @media (width >= 96rem) {
+  .bodyItem {
+    margin-left: 132px;
+  }
+
   .bodyNumber {
-    left: -28px;
+    left: -48px;
   }
 
   .bodyParagraph {
-    max-width: 42rem;
+    width: 42rem;
+    max-width: none;
   }
 
   .bodyMiddleItem {
-    margin-left: 216px;
+    margin-left: 260px;
+  }
+
+  .bodyMiddleItem .bodyParagraph {
+    width: 38rem;
   }
 
   .bodyMiddleItem .bodyNumber {
-    left: -40px;
+    left: -48px;
   }
 }
 
