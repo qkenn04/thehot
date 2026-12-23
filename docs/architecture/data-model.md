@@ -129,6 +129,10 @@ Tính tới 2026-12-16 có 6 sự kiện tháng 12 (`dateOnly: true`, gồm 4 s�
 
 `events.json` chứa `fetchedAt` (ISO 8601 UTC) và tối đa 50 sự kiện với `id`, `title`, `startsAt` (giờ Việt Nam), `dateOnly`, `imageFile`, `sourceUrl` và `captionBody` (tuỳ chọn). Worker và web dùng chung [schema](../../src/lib/events/schema.ts). File thiếu, hỏng hoặc sai schema thì web lấy `homeEvents`. Khi trùng ngày Việt Nam, giữ lịch, id, tiêu đề, phụ đề và tags nhập tay. Thẻ nhận poster, mô tả ảnh, caption và link nguồn từ bài Instagram đầu tiên của ngày đó. Ngày mới có một thẻ Instagram. Poster Instagram đi qua `/api/event-image/{name}`.
 
+Kho lâu dài nằm ở `archive/YYYY/MM/events.json`, chứa `updatedAt` (ISO 8601 UTC) và danh sách sự kiện của tháng theo ngày bắt đầu tại Việt Nam. Mỗi ngày có một sự kiện. `id` duy nhất dùng làm đoạn neo trong link trang tháng. Sự kiện thêm được `subtitle`, `endsAt` và `hidden: true`. Kho đặt poster trong `archive/YYYY/MM/images/` và phục vụ qua `/api/event-image/{year}/{month}/{name}`. Tên file gồm mã viết thường, dấu gạch nối và 16 ký tự hex.
+
+Trang `/events` dùng lịch nhập tay khi kho vắng. Ngày trùng dùng tiêu đề nhập tay và dữ liệu truyền thông từ kho. Ngày ẩn bị loại. Trang tháng dùng lịch nhập tay nếu thiếu file kho. Tháng không có sự kiện hiện được trả 404. JSON sai schema làm trang tương ứng báo lỗi và worker dừng trước khi ghi. Sitemap tháng xuất hai bản ngôn ngữ và lấy ngày sửa từ `updatedAt`.
+
 Worker dùng `time[datetime]` của bài để xác định ngày đăng tại Việt Nam. Ngày sự kiện hợp lệ nằm từ ngày đăng đến 60 ngày sau, được suy năm khi caption chỉ ghi ngày/tháng. Giờ chỉ lấy từ dòng `Ngày: dd/mm/yyyy hh:mm`; trường hợp khác dùng `dateOnly`.
 
 ### 5.4 Ảnh và video

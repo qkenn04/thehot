@@ -1,0 +1,743 @@
+.archivePage {
+  --hot-coral: #ff815f;
+}
+
+.pageHeading {
+  margin-bottom: 1.75rem;
+  font-size: clamp(3.4rem, 1.75rem + 6.77vw, 7rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.neonText {
+  color: var(--color-accent);
+  white-space: nowrap;
+  text-shadow:
+    0 0 0.1em color-mix(in srgb, var(--color-accent) 35%, transparent),
+    0 0 0.38em color-mix(in srgb, var(--hot-coral) 40%, transparent);
+  animation: neon-flicker 0.7s linear 0.45s 1 both;
+}
+
+:global([data-splash="wait"]) .neonText,
+:global([data-splash="play"]) .neonText {
+  animation-play-state: paused;
+}
+
+:global([data-splash-root]:not([data-splash])) .neonText {
+  animation-delay: 3.05s;
+}
+
+@keyframes neon-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.6;
+  }
+  42% {
+    opacity: 0.96;
+  }
+  62% {
+    opacity: 0.68;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+
+.pastHeading {
+  margin-bottom: 2rem;
+  font-size: 3rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.offText {
+  color: #b8a598;
+  white-space: nowrap;
+}
+
+.pastMonthHeading {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.upcomingPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+  border-radius: 0.75rem;
+  background: #1a1816;
+  box-shadow: 0 0 40px -14px color-mix(in srgb, var(--hot-coral) 35%, transparent);
+}
+
+.upcomingPoster {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-bottom: 1px dashed #615144;
+  background: var(--color-background);
+}
+
+.upcomingPoster:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.upcomingPoster:hover .archiveExpand {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.upcomingList {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upcomingRow {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.625rem 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px dashed #443a32;
+}
+
+.upcomingRow:last-child {
+  border-bottom: 0;
+}
+
+.upcomingDateWrap {
+  display: flex;
+  align-items: center;
+}
+
+.upcomingDateTicket {
+  padding: 0.375rem 0.5rem;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  gap: 0.45rem;
+  background: rgb(17 17 18 / 0.85);
+  transform: rotate(-4deg);
+}
+
+.upcomingDateTicket > span:last-child:not(:first-child) {
+  padding-left: 0.45rem;
+}
+
+.upcomingContent {
+  display: contents;
+}
+
+.upcomingInfo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.upcomingTitle {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.08;
+}
+
+.upcomingAction {
+  grid-column: 2;
+}
+
+@media (width < 24rem) {
+  .upcomingAction {
+    grid-column: 1 / -1;
+  }
+}
+
+.upcomingBook {
+  white-space: nowrap;
+}
+
+.pastMonths {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.pastMonthRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid #2b2521;
+}
+
+.pastMonthRow:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pastMonthMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.pastMonthLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duration-fast);
+}
+
+.pastMonthLink:hover {
+  color: var(--color-accent);
+}
+
+.pastMonthLink:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.pastCountLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--color-accent);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--duration-fast);
+}
+
+.pastCountLink svg {
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-cinema);
+}
+
+.pastCountLink:hover {
+  color: var(--color-foreground);
+}
+
+.pastCountLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.pastCountLink:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.pastCountTabletOnly {
+  display: none;
+}
+
+.pastCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pastCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.pastCard:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+.pastCardPosterWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.pastCardPoster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #36302b;
+  border-radius: 0.5rem;
+  background: var(--color-background);
+  transition: border-color 0.3s, transform 0.3s var(--ease-cinema);
+}
+
+.pastCard:hover .pastCardPoster {
+  border-color: color-mix(in srgb, var(--hot-coral) 60%, transparent);
+  transform: translateY(-2px);
+}
+
+.pastDateTicket {
+  position: absolute;
+  bottom: -0.45rem;
+  left: 0.625rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.25rem;
+  background: rgb(17 17 18 / 0.94);
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.pastCardTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--color-foreground);
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  transition: color var(--duration-fast);
+}
+
+.pastCard:hover .pastCardTitle {
+  color: var(--color-accent);
+}
+
+.monthHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.monthNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.eventsGrid,
+.eventsGridDouble,
+.eventsGridSingle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archiveCard {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid #36302b;
+  border-radius: 0.75rem;
+  background: #1a1816;
+  scroll-margin-top: calc(var(--anchor-top) + 2rem);
+  transition: border-color 0.3s;
+}
+
+.archiveCard:hover {
+  border-color: color-mix(in srgb, var(--hot-coral) 60%, transparent);
+}
+
+.archiveCard:target {
+  border-color: var(--color-accent);
+}
+
+.archivePosterWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.archivePoster {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-bottom: 1px dashed #615144;
+  border-radius: calc(0.75rem - 1px) calc(0.75rem - 1px) 0 0;
+  background: var(--color-background);
+}
+
+.archivePoster:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.archivePoster:hover .archiveExpand {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.archivePosterBackdrop {
+  object-fit: cover;
+  filter: blur(24px) brightness(0.55);
+  transform: scale(1.15);
+}
+
+.monthDateTicket {
+  position: absolute;
+  bottom: -0.625rem;
+  left: 1rem;
+  z-index: 2;
+  padding: 0.375rem 0.625rem;
+  font-size: 1.375rem;
+  gap: 0.5rem;
+  background: rgb(17 17 18 / 0.94);
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.monthDateTicket > span:last-child:not(:first-child) {
+  padding-left: 0.5rem;
+}
+
+.monthDateTicketInline {
+  padding: 0.375rem 0.625rem;
+  font-size: 1.375rem;
+  gap: 0.5rem;
+  transform: rotate(-4deg);
+}
+
+.monthDateTicketInline > span:last-child:not(:first-child) {
+  padding-left: 0.5rem;
+}
+
+.archiveBody {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.archiveBodyWithTicket {
+  padding-top: 1.75rem;
+}
+
+.archiveCaption,
+.archiveCaptionDouble,
+.archiveCaptionSingle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.archiveActions {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+@media (width >= 40rem) {
+  .upcomingRow {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem 1.25rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .upcomingAction {
+    grid-column: 2;
+  }
+
+  .pastCardsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  .eventsGrid,
+  .eventsGridDouble {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .archiveBody {
+    padding: 1.5rem;
+  }
+
+  .archiveBodyWithTicket {
+    padding-top: 1.875rem;
+  }
+
+  .archiveCardHorizontal {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .archiveCardHorizontal .archivePosterWrap {
+    align-self: start;
+  }
+
+  .archiveCardHorizontal .archivePoster {
+    border-right: 1px dashed #615144;
+    border-bottom: 0;
+    border-radius: calc(0.75rem - 1px) 0 0 calc(0.75rem - 1px);
+  }
+
+  .archiveCardHorizontal .monthDateTicket {
+    bottom: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .archiveCardHorizontal .archiveBodyWithTicket {
+    padding: 1.5rem;
+  }
+
+  .archiveCaptionSingle {
+    display: block;
+    overflow: visible;
+    max-width: 70ch;
+    -webkit-line-clamp: unset;
+  }
+}
+
+@media (width >= 48rem) {
+  .pageHeading {
+    margin-bottom: 2rem;
+  }
+
+  .pastHeading {
+    font-size: 4rem;
+  }
+
+  .offText {
+    color: transparent;
+    -webkit-text-stroke: 2px #b8a598;
+    text-shadow: 0 0.03em 0.06em #000;
+  }
+
+  .pastMonthHeading {
+    font-size: 2rem;
+  }
+
+  .upcomingPanel {
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .upcomingPoster {
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    border-right: 1px dashed #615144;
+    border-bottom: 0;
+  }
+
+  .upcomingList {
+    display: grid;
+    grid-auto-rows: 1fr;
+    height: 100%;
+  }
+
+  .upcomingRow {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0 1.25rem;
+    padding: 0.875rem 1.25rem;
+  }
+
+  .upcomingContent {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  .upcomingAction {
+    grid-column: auto;
+  }
+}
+
+@media (40rem <= width < 64rem) {
+  .pastCardsGrid > li:nth-child(n + 4) {
+    display: none;
+  }
+
+  .pastCountFullShown {
+    display: none;
+  }
+
+  .pastCountTabletOnly {
+    display: inline-flex;
+  }
+}
+
+@media (width >= 64rem) {
+  .pageHeading {
+    margin-bottom: 2.5rem;
+  }
+
+  .pastHeading {
+    font-size: 5rem;
+  }
+
+  .pastMonthHeading {
+    font-size: 2.25rem;
+  }
+
+  .upcomingPanel {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  }
+
+  .upcomingRow {
+    grid-template-columns: 7.75rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0 1.25rem;
+    padding: 0.875rem 1.5rem;
+  }
+
+  .upcomingContent {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .upcomingAction {
+    flex-shrink: 0;
+  }
+
+  .archivePage .upcomingDateTicket,
+  .archivePage .monthDateTicket,
+  .archivePage .monthDateTicketInline {
+    width: auto;
+    flex-direction: row;
+    gap: 0.45rem;
+    padding: 0.375rem 0.55rem;
+    font-size: 1.25rem;
+  }
+
+  .archivePage .upcomingDateTicket > span:last-child:not(:first-child),
+  .archivePage .monthDateTicket > span:last-child:not(:first-child),
+  .archivePage .monthDateTicketInline > span:last-child:not(:first-child) {
+    width: auto;
+    padding-top: 0;
+    padding-left: 0.45rem;
+    border-top: 0;
+    border-left: 1px dashed currentColor;
+    text-align: left;
+  }
+
+  .pastMonthRow {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .pastMonthMeta {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .pastCardsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  .eventsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .archiveCardHorizontal {
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+
+  .archiveCardHorizontal .archiveBodyWithTicket {
+    padding: 2rem;
+    justify-content: center;
+  }
+
+  .archiveCardDouble {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .archiveCardDouble .archivePosterWrap {
+    align-self: start;
+  }
+
+  .archiveCardDouble .archivePoster {
+    border-right: 1px dashed #615144;
+    border-bottom: 0;
+    border-radius: calc(0.75rem - 1px) 0 0 calc(0.75rem - 1px);
+  }
+
+  .archiveCardDouble .monthDateTicket {
+    bottom: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .archiveCardDouble .archiveBodyWithTicket {
+    gap: 0.5rem;
+    padding: 1.25rem 1.375rem;
+  }
+
+  .archiveCardDouble h2 {
+    font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  }
+
+  .archiveCaptionDouble {
+    -webkit-line-clamp: 6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neonText {
+    animation: none;
+  }
+
+  .archiveCard,
+  .pastCardPoster,
+  .pastCardTitle,
+  .pastMonthLink,
+  .pastCountLink,
+  .pastCountLink svg {
+    transition: none;
+  }
+
+  .pastCard:hover .pastCardPoster,
+  .pastCountLink:hover svg {
+    transform: none;
+  }
+}

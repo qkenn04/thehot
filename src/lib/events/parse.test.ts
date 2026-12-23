@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseEventPost } from "./parse";
+import { needsEventReview, parseEventPost } from "./parse";
 import { eventsFileSchema } from "./schema";
 
 const code = "DgzDgtzzgnn";
@@ -67,4 +67,33 @@ describe("eventsFileSchema", () => {
   ])("rejects an event with %j", (fields) => {
     expect(eventsFileSchema.safeParse({ ...file, events: [{ ...event, ...fields }] }).success).toBe(false);
   });
+});
+
+it("reads a dotted date from the Burning Sound caption", () => {
+  expect(parse("🔥 THE HOT BURNING SOUND #1: Thợ Hát DUY MẠNH | 16.08 🔥\nMở màn chuỗi đêm nhạc Burning Sound", "2025-08-08T08:31:40Z")?.startsAt)
+    .toBe("2025-08-16T00:00:00+07:00");
+});
+
+it("normalizes styled letters and resolves a Saturday in Vietnam", () => {
+  expect(parse("𝗧𝗵𝘂̛́ 7 này, The Hot lên nhạc với dàn line-up cực cháy:\nDJ Peter | DJ Forte | DJ Lofear")?.startsAt)
+    .toBe("2026-12-19T00:00:00+07:00");
+  expect(parse("Thứ 7 này, 05/12, The Hot lên nhạc với dàn line-up cực cháy", "2026-12-01T09:00:00Z")?.startsAt)
+    .toBe("2026-12-05T00:00:00+07:00");
+});
+
+it("leaves relative announcements and closures out of publication", () => {
+  expect(parse("VINA HOT TỐI NAY\nDJ Peter")).toBeNull();
+  expect(parse("29/09: THE HOT TẠM OFF 1 NGÀY!", "2026-09-29T00:00:00Z")).toBeNull();
+  expect(parse("DJ Peter\nGiá 19.12k, mở cửa 19.12:00")).toBeNull();
+});
+
+it.each(["Điểm 9.12", "Giờ mở cửa 20.12"])("does not publish a dotted number in %s", (line) => {
+  const caption = `DJ tối nay\n${line}`;
+  expect(parse(caption, "2026-12-08T00:00:00Z")).toBeNull();
+  expect(needsEventReview(caption)).toBe(true);
+});
+
+it("normalizes the title and body of an event caption", () => {
+  expect(parse("𝐇𝐀𝐋𝐋𝐎𝐖𝐄𝐄𝐍 𝐍𝐈𝐆𝐇𝐓\nNgày: 31/10/2026\n𝐃𝐉 Peter", "2026-10-24T00:00:00Z"))
+    .toMatchObject({ title: "HALLOWEEN NIGHT", captionBody: "DJ Peter" });
 });

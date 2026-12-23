@@ -6,7 +6,7 @@ import { addressForLocale, navMessage, site } from "../site";
 import { Stack, Text } from "../ui";
 import { BrandMark } from "./BrandMark";
 
-const infoLinkClassName = "py-1 hover:text-accent focus-visible:outline focus-visible:outline-accent";
+const infoLinkClassName = "inline-flex min-h-11 items-center -my-3 py-2 hover:text-accent focus-visible:outline focus-visible:outline-accent";
 
 /** Shared business detail in the footer and navigation. */
 export function InfoItem({ label, value, href, align = "left", tracking }: {

@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -108,4 +108,19 @@ describe("getEvents", () => {
     expect(await getEvents()).toEqual(homeEvents);
     expect(console.warn).toHaveBeenCalledTimes(1);
   });
+});
+
+it("hides a scraped day using its archive month while leaving the snapshot intact", async () => {
+  const january = { ...post, startsAt: "2027-01-10T00:00:00+07:00" };
+  await writeEvents([january]);
+  const month = join(dataDir, "archive", "2027", "01");
+  await mkdir(month, { recursive: true });
+  const file = join(month, "events.json");
+  await writeFile(file, JSON.stringify({
+    updatedAt: "2027-01-01T00:00:00Z",
+    events: [{ ...january, imageFile: "dgzdgtzzgnn-0123456789abcdef.jpg", hidden: true }],
+  }));
+  expect(await getEvents()).toEqual(homeEvents);
+  await writeFile(file, "{");
+  expect(await getEvents()).toHaveLength(homeEvents.length + 1);
 });

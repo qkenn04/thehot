@@ -176,6 +176,15 @@ export function homeEventsJsonLd(events: readonly HomeEvent[], now = Date.now(),
   return nodes.length > 0 ? serialize(nodes) : null;
 }
 
+export function archiveEventsJsonLd(events: readonly HomeEvent[], slug: string, locale: Locale): string {
+  const page = absolute(localizedPath(`/events/${slug}`, locale));
+  return serialize(events.flatMap((event) => {
+    const dates = eventDates(event);
+    const url = `${page}#${event.id}`;
+    return dates ? [{ ...eventNode(event, dates, locale), "@id": url, url }] : [];
+  }));
+}
+
 function breadcrumbNode(items: { name: string; item: string }[], locale: Locale = "vi"): JsonLdNode {
   return {
     "@type": "BreadcrumbList",
@@ -195,6 +204,18 @@ function pageName(path: PagePath, locale: Locale): string {
 export function breadcrumbJsonLd(path: PagePath, locale: Locale = "vi"): string {
   const parents = locale === "en" && path === "/menu/list" ? [{ name: pageMeta["/menu"].title, item: absolute(localizedPath("/menu", locale)) }] : [];
   return serialize([breadcrumbNode([...parents, { name: pageName(path, locale), item: absolute(localizedPath(path, locale)) }], locale)]);
+}
+
+export function eventMonthBreadcrumbJsonLd(slug: string, label: string, locale: Locale = "vi"): string {
+  return serialize([
+    breadcrumbNode(
+      [
+        { name: pageName("/events", locale), item: absolute(localizedPath("/events", locale)) },
+        { name: label, item: absolute(localizedPath(`/events/${slug}`, locale)) },
+      ],
+      locale,
+    ),
+  ]);
 }
 
 export function blogPostJsonLd(post: BlogArticle): string {

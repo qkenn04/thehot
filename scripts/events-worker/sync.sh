@@ -19,7 +19,7 @@ flock -n "$lock_fd"
 run_dir=$(mktemp -d "$(realpath -- "$staging_dir")/run.XXXXXXXX")
 trap 'rm -rf -- "$run_dir"' EXIT
 
-EVENTS_DATA_DIR="$run_dir" EVENTS_EMPTY_STREAK_FILE="$staging_dir/empty-streak" \
+EVENTS_STAGING_DIR="$staging_dir" EVENTS_DATA_DIR="$run_dir" EVENTS_EMPTY_STREAK_FILE="$staging_dir/empty-streak" \
   "${EVENTS_NODE:-node}" "$repo_dir/scripts/events-worker/run.ts"
 
 if [[ -z ${EVENTS_SYNC_HOST:-} ]]; then
@@ -30,3 +30,8 @@ fi
 rsync "${rsync_args[@]}" -- "$run_dir/images/" "${destination}images/"
 rsync "${rsync_args[@]}" --ignore-times -- "$run_dir/events.json" "$destination"
 rsync "${rsync_args[@]}" --delete --existing --ignore-existing --include='/*.jpg' --exclude='*' -- "$run_dir/images/" "${destination}images/"
+
+if [[ -d "$staging_dir/archive" ]]; then
+  rsync "${rsync_args[@]}" --size-only --include='*/' --include='*.jpg' --exclude='*' -- "$staging_dir/archive/" "${destination}archive/"
+  rsync "${rsync_args[@]}" --ignore-times --include='*/' --include='events.json' --exclude='*' -- "$staging_dir/archive/" "${destination}archive/"
+fi

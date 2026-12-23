@@ -9,6 +9,7 @@ export function GET() {
     "Allow: /",
     "",
     `Sitemap: ${siteUrl}/sitemap.xml`,
+    `Sitemap: ${siteUrl}/sitemap-events.xml`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain", "Cache-Control": "public, max-age=0, must-revalidate" } });

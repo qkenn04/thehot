@@ -4,11 +4,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowUpRight, CalendarDays, Headphones, Maximize2, Ticket } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
 import Image from "next/image";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
+import { Link } from "@/i18n/navigation";
 import { track, trackAttrs } from "@/lib/analytics";
 import { EASE_CINEMA } from "../../nokto/motion";
 import { site } from "../../nokto/site";
 import { ButtonLink, Heading, Section, Text, cx } from "../../nokto/ui";
+import { useClientNow } from "../events/EventClock";
 import { recentEventsHref } from "./content";
 import { filterEvents, getEventDate, getEventStatus, getEventTimeRange, type EventFilter, type HomeEvent } from "./events";
 import { ImageLightbox } from "./ImageLightbox";
@@ -16,17 +18,6 @@ import { revealOnScroll } from "./motion";
 import styles from "./HomeContent.module.css";
 
 const eventFilters: readonly EventFilter[] = ["all", "upcoming", "live", "past"];
-
-// Read the actual browser clock after hydration, then refresh once per minute.
-// This keeps a static build from freezing event statuses on its build date.
-function subscribeToClock(notify: () => void) {
-  const timer = window.setInterval(notify, 60_000);
-  const refresh = () => { if (document.visibilityState === "visible") notify(); };
-  document.addEventListener("visibilitychange", refresh);
-  return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", refresh); };
-}
-const getClockSnapshot = () => Math.floor(Date.now() / 60_000);
-const getServerClockSnapshot = () => null;
 
 export function EventTimeline({ events }: { events: HomeEvent[] }) {
   const t = useTranslations("home.events");
@@ -37,8 +28,7 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
   const reduce = useReducedMotion() ?? false;
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 80%", "end 65%"] });
-  const minute = useSyncExternalStore(subscribeToClock, getClockSnapshot, getServerClockSnapshot);
-  const now = minute === null ? null : minute * 60_000;
+  const now = useClientNow();
   const [active, setActive] = useState<EventFilter>("all");
   const [selected, setSelected] = useState<HomeEvent | null>(null);
   const [brokenPosters, setBrokenPosters] = useState<Record<string, true>>({});
@@ -163,6 +153,12 @@ export function EventTimeline({ events }: { events: HomeEvent[] }) {
             )}
           </motion.div>
         </AnimatePresence>
+      </div>
+
+      <div className={styles.timelineFooter}>
+        <Link href="/events" className={styles.textLink}>
+          {t("pastEvents")} <ArrowUpRight aria-hidden size={18} />
+        </Link>
       </div>
 
       <motion.div initial={reduce ? false : "hidden"} whileInView="visible" viewport={{ once: true, amount: 0.2 }} className={styles.homeClosing}>
