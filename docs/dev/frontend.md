@@ -18,7 +18,7 @@ src/
 ├── components/
 │   ├── analytics/                ClickTracker (một listener click đọc data-track*), UmamiScript (next/script; không
 │   │                             render khi build thiếu Website ID), GoogleAnalytics, AiTrafficScript — spec 004
-│   ├── sites/nokto/              khung và trang dựng từ template NOKTO (nội dung đã là của The Hot)
+│   ├── sites/nokto/              khung và các trang chính
 │   │   ├── site.ts               thông tin quán: nguồn sự thật của tên, địa chỉ, hotline, giờ
 │   │   ├── ui.tsx, motion.ts     primitive (Section, Heading, Text, Stack, ButtonLink, cx) và giá trị hiệu ứng dùng chung (nút `primary` bo tròn tại `buttonVariants`)
 │   │   ├── chrome/               khung mọi trang: menu điều hướng, Backdrop, BrandMark, Preloader, PageTransition,
@@ -42,7 +42,7 @@ src/
 └── generated/                    sitemap-lastmod.json do CI sinh (git-ignored)
 ```
 
-Tên thư mục `nokto` là dấu vết lịch sử của template, không phải thương hiệu. Phần mới làm riêng cho quán đặt ở `the-hot/`; sửa phần có sẵn thì sửa tại chỗ trong `nokto/`, không chép sang. Tài sản tĩnh: `public/sites/the-hot-beer-garden/` (của quán), `public/sites/nokto/` (của template, chỉ còn ảnh nền và vài SVG được dùng, xem [ADR 0003](../adr/0003-allow-search-indexing.md)).
+Tên thư mục `nokto` là tên cũ, không phải thương hiệu. Phần mới làm riêng cho quán đặt ở `the-hot/`; sửa phần có sẵn thì sửa tại chỗ trong `nokto/`, không chép sang. Tài sản tĩnh: `public/sites/the-hot-beer-garden/`, `public/sites/nokto/` (chỉ còn ảnh nền và vài SVG được dùng).
 
 ## 2. Luật phụ thuộc
 

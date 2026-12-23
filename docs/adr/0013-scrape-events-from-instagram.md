@@ -1,6 +1,6 @@
 # ADR 0013: Lấy sự kiện từ Instagram bằng Chrome đã đăng nhập
 
-> Trạng thái: Đề xuất · Cập nhật: 2026-12-23 · Liên quan: [Mô hình dữ liệu](../architecture/data-model.md), [Vận hành worker](../../README.md#sự-kiện-tự-động)
+> Trạng thái: Đề xuất · Cập nhật: 2026-12-23 · Liên quan: [Mô hình dữ liệu](../architecture/data-model.md), [Vận hành worker](../ops/events-sync.md)
 
 ## Bối cảnh
 
@@ -23,7 +23,7 @@ Timer systemd user giữ lịch 20:00 hằng ngày, độ trễ tối đa 10 ph�
 
 Trang chủ tiếng Việt và tiếng Anh render theo từng request. `connection()` hoãn việc đọc `events.json` đến lúc có request. Vùng sự kiện và JSON-LD dùng cùng dữ liệu rồi được gửi qua `Suspense` trong response HTML. Request đầu sau deploy hoặc sau khi worker đồng bộ nhận dữ liệu đang có trên server.
 
-Kho sự kiện dùng ngày Việt Nam để gộp bài. Ngày đã qua giữ nguyên, ngày hiện tại và ngày tương lai có thể nhận poster, caption và link mới. Bài thiếu ngày đủ rõ được lưu vào danh sách cần xem trên máy dev. Các trang sự kiện và sitemap tháng đọc kho theo request. Cách sửa, ẩn và phục hồi nằm trong [hướng dẫn vận hành](../../README.md#sự-kiện-tự-động).
+Kho sự kiện dùng ngày Việt Nam để gộp bài. Ngày đã qua giữ nguyên, ngày hiện tại và ngày tương lai có thể nhận poster, caption và link mới. Bài thiếu ngày đủ rõ được lưu vào danh sách cần xem trên máy dev. Các trang sự kiện và sitemap tháng đọc kho theo request. Cách sửa, ẩn và phục hồi nằm trong [hướng dẫn vận hành](../ops/events-sync.md).
 
 ## Hệ quả
 

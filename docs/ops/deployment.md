@@ -1,6 +1,6 @@
 # Triển khai
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-18 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
 
 Code đi từ một PR tới https://thehot.vn thế nào, kiểm sau deploy ra sao, và lùi lại bằng cách nào. Repo công khai: file này mô tả ở mức `Jenkinsfile` đã thể hiện. Script deploy trên VPS, compose stack, cấu hình nginx, cài đặt Jenkins và Harbor, quy trình quản trị nằm ở repo riêng `qkenn04/infra-qkenn`. Tính tới 2026-10-14.
 
@@ -61,7 +61,7 @@ Không có staging. Smoke test chạy trên chính image sẽ deploy, ngay trên
 - Deploy theo **tag commit SHA**, chưa theo digest; pipeline chưa ký image, chưa tạo SBOM ([CI/CD core, mục 0](ci-cd-core.md#0-áp-dụng-ở-dự-án-này)).
 - Sau mỗi build, Jenkins xoá image khỏi Docker của máy CI (đã nằm trong Harbor) và dọn build cache cũ hơn 7 ngày.
 
-Worker sự kiện chạy theo lịch riêng trên máy dev và chuyển dữ liệu qua SSH. Sau khi đổi unit, cập nhật checkout và nạp lại cấu hình systemd theo hướng dẫn [Sự kiện tự động](../../README.md#sự-kiện-tự-động).
+Worker sự kiện chạy theo lịch riêng trên máy dev và chuyển dữ liệu qua SSH. Sau khi đổi unit, cập nhật checkout và nạp lại cấu hình systemd theo hướng dẫn [Đồng bộ sự kiện](events-sync.md).
 
 ## 5. CI
 

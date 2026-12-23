@@ -86,7 +86,7 @@ Out of scope:
 ## Testing rules
 
 - Test against your own local copy whenever possible (`npm ci && npm run dev`,
-  or the Docker image described in [README.md](README.md#cicd)).
+  or the Docker image described in [the testing guide](docs/dev/testing.md#2-lệnh)).
 - Do not test against production in ways that affect visitors or data: no
   denial of service, no high-volume or automated scanning, no attempts to change
   site content, no attempts to reach other people's data.

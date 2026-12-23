@@ -1,6 +1,6 @@
 # Cấu hình
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
 
 Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ được đọc ở server khi xử lý yêu cầu đặt bàn.
 
@@ -38,7 +38,7 @@ Chạy `docker run --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/ma
 
 ### 2.3 Worker sự kiện trên máy dev
 
-Các biến dưới đây đặt trong file cấu hình riêng của user. Xem [mẫu env](../../scripts/events-worker/env.example) và [cách cài](../../README.md#sự-kiện-tự-động). Script đặt `EVENTS_DATA_DIR` tới thư mục tạm cho mỗi lượt. Chuỗi ngày rỗng lưu trong `empty-streak` dưới `EVENTS_STAGING_DIR`.
+Các biến dưới đây đặt trong file cấu hình riêng của user. Xem [mẫu env](../../scripts/events-worker/env.example) và [cách cài](../ops/events-sync.md). Script đặt `EVENTS_DATA_DIR` tới thư mục tạm cho mỗi lượt. Chuỗi ngày rỗng lưu trong `empty-streak` dưới `EVENTS_STAGING_DIR`.
 
 | Biến | Mặc định | Nghĩa |
 |---|---|---|

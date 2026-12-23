@@ -1,6 +1,6 @@
 # Mô hình đe doạ
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Triển khai](../ops/deployment.md), [Runbook](../ops/runbooks/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Triển khai](../ops/deployment.md), [Runbook](../ops/runbooks/README.md)
 
 Bản ngắn (tầng T2) cho một site giới thiệu có API đặt bàn công khai. Repo công khai: file này không ghi địa chỉ, tên bí mật hay chi tiết khai thác được; cấu hình bảo vệ phía máy chủ nằm ở `qkenn04/infra-qkenn`. Tính tới 2026-10-15.
 
@@ -97,7 +97,7 @@ Ranh giới cần giữ:
 | T11 | Lộ phiên đăng nhập Google trong profile Chrome của script Rich Results Test ([ADR 0010](../adr/0010-check-rich-results-with-signed-in-chrome.md)) | A2 → mã độc hoặc người khác trên máy dev; A4 → chép hoặc commit thư mục profile | Dùng được tài khoản Google đó như chủ của nó; nếu tài khoản có quyền Search Console hoặc Business Profile của quán thì mất TS3 | Profile riêng, không phải profile Chrome hằng ngày, nằm ngoài repo (`~/.local/share/thehot-rrt/`, quyền `0700`); script không đọc hay in cookie, trang kết quả được tải không kèm cookie; không chạy trong CI | `stat` thư mục profile; Google Account → Security → Your devices | Một phần: `[CẦN XÁC NHẬN: tài khoản đang đăng nhập trong profile có quyền gì với Search Console, Business Profile của quán]` |
 | T12 | Lộ phiên Instagram của worker ([ADR 0013](../adr/0013-scrape-events-from-instagram.md)) | A2 → truy cập máy dev; A4 → sao chép hoặc commit profile | Mạo danh tài khoản đăng nhập và dùng quyền của phiên | Profile riêng ngoài repo, quyền `0700`, Chrome dùng GNOME Keyring. Dùng tài khoản ít quyền, giữ phiên trong profile, thu hồi phiên qua mục hoạt động đăng nhập của Instagram | Kiểm quyền thư mục và danh sách phiên Instagram | Một phần. Cần người vận hành kiểm quyền tài khoản |
 | T12 | Spam, sửa header hoặc lộ thông tin đặt bàn | A1, A2 | Mất uy tín mail, lộ dữ liệu khách | Origin, IP do proxy ghi đè, 5 lượt mỗi giờ, 4096 byte, kiểm dữ liệu, người nhận cố định, STARTTLS, log chỉ mã lỗi | `npm test`, Mailpit, kiểm IP sau deploy | Bộ đếm mất khi khởi động lại, IP dùng chung có thể hết lượt |
-| T13 | Lộ khoá đồng bộ sự kiện trên máy dev | A2 → file khoá SSH | Sửa hoặc xoá dữ liệu sự kiện | Khoá riêng với `rrsync -wo` và `restrict`, giới hạn trong thư mục dữ liệu. Web gắn thư mục chỉ đọc | [Cách cấu hình](../../README.md#sự-kiện-tự-động) | Chưa kiểm trên VPS |
+| T13 | Lộ khoá đồng bộ sự kiện trên máy dev | A2 → file khoá SSH | Sửa hoặc xoá dữ liệu sự kiện | Khoá riêng với `rrsync -wo` và `restrict`, giới hạn trong thư mục dữ liệu. Web gắn thư mục chỉ đọc | [Cách cấu hình](../ops/events-sync.md) | Chưa kiểm trên VPS |
 
 ## 4. Lớp bảo vệ
 
@@ -129,7 +129,6 @@ Ranh giới cần giữ:
 
 | Rủi ro | Vì sao chấp nhận | Người chấp nhận | Xem lại khi |
 |---|---|---|---|
-| Dùng ảnh nền `hero-backdrop.jpg` và vài SVG của template NOKTO trên site công khai, đã index | Chưa có ảnh thay; chủ quán chọn giữ giao diện hiện tại | Chủ quán ([ADR 0003](../adr/0003-allow-search-indexing.md)) | Có ảnh của quán hoặc phương án gradient được duyệt |
 | Một VPS, không bản dự phòng | Site giới thiệu, chi phí thấp | `[CẦN XÁC NHẬN: chủ repo và chủ quán]` | Khi có yêu cầu sẵn sàng cao hơn (AVAIL-01) |
 | Khoá IndexNow nằm công khai ở `https://thehot.vn/<khoá>.txt` (T10) | IndexNow bắt buộc như vậy; khoá chỉ dùng được cho URL trên `thehot.vn` | Chủ repo, khi chấp nhận [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md) `[CẦN XÁC NHẬN]` | IndexNow trả 429 hoặc 403 không rõ lý do |
 | Repo công khai, `Jenkinsfile` lộ tên máy CI trong mạng riêng | Repo được chọn để công khai (2026-10-10); máy CI và VPS chỉ nhận kết nối deploy từ mạng riêng | Chủ repo chọn công khai; việc chấp nhận phần lộ trong `Jenkinsfile`: `[CẦN XÁC NHẬN]` | Khi đổi kiến trúc mạng |
