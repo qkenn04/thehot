@@ -46,11 +46,11 @@ export function BlogPost({ post }: { post: BlogArticle }) {
               {post.updated ? (
                 <time dateTime={post.updated} className="type-label text-xs! mb-8 block text-muted">{t("updated")} {displayDate(post.updated)}</time>
               ) : null}
-              <dl className="grid divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-5">
+              <dl className="grid divide-y divide-border border-y border-border sm:grid-flow-col sm:divide-x sm:divide-y-0 sm:py-5">
                 {stats.map(([label, value]) => (
                   <div key={label} className="flex flex-col gap-1.5 py-5 sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0">
                     <dt className="type-label text-xs! text-muted">{label}</dt>
-                    <dd className="font-display text-category-name font-bold leading-tight">{value}</dd>
+                    <dd className="font-display text-category-name font-bold leading-tight whitespace-nowrap xl:text-[1.875rem]">{value}</dd>
                   </div>
                 ))}
               </dl>

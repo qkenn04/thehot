@@ -12,6 +12,7 @@ const indexEntrySchema = z.object({
   locale: localeSchema,
   file: z.string().min(1),
   heroPosition: z.string().min(1).optional(),
+  cardPosition: z.string().min(1).optional(),
 });
 
 export type PostSlug = keyof typeof index;
@@ -50,6 +51,7 @@ export function getPost(slug: PostSlug) {
     href: localizedPath(`/blog/${slug}`, entry.locale),
     image: hotImage(entry.file),
     heroPosition: entry.heroPosition ?? "center 24%",
+    cardPosition: entry.cardPosition ?? "center 24%",
     body: body.trimStart(),
   };
 }
