@@ -20,6 +20,7 @@ Chạy từ gốc repo. Cần Node.js 24 trở lên (`.nvmrc`).
 | Việc | Lệnh |
 |---|---|
 | Cài phụ thuộc | `npm ci` |
+| Chạy unit test | `npm test` (Vitest giữ các loại trừ mặc định và bỏ qua output build `.next/`, kể cả `.next/standalone/`) |
 | Toàn bộ kiểm trên máy (link, lint, typecheck, guard sitemap, build) | `npm run check` |
 | Từng bước | `npm run lint` · `npm run typecheck` · `npm run check:sitemap` · `npm run build` |
 | Tính ngày sitemap như CI | `bash ci/sitemap-lastmod.sh` (cần `git`, `jq`, lịch sử git đầy đủ) |
