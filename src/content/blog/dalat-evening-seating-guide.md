@@ -2,7 +2,7 @@
 title: "Đi nhậu ở Đà Lạt buổi tối: chọn bàn ngoài trời hay gần sân khấu?"
 description: "Hẹn bạn đi nhậu ở Đà Lạt buổi tối? Xem cách chọn bàn ngoài trời hay gần sân khấu tại The Hot, kiểm lịch nhạc, giờ mở cửa và gửi yêu cầu đặt bàn."
 published: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 
 Nếu mục đích của nhóm bạn là ngồi nói chuyện là chính, hãy hỏi quán vị trí ở khu ngoài trời. Ngược lại, nếu cả nhóm muốn theo dõi sân khấu, bạn nên hỏi bàn gần sân khấu và kiểm tra trước lịch của tối đó. Khi đặt bàn ở quán nhậu The Hot Beer Garden, nói trước nhóm muốn ngồi trò chuyện hay xem nhạc để quán tư vấn chỗ còn trống.
@@ -25,7 +25,7 @@ Vì vậy, trước khi chốt ngày hẹn, bạn nên vào trực tiếp mục 
 
 The Hot Beer Garden nằm tại 28 Sương Nguyệt Ánh, phường Lâm Viên, Đà Lạt. Quán mở cửa từ 16:30 đến 24:00, nên bạn có thể lấy khung giờ này làm mốc để nhóm tự chọn giờ hẹn phù hợp với lịch đi chơi trong ngày. Ví dụ, nếu nhóm muốn ăn tối sớm sau khi dạo phố về, bạn có thể hẹn khoảng 17:30 hoặc 18:00; còn nếu đi sau khi ăn cơm ở chỗ khác, bạn có thể chọn khung giờ muộn hơn.
 
-Phần ăn uống cũng nên xem qua trước để cả nhóm thống nhất nhanh khi tới bàn. Nếu bạn đang phân vân chưa biết gọi bia gì cho hợp vị từng người, hãy đọc thêm [Bài chọn bia](/blog/dalat-beer-guide). Để tham khảo các món nhậu và đồ ăn kèm sẵn có tại quán, bạn mở trực tiếp [Bảng giá món](/menu/list).
+Phần ăn uống cũng nên xem qua trước để cả nhóm thống nhất nhanh khi tới bàn. Nếu bạn đang phân vân chưa biết gọi bia gì cho hợp vị từng người, hãy đọc thêm [Bài chọn bia](/blog/dalat-beer-guide). Để tham khảo các món nhậu và đồ ăn kèm sẵn có tại quán, bạn mở trực tiếp [Bảng giá món](/menu/list). Nếu nhóm đi muộn, xem thêm bài [quán nhậu Đà Lạt về đêm](/blog/late-night-dining-dalat).
 
 ## Đặt bàn: gửi ba thông tin
 
