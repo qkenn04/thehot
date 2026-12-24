@@ -187,6 +187,7 @@ const robotsTags = (html) => html.match(/<meta\b[^>]*\sname="robots"[^>]*>/gi) ?
   report(vietnamese.status === 200 && /<html\b[^>]*\slang="vi"/i.test(await vietnamese.text()), "/menu stays Vietnamese with Accept-Language: en");
   // NEXT_PUBLIC_SITE_URL is baked in at build time; a missing build arg shows up here.
   const sitemap = `${site}/sitemap.xml`;
+  report(await fetch(base + "/llms.txt", { redirect: "manual" }).then((response) => response.status === 200 && response.headers.get("content-type") === "text/plain; charset=utf-8"), "/llms.txt serves UTF-8 text with status 200");
   const robots = await (await fetch(base + "/robots.txt")).text();
   report(robots.includes(sitemap), `robots.txt points to ${sitemap}`);
   report(robots.includes(`${site}/sitemap-events.xml`), "robots.txt points to the events sitemap");

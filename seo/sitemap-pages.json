@@ -154,7 +154,7 @@
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/friends.jpg",
         "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
-        "public/sites/the-hot-beer-garden/images/welcome.jpg"
+        "public/sites/the-hot-beer-garden/images/venue-tables.jpg"
       ]
     },
     {
@@ -216,7 +216,7 @@
         "src/components/sites/the-hot/blog",
         "src/seo/structured-data.ts",
         "messages/vi.json",
-        "public/sites/the-hot-beer-garden/images/welcome.jpg",
+        "public/sites/the-hot-beer-garden/images/venue-tables.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/space.jpg"
       ]

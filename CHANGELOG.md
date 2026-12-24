@@ -5,6 +5,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 ## 2026-12
 
 - The opening animation plays once every 24 hours across the site when local storage is available.
+- `/llms.txt` uses the website’s opening hours, prices and blog listings, and links to the main pages in Vietnamese and English.
 - Booking requests are emailed to the restaurant, with checks for past times and invalid phone numbers. The form opens on the first screen.
 - Events come from the restaurant's Instagram, with a page for each month.
 - New pages: beer garden, blog with Vietnamese and English posts, and FAQ.
@@ -13,6 +14,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 - New 404 page, contact bar and footer.
 - The intro plays the sound of a beer bottle being opened when the browser allows sound.
 - Moving through a page with the keyboard no longer leaves the selected link or button under the fixed logo, menu button or contact button.
+- The late-night dining post has a new cover photo, and the figures at the top of each post stay on one line.
 
 ## 2026-11
 

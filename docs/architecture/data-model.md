@@ -1,6 +1,6 @@
 # Mô hình dữ liệu nội dung
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
 
 Site không có cơ sở dữ liệu. "Dữ liệu" là các module TypeScript, file JSON và file trong `public/` mà trang, metadata, JSON-LD và sitemap cùng đọc. Nguồn sự thật là chính các file đó (kiểu TypeScript là schema); file này giải thích điều code không nói: ai đọc gì, bất biến nào không được phá, và đổi dữ liệu thế nào. Tính tới 2026-10-14.
 
@@ -189,7 +189,7 @@ Worker dùng `time[datetime]` của bài để xác định ngày đăng tại V
 
 | Mã | Bất biến | Giữ bằng | Kiểm |
 |---|---|---|---|
-| I-01 | Tên, địa chỉ, hotline, giờ mở cửa chỉ khai một lần ở `site.ts`; mọi chỗ khác đọc từ đó | Import từ `site` | Kiểm tay: `grep -rn "Sương Nguyệt Ánh\|0967\|16:30" src`. **Còn lệch (2026-11-07):** `site.rootDescription` và `site.schemaDescription` gõ lại địa chỉ, hotline (giờ đã đọc từ `hours`); `pageMeta["/reservation"].description` gõ lại "28 Sương Nguyệt Ánh"; `about.numbers` gõ cứng 28; `reservation.availableTimes` bắt đầu 16:30 độc lập với `site.hours.opens`; `public/llms.txt` gõ tay giờ mở cửa |
+| I-01 | Tên, địa chỉ, hotline, giờ mở cửa chỉ khai một lần ở `site.ts`; mọi chỗ khác đọc từ đó | Import từ `site`. `/llms.txt` sinh khi build từ `site.ts`, giá và combo từ `menu/data.ts`, tiêu đề và đường dẫn bài theo ngôn ngữ từ danh mục blog | Test của `/llms.txt` đối chiếu giờ, combo và sitemap. Kiểm tay: `grep -rn "Sương Nguyệt Ánh\|0967\|16:30" src`. **Còn lệch (2026-11-07):** `site.rootDescription` và `site.schemaDescription` gõ lại địa chỉ, hotline (giờ đã đọc từ `hours`); `pageMeta["/reservation"].description` gõ lại "28 Sương Nguyệt Ánh"; `about.numbers` gõ cứng 28; `reservation.availableTimes` bắt đầu 16:30 độc lập với `site.hours.opens` |
 | I-02 | JSON-LD chỉ chứa thông tin cũng hiện trên trang và đã được chủ quán xác nhận (không thêm giờ, `priceRange`, `Event` khi chưa chốt) | `restaurantSchema` dựng từ `site` | Rich Results Test; review |
 | I-03 | Mọi route trong `src/app` được khai trong `seo/sitemap-pages.json` (`pages`, `exclude` hoặc `dynamic`); `sources` của mỗi trang tồn tại và chứa file page của trang | `seo/check-sitemap-pages.mjs` | `npm run check:sitemap`, bước Check trên Jenkins |
 | I-04 | Mọi URL trong sitemap có `<lastmod>`; mọi `<loc>` và `<image:loc>` nằm trên domain của site và trả 200 (ảnh trả `image/*`) | `ci/sitemap-lastmod.sh`, `sitemap.ts` | `ci/smoke-test.sh` |
