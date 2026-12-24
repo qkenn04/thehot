@@ -171,8 +171,17 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
                     }
                   >
                     {group.items.map(({ name, price, description }) => (
-                      <li className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-surface p-4" key={name}>
-                        <div className="flex flex-col gap-1.5">
+                      <li
+                        className={cx(
+                          "flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-surface p-4",
+                          "supports-[grid-template-rows:subgrid]:grid supports-[grid-template-rows:subgrid]:row-span-3 supports-[grid-template-rows:subgrid]:grid-rows-subgrid",
+                        )}
+                        key={name}
+                      >
+                        <div className={cx(
+                          "flex flex-col gap-1.5",
+                          "supports-[grid-template-rows:subgrid]:grid supports-[grid-template-rows:subgrid]:row-span-2 supports-[grid-template-rows:subgrid]:grid-rows-subgrid",
+                        )}>
                           <Heading as="h3" level="h3" balance={false}>{name}</Heading>
                           <p className="whitespace-nowrap font-display text-[clamp(1.75rem,2.8vw,2.25rem)] font-bold leading-none tracking-[-0.01em] text-accent tabular-nums">
                             {price}
