@@ -33,12 +33,49 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-// The beer-fill splash plays on every full page load and is the first thing painted: it is the first content in the
-// body and shows by default, so nothing has to run before it appears. This script runs just before it is parsed and
-// holds its intro ("wait") until the splash has been through a frame, since that first frame lays out the whole page
-// underneath and can be slow; then it plays it. The Preloader starts the exit once the page is ready; the 6s cap
-// here still lets the page through if the app's scripts never arrive. Without scripts the splash runs on its own clock.
-const SPLASH_SCRIPT = `(function(){var script=document.currentScript,root=script.parentElement;root.setAttribute("data-splash","wait");function painted(){if(!script.nextElementSibling)return requestAnimationFrame(painted);requestAnimationFrame(play)}function play(){if(root.getAttribute("data-splash")!=="wait")return;root.setAttribute("data-splash","play");setTimeout(function(){if(root.getAttribute("data-splash")==="play")root.setAttribute("data-splash","exit")},6000)}requestAnimationFrame(painted)})()`;
+// The script checks the last splash before the overlay is parsed. When it plays, it holds the intro
+// ("wait") for the first frame, which also lays out the page underneath and can be slow. The Preloader
+// starts the exit once the page is ready. The 6s cap lets the page through if the app's scripts never
+// arrive. Without scripts the splash runs on its own clock.
+const SPLASH_SCRIPT = `(function () {
+  const script = document.currentScript;
+  const root = script.parentElement;
+  const key = "thehot:splash-seen-at";
+  const interval = 24 * 60 * 60 * 1000;
+
+  try {
+    const saved = localStorage.getItem(key);
+    const seenAt = Number(saved);
+    const elapsed = Date.now() - seenAt;
+    if (saved && /^[0-9]+$/.test(saved) && Number.isSafeInteger(seenAt) && seenAt > 0 && elapsed >= 0 && elapsed < interval) {
+      root.setAttribute("data-splash", "done");
+      return;
+    }
+  } catch {}
+
+  root.setAttribute("data-splash", "wait");
+
+  function painted() {
+    if (!script.nextElementSibling) {
+      requestAnimationFrame(painted);
+      return;
+    }
+    requestAnimationFrame(play);
+  }
+
+  function play() {
+    if (root.getAttribute("data-splash") !== "wait") return;
+    root.setAttribute("data-splash", "play");
+    try {
+      localStorage.setItem(key, String(Date.now()));
+    } catch {}
+    setTimeout(function () {
+      if (root.getAttribute("data-splash") === "play") root.setAttribute("data-splash", "exit");
+    }, 6000);
+  }
+
+  requestAnimationFrame(painted);
+})()`;
 
 const FONT_FILES = ["barlow-condensed-700-latin", "barlow-condensed-700-vietnamese", "be-vietnam-pro-400-latin", "be-vietnam-pro-400-vietnamese"];
 

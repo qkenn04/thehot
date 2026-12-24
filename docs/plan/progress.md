@@ -1,12 +1,12 @@
 # Tiến độ
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Lộ trình](roadmap.md), [Việc sắp làm](tasks.md), [Mục lục spec](../specs/README.md), [Hiệu năng: số đo](../dev/perf.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Lộ trình](roadmap.md), [Việc sắp làm](tasks.md), [Mục lục spec](../specs/README.md), [Hiệu năng: số đo](../dev/perf.md), [Triển khai](../ops/deployment.md)
 
 Nguồn sự thật duy nhất về trạng thái SEO, tốc độ và đo lường của https://thehot.vn.
 
 ## Tóm tắt
 
-Tính tới 2026-12-23:
+Tính tới 2026-12-24:
 
 | Hạng mục | Trạng thái |
 |---|---|
@@ -35,7 +35,7 @@ Tính tới 2026-12-23:
 |---|---|---|---|---|
 | [`001-sitemap-automation`](../specs/001-sitemap-automation/spec.md) | M1 | Đang áp dụng | Xong (M1) | Việc tiếp theo: đổi tên ảnh, ảnh độ phân giải cao (chờ ảnh) |
 | [`002-onpage-seo`](../specs/002-onpage-seo/spec.md) | M1, M2 | Đang áp dụng | Đang làm | Phần A, B xong. Phần C còn thanh toán và nhạc sống. Alt ảnh (PR #27), link footer (PR #24), giới thiệu (PR #26) và hỏi đáp (PR #76) đã lên; ảnh chia sẻ riêng chờ ảnh ngang |
-| [`003-performance`](../specs/003-performance/spec.md) | M1, M3 | Đang áp dụng | Đang làm | Phần A, B, C xong; cache HTML thêm ở PR #57 ([ADR 0014](../adr/0014-cache-html-at-cloudflare.md)). D một phần. Màn hình chờ, font và đo INP chưa làm |
+| [`003-performance`](../specs/003-performance/spec.md) | M1, M3 | Đang áp dụng | Đang làm | Phần A, B, C xong; cache HTML thêm ở PR #57 ([ADR 0014](../adr/0014-cache-html-at-cloudflare.md)). D một phần. Màn hình chờ một lần trong 24 giờ đã có bản xem thử. Font và đo INP chưa làm |
 | [`004-analytics`](../specs/004-analytics/spec.md) | M4 | Đề xuất | Đang làm | Umami (PR #13, #14) và GA4 (PR #36) đang chạy. Còn cấu hình trong tài khoản GA4 và kiểm nghiệm thu |
 
 ## Đo lường

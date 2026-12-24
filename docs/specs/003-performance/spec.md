@@ -1,10 +1,10 @@
 # 003: Tốc độ trang (Core Web Vitals)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-15 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Hiệu năng: số đo](../../dev/perf.md), [Mục lục ADR](../../adr/README.md) (ADR 0006, ADR 0008), [Lộ trình M3](../../plan/roadmap.md#m3-tốc-độ-vòng-2)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Hiệu năng: số đo](../../dev/perf.md), [Mục lục ADR](../../adr/README.md) (ADR 0006, ADR 0008), [Lộ trình M3](../../plan/roadmap.md#m3-tốc-độ-vòng-2)
 
 Tốc độ trên điện thoại ảnh hưởng tới xếp hạng và tới dữ liệu di động của khách. Spec này đặt mục tiêu đo được cho https://thehot.vn, ghi mốc đo ban đầu và liệt kê các thay đổi theo thứ tự lợi ích. Số đo chính thức (kèm cách đo) nằm ở [Hiệu năng: số đo](../../dev/perf.md); ở đây chỉ trích để giải thích.
 
-Hiện thực: phần A (ưu tiên ảnh LCP, logo đúng kích thước) chạy trên production từ Jenkins build #16 (PR #4). Phần C (cache) xong 2026-10-15: Cloudflare (chủ quán), header 7 ngày ở reverse proxy (repo hạ tầng), `images.minimumCacheTTL` 7 ngày (PR #9, Jenkins build #19); lần gọi thứ hai trúng cache Cloudflare. Chưa đo lại PageSpeed sau PR #4 và sau cache. Phần B (video hero) ở PR #16, chờ merge: chủ quán chốt 2026-10-15 (giữ âm thanh, cách B1, AV1 + 720p, điện thoại vẫn phát nhưng hoãn tải); phần D còn AVIF và `sizes`; E–H chưa làm, nhiều phần cần chủ quán duyệt. Trạng thái chi tiết ở [tasks.md](tasks.md).
+Hiện thực: phần A (ưu tiên ảnh LCP, logo đúng kích thước) chạy trên production từ Jenkins build #16 (PR #4). Phần C (cache) xong 2026-10-15: Cloudflare (chủ quán), header 7 ngày ở reverse proxy (repo hạ tầng), `images.minimumCacheTTL` 7 ngày (PR #9, Jenkins build #19); lần gọi thứ hai trúng cache Cloudflare. Chưa đo lại PageSpeed sau PR #4 và sau cache. Phần B (video hero) ở PR #16, chờ merge: chủ quán chốt 2026-10-15 (giữ âm thanh, cách B1, AV1 + 720p, điện thoại vẫn phát nhưng hoãn tải); phần D còn AVIF và `sizes`; Phần E đã duyệt thay đổi tần suất màn hình chờ. Phần F–H còn lại, nhiều phần cần chủ quán duyệt. Trạng thái chi tiết ở [tasks.md](tasks.md).
 
 ## 1. Mục tiêu
 
@@ -85,10 +85,10 @@ Mọi thay đổi phải đo trước và sau; không sửa theo cảm tính.
 - Rà `sizes` của gallery và menu: ảnh tải về rộng gần bằng kích thước hiển thị × DPR.
 - Tuỳ chọn: giữ `.next/cache` qua các lần deploy nếu thấy CPU tăng lúc deploy.
 
-### Phần E: màn hình chờ và chữ đầu trang (chưa làm; cần duyệt thiết kế)
+### Phần E: màn hình chờ và chữ đầu trang
 
-- Màn hình chờ tối đa 1,5 s, chỉ lần đầu vào site trong phiên (`sessionStorage`). Khi đó mục "Tùy chọn hiển thị" trong `/privacy` đúng trở lại; viết lại cho khớp.
-- Chữ hero và nút Đặt bàn hiện ngay khi tải; hiệu ứng chỉ dùng `transform`, không bắt đầu từ opacity 0.
+- Màn hình chờ giữ thời lượng và âm thanh của lần đầu. Trình duyệt ghi thời điểm bắt đầu chạy vào `localStorage` và dùng chung mốc đó cho mọi trang và ngôn ngữ. Khi tải lại trong 24 giờ, script trong HTML ẩn màn hình chờ trước khung hình đầu tiên. Khi không đọc được mốc hợp lệ, màn hình chờ vẫn chạy.
+- Khi bỏ qua màn hình chờ, hiệu ứng vào của hero bắt đầu ngay và trình duyệt không yêu cầu âm thanh màn hình chờ.
 
 ### Phần F: font (chưa làm; đổi giao diện, cần duyệt)
 
@@ -143,7 +143,7 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 | 003-AC-05 | Đã deploy phần B; bật *Emulate prefers-reduced-motion* hoặc `saveData` | Tải `/` | Không có request video; poster hiện | M |
 | 003-AC-06 | Đã deploy phần B | Mở `/` trên Chrome máy tính, và trên iPhone không có chip AV1 | Chrome tải bản AV1; iPhone tải bản H.264 720p | M |
 | 003-AC-07 | Đã deploy phần C, D | Gọi cùng một URL `/_next/image?…` hai lần | Lần hai `cf-cache-status: HIT` | E |
-| 003-AC-08 | Đã deploy phần E | Search Console → Test live URL `/` | Ảnh chụp thấy chữ hero và nút Đặt bàn | E |
+| 003-AC-08 | Hai bản production build trước và sau, Chrome 390 px (CPU chậm 4 lần) và 1440 px, 1,6 Mbps, trễ 150 ms | Đo 3 lượt lần đầu và lần tải lại `/`, kiểm bỏ qua ở `/menu` và `/en` | Trung vị lần đầu lệch tối đa 0,3 s. Lần tải lại không có khung hình màn hình chờ và thấy nội dung sớm hơn ít nhất 2 s. CLS không tăng | M |
 | 003-AC-09 | Production (phần A) | Xem HTML trang bất kỳ | Preload ảnh nền có `fetchPriority="high"`; logo qua `/_next/image` với `sizes`, không preload | E |
 
 ## 9. Ngoài phạm vi
@@ -165,7 +165,6 @@ Phần A: M1. Phần B–H: M3 ([lộ trình](../../plan/roadmap.md#m3-tốc-đ�
 
 ## 12. Câu hỏi mở
 
-- [CẦN XÁC NHẬN: chủ quán và `kennle04` duyệt màn hình chờ ngắn hơn và chữ hero hiện ngay (phần E)]
 - [CẦN XÁC NHẬN: duyệt đổi subset font (phần F, lệch kerning nhẹ)]
 
 ## Lịch sử thay đổi

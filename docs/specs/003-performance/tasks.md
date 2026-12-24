@@ -1,6 +1,6 @@
 # 003: Tốc độ trang, việc
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-15 · Liên quan: [spec.md](spec.md), [plan.md](plan.md), [Tiến độ](../../plan/progress.md), [Hiệu năng: số đo](../../dev/perf.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [spec.md](spec.md), [plan.md](plan.md), [Tiến độ](../../plan/progress.md), [Hiệu năng: số đo](../../dev/perf.md)
 
 ## Chuẩn bị
 
@@ -42,10 +42,9 @@
 - [ ] 003-T42 `images.formats` AVIF + WebP; theo dõi CPU VPS lần đầu
 - [ ] 003-T41 Rà `sizes` của gallery và menu
 
-## Phần E, F: cần duyệt
+## Phần E, F: màn hình chờ và font
 
-- [ ] 003-T50 Màn hình chờ tối đa 1,5 s, chỉ lần đầu trong phiên; chữ hero hiện ngay · AC: 003-AC-08 · chủ quán và `kennle04` duyệt video trước/sau
-- [ ] 003-T51 Sửa mục "Tùy chọn hiển thị" ở `/privacy` cho khớp hành vi màn hình chờ
+- [x] 003-T50 Màn hình chờ chỉ phát một lần trong 24 giờ khi dùng được `localStorage` · AC: 003-AC-08 · kiểm trên production build tại máy dev
 - [ ] 003-T52 Font một subset mỗi weight · chờ duyệt
 
 ## Phần G, H

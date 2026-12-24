@@ -65,7 +65,7 @@ Short forms: `A/` = `src/app/[locale]/`, `N/` = `src/components/sites/nokto/`, `
 - A new page also needs `seo/sitemap-pages.json`, `src/seo/page-meta.ts` and `ci/smoke-test.sh`.
 - `POST /api/reservation` sends real email when SMTP is configured. Block POST requests in automated browser checks.
 - When running a production build locally, set `HOSTNAME=localhost`; `127.0.0.1` causes a redirect loop.
-- The splash screen covers the page for about 4.5 seconds. Wait 6 seconds before measuring or taking screenshots.
+- The splash plays on the first full page load in a 24-hour period across the site. Clear its localStorage entry to test that first visit. Wait 6 seconds for the splash when taking a screenshot of that visit.
 
 ## Commands
 

@@ -71,10 +71,9 @@ function whenIdle(timeout: number) {
 }
 
 /**
- * Beer-fill splash on every full page load (client navigations keep the layout, so it does not come back). It is the
- * first content in the server HTML and runs on CSS from first paint; the layout's script drives `data-splash` on the
- * root (see Preloader.module.css). Once hydrated it holds the full glass until the intro has played out and the page
- * is ready, then fades it and unmounts.
+ * Beer-fill splash for full page loads eligible under the layout's 24-hour window (see Preloader.module.css).
+ * The layout's script sets `data-splash` before first paint. Once hydrated, the splash holds the full glass
+ * until the intro has played out and the page is ready, then fades and unmounts.
  */
 export function Preloader() {
   const overlay = useRef<HTMLDivElement>(null);
@@ -101,6 +100,10 @@ export function Preloader() {
     };
 
     const current = state();
+    if (current === "done") {
+      queueMicrotask(unmount);
+      return () => { active = false; };
+    }
     if (current === null) {
       // The script did not run: the overlay is on its fixed CSS clock, so wait for its own fade.
       settled(element.getAnimations()).then(unmount);
@@ -115,7 +118,7 @@ export function Preloader() {
         .then(() => whenIdle(500))
         .then(leave);
     } else {
-      // The script's 6s cap already started the exit (or it ended): finish it.
+      // The script's 6s cap already started the exit: finish it.
       leave();
     }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");

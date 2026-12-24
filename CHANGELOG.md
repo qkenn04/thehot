@@ -4,6 +4,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- The opening animation plays once every 24 hours across the site when local storage is available.
 - Booking requests are emailed to the restaurant, with checks for past times and invalid phone numbers. The form opens on the first screen.
 - Events come from the restaurant's Instagram, with a page for each month.
 - New pages: beer garden, blog with Vietnamese and English posts, and FAQ.
