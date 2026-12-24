@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { getEventsDataDir } from "../../src/lib/events/config.ts";
 import { needsEventReview, parseEventPost, vietnamDay } from "../../src/lib/events/parse.ts";
 import { eventsFileSchema, parseArchiveMonth, type ParsedEvent } from "../../src/lib/events/schema.ts";
+import { isJpeg, readPoster, readStoredPosts } from "./posts.ts";
 import { recordEmptyStreak } from "./empty-streak.ts";
 import { fixturePosts, InstagramReadError, login, scrapePosts } from "./scrape.ts";
 
@@ -35,6 +36,7 @@ async function update(dir: string) {
   const signal = AbortSignal.timeout(180_000);
   const events = new Map<string, ParsedEvent>();
   let postsRead = 0;
+  let postsOpened = 0;
   let phase = "reading captions";
   let status = "ok";
 
@@ -46,14 +48,30 @@ async function update(dir: string) {
     const stored = await readArchive(root);
     phase = "validating review";
     const storedReview = await readReview(root);
+    phase = "validating posts";
+    const storedPosts = fixtureDir ? new Map() : await readStoredPosts(root);
     const saved = [...stored.values()].flatMap((month) => month.events);
     const byCode = new Map(saved.map((event) => [event.sourceUrl.split("/").filter(Boolean).at(-1), event]));
     const hidden = new Set(saved.filter((event) => event.hidden).map((event) => event.startsAt.slice(0, 10)));
     const candidates: { event: ParsedEvent; postedAt: number; loadImage: () => Promise<Uint8Array> }[] = [];
     const review: ReviewItem[] = [];
 
+    const archivedImages = new Map<string, Buffer | null>();
+    async function findArchivePoster(code: string) {
+      const cached = byCode.get(code);
+      if (!cached) return undefined;
+      if (archivedImages.has(code)) return archivedImages.get(code);
+      const path = join(archiveMonthDir(root, cached.startsAt.slice(0, 7)), "images", cached.imageFile);
+      const image = await readPoster(path, signal);
+      archivedImages.set(code, image);
+      return image;
+    }
+
     phase = "reading captions";
-    for await (const post of fixtureDir ? fixturePosts(fixtureDir, signal) : scrapePosts(signal)) {
+    const posts = fixtureDir
+      ? fixturePosts(fixtureDir, signal)
+      : scrapePosts(signal, root, storedPosts, findArchivePoster, () => { postsOpened++; });
+    for await (const post of posts) {
       signal.throwIfAborted();
       postsRead++;
       const event = parseEventPost({ ...post, imageFile: `${post.code.toLowerCase()}.jpg` });
@@ -82,7 +100,9 @@ async function update(dir: string) {
       const cachedPath = cached && join(archiveMonthDir(root, cached.startsAt.slice(0, 7)), "images", cached.imageFile);
       let image: Uint8Array | undefined;
       let imageFile = cached?.imageFile;
-      if (cachedPath) {
+      if (cachedPath && !fixtureDir) {
+        image = archivedImages.get(event.id) ?? undefined;
+      } else if (cachedPath) {
         try {
           image = await readFile(cachedPath, { signal });
         } catch (error) {
@@ -100,7 +120,7 @@ async function update(dir: string) {
           }
         }
       }
-      if (image.length < 4 || image[0] !== 0xff || image[1] !== 0xd8) throw new Error("Invalid JPEG");
+      if (!isJpeg(image)) throw new Error("Invalid JPEG");
       posters.set(imageFile, image);
       events.set(event.id, { ...event, imageFile });
     }
@@ -140,11 +160,12 @@ async function update(dir: string) {
     const added = publish.reduce((count, [slug, file]) => count + file.events.length - (stored.get(slug)?.events.length ?? 0), 0);
     await notifyEvents(added, toReview);
   } catch (error) {
-    status = error instanceof InstagramReadError ? error.message : signal.aborted ? "timeout" : `failed while ${phase}`;
+    const message = (error instanceof Error ? error.message : String(error)).split(/\r?\n/, 1)[0];
+    status = error instanceof InstagramReadError ? message : signal.aborted ? `timeout while ${phase}` : `failed while ${phase}: ${message}`;
   }
 
   const durationMs = Math.round(performance.now() - started);
-  const summary = `[events-worker] status=${JSON.stringify(status)} postsRead=${postsRead} events=${events.size} durationMs=${durationMs}`;
+  const summary = `[events-worker] status=${JSON.stringify(status)} postsRead=${postsRead} postsOpened=${postsOpened} events=${events.size} durationMs=${durationMs}`;
   if (status === "ok") {
     console.info(summary);
     return 0;

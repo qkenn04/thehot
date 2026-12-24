@@ -1,8 +1,10 @@
 import { mkdir, readdir, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { Page } from "playwright-core";
-import { postCodePattern, type RawPost } from "../../src/lib/events/schema.ts";
+import type { Page, Response } from "playwright-core";
+import { postCodePattern } from "../../src/lib/events/schema.ts";
+
+import { readPosts, type CaptionedPost, type readStoredPosts } from "./posts.ts";
 
 const instagram = "https://www.instagram.com";
 const profileUrl = new URL("/thehot.dalat/", instagram);
@@ -49,10 +51,29 @@ async function checkAccess(page: Page) {
   }
 }
 
-async function openPage(page: Page, url: string) {
-  const response = await page.goto(url, { waitUntil: "domcontentloaded" });
+export async function openPage(page: Page, url: string) {
+  const pathname = new URL(url).pathname;
+  const httpError = (status: number) => new InstagramReadError(`Instagram trả HTTP ${status} khi mở ${pathname}`);
+  let failedStatus: number | undefined;
+  const observe = (response: Response) => {
+    const request = response.request();
+    if (response.status() >= 400 && request.isNavigationRequest() && request.frame() === page.mainFrame()) {
+      failedStatus = response.status();
+    }
+  };
+  page.on("response", observe);
+  let response: Response | null;
+  try {
+    response = await page.goto(url, { waitUntil: "domcontentloaded" });
+  } catch (error) {
+    if (failedStatus !== undefined) throw httpError(failedStatus);
+    throw error;
+  } finally {
+    page.off("response", observe);
+  }
+  if (response && response.status() >= 400) throw httpError(response.status());
   await checkAccess(page);
-  if (!response?.ok() || new URL(page.url()).pathname !== new URL(url).pathname) {
+  if (!response?.ok() || new URL(page.url()).pathname !== pathname) {
     throw new InstagramReadError("Instagram không mở được trang yêu cầu");
   }
 }
@@ -94,8 +115,6 @@ async function readPost(page: Page, code: string) {
   }, { code, profileName: profileUrl.pathname.split("/")[1] });
 }
 
-type CaptionedPost = Omit<RawPost, "imageFile"> & { loadImage: () => Promise<Buffer> };
-
 export function profilePostCode(href: string | null): string | undefined {
   const url = href && URL.parse(href, profileUrl);
   if (!url || url.origin !== instagram) return undefined;
@@ -106,7 +125,13 @@ export function profilePostCode(href: string | null): string | undefined {
   return code && postCodePattern.test(code) ? code : undefined;
 }
 
-export async function* scrapePosts(signal: AbortSignal): AsyncGenerator<CaptionedPost> {
+export async function* scrapePosts(
+  signal: AbortSignal,
+  root: string,
+  stored: Awaited<ReturnType<typeof readStoredPosts>>,
+  archivePoster: (code: string) => Promise<Buffer | null | undefined>,
+  onOpen: () => void,
+): AsyncGenerator<CaptionedPost> {
   const browser = await openChrome(true);
   const closeBrowser = () => { void browser.close().catch(() => {}); };
   signal.addEventListener("abort", closeBrowser, { once: true });
@@ -134,17 +159,17 @@ export async function* scrapePosts(signal: AbortSignal): AsyncGenerator<Captione
 
     if (!codes.size) throw new InstagramReadError("Không tìm thấy liên kết đến bài ảnh của quán");
 
-    for (const code of codes) {
-      signal.throwIfAborted();
+    yield* readPosts(root, codes, stored, async (code) => {
+      onOpen();
       const { caption, postedAt, poster } = await readPost(page, code);
       if (!Number.isFinite(Date.parse(postedAt))) {
         throw new InstagramReadError(`Không đọc được ngày đăng bài ${code}`);
       }
 
-      yield {
+      return {
         code,
         caption,
-        postedAt,
+        postedAt: new Date(postedAt).toISOString(),
         loadImage: async () => {
           if (!poster || !/^https:\/\/[^/]+\.(?:cdninstagram\.com|fbcdn\.net)\//i.test(poster)) {
             throw new InstagramReadError(`Không tìm được poster bài ${code}`);
@@ -156,7 +181,7 @@ export async function* scrapePosts(signal: AbortSignal): AsyncGenerator<Captione
           return Buffer.from(await response.arrayBuffer());
         },
       };
-    }
+    }, archivePoster, signal);
   } finally {
     signal.removeEventListener("abort", closeBrowser);
     await browser.close();
