@@ -262,9 +262,14 @@ function FixedBrand({ inset }: { inset: boolean }) {
   return (
     <motion.div
       style={{ opacity }}
-      className={cx("section-pad section-pad-y fixed top-0 z-30", inset ? "left-(--wide-inset)" : "left-0")}
+      className={cx(
+        "section-pad section-pad-y pointer-events-none fixed top-0 z-30 has-focus-visible:opacity-100!",
+        inset ? "left-(--wide-inset)" : "left-0",
+      )}
     >
-      <BrandMark />
+      <div className="pointer-events-auto">
+        <BrandMark />
+      </div>
     </motion.div>
   );
 }

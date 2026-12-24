@@ -64,10 +64,17 @@
     text-rendering: optimizeLegibility;
   }
 
+  :root:has([data-floating-contact]) {
+    scroll-padding-bottom: calc(var(--floating-contact-clearance) + env(safe-area-inset-bottom));
+  }
+
+  :focus-visible {
+    scroll-margin-top: calc(var(--anchor-top) + 3.5rem);
+  }
+
   @media (width < 64rem) {
     :root:has([data-floating-contact]) {
       --floating-contact-clearance: 5.25rem;
-      scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
     }
   }
 

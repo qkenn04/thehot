@@ -11,6 +11,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 - Guest reviews from Google Maps on the home page.
 - New 404 page, contact bar and footer.
 - The intro plays the sound of a beer bottle being opened when the browser allows sound.
+- Moving through a page with the keyboard no longer leaves the selected link or button under the fixed logo, menu button or contact button.
 
 ## 2026-11
 
