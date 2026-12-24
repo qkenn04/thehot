@@ -3,6 +3,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  poweredByHeader: false,
   experimental: { globalNotFound: true },
   // Keeps the dev-mode badge out of source/local comparison screenshots.
   devIndicators: false,
@@ -15,6 +16,18 @@ const nextConfig: NextConfig = {
     // 4-hour default, matching the nginx cache lifetime of the originals in public/. File names don't change with
     // content yet, so keep this short enough that a replaced photo shows up within a week (or purge it on Cloudflare).
     minimumCacheTTL: 604800,
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
   },
   async redirects() {
     return [
