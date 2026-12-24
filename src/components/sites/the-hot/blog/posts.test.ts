@@ -23,6 +23,7 @@ describe("Blog menu prices", () => {
     ["dinner-with-friends-dalat", 1174000, [4], 1],
     ["dalat-beer-guide", 927000, [4], 1],
     ["dalat-group-dining-combos", 1832000, [4, 6], 2],
+    ["late-night-dining-dalat", 1115000, [4], 1],
   ] as const)("%s matches menu prices and its per-person amount", (slug, expectedTotal, people, tableCount) => {
     expect(postSlugs).toContain(slug);
     const post = getPost(slug);
@@ -68,6 +69,7 @@ it("lists the newest posts first per locale and keeps declaration order for ties
     "/en/blog/da-lat-group-dinner-nhau",
   ]);
   expect(getPosts("vi").map(({ href }) => href)).toEqual([
+    "/blog/late-night-dining-dalat",
     "/blog/dalat-evening-seating-guide",
     "/blog/dinner-with-friends-dalat",
     "/blog/dalat-beer-guide",

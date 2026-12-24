@@ -4,7 +4,7 @@ description: "Xem bảng giá bia, Strongbow, tháp Sapporo và gợi ý mồi n
 people: [4]
 perPerson: 231750
 published: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-24"
 ---
 
 Khoảng 19 giờ tối ở Đà Lạt, nhóm bạn bốn người vừa dạo phố xong và muốn tìm một quán bia Đà Lạt ngồi ngoài trời để uống vài chai rồi ăn nhẹ. Lúc này bạn cần đồ uống rõ giá, thêm vài đĩa mồi hợp khẩu vị để ngồi trò chuyện thoải mái. The Hot Beer Garden nằm ở 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt, mở cửa từ 16:30 đến 24:00 mỗi ngày, phục vụ bia, cider, tháp đồ uống và nhiều món nhắm.
@@ -51,7 +51,7 @@ Chia đều cho 4 người là 231.750 ₫ mỗi người, đã bao gồm VAT. N
 
 The Hot phục vụ từ 16:30 đến 24:00 hằng ngày tại 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt. Là một beer garden Đà Lạt có chỗ ngồi ngoài trời, quán bố trí sân khấu và màn hình lớn. Có tối DJ chơi nhạc, có tối có live show, nhân viên đôi khi lên sân khấu nhảy. Lịch các đêm diễn được đăng trên [trang chủ](/), bạn cũng có thể xem thêm thông tin tại [trang giới thiệu The Hot Beer Garden](/beer-garden).
 
-Trước khi ghé, bạn có thể [đặt bàn](/reservation) trực tuyến bằng cách chọn ngày, giờ, số khách, điền tên cùng số điện thoại (có ô ghi chú), hoặc gọi 0967 539 939, The Hot sẽ gọi lại để xác nhận.
+Trước khi ghé, bạn có thể [đặt bàn](/reservation) trực tuyến bằng cách chọn ngày, giờ, số khách, điền tên cùng số điện thoại (có ô ghi chú), hoặc gọi 0967 539 939, The Hot sẽ gọi lại để xác nhận. Nếu nhóm đi muộn, xem thêm bài [quán nhậu Đà Lạt về đêm](/blog/late-night-dining-dalat).
 
 ## Khách nói gì
 

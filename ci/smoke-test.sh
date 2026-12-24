@@ -51,7 +51,7 @@ const pairs = new Map(viPages.flatMap((path, index) => {
 }));
 const enBlogPosts = ["/en/blog/da-lat-beer-garden-guide", "/en/blog/da-lat-group-dinner-nhau", "/en/blog/da-lat-evening-table-guide"];
 const checks = [
-  ...[...viPages, ...enPages, ...enBlogPosts, "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/blog/dalat-evening-seating-guide", "/sitemap.xml", "/sitemap-events.xml"].map((path) => [path, 200]),
+  ...[...viPages, ...enPages, ...enBlogPosts, "/blog/dinner-with-friends-dalat", "/blog/dalat-beer-guide", "/blog/dalat-group-dining-combos", "/blog/dalat-evening-seating-guide", "/blog/late-night-dining-dalat", "/sitemap.xml", "/sitemap-events.xml"].map((path) => [path, 200]),
   ["/api/reservation", 405],
   ["/api/event-image/missing-poster.jpg", 404],
   ["/api/event-image/2026/12/missing-0123456789abcdef.jpg", 404],

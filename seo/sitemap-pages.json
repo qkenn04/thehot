@@ -153,7 +153,8 @@
         "public/sites/the-hot-beer-garden/images/space.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/friends.jpg",
-        "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg"
+        "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
+        "public/sites/the-hot-beer-garden/images/welcome.jpg"
       ]
     },
     {
@@ -202,6 +203,20 @@
         "src/seo/structured-data.ts",
         "messages/vi.json",
         "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/space.jpg"
+      ]
+    },
+    {
+      "path": "/blog/late-night-dining-dalat",
+      "sources": [
+        "src/app/[locale]/blog/late-night-dining-dalat/page.tsx",
+        "src/content/blog/index.json",
+        "src/content/blog/late-night-dining-dalat.md",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "messages/vi.json",
+        "public/sites/the-hot-beer-garden/images/welcome.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/space.jpg"
       ]
