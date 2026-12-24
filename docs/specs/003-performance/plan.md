@@ -1,6 +1,6 @@
 # 003: Tốc độ trang, kế hoạch kỹ thuật
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-10-15 · Liên quan: [spec.md](spec.md), [tasks.md](tasks.md), [Hiệu năng: số đo](../../dev/perf.md), [Triển khai](../../ops/deployment.md), [Mục lục ADR](../../adr/README.md) (ADR 0006, ADR 0008)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [spec.md](spec.md), [tasks.md](tasks.md), [Hiệu năng: số đo](../../dev/perf.md), [Triển khai](../../ops/deployment.md), [Mục lục ADR](../../adr/README.md) (ADR 0006, ADR 0008)
 
 ## 1. Tóm tắt cách làm
 
@@ -70,7 +70,7 @@ Xong 2026-10-15. Chính sách ở [spec phần C](spec.md#phần-c-cache-xong-20
 
 ### 2.5 Màn hình chờ và chữ hero (phần E)
 
-`SPLASH_SCRIPT` trong `src/app/layout.tsx` và `Preloader`: giới hạn 1,5 s; ghi `sessionStorage` để chỉ chạy lần đầu trong phiên. Hiệu ứng chữ hero chỉ `transform`. Cập nhật mục "Tùy chọn hiển thị" ở `src/components/sites/nokto/legal/content.ts` cho khớp. Quay video màn hình trước/sau để duyệt.
+`SPLASH_SCRIPT` trong `src/app/[locale]/layout.tsx` đọc mốc trong `localStorage` trước khi trình duyệt vẽ màn hình chờ. Nếu mốc còn trong 24 giờ, script đặt `data-splash="done"` để CSS ẩn màn hình chờ và cho hiệu ứng hero bắt đầu. Script ghi mốc khi hiệu ứng bắt đầu chạy. Khi bỏ qua, `Preloader` gỡ màn hình chờ trước khi khởi tạo âm thanh.
 
 ## 3. Thay đổi kéo theo
 
@@ -79,7 +79,6 @@ Xong 2026-10-15. Chính sách ở [spec phần C](spec.md#phần-c-cache-xong-20
 | Số đo | Mỗi lần đo | [Hiệu năng: số đo](../../dev/perf.md), [tiến độ](../../plan/progress.md#đo-lường) |
 | Vận hành | Header cache ở reverse proxy; Cloudflare rule | Repo hạ tầng; [Triển khai](../../ops/deployment.md) |
 | Quy ước repo | Đổi nội dung tệp `public/` thì đổi tên; lỡ giữ tên thì purge URL trên Cloudflare | README; [Triển khai, mục 6.4](../../ops/deployment.md#64-thay-ảnh-hoặc-video-giữ-nguyên-tên) |
-| Quyền riêng tư | Màn hình chờ dùng `sessionStorage` (phần E) | `/privacy`, [004](../004-analytics/spec.md) |
 | Sitemap | Đổi tên file video | `seo/sitemap-pages.json` |
 
 ## 4. Thứ tự làm
@@ -92,7 +91,7 @@ Xong 2026-10-15. Chính sách ở [spec phần C](spec.md#phần-c-cache-xong-20
 | 4 | Video bước nhanh: faststart, giữ âm thanh (B1) | Chủ quán chọn B1 (2026-10-15) | gộp vào bước 6 (bản encode đã faststart) | — |
 | 5 | Ảnh: `minimumCacheTTL` (xong, PR #9), AVIF, `sizes` | Không | 1–2 giờ | Revert |
 | 6 | Video encode + `HeroVideo` hoãn tải | Chủ quán chọn CRF 48 / 27 và phát trên điện thoại (2026-10-15) | 3–4 giờ; PR #16 | Revert PR (`main.mp4` còn trong git) |
-| 7 | Màn hình chờ + chữ hero | Có (thiết kế) | 2–3 giờ | Revert |
+| 7 | Màn hình chờ một lần trong 24 giờ | Đã duyệt 2026-12-24 | 2–3 giờ | Revert |
 | 8 | Font một subset | Có (giao diện) | chưa ước lượng | Revert |
 | 9 | JS/INP | Tuỳ kết quả đo | 2–4 giờ | Revert |
 | 10 | `web-vitals` → Umami | Sau [004](../004-analytics/plan.md) | 1 giờ | Revert |

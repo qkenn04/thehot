@@ -47,7 +47,18 @@ Carousel `/beer-garden` dùng DOM và `next/image`. Trình duyệt tải ảnh t
 
 ### Âm thanh màn hình chờ (2026-12-24)
 
-`beer-open.v1.m4a` có 65.305 byte theo `wc -c`. Trình duyệt yêu cầu file với ưu tiên thấp sau khi màn hình chờ gắn vào trang. Chế độ giảm chuyển động bỏ qua request. Tổng dung lượng tải sau thay đổi chưa được đo lại.
+`beer-open.v1.m4a` có 65.305 byte theo `wc -c`. Trình duyệt yêu cầu file với ưu tiên thấp sau khi màn hình chờ gắn vào trang. Chế độ giảm chuyển động và lần tải lại bỏ qua màn hình chờ đều bỏ qua request. Tổng dung lượng tải sau thay đổi chưa được đo lại.
+
+### Tải lại sau màn hình chờ (2026-12-24)
+
+Chrome, production build trên máy dev, mạng 1,6 Mbps với độ trễ 150 ms, tắt HTTP cache. CPU chậm 4 lần ở 390 px và giữ tốc độ gốc ở 1440 px. Trung vị của 3 lượt mỗi ô, từ lúc bắt đầu tải đến khung hình đầu tiên có nội dung và màn hình chờ đã biến mất hoàn toàn.
+
+| Trang chủ | Lần đầu trước → sau | Tải lại trước → sau | Khung hình có màn hình chờ khi tải lại sau sửa |
+|---|---:|---:|---:|
+| 390 px | 4,443 → 4,429 s | 4,360 → 1,084 s | 0/3 lượt có màn hình chờ |
+| 1440 px | 4,156 → 4,154 s | 4,095 → 1,140 s | 0/3 lượt có màn hình chờ |
+
+CLS trung vị bằng 0 ở cả hai bản. Trong các lượt đo tại 1440 px, mỗi bản có một lượt vào lần đầu với CLS 0,0035. Tải lại và chuyển sang `/menu` hoặc `/en` trong cùng phiên đều bỏ qua yêu cầu âm thanh màn hình chờ.
 
 Cập nhật cột "Trạng thái" ở [yêu cầu phi chức năng](../product/nfr.md) sau mỗi lần đo.
 
@@ -63,7 +74,7 @@ Tính tới 2026-10-15.
 | Video about và kitchen | about 11,5 MB (H.264) / 8,2 MB (AV1), 53 s; kitchen 9,1 / 5,1 MB, 22 s; đã faststart | `ffprobe` | Đã có bản AV1, chỉ tải trên màn hình lớn và khi không bật giảm chuyển động |
 | Font | Ngoài 5 file được preload, CSS còn tải Be Vietnam Pro 500 và 600 (3 subset) khoảng 110 KiB; subset `latin-ext` tải vì ký tự tiếng Việt nằm ở cả hai unicode-range | PageSpeed | Không đổi ở PR #4 (mục 5) |
 | Cache | Trước 2026-10-15: file trong `public/` trả `Cache-Control: public, max-age=0` nên Cloudflare hỏi lại máy chủ mỗi lần; `/_next/image` không được Cloudflare cache (`DYNAMIC`); bộ nhớ ảnh đã tối ưu mất sau mỗi lần deploy. **Đã sửa 2026-10-15** (mục 4.1) | `curl -sI`, header `cf-cache-status` | Spec `003-performance` phần C, D; header ở nginx thuộc repo infra (PR #7 của `qkenn04/infra-qkenn`); Cloudflare do chủ quán cài |
-| Màn hình chờ | Giữ tối đa 6 s; chữ hero vào bằng hiệu ứng từ trong suốt | Speed Index 5,6 s | Cần duyệt thiết kế; spec `003-performance` |
+| Màn hình chờ | Màn hình chờ chỉ chạy một lần trong 24 giờ khi dùng được localStorage. Giữ thời lượng cũ cho lần đầu | Speed Index 5,6 s ở mốc 2026-10-14 | [Spec hiệu năng](../specs/003-performance/spec.md) |
 
 ### 4.1 Cache đã kiểm (2026-10-15)
 

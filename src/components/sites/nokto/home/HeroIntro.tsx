@@ -93,7 +93,7 @@ function HeroHeadline({ reduce }: { reduce: boolean }) {
 /**
  * Left column of the home page: logo, headline, copy and actions over a masked backdrop.
  * Every entrance is CSS, so it plays from first paint whatever hydration does. On a full page load the
- * server-rendered column (`data-load`) waits for the splash to start leaving. Clicking the logo on `/` bumps the page
+ * server-rendered column (`data-load`) waits when the splash is playing. Clicking the logo on `/` bumps the page
  * tick, which remounts the column and replays its entrance at once.
  */
 export function HeroIntro() {

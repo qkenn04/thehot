@@ -1,7 +1,6 @@
 /*
- * The splash plays on every full page load. It shows by default and is the first markup in the body, so it is in the
- * very first painted frame, and it runs on CSS, so nothing waits for hydration. The layout's script (just before it)
- * steps the root's `data-splash` through:
+ * The splash shows by default and runs on CSS from first paint. The layout's script just before it sets
+ * the root's `data-splash` to "done" immediately if the splash played in the last 24 hours. Otherwise it steps through:
  * - "wait": the intro holds its first frame until that frame is on screen; the first layout of the page underneath
  *   can take a while on a slow phone, and the intro would otherwise be part-way through when it first shows.
  * - "play": the intro runs (rise 0.15–2.4s), then the glass idles full until the Preloader sees the page hydrated.

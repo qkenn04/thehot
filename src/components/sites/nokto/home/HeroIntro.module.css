@@ -94,8 +94,8 @@
 }
 
 /*
- * The whole hero enters on CSS from first paint, so hydration landing late changes nothing. On a full page load the
- * splash covers the server-rendered column (`data-load`), so its entrance (the beer pour inside it too) is paused
+ * The whole hero enters on CSS from first paint, so hydration landing late changes nothing. When the splash plays, it
+ * covers the server-rendered column (`data-load`), so its entrance (the beer pour inside it too) is paused
  * until the splash starts to leave; without scripts the splash leaves at a fixed 2.6s and the entrance is delayed to
  * match (--hero-offset). The logo replay and client navigations render without `data-load` and start at once.
  */

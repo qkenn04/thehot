@@ -1,6 +1,6 @@
 # Yêu cầu phi chức năng
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Đặc tả sản phẩm](spec.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Số đo hiệu năng](../dev/perf.md), [Kiểm thử](../dev/testing.md), [Mô hình đe doạ](../security/threat-model.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Đặc tả sản phẩm](spec.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Số đo hiệu năng](../dev/perf.md), [Kiểm thử](../dev/testing.md), [Mô hình đe doạ](../security/threat-model.md), [Triển khai](../ops/deployment.md)
 
 File này là **ngân sách**: ngưỡng phải đạt và cách đo. Số đo thật nằm ở [dev/perf.md](../dev/perf.md); ở đây chỉ ghi kết quả gần nhất.
 
@@ -20,7 +20,7 @@ File này là **ngân sách**: ngưỡng phải đạt và cách đo. Số đo t
 | Mã | Chỉ số | Ngưỡng | Cách đo | Nguồn | Trạng thái |
 |---|---|---|---|---|---|
 | PERF-01 | Largest Contentful Paint (LCP) | < 2,5 s | PageSpeed Mobile; field data khi có | Ngưỡng "tốt" của Core Web Vitals | Chưa đạt (2026-10-14: 2,9 s, trước PR #4); sau PR #4: Chưa đo |
-| PERF-02 | Cumulative Layout Shift (CLS) | < 0,1 | PageSpeed Mobile | Ngưỡng "tốt" của Core Web Vitals | Đạt (2026-10-14: 0) |
+| PERF-02 | Cumulative Layout Shift (CLS) | < 0,1 | PageSpeed Mobile | Ngưỡng "tốt" của Core Web Vitals | Đạt (2026-10-14: 0). Kiểm lab màn hình chờ ngày 2026-12-24: trung vị 0 ([số đo](../dev/perf.md#tải-lại-sau-màn-hình-chờ-2026-12-24)) |
 | PERF-03 | Interaction to Next Paint (INP), dữ liệu khách thật; trong lúc chưa có field data dùng Total Blocking Time (TBT) giả lập | INP < 200 ms; TBT < 200 ms | INP: Cloudflare Web Analytics, Search Console; TBT: PageSpeed Mobile | Ngưỡng "tốt" của Core Web Vitals | TBT đạt (2026-10-14: 40 ms); INP: Chưa đo |
 | PERF-04 | Điểm Performance của PageSpeed Mobile | Không thấp hơn lần đo trước, trừ khi PR ghi lý do | PageSpeed Mobile trước và sau PR có ảnh hưởng hiệu năng | Giữ mức đã đạt; điểm PageSpeed dao động giữa các lần chạy nên lấy trung vị 3 lần | Mốc 90 (2026-10-14) |
 

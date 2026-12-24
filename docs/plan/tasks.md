@@ -1,6 +1,6 @@
 # Việc sắp làm
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Lộ trình](roadmap.md), [Tiến độ](progress.md), [Mục lục spec](../specs/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Lộ trình](roadmap.md), [Tiến độ](progress.md), [Mục lục spec](../specs/README.md)
 
 Mốc đang làm: đóng M1; M2, M3 chờ câu trả lời, ảnh và số đo; M5 làm liên tục ([lộ trình](roadmap.md)). Việc chi tiết của từng tính năng nằm trong `tasks.md` của spec; ở đây chỉ trỏ tới.
 
@@ -73,7 +73,7 @@ Mỗi câu chặn việc ghi ở cột "Chặn"; chưa có câu trả lời thì
 | Q8 | Xác nhận SSL/TLS Full (strict) trong Cloudflare | Đóng M1 | TK02 | 2026-10-14 |
 | Q9 | Điện thoại: phát video hero (hoãn tải) hay chỉ hiện poster? Đề xuất: phát. **Trả lời 2026-10-15: phát, hoãn tải** | 003 phần B | — (PR #16) | 2026-10-14 |
 | Q10 | Duyệt chất lượng video sau encode. **Trả lời 2026-10-15: AV1 CRF 48, H.264 720p CRF 27** | 003 phần B | — (PR #16) | khi có bản encode |
-| Q11 | Duyệt màn hình chờ ngắn hơn và chữ hero hiện ngay (cùng `kennle04`) | 003 phần E | 003-T50 | khi có bản thử |
+| Q11 | **Trả lời 2026-12-24**: giữ thời lượng lần đầu, bỏ qua màn hình chờ trong 24 giờ tiếp theo | 003 phần E | 003-T50 | 2026-12-24 |
 | Q12 | Duyệt đổi subset font (lệch kerning nhẹ) | 003 phần F | 003-T52 | 2026-10-14 |
 | Q13 | Thông tin cho hỏi đáp: chỗ để xe, nhóm đông tối đa bao nhiêu người | 002 phần F | 002-T40 | 2026-10-14 |
 | Q14 | Các câu hỏi về analytics (tài khoản GA4, thời gian lưu, ai xem số liệu, chữ banner, `/privacy`, Cloudflare Web Analytics) | 004 | 004-T02 | 2026-10-14 |
