@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { cx } from "../ui";
 import { Backdrop } from "./Backdrop";
 import styles from "./Preloader.module.css";
+import { startSplashFizz } from "./splashFizz";
 import { SPLASH_LOGO } from "./splashLogo";
 
 // Bubble positions in % of the beer, size in px, rise duration and (negative) phase in seconds.
@@ -117,8 +118,29 @@ export function Preloader() {
       // The script's 6s cap already started the exit (or it ended): finish it.
       leave();
     }
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sound = startSplashFizz({
+      gestures: window,
+      reducedMotion: motion.matches,
+      state: () => document.hidden ? "done" : state(),
+      createContext: () => new AudioContext(),
+    });
+    const observer = new MutationObserver(sound.update);
+    observer.observe(root, { attributeFilter: ["data-splash"] });
+    const stopIfHidden = () => {
+      if (document.hidden) sound.stop();
+    };
+    const stopIfReduced = () => {
+      if (motion.matches) sound.stop();
+    };
+    document.addEventListener("visibilitychange", stopIfHidden);
+    motion.addEventListener("change", stopIfReduced);
     return () => {
       active = false;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", stopIfHidden);
+      motion.removeEventListener("change", stopIfReduced);
+      sound.stop();
     };
   }, []);
 

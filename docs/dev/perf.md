@@ -1,6 +1,6 @@
 # Hiệu năng: số đo
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Yêu cầu phi chức năng](../product/nfr.md), [Kiểm thử](testing.md), [ADR 0006](../adr/0006-prioritize-lcp-with-fetchpriority.md), [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Yêu cầu phi chức năng](../product/nfr.md), [Kiểm thử](testing.md), [ADR 0006](../adr/0006-prioritize-lcp-with-fetchpriority.md), [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)
 
 Chỉ chứa số **đã đo**, kèm cách đo. Ngân sách (mục tiêu) nằm ở [yêu cầu phi chức năng](../product/nfr.md#2-hiệu-năng-core-web-vitals-trên-điện-thoại). Kế hoạch tối ưu chi tiết thuộc spec `003-performance`.
 
@@ -44,6 +44,10 @@ Trace Chrome chậm CPU 4× cho thấy hai lượt upload ảnh JPEG chiếm 78,
 ### Gallery một ảnh trên mỗi thẻ (2026-12-17)
 
 Carousel `/beer-garden` dùng DOM và `next/image`. Trình duyệt tải ảnh theo vị trí cuộn và giữ chỗ theo tỷ lệ 3/4. Motion xử lý kéo ngang và đưa thẻ về giữa. Đo lại bằng `tools/score` toàn trang, trung vị 3 lần ở cỡ điện thoại trên bản build production cục bộ: TBT 22 ms, LCP 1.581,182 ms, CLS 0.
+
+### Âm thanh màn hình chờ (2026-12-24)
+
+`beer-open.v1.m4a` có 65.305 byte theo `wc -c`. Trình duyệt yêu cầu file với ưu tiên thấp sau khi màn hình chờ gắn vào trang. Chế độ giảm chuyển động bỏ qua request. Tổng dung lượng tải sau thay đổi chưa được đo lại.
 
 Cập nhật cột "Trạng thái" ở [yêu cầu phi chức năng](../product/nfr.md) sau mỗi lần đo.
 
