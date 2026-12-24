@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { cx } from "../ui";
 import { Backdrop } from "./Backdrop";
 import styles from "./Preloader.module.css";
+import { playSplashFizz, startSplashFizz } from "./splashFizz";
 import { SPLASH_LOGO } from "./splashLogo";
 
 // Bubble positions in % of the beer, size in px, rise duration and (negative) phase in seconds.
@@ -117,8 +118,36 @@ export function Preloader() {
       // The script's 6s cap already started the exit (or it ended): finish it.
       leave();
     }
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const liquid = element.querySelector(`.${styles.liquid}`);
+    const crest = liquid?.querySelector(`.${styles.crest}`);
+    const sound = startSplashFizz({
+      gestures: window,
+      reducedMotion: motion.matches,
+      state: () => document.hidden ? "done" : state(),
+      elapsed: () => {
+        const time = (liquid?.getAnimations()[0] ?? crest?.getAnimations()[0])?.currentTime;
+        return typeof time === "number" ? time / 1000 : 2.4;
+      },
+      createContext: () => new AudioContext(),
+      play: playSplashFizz,
+    });
+    const observer = new MutationObserver(sound.update);
+    observer.observe(root, { attributeFilter: ["data-splash"] });
+    const stopIfHidden = () => {
+      if (document.hidden) sound.stop();
+    };
+    const stopIfReduced = () => {
+      if (motion.matches) sound.stop();
+    };
+    document.addEventListener("visibilitychange", stopIfHidden);
+    motion.addEventListener("change", stopIfReduced);
     return () => {
       active = false;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", stopIfHidden);
+      motion.removeEventListener("change", stopIfReduced);
+      sound.stop();
     };
   }, []);
 

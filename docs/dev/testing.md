@@ -1,6 +1,6 @@
 # Kiểm thử
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
 
 Chạy `npm test` để kiểm dữ liệu, API với SMTP giả và mẫu thư bằng Vitest. Lớp bảo vệ là các bước kiểm tĩnh (lint, typecheck, guard sitemap), build, và **smoke test trên chính image sẽ được deploy**. Hiệu năng, SEO và giao diện được kiểm tay, có ghi lại. Tính tới 2026-10-14.
 
@@ -179,6 +179,7 @@ Sau deploy một PR chạm phần tương ứng:
 - [ ] Đổi JSON-LD hoặc thông tin quán: `node scripts/rich-results/check.mjs` thoát mã 0 ([mục 3.2](#32-rich-results-test-script-đọc-kết-quả)), đọc các cảnh báo trong `issues`; không chạy được script thì mở https://search.google.com/test/rich-results.
 - [ ] Thêm hoặc đổi ảnh: alt tả đúng thứ có trong ảnh, ảnh trang trí `alt=""` ([002-AC-07](../specs/002-onpage-seo/spec.md#8-tiêu-chí-nghiệm-thu)). Lint chỉ bắt thẻ thiếu hẳn `alt`, không bắt alt rỗng hay alt sai lấy từ dữ liệu. Trên từng trang, DevTools → Console: `[...document.images].filter((img) => !img.hasAttribute("alt"))` trả mảng rỗng; `[...document.images].filter((img) => img.getAttribute("alt") === "")` chỉ còn ảnh trang trí. Console đọc trang sau khi JavaScript chạy, nên ảnh của màn hình chờ đã bị gỡ không còn trong danh sách.
 - [ ] Đổi phần ảnh hưởng tải trang: PageSpeed Mobile 3 lần, ghi trung vị vào [perf.md](perf.md).
+- [ ] Đổi tiếng màn hình chờ: tải lại trang và nghe tiếng sủi nhỏ theo mức bia nếu trình duyệt cho phát; nếu bị chặn, chạm trước khi màn hình chờ biến mất để nghe từ vị trí hiện tại. Tiếng tắt khi màn hình chờ rời đi hoặc khi chuyển tab. Bật giảm chuyển động thì màn hình chờ im lặng.
 - [ ] Đổi video hero: DevTools → Network (lọc `videos`, tắt cache) tải `/`: request `main.v2.*` chỉ có sau sự kiện `load` và sau màn hình chờ; bật *Emulate prefers-reduced-motion* thì không có request video ([003-AC-04, 003-AC-05](../specs/003-performance/spec.md#8-tiêu-chí-nghiệm-thu)).
 - [ ] Đổi trang hoặc nội dung: log stage Notify search engines trong Jenkins có `Google: sitemap … re-submitted` và `IndexNow: … submitted` (hoặc `received`) cho đúng các trang đổi. Stage vàng thì đọc dòng `WARNING`.
 - [ ] Trang hoàn toàn mới cần lên Google nhanh, hoặc bản sửa gấp: Search Console → URL Inspection → Request indexing (việc tay, ngoài phần tự động).
