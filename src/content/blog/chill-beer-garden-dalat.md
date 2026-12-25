@@ -3,8 +3,8 @@ title: "Quán nhậu chill Đà Lạt tại The Hot: món lai rai và giá bàn 
 description: "Tìm chỗ ngồi ngoài trời có nhạc ở Đà Lạt? Xem không khí The Hot Beer Garden, gợi ý món lai rai, giá bia và bảng tính tiền bàn 3 người."
 people: [3]
 perPerson: 308000
-published: "2026-12-28"
-updated: "2026-12-28"
+published: "2026-12-25"
+updated: "2026-12-25"
 ---
 
 Khoảng 17 giờ 30, nhóm ba người vừa xong lịch trình trong ngày, chưa cần một bữa tối quá no, chỉ muốn kiếm một quán nhậu chill Đà Lạt để ngồi ngoài trời, gọi vài món lai rai và nói chuyện. Nếu bạn đang tìm một [quán nhậu Đà Lạt](/beer-garden) mở từ chiều muộn đến khuya, The Hot Beer Garden ở 28 Sương Nguyệt Ánh, P. Lâm Viên là lựa chọn đáng ghé. Quán mở cửa từ 16:30 đến 24:00 mỗi ngày, đủ thời gian để cả nhóm ngồi thong thả.
