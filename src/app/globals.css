@@ -108,7 +108,11 @@
 
   @media (width >= 2400px) {
     html {
-      --wide-inset: calc((100vw - 116rem) / 2);
+      --wide-inset: calc((100% - 116rem) / 2);
+    }
+
+    html:has([data-full-bleed]):not(:has(#primary-menu)) {
+      --wide-inset: 0px;
     }
   }
 
@@ -198,6 +202,9 @@
   @media (width >= 80rem) {
     padding-inline: 6rem;
   }
+  @media (width >= 2400px) {
+    padding-inline: max(6rem, var(--wide-inset) + 6rem);
+  }
 }
 
 @utility section-pad-y {
@@ -254,6 +261,15 @@
   }
   @media (width >= 64rem) {
     padding-block: 12rem;
+  }
+}
+
+@utility content-frame {
+  margin-inline: auto;
+  max-width: 80rem;
+
+  @media (width >= 2400px) {
+    max-width: none;
   }
 }
 

@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import { trackAttrs } from "@/lib/analytics";
 import { EASE_CINEMA } from "../motion";
 import { addressForLocale, navMessage, site } from "../site";
-import { cx } from "../ui";
 import { Backdrop } from "./Backdrop";
 import { BrandMark, LOGO_SIZES } from "./BrandMark";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -260,16 +259,13 @@ function SiteNavigation() {
 }
 
 /** Logo pinned top-left on inner pages; it fades out over the first 90px of scrolling. */
-function FixedBrand({ inset }: { inset: boolean }) {
+function FixedBrand() {
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 90], [1, 0], { clamp: true });
   return (
     <motion.div
       style={{ opacity }}
-      className={cx(
-        "section-pad section-pad-y pointer-events-none fixed top-0 z-30 has-focus-visible:opacity-100!",
-        inset ? "left-(--wide-inset)" : "left-0",
-      )}
+      className="section-pad section-pad-y pointer-events-none fixed top-0 left-0 z-30 has-focus-visible:opacity-100!"
     >
       <div className="pointer-events-auto">
         <BrandMark />
@@ -286,7 +282,7 @@ export function PersistentChrome() {
     <header>
       <SiteNavigation />
       {!isHome && <Backdrop priority />}
-      {!isHome && <FixedBrand inset={pathname !== "/menu"} />}
+      {!isHome && <FixedBrand />}
     </header>
   );
 }

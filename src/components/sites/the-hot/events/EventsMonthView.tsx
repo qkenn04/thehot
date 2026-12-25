@@ -72,7 +72,7 @@ export function EventsMonthView({
         "bg-background pt-[8.5rem] pb-20 sm:pt-[10.5rem] md:pt-48 lg:pt-52 xl:pt-[13.25rem]",
       )}
     >
-      <div className="mx-auto max-w-[80rem]">
+      <div className="content-frame">
         <nav
           aria-label={tArchive("breadcrumbLabel")}
           className="type-label text-xs! mb-5 flex flex-wrap items-baseline gap-x-2 text-muted"

@@ -6,6 +6,8 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 - The menu now lists the blog with the main pages and links to the beer garden page, price list and FAQ at the bottom.
 
+- On very wide screens, every page except the flip book keeps its header, content, footer and open menu inside one centred frame.
+
 - On the Vietnamese home page, "ở Đà Lạt." now glows like a neon sign and the other section headings are plain white instead of sitting on coloured stickers.
 
 - The home page booking button plays a glass clink and beer fizz once every 24 hours when sound is allowed.
