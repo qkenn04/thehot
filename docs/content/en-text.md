@@ -373,7 +373,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `terms.sections.groups.body` | Liên hệ trực tiếp nếu đi theo nhóm đông, tổ chức dịp đặc biệt hoặc có yêu cầu về món ăn và chỗ ngồi. Báo trước các dị ứng thực phẩm để trao đổi với nhà hàng. | Contact the restaurant directly for large groups, special occasions, or food and seating requests. Tell the restaurant about any food allergies in advance. |  |
 | `terms.sections.prices.title` | Giá và ưu đãi | Prices and offers |  |
 | `terms.sections.prices.spend` | Mỗi khách thường chi khoảng 100.000 ₫ - 300.000 ₫. | Guests typically spend around 100.000 ₫ - 300.000 ₫ each. | Đoạn điều kiện khi khoảng chi tiêu được khai báo. |
-| `terms.sections.prices.body` | Giá trong bộ ảnh menu tính bằng VNĐ và đã bao gồm VAT. {beerOffer} Liên hệ The Hot để kiểm tra thực đơn và ưu đãi tại thời điểm ghé quán. | Prices in the menu images are in VND and include VAT. {beerOffer} Contact The Hot to check the menu and offers for your visit. |  |
+| `terms.sections.prices.body` | Giá trong thực đơn tính bằng VNĐ và đã bao gồm VAT. {beerOffer} Liên hệ The Hot để kiểm tra thực đơn và ưu đãi tại thời điểm ghé quán. | Menu prices are in VND and include VAT. {beerOffer} Contact The Hot to check the menu and offers for your visit. |  |
 
 ## Bảo mật thông tin (/privacy)
 
@@ -471,7 +471,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 
 | Khoá | Tiếng Việt | English | Ghi chú |
 | --- | --- | --- | --- |
-| `meta.home.title` | The Hot Beer Garden Đà Lạt \| Quán nhậu chill, bia lạnh | The Hot Beer Garden Da Lat \| Cold beer | 38 ký tự EN. |
+| `meta.home.title` | The Hot Beer Garden Đà Lạt \| Quán nhậu chill, bia lạnh | The Hot Beer Garden Da Lat \| Cold Beer, Food & Live Music | 57 ký tự EN. |
 | `meta.home.description` | Đà Lạt lên đèn, The Hot lên mood. Quán nhậu cho hội bạn: mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ 16:30. Đặt bàn: 0967 539 939. | Share bar bites and cold beer with friends over music at The Hot Beer Garden, 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30. Book at 0967 539 939. | 147 ký tự EN. |
 | `meta.home.socialTitle` | The Hot Beer Garden Đà Lạt \| Đà Lạt lên đèn, The Hot lên mood. | The Hot Beer Garden Da Lat \| Da Lat lights up | 45 ký tự EN. |
 | `meta.home.socialDescription` | Đà Lạt lên đèn, The Hot lên mood. Quán nhậu cho hội bạn: mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ 16:30. Đặt bàn: 0967 539 939. | Share bar bites and cold beer with friends over music at The Hot Beer Garden, 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30. Book at 0967 539 939. | 147 ký tự EN. |
