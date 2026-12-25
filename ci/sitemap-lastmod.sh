@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Writes src/generated/sitemap-lastmod.json: for every page in seo/sitemap-pages.json, the date of
+# the last commit that touched one of its "sources" or a "shared" file, or changed one of the
+# message keys it declares, e.g.
+#   { "/": "2026-10-14T09:39:54+07:00", "/about": "2026-10-12T15:02:11+07:00", ... }
 # src/app/sitemap.ts reads it at build time for <lastmod>; without the file it omits <lastmod>.
 #
 # Runs on the Jenkins agent before the Docker build, because .dockerignore keeps .git out of the
