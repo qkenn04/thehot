@@ -137,18 +137,18 @@ export function HeroIntro() {
                 {t("home.hero.editorial")}
               </Text>
             </div>
-            <div className={styles.enter} style={enter(16, 0.75, 0.8)}>
+            <div className={`${styles.enter} ${styles.story}`} style={enter(16, 0.75, 0.8)}>
               <Text tone="faded" measure="comfort" className={`max-lg:text-white/85 ${styles.body}`}>
                 {t("home.hero.body")}
               </Text>
             </div>
             <div className={styles.enter} style={enter(16, 0.95, 0.8)}>
-              <Stack direction="row" align="center" gap={6} wrap className="pt-2">
+              <Stack direction="row" align="center" gap={6} wrap className={`pt-2 ${styles.actions}`}>
                 <CheersButton href={site.cta.href} label={t("nav.reservation")} tracking={trackAttrs("booking_cta_click", { location: "hero" })} />
-                <ButtonLink href="/menu" variant="link">
+                <ButtonLink href="/menu" variant="link" className={styles.action}>
                   {t("home.hero.menu")}
                 </ButtonLink>
-                <ButtonLink href={site.mapHref} variant="link" target="_blank" rel="noreferrer" {...trackAttrs("social_click", { network: "google_maps" })}>
+                <ButtonLink href={site.mapHref} variant="link" className={styles.action} target="_blank" rel="noreferrer" {...trackAttrs("social_click", { network: "google_maps" })}>
                   {t("home.hero.directions")}
                 </ButtonLink>
               </Stack>
