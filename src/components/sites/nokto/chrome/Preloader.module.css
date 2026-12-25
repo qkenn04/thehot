@@ -7,12 +7,17 @@
 .overlay {
   position: fixed;
   inset: 0;
+  width: 100vw;
   z-index: 120;
   display: none;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   background: radial-gradient(circle farthest-corner at 50% 51%, #341c06, #110e0b 57.2%, #070709 114.4%);
+}
+
+:global(#the-hot-v6) {
+  width: 100vw !important;
 }
 
 :global([data-splash]) .overlay {
