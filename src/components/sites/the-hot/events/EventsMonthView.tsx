@@ -69,7 +69,7 @@ export function EventsMonthView({
       padY="none"
       className={cx(
         styles.archivePage,
-        "bg-background pt-[8.5rem] pb-20 sm:pt-[10.5rem] md:pt-48 lg:pt-52 xl:pt-[13.25rem]",
+        "pt-[8.5rem] pb-20 sm:pt-[10.5rem] md:pt-48 lg:pt-52 xl:pt-[13.25rem]",
       )}
     >
       <div className="content-frame">
