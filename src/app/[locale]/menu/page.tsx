@@ -12,7 +12,7 @@ export default async function MenuPage(props: LocaleProps) {
   const locale = await pageLocale(props);
   return (
     <>
-      <main id="main-content" className="relative w-full">
+      <main id="main-content" data-full-bleed="" className="relative w-full">
         <BreadcrumbJsonLd path="/menu" locale={locale} />
         <MenuBook />
       </main>

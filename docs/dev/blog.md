@@ -19,7 +19,7 @@ Trang danh sách và phần bài liên quan lọc theo ngôn ngữ rồi xếp t
 
 ## Bố cục bài viết
 
-Các khối chính có bề rộng tối đa và dùng chung trục giữa trên màn rộng. Tiêu đề và thân bài rộng tối đa `68ch`. Vùng danh sách blog, phần “Bài viết khác” và ảnh nền đầu trang rộng tối đa `80rem`. Từ `80rem`, ảnh nền mờ dần ở hai bên. Lưới danh sách và bài viết khác có tối đa ba cột, mỗi thẻ rộng tối đa `27rem`.
+Tiêu đề, thân bài và ảnh nền bài viết canh giữa ở mọi cỡ. Ảnh nền giới hạn `80rem` và mờ hai bên từ cỡ đó. Dưới `2400px`, danh sách blog và phần “Bài viết khác” rộng tối đa `80rem`, mỗi thẻ rộng tối đa `27rem`. Từ `2400px`, hai lưới dùng `content-frame` để lấp vùng nội dung của khung chung, rộng `104rem` sau khi trừ đệm hai bên. Lưới có tối đa ba cột.
 
 Khung ảnh trong thân bài và ảnh thẻ giữ bề rộng hiển thị trong giới hạn của ảnh gốc. Ảnh nền đầu trang có lớp phủ tối nên có thể phủ rộng hơn ảnh gốc.
 

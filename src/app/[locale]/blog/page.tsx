@@ -16,7 +16,7 @@ export default async function BlogIndexPage({ params }: LocaleProps) {
     <>
       <BreadcrumbJsonLd path="/blog" locale={locale} />
       <main id="main-content" className="section-pad relative bg-background pt-[8.5rem] pb-20 sm:pt-44 lg:pt-48 xl:pt-52">
-        <div className="mx-auto max-w-[80rem]">
+        <div className="content-frame">
           <BlogBreadcrumb />
           <Heading as="h1" level="h1" className="mb-10 leading-display! tracking-tight!">{locale === "en" ? "Blog" : "Bài viết"}</Heading>
           <BlogCards locale={locale} />
