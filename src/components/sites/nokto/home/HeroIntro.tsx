@@ -148,6 +148,9 @@ export function HeroIntro() {
                 <ButtonLink href="/menu" variant="link">
                   {t("home.hero.menu")}
                 </ButtonLink>
+                <ButtonLink href={site.mapHref} variant="link" target="_blank" rel="noreferrer" {...trackAttrs("social_click", { network: "google_maps" })}>
+                  {t("home.hero.directions")}
+                </ButtonLink>
               </Stack>
             </div>
           </Stack>

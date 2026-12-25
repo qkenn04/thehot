@@ -21,8 +21,8 @@ export const about = {
   heroImage: { src: hotImage("night.jpg"), alt: "Sân khấu và không khí buổi tối tại The Hot" } satisfies AboutImage,
   experienceBody: [
     "Đi hai người hay kéo nguyên hội, cứ chọn món mình thích rồi chia nhau cả bàn. Chuyện hôm nay, kế hoạch cuối tuần, cứ ngồi xuống là có thứ để nói.",
-    "Muốn biết tối nay có gì vui? Ghé Facebook The Hot Beer Garden Đà Lạt để xem chương trình và lịch nhạc của quán.",
   ],
+  experienceEvents: { before: "Muốn biết tối nay có gì vui? Xem ", link: "lịch sự kiện", after: " của quán." },
   quote: { text: "Mồi lên bàn. Hội lên mood.", attribution: "— The Hot Beer Garden" },
   gallery: [
     { src: hotImage("space.jpg"), alt: "Biểu diễn trên sân khấu The Hot", caption: "/ nhạc lên" },
@@ -54,7 +54,8 @@ export const aboutContent = {
     experience: { name: english.experience.name, role: english.experience.role },
     experienceImage: { ...about.experienceImage, alt: english.experience.image },
     heroImage: { ...about.heroImage, alt: english.hero.image },
-    experienceBody: [english.experience.first, english.experience.second],
+    experienceBody: [english.experience.first],
+    experienceEvents: { before: english.experience.eventsBefore, link: english.experience.eventsLink, after: english.experience.eventsAfter },
     quote: { text: english.quote.text, attribution: english.quote.attribution },
     gallery: about.gallery.map((item, index) => ({ ...item, ...[english.gallery.stage, english.gallery.food, english.gallery.bar][index] })),
     numbers: about.numbers.map((item, index) => ({ ...item, label: [english.numbers.address, english.numbers.hours, english.numbers.menu][index] })),
