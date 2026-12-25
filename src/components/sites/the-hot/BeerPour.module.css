@@ -9,19 +9,6 @@
   pointer-events: none;
 }
 
-.stream {
-  position: absolute;
-  top: 0;
-  left: var(--stream-at);
-  width: 10cqh;
-  height: 100%;
-  margin-left: -5cqh;
-  border-radius: 0 0 5cqh 5cqh;
-  background: linear-gradient(90deg, rgb(196 104 14 / 0.85), #f2a22c 28%, #ffe9b0 46%, #f7b53c 62%, rgb(196 104 14 / 0.85));
-  transform-origin: 50% 0;
-  clip-path: inset(0% 0% 100% 0%);
-}
-
 /* Taller than the parent so the slosh never uncovers a corner; parked fully below it when empty. */
 .liquid {
   position: absolute;
@@ -118,7 +105,7 @@
 }
 
 /*
- * Auto mode: the same pour without the stream, on CSS keyframes from first paint. Base styles are the full glass, so reduced motion
+ * Auto mode: the same pour on CSS keyframes from first paint. Base styles are the full glass, so reduced motion
  * (animation: none) shows it statically; `backwards` holds the empty state through the delay.
  */
 .auto .liquid {

@@ -14,7 +14,7 @@ type BeerPourProps = {
   delay?: number;
   /** Seconds for the level to reach the top. */
   duration?: number;
-  /** Where the stream falls and foam churns (the stream only shows in "follow" mode), in % of the width. */
+  /** Where the foam churns, in % of the width. */
   streamAt?: number;
 };
 
@@ -56,16 +56,7 @@ function pourVariants(duration: number) {
     cheers: { y: ["-8%", "8%", "0%"], transition: { duration: duration * 1.25, times: [0, 0.5, 1], ease: "easeOut" } },
     still: { y: "0%", transition: instant },
   };
-  const stream: Variants = {
-    rest: { clipPath: "inset(0% 0% 100% 0%)", scaleX: 1, transition: { duration: 0.15 } },
-    cheers: {
-      clipPath: ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)", "inset(100% 0% 0% 0%)"],
-      scaleX: [0.6, 1, 0.85, 0.3],
-      transition: { duration: duration * 0.95, times: [0, 0.12, 0.72, 1], ease: "easeOut" },
-    },
-    still: { clipPath: "inset(0% 0% 100% 0%)", transition: instant },
-  };
-  // Foam bloom where the stream hits the surface.
+  // Foam churning on the surface while the level rises.
   const churn: Variants = {
     rest: { opacity: 0, scale: 0.4, transition: { duration: 0.2 } },
     cheers: {
@@ -75,7 +66,7 @@ function pourVariants(duration: number) {
     },
     still: { opacity: 0, transition: instant },
   };
-  return { liquid, body, stream, churn };
+  return { liquid, body, churn };
 }
 
 function Bubbles() {
@@ -100,7 +91,6 @@ function FollowPour({ duration, streamAt }: { duration: number; streamAt: number
 
   return (
     <span aria-hidden className={`${styles.pour} ${styles.follow}`} style={{ "--stream-at": `${streamAt}%` } as CSSProperties}>
-      <motion.span variants={variants.stream} className={styles.stream} />
       <motion.span variants={variants.liquid} className={styles.liquid}>
         <span className={styles.head} />
         <motion.span variants={variants.body} className={styles.body}>
@@ -128,7 +118,7 @@ function AutoPour({ delay, duration, streamAt }: { delay: number; duration: numb
   );
 }
 
-/** Beer poured into its positioned parent: foam head, glossy liquid and rising carbonation; "follow" mode adds a stream. */
+/** Beer poured into its positioned parent: foam head, glossy liquid and rising carbonation. */
 export function BeerPour({ mode, delay = 0, duration = 0.7, streamAt = 86 }: BeerPourProps) {
   return mode === "auto" ? (
     <AutoPour delay={delay} duration={duration} streamAt={streamAt} />
