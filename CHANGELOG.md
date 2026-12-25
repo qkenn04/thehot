@@ -4,6 +4,8 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- On the Vietnamese home page, "ở Đà Lạt." now glows like a neon sign and the other section headings are plain white instead of sitting on coloured stickers.
+
 - The home page booking button plays a glass clink and beer fizz once every 24 hours when sound is allowed.
 
 - The new 2.6-second opening animation fades into the page and plays the bottle-opening sound when the browser allows it.

@@ -18,7 +18,7 @@ export function HomeIntro() {
           <div className={styles.headerCopy}>
             <Text variant="label" tone="accent" className={styles.sectionLabel}>{t("common.siteLabel")}</Text>
             <Heading as="h2" level="h1" id="home-intro-title" className={styles.sectionTitle}>
-              {english ? t("home.intro.title") : <>Quán nhậu ngoài trời cho hội bạn <span className={styles.titleSticker}>ở Đà Lạt.</span></>}
+              {english ? t("home.intro.title") : <>Quán nhậu ngoài trời cho hội bạn <span className={cx(styles.titleLine, styles.titleNeon)}>ở Đà Lạt.</span></>}
             </Heading>
           </div>
         </header>

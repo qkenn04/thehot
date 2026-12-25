@@ -71,24 +71,19 @@
 }
 
 /* Own line under the first words, so the title stays stacked. */
-.titleSticker {
-  display: flex;
+.titleLine {
+  display: block;
   width: fit-content;
-  align-items: center;
-  margin-top: 0.1em;
-  padding: 0 0.16em 0.08em;
-  border-radius: 0.035em;
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
-  box-shadow: 0.045em 0.05em 0 var(--hot-coral);
-  transform: rotate(-3deg);
   white-space: nowrap;
 }
 
-.titleStickerCoral {
-  background: var(--hot-coral);
-  box-shadow: 0.045em 0.05em 0 var(--color-accent);
-  transform: rotate(-2deg);
+.titleNeon {
+  margin-top: 0.14em;
+  padding: 0.04em 0 0.06em;
+  color: var(--color-accent);
+  text-shadow:
+    0 0 0.08em color-mix(in srgb, var(--color-accent) 40%, transparent),
+    0 0 0.32em color-mix(in srgb, var(--hot-coral) 45%, transparent);
 }
 
 .headerAside {
