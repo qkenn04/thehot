@@ -35,13 +35,17 @@ export const viewport: Viewport = {
 
 // The script checks the last splash before the overlay is parsed. When it plays, it holds the intro
 // ("wait") for the first frame, which also lays out the page underneath and can be slow. The Preloader
-// starts the exit once the page is ready. The 6s cap lets the page through if the app's scripts never
-// arrive. Without scripts the splash runs on its own clock.
+// hands off to V6 once the page is ready. The 6s cap lets the page through if V6 never starts.
 const SPLASH_SCRIPT = `(function () {
   const script = document.currentScript;
   const root = script.parentElement;
   const key = "thehot:splash-seen-at";
   const interval = 24 * 60 * 60 * 1000;
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.setAttribute("data-splash", "done");
+    return;
+  }
 
   try {
     const saved = localStorage.getItem(key);
@@ -54,6 +58,14 @@ const SPLASH_SCRIPT = `(function () {
   } catch {}
 
   root.setAttribute("data-splash", "wait");
+  const preload = document.createElement("link");
+  preload.id = "splash-v6-preload";
+  preload.addEventListener("load", () => preload.setAttribute("data-result", "loaded"), { once: true });
+  preload.addEventListener("error", () => preload.setAttribute("data-result", "failed"), { once: true });
+  preload.rel = "preload";
+  preload.as = "script";
+  preload.href = "/sites/the-hot-beer-garden/intro/the-hot-v6.v1.js";
+  document.head.append(preload);
 
   function painted() {
     if (!script.nextElementSibling) {
@@ -70,7 +82,9 @@ const SPLASH_SCRIPT = `(function () {
       localStorage.setItem(key, String(Date.now()));
     } catch {}
     setTimeout(function () {
-      if (root.getAttribute("data-splash") === "play") root.setAttribute("data-splash", "exit");
+      if (root.getAttribute("data-splash") === "play" && !document.getElementById("the-hot-v6")) {
+        root.setAttribute("data-splash", "exit");
+      }
     }, 6000);
   }
 

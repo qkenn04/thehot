@@ -96,25 +96,21 @@
 /*
  * The whole hero enters on CSS from first paint, so hydration landing late changes nothing. When the splash plays, it
  * covers the server-rendered column (`data-load`), so its entrance (the beer pour inside it too) is paused
- * until the splash starts to leave; without scripts the splash leaves at a fixed 2.6s and the entrance is delayed to
- * match (--hero-offset). The logo replay and client navigations render without `data-load` and start at once.
+ * until the splash starts to leave. Without scripts there is no splash, and the logo replay and client navigations
+ * render without `data-load`: all of these start at once.
  */
 :global([data-splash="wait"]) .intro[data-load] *,
 :global([data-splash="play"]) .intro[data-load] * {
   animation-play-state: paused;
 }
 
-:global([data-splash-root]:not([data-splash])) .intro[data-load] {
-  --hero-offset: 2.6s;
-}
-
 .enter {
-  animation: hero-enter var(--enter-duration) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--hero-offset, 0s) + var(--enter-delay)) backwards;
+  animation: hero-enter var(--enter-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay) backwards;
 }
 
 .backdrop {
   opacity: 0.35;
-  animation: hero-fade 1.6s cubic-bezier(0.22, 1, 0.36, 1) var(--hero-offset, 0s) backwards;
+  animation: hero-fade 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes hero-enter {
@@ -135,23 +131,23 @@
  * 300/14); browsers without linear() keep the overshooting cubic-bezier. Letters pass their stagger as --delay.
  */
 .opening {
-  animation: slogan-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--hero-offset, 0s) + 0.1s) backwards;
+  animation: slogan-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
 }
 
 .brandLetter {
-  animation: slogan-letter 0.75s calc(var(--hero-offset, 0s) + var(--delay)) backwards;
+  animation: slogan-letter 0.75s var(--delay) backwards;
   animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
   animation-timing-function: linear(0, 0.053, 0.184, 0.355, 0.537, 0.709, 0.856, 0.971, 1.053, 1.104, 1.129, 1.133, 1.123, 1.103, 1.08, 1.055, 1.033, 1.015, 1.001, 0.991, 0.985, 0.982, 0.982, 0.984, 0.987, 0.99, 0.993, 0.996, 0.999, 1, 1.002, 1.002, 1);
 }
 
 .moodSticker {
-  animation: slogan-sticker 0.7s calc(var(--hero-offset, 0s) + 0.48s) backwards;
+  animation: slogan-sticker 0.7s 0.48s backwards;
   animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
   animation-timing-function: linear(0, 0.05, 0.175, 0.34, 0.516, 0.683, 0.829, 0.945, 1.031, 1.087, 1.117, 1.127, 1.122, 1.107, 1.086, 1.064, 1.042, 1.023, 1.008, 0.997, 0.989, 0.985, 0.984, 0.984, 0.986, 0.989, 0.992, 0.994, 0.997, 0.999, 1, 1.001, 1);
 }
 
 .moodLetter {
-  animation: slogan-sticker-letter 0.8s calc(var(--hero-offset, 0s) + var(--delay)) backwards;
+  animation: slogan-sticker-letter 0.8s var(--delay) backwards;
   animation-timing-function: cubic-bezier(0.34, 1.6, 0.64, 1);
   animation-timing-function: linear(0, 0.082, 0.283, 0.537, 0.787, 0.997, 1.145, 1.227, 1.249, 1.226, 1.175, 1.111, 1.049, 0.998, 0.962, 0.942, 0.938, 0.944, 0.957, 0.973, 0.989, 1.001, 1.01, 1.015, 1.015, 1.014, 1.01, 1.006, 1.003, 0.999, 0.997, 0.996, 1);
 }

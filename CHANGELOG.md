@@ -4,6 +4,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- The new 2.6-second opening animation fades into the page and plays the bottle-opening sound when the browser allows it.
 - The FAQ now has 13 questions in both languages, with links to the price list, beer garden and event calendar.
 - The home page introduction links to the beer garden page in both languages.
 - The privacy policy explains how the browser remembers when the logo intro last played and describes cookies when Google Analytics is enabled or disabled.

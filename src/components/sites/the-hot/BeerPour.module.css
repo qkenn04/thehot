@@ -121,27 +121,23 @@
  * Auto mode: the same pour on CSS keyframes, from first paint. Base styles are the full glass, so reduced motion
  * (animation: none) shows it statically; `backwards` holds the empty state through the delay.
  */
-.auto {
-  --pour-start: calc(var(--hero-offset, 0s) + var(--pour-delay));
-}
-
 .auto .liquid {
   translate: 0 9%;
   animation:
-    pour-fill var(--pour-duration) cubic-bezier(0.3, 0.62, 0.35, 1) var(--pour-start) backwards,
-    pour-slosh calc(var(--pour-duration) * 0.85) ease-in-out var(--pour-start) backwards;
+    pour-fill var(--pour-duration) cubic-bezier(0.3, 0.62, 0.35, 1) var(--pour-delay) backwards,
+    pour-slosh calc(var(--pour-duration) * 0.85) ease-in-out var(--pour-delay) backwards;
 }
 
 .auto .body {
-  animation: pour-head calc(var(--pour-duration) * 1.25) ease-out var(--pour-start) backwards;
+  animation: pour-head calc(var(--pour-duration) * 1.25) ease-out var(--pour-delay) backwards;
 }
 
 .auto .stream {
-  animation: pour-stream calc(var(--pour-duration) * 0.95) ease-out var(--pour-start) backwards;
+  animation: pour-stream calc(var(--pour-duration) * 0.95) ease-out var(--pour-delay) backwards;
 }
 
 .auto .churn {
-  animation: pour-bloom calc(var(--pour-duration) * 0.95) ease-out var(--pour-start) backwards;
+  animation: pour-bloom calc(var(--pour-duration) * 0.95) ease-out var(--pour-delay) backwards;
 }
 
 @keyframes pour-fill {

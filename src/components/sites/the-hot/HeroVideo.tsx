@@ -198,10 +198,9 @@ export function HeroVideo({ sources, poster }: { sources: readonly ProbedVideoSo
   }, [tick, shown]);
 
   return (
-    <div className={cx("relative isolate h-full w-full bg-background", styles.frame)}>
+    <div data-splash-hero className={cx("relative isolate h-full w-full bg-background", styles.frame)}>
       {/*
         Visible at once and kept underneath: it is all there is until the video plays, and stays if it never does.
-        Eager with low fetch priority, so React does not preload it alongside the splash backdrop (ADR 0006).
       */}
       <Image
         src={poster}

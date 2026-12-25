@@ -1,6 +1,6 @@
 # 003: Tốc độ trang (Core Web Vitals)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Hiệu năng: số đo](../../dev/perf.md), [Mục lục ADR](../../adr/README.md) (ADR 0006, ADR 0008), [Lộ trình M3](../../plan/roadmap.md#m3-tốc-độ-vòng-2)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Hiệu năng: số đo](../../dev/perf.md), [Mục lục ADR](../../adr/README.md) (ADR 0006, ADR 0008), [Lộ trình M3](../../plan/roadmap.md#m3-tốc-độ-vòng-2)
 
 Tốc độ trên điện thoại ảnh hưởng tới xếp hạng và tới dữ liệu di động của khách. Spec này đặt mục tiêu đo được cho https://thehot.vn, ghi mốc đo ban đầu và liệt kê các thay đổi theo thứ tự lợi ích. Số đo chính thức (kèm cách đo) nằm ở [Hiệu năng: số đo](../../dev/perf.md); ở đây chỉ trích để giải thích.
 
@@ -87,8 +87,9 @@ Mọi thay đổi phải đo trước và sau; không sửa theo cảm tính.
 
 ### Phần E: màn hình chờ và chữ đầu trang
 
-- Màn hình chờ giữ thời lượng và âm thanh của lần đầu. Trình duyệt ghi thời điểm bắt đầu chạy vào `localStorage` và dùng chung mốc đó cho mọi trang và ngôn ngữ. Khi tải lại trong 24 giờ, script trong HTML ẩn màn hình chờ trước khung hình đầu tiên. Khi không đọc được mốc hợp lệ, màn hình chờ vẫn chạy.
-- Khi bỏ qua màn hình chờ, hiệu ứng vào của hero bắt đầu ngay và trình duyệt không yêu cầu âm thanh màn hình chờ.
+- V6 chạy 2,6 giây ở trang đầu tiên khách mở, kể cả trang con và bản tiếng Anh. Khi trình duyệt cho phép, tiếng khui bia tự phát một lần. Hình vẫn chạy khi tự phát tiếng bị chặn.
+- Trình duyệt ghi thời điểm bắt đầu chạy vào `localStorage` và dùng chung mốc cho mọi trang và ngôn ngữ. Tải lại trong 24 giờ hoặc bật giảm chuyển động thì bỏ qua intro và không tải file V6. Khi không đọc được mốc hợp lệ, intro vẫn chạy nếu khách chưa bật giảm chuyển động.
+- Lớp phủ tĩnh khớp khung đầu của V6. Khi V6 tan, khách thấy phần đầu của trang đang hiện lên. Script lỗi, treo hoặc tự dừng khi đổi tab thì lớp phủ được gỡ để khách dùng trang.
 
 ### Phần F: font (chưa làm; đổi giao diện, cần duyệt)
 
@@ -128,7 +129,7 @@ Không có API.
 | Máy tính giải mã được AV1 mượt, kể cả bằng CPU | Bản AV1 1080p |
 | Giảm chuyển động, tiết kiệm dữ liệu, mạng 2g | Poster, không video |
 | Video lỗi, hoặc trình duyệt chặn tự phát (ví dụ chế độ nguồn điện thấp trên iPhone) | Poster (luôn nằm dưới video, `loading="eager"`) |
-| JS tắt | Màn hình chờ chạy theo đồng hồ CSS rồi mờ; trang đọc được |
+| JavaScript tắt | Trang hiện ngay, lớp phủ ẩn |
 
 ## 8. Tiêu chí nghiệm thu
 
@@ -144,7 +145,9 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 | 003-AC-06 | Đã deploy phần B | Mở `/` trên Chrome máy tính, và trên iPhone không có chip AV1 | Chrome tải bản AV1; iPhone tải bản H.264 720p | M |
 | 003-AC-07 | Đã deploy phần C, D | Gọi cùng một URL `/_next/image?…` hai lần | Lần hai `cf-cache-status: HIT` | E |
 | 003-AC-08 | Hai bản production build trước và sau, Chrome 390 px (CPU chậm 4 lần) và 1440 px, 1,6 Mbps, trễ 150 ms | Đo 3 lượt lần đầu và lần tải lại `/`, kiểm bỏ qua ở `/menu` và `/en` | Trung vị lần đầu lệch tối đa 0,3 s. Lần tải lại không có khung hình màn hình chờ và thấy nội dung sớm hơn ít nhất 2 s. CLS không tăng | M |
-| 003-AC-09 | Production (phần A) | Xem HTML trang bất kỳ | Preload ảnh nền có `fetchPriority="high"`; logo qua `/_next/image` với `sizes`, không preload | E |
+| 003-AC-09 | Production (phần A) | Xem HTML trang bất kỳ | Ảnh nền ở nơi dùng `Backdrop` có `fetchPriority="high"`. Logo ảnh qua `/_next/image` với `sizes`, không preload | E |
+| 003-AC-10 | Bản production trước và sau V6 | So khung trước và sau khi canvas xuất hiện ở 390, 820 và 1440 px. Kiểm Network, âm thanh và cuộn trên Chrome, Android và Safari iPhone | Logo lệch tối đa 1 px. Một canvas, một lần phát tiếng khi được phép. Khi V6 tan thấy trang thật, cuộn được | M |
+| 003-AC-11 | Bản V6 | Kiểm tải lại trong và quá 24 giờ, chặn localStorage, chặn tiếng, làm lỗi hoặc treo request V6, đổi tab, bật giảm chuyển động và tắt JavaScript | Chỉ tải V6 khi cần chạy. Trang vẫn dùng được trong từng ca | M |
 
 ## 9. Ngoài phạm vi
 

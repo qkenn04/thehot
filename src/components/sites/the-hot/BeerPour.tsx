@@ -10,7 +10,7 @@ type BeerPourProps = {
    * "auto" pours once on CSS keyframes from first paint, so it never waits for hydration.
    */
   mode: "follow" | "auto";
-  /** Seconds before an auto pour starts; a hero splash offset (`--hero-offset`) is added on top. */
+  /** Seconds before an auto pour starts. */
   delay?: number;
   /** Seconds for the level to reach the top. */
   duration?: number;
