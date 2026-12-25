@@ -66,8 +66,8 @@ Chrome headless, hai bản production cục bộ, màn 390 × 844 px ở DPR 3, 
 
 | Bản | FPS từng lượt | FPS trung vị | LCP trung vị | CLS trung vị |
 |---|---:|---:|---:|---:|
-| Trước V6 (`9e44785`) | 48,37 / 49,65 / 49,29 | 49,29 | 332 ms | 0 |
-| V6 | 52,41 / 48,14 / 50,83 | 50,83 | 4.356 ms | 0 |
+| Trước V6 (`9e44785`) | 49.65 / 50.21 / 50.26 | 50.21 | 316 ms | 0 |
+| V6, sau sửa chiều rộng | 52.03 / 51.27 / 50.45 | 51.27 | 4328 ms | 0 |
 
 Ảnh nền intro cũ là ứng viên LCP. Canvas V6 không được tính là ứng viên, nên LCP đo trên trang bên dưới. LCP lần đầu ghi nhận muộn hơn trong phép thử này. Đây là số đo cục bộ, chưa có số liệu từ thiết bị thật hay lần tải lại.
 
