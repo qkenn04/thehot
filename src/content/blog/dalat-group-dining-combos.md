@@ -4,7 +4,7 @@ description: "So sánh 5 combo 4 và 6 người tại The Hot Beer Garden Đà L
 people: [4, 6]
 perPerson: 173250
 published: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-25"
 ---
 
 Chiều tối tầm 18:30 ở Đà Lạt, nhóm 4 hoặc 6 người vừa kéo nhau tới The Hot ở 28 Sương Nguyệt Ánh, P. Lâm Viên. Ai cũng muốn có đồ ăn ra sớm để cụng ly đầu tiên, ngại nhất là cảnh chuyền nhau quyển thực đơn rồi hỏi qua hỏi lại gần hai mươi phút chưa chốt được món. Chọn thẳng một combo nhậu 4 người hoặc gói 6 người giải quyết gọn bước này vì quán đã ghép sẵn món khai vị, món chính và bia Tiger. Bài viết này đặt 5 combo của quán cạnh nhau để bạn chọn đúng gu của bàn mình và tính trước mức chi khi gọi thêm món lẻ.
@@ -62,7 +62,7 @@ Với tổng hóa đơn 1.832.000 ₫ đã gồm VAT, chia 6 người rơi vào 
 
 ## Giờ đến và không gian tại The Hot
 
-The Hot mở cửa từ 16:30 đến 24:00 mỗi ngày tại 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt. Quán có chỗ ngồi ngoài trời, sân khấu và màn hình lớn. Có tối DJ chơi nhạc, có tối live show, và nhân viên đôi khi lên sân khấu nhảy. Lịch các đêm diễn được đăng trên [trang chủ](/), bạn cũng có thể xem tổng quan không gian tại [trang giới thiệu The Hot Beer Garden](/beer-garden).
+The Hot mở cửa từ 16:30 đến 24:00 mỗi ngày tại 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt. Quán có chỗ ngồi ngoài trời, sân khấu và màn hình lớn. Có tối DJ chơi nhạc, có tối live show, và nhân viên đôi khi lên sân khấu nhảy. Lịch các đêm diễn được đăng trên [trang sự kiện](/events), bạn cũng có thể xem tổng quan không gian tại [trang giới thiệu The Hot Beer Garden](/beer-garden).
 
 Nếu đã chốt giờ đi cho nhóm 4 đến 6 người, bạn có thể [đặt bàn](/reservation) trước bằng cách chọn ngày, giờ, số khách, điền tên, số điện thoại cùng ghi chú, sau đó The Hot sẽ gọi lại xác nhận.
 

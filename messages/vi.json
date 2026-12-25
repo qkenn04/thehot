@@ -66,7 +66,8 @@
     },
     "intro": {
       "title": "Quán nhậu ngoài trời cho hội bạn ở Đà Lạt.",
-      "venue": "The Hot Beer Garden là quán nhậu ngoài trời ở 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt, mở cửa từ 16:30. Tan làm hay cuối tuần, cứ kéo hội bạn qua: chọn một góc ngoài trời hoặc ngồi gần sân khấu, gọi vài món mồi bén, làm vài ly bia lạnh rồi để đêm Đà Lạt trôi theo nhạc.",
+      "venue": "The Hot Beer Garden là <garden></garden> ở 28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt, mở cửa từ 16:30. Tan làm hay cuối tuần, cứ kéo hội bạn qua: chọn một góc ngoài trời hoặc ngồi gần sân khấu, gọi vài món mồi bén, làm vài ly bia lạnh rồi để đêm Đà Lạt trôi theo nhạc.",
+      "gardenLink": "quán nhậu ngoài trời",
       "menu": "Menu đủ cho một cuộc nhậu dài: mồi lai rai từ 39.000\u00A0₫, gỏi, các món heo, bò, gà, mực, tôm, ếch, cùng lẩu và mẹt để cả bàn cùng gắp. Đi đông thì có combo cho 4 và 6 người, kèm sẵn bia Tiger. Ngoài bia còn có cider, soju, rượu vang, rượu mơ và tháp bia cho những màn nâng ly. Giá trong menu đã gồm VAT.",
       "plans": "Tan làm, sinh nhật hay lâu rồi chưa gặp, cứ hẹn nhau ở The Hot; đi nhóm đông thì báo trước để quán sắp chỗ. Xem <menu></menu> để chốt món, ngó <events></events> xem tối nào có chương trình, rồi <book></book> hoặc gọi hotline <phone></phone> để giữ chỗ cho cả hội.",
       "menuLink": "bảng giá món nhậu",
@@ -737,7 +738,7 @@
   "privacy": {
     "eyebrow": "THE HOT · THÔNG TIN RIÊNG TƯ",
     "title": "Bảo mật thông tin",
-    "updated": "28 tháng 10, 2026",
+    "updated": "25 tháng 12, 2026",
     "intro": "Trang này giải thích cách thông tin bạn nhập và số liệu truy cập được sử dụng trong phiên bản website hiện tại.",
     "image": "Không khí buổi tối ở The Hot",
     "sections": {
@@ -755,8 +756,8 @@
       },
       "cookies": {
         "title": "Cookie và lưu trữ trên trình duyệt",
-        "withAnalytics": "Ngoài các cookie do Google Analytics tạo để phục vụ thống kê (xem mục Google Analytics), website không lưu thông tin nào trong trình duyệt của bạn. Phần giới thiệu logo chạy lại mỗi lần tải trang, nội dung biểu mẫu chỉ nằm trên trang đang mở.",
-        "withoutAnalytics": "Website không đặt cookie và không lưu thông tin nào trong trình duyệt của bạn. Phần giới thiệu logo chạy lại mỗi lần tải trang, nội dung biểu mẫu chỉ nằm trên trang đang mở."
+        "withAnalytics": "Website lưu các cookie do Google Analytics tạo để phục vụ thống kê (xem mục Google Analytics). Website cũng lưu trong trình duyệt thời điểm phần giới thiệu logo chạy gần nhất, để phần này chỉ chạy một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở.",
+        "withoutAnalytics": "Website không đặt cookie. Website lưu trong trình duyệt thời điểm phần giới thiệu logo chạy gần nhất, để phần này chỉ chạy một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở."
       },
       "umami": {
         "title": "Thống kê lượt truy cập",
@@ -893,6 +894,42 @@
       "price": {
         "question": "Giá món bao nhiêu?",
         "answer": "Mồi từ 39.000\u00A0₫, có combo cho 4 và 6 người kèm bia Tiger. Giá đã gồm VAT."
+      },
+      "spend": {
+        "question": "Mỗi người thường chi bao nhiêu?",
+        "answer": "Khoảng 100.000 ₫ đến 300.000 ₫."
+      },
+      "combos": {
+        "question": "Combo cho nhóm giá bao nhiêu?",
+        "answer": "Combo 4 người từ 693.000 ₫ đến 756.000 ₫, kèm 6 bia Tiger. Combo 6 người 1.159.000 ₫, kèm 8 bia Tiger. Xem từng món ở <menu>bảng giá</menu>."
+      },
+      "food": {
+        "question": "Quán có những món gì?",
+        "answer": "Mồi lai rai, gỏi, các món heo, bò, gà, mực, tôm, ếch, cùng lẩu và mẹt. Đồ uống có bia, cider, soju, rượu vang, rượu mơ và tháp bia."
+      },
+      "outdoor": {
+        "question": "Quán có chỗ ngồi ngoài trời không?",
+        "answer": "Có. Bạn có thể chọn khu ngoài trời hoặc gần sân khấu. Xem <garden>không gian quán</garden>."
+      },
+      "music": {
+        "question": "Quán có nhạc sống không?",
+        "answer": "Có tối DJ chơi nhạc, có tối live show. Xem <events>lịch sự kiện</events> trước khi đi."
+      },
+      "largeGroups": {
+        "question": "Nhóm trên 8 người đặt bàn thế nào?",
+        "answer": "Gọi 0967 539 939. Biểu mẫu trên website nhận từ 1 đến 8 khách."
+      },
+      "birthday": {
+        "question": "Tổ chức sinh nhật ở quán được không?",
+        "answer": "Được. Báo trước để quán sắp chỗ."
+      },
+      "distance": {
+        "question": "Từ trung tâm Đà Lạt tới quán bao xa?",
+        "answer": "Đi ô tô từ Hồ Xuân Hương khoảng 6 phút (2,4 km), từ chợ Đà Lạt khoảng 13 đến 14 phút (3,7 km)."
+      },
+      "changes": {
+        "question": "Muốn đổi giờ hoặc hủy bàn thì sao?",
+        "answer": "Gọi 0967 539 939 hoặc nhắn Facebook The Hot Beer Garden Đà Lạt."
       }
     }
   },

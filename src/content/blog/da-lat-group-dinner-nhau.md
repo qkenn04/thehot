@@ -4,10 +4,10 @@ description: "Try Vietnamese nhậu over a group dinner in Da Lat. Compare real 
 people: [4]
 perPerson: 173250
 published: "2026-12-21"
-updated: "2026-12-21"
+updated: "2026-12-25"
 ---
 
-A group dinner in Da Lat can be a good first chance to try Vietnamese nhậu. Think of a table of friends, plates coming out for everyone to share, and time to talk between bites. At The Hot Beer Garden, you can choose your own dishes or order a set with drinks included. Here is what the sets for four and six contain, how the price splits, and how to decide whether a set makes sense for your table.
+A group dinner in Da Lat can be a good first chance to try Vietnamese nhậu. Think of a table of friends, plates coming out for everyone to share, and time to talk between bites. At [The Hot Beer Garden](/en/beer-garden), you can choose your own dishes or order a set with drinks included. Here is what the sets for four and six contain, how the price splits, and how to decide whether a set makes sense for your table.
 
 ## What is Vietnamese nhậu?
 

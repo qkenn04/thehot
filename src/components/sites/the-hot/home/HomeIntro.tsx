@@ -24,7 +24,9 @@ export function HomeIntro() {
         </header>
         <Stack gap={5}>
           <Text tone="muted" measure="wide">
-            {t("home.intro.venue")}
+            {t.rich("home.intro.venue", {
+              garden: () => <Link href="/beer-garden" className={inlineLink}>{t("home.intro.gardenLink")}</Link>,
+            })}
           </Text>
           <Text tone="muted" measure="wide">
             {t("home.intro.menu")}
