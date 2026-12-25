@@ -63,7 +63,7 @@ export function SiteFooter() {
   const t = useTranslations();
   const locale = useLocale();
   return (
-    <footer className="section-pad section-pad-y-sm relative flex w-full flex-col gap-6 border-t border-border-subtle pb-[calc(var(--floating-contact-clearance)+env(safe-area-inset-bottom))]">
+    <footer className="section-pad section-pad-y-sm relative flex w-full flex-col gap-6 border-t border-border-subtle bg-background pb-[calc(var(--floating-contact-clearance)+env(safe-area-inset-bottom))]">
       <div className="self-start">
         <BrandMark size="footer" />
       </div>
