@@ -5,7 +5,6 @@ import type { MenuTag } from "./data";
 
 const TAGS = ["spicy", "filling"] as const satisfies readonly MenuTag[];
 
-/** Dish search box and the tag toggles; at most one tag is on, and it combines with the typed words. */
 export function MenuFinder({
   query,
   onQueryChange,
@@ -31,7 +30,7 @@ export function MenuFinder({
           placeholder={t("search")}
           enterKeyHint="search"
           autoComplete="off"
-          className="h-12 w-full min-w-0 bg-transparent text-[1rem] text-foreground placeholder:text-muted focus:outline-none"
+          className="h-12 w-full min-w-0 bg-transparent text-[1rem] text-foreground placeholder:text-muted focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
         />
       </label>
       <div className="flex flex-wrap gap-3">

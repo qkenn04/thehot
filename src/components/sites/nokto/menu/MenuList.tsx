@@ -100,10 +100,6 @@ export function MenuGroupPanel({
   );
 }
 
-/**
- * Menu header, dish search, the two menu groups as tabs, and each group's category filter and list. While searching,
- * the tabs and lists are only `hidden`: every dish stays in the HTML and each panel keeps its filter.
- */
 export function MenuList() {
   const t = useTranslations();
   const locale = useLocale() === "en" ? "en" : "vi";
