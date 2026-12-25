@@ -3,8 +3,6 @@ import { siteImage } from "../site";
 import { cx } from "../ui";
 
 /**
- * The dim marble photograph that fades out to the right behind left-hand content.
- *
  * `priority` is for a backdrop on screen at first paint (the splash, inner pages), where it can be the Largest
  * Contentful Paint: the image loads eagerly at high fetch priority, and React hoists a matching
  * `<link rel="preload" fetchpriority="high">`. Next 16 recommends this over `preload`, whose preload link carries no
@@ -13,7 +11,7 @@ import { cx } from "../ui";
 export function Backdrop({
   position = "fixed",
   priority = false,
-  src = siteImage("hero-backdrop.jpg"),
+  src = siteImage("smoke-backdrop.v1.jpg"),
   mask = "default",
 }: {
   position?: "fixed" | "absolute";

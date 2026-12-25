@@ -60,7 +60,7 @@ Sitemap chỉ liệt kê các trang tĩnh ở mục 3, loại API đặt bàn. J
 4. Các đường dẫn khoá chữ của trang và layout được kiểm với chuỗi import từ `page.tsx` và layout. Bản tiếng Việt và bản tiếng Anh có ngày riêng theo file chữ mỗi bản đọc. Thay đổi ngoài nguồn đã khai hoặc chưa commit không được tính.
 5. Clone nông (shallow) thì dừng build, không ghi ngày sai. Đường dẫn nguồn chưa từng có commit nào chạm tới thì cũng dừng.
 6. Không có file ngày (build ở máy dev chưa chạy script) thì bỏ trống `<lastmod>`, không bịa ngày.
-7. Ảnh: chỉ ảnh thật của quán mà trang hiển thị; mỗi ảnh một lần trong một trang; cùng một ảnh được phép xuất hiện ở nhiều trang. Không bao giờ khai ảnh nền template `hero-backdrop.jpg`, SVG trang trí, icon, logo, ảnh OG. URL là file tĩnh gốc, không phải `/_next/image?...`.
+7. Ảnh: chỉ ảnh thật của quán mà trang hiển thị; mỗi ảnh một lần trong một trang; cùng một ảnh được phép xuất hiện ở nhiều trang. Không bao giờ khai ảnh nền trang trí, gồm `smoke-backdrop.v1.jpg`, SVG trang trí, icon, logo, ảnh OG. URL là file tĩnh gốc, không phải `/_next/image?...`.
 8. Mọi URL là URL tuyệt đối trên `NEXT_PUBLIC_SITE_URL` (bỏ dấu `/` cuối nếu có); trang chủ là origin trần `https://thehot.vn`.
 9. Tiêu đề và mô tả cho tìm kiếm (`src/seo/page-meta.ts`) tính là nội dung của trang: file nằm trong `shared`, nên sửa mô tả của một trang làm đổi `lastmod` của mọi trang (ước lượng dư có chủ ý, đơn giản hơn tách file theo trang). Tương tự, `src/components/sites/the-hot/videos.ts` là nguồn của bốn trang.
 
@@ -88,7 +88,7 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 | 001-AC-05 | Thêm `src/app/thu-nghiem/page.tsx` không khai báo | `npm run check:sitemap` hoặc stage `check` | Thoát mã 1, thông báo nêu route thiếu | S |
 | 001-AC-06 | Workspace là clone nông | `bash ci/sitemap-lastmod.sh` | Thoát mã 1, không ghi file | M |
 | 001-AC-07 | Image production đã build | Smoke test đọc mọi `<loc>` và `<image:loc>` | Mọi URL nằm trên origin của site, trả 200, ảnh có `content-type` `image/*`, không chuyển hướng | I |
-| 001-AC-08 | Production | `GET /sitemap.xml` | Không có `hero-backdrop.jpg`, `.svg`, logo hay ảnh OG trong `<image:loc>` | E |
+| 001-AC-08 | Production | `GET /sitemap.xml` | Không có `smoke-backdrop.v1.jpg`, `.svg`, logo hay ảnh OG trong `<image:loc>` | E |
 | 001-AC-09 | Sitemap đã gửi trong Search Console | Google đọc lại sitemap | Mục Sitemaps báo *Success*, 7 trang được khám phá | E |
 | 001-AC-10 | Bản chụp sitemap trước deploy có một trang khác `lastmod` | Stage `Notify search engines` (hoặc `DRY_RUN=1`) | Chỉ trang đó nằm trong `urlList` gửi IndexNow; Google nhận `sitemaps.submit` (HTTP 2xx) | M, E |
 | 001-AC-11 | Không trang nào đổi `lastmod` (ví dụ PR chỉ sửa tài liệu) | Stage `Notify search engines` | Log "no page changed … nothing to send"; không request nào tới Google hay IndexNow | M |

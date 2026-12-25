@@ -4,6 +4,8 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- A denser smoke image replaces the decorative backdrop behind the open menu and page content.
+
 - The menu now lists the blog with the main pages and links to the beer garden page, price list and FAQ at the bottom.
 
 - On very wide screens, every page except the flip book keeps its header, content, footer and open menu inside one centred frame.

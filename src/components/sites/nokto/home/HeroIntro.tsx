@@ -30,7 +30,7 @@ function HeroBackdrop() {
       className={`mask-fade-right-hero pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden lg:block ${styles.backdrop}`}
     >
       <Image
-        src={siteImage("hero-backdrop.jpg")}
+        src={siteImage("smoke-backdrop.v1.jpg")}
         alt=""
         fill
         sizes="(min-width: 110rem) 52rem, (max-width: 1024px) 100vw, 45vw"

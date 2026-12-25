@@ -167,7 +167,7 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 
 - Google Business Profile, đánh giá, trang trích dẫn: M5.
 - Trang mới `/su-kien`, bài viết: M5 (spec mới khi bắt đầu).
-- Thay ảnh nền template `hero-backdrop.jpg`: chủ quán quyết định giữ (2026-10-14); xem lại khi có ảnh của quán.
+- Thay ảnh nền template `hero-backdrop.jpg`: chủ quán chọn mẫu “Khói dày cuộn” ngày 26/12/2026, dùng `smoke-backdrop.v1.jpg`.
 - Thứ tự tải và tốc độ: [003](../003-performance/spec.md).
 
 ## 10. Phụ thuộc

@@ -125,7 +125,7 @@ Một thay đổi được coi là xong khi:
 2. Quán có nhạc sống mỗi tối, chỉ cuối tuần, hay chỉ DJ/playlist? Chưa xác định — cần chủ quán xác nhận. Ảnh hưởng: nội dung SEO, thuộc tính Google Business Profile.
 3. Khoảng giá phổ biến (`priceRange`)? **Trả lời 2026-11-07: 100.000 – 300.000 ₫ mỗi khách.**
 4. Lịch sự kiện thật thay cho 4 chương trình minh hoạ ở trang chủ? Chưa xác định — cần chủ quán xác nhận. Ảnh hưởng: G7, NG4.
-5. Thay ảnh nền `hero-backdrop.jpg` bằng ảnh của quán hay gradient CSS, và khi nào? Chủ quán chọn giữ tạm ([ADR 0003](../adr/0003-allow-search-indexing.md)); thời hạn thay: Chưa xác định — cần chủ quán xác nhận.
+5. Chủ quán chọn mẫu “Khói dày cuộn” ngày 26/12/2026 để thay ảnh nền template. Ảnh mới là `smoke-backdrop.v1.jpg`.
 6. Đoạn video hero dùng lâu dài? Chưa xác định — cần chủ quán xác nhận (hiện giữ đủ 103 s). Trên điện thoại: vẫn phát video, hoãn tải (chủ quán, 2026-10-15; [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)).
 7. Site có cần bản tiếng Anh cho khách du lịch không? Có, bản tiếng Anh ở /en, duyệt 2026-12-21.
 

@@ -273,7 +273,7 @@ Vì sao thứ tự này:
 | Tách video khỏi git (Git LFS hoặc lưu trữ ngoài) | Pack git khoảng 118 MiB; không chặn M3 |
 | Google Signals, Meta Pixel, Google Ads, Consent Mode *advanced* | Khi chạy quảng cáo; banner lên `v: 2` |
 | Header bảo mật (HSTS, CSP, X-Frame-Options, COOP) | Repo hạ tầng; PageSpeed Best Practices nêu nhưng không tính điểm |
-| Thay ảnh nền template `hero-backdrop.jpg` | Chủ quán giữ ảnh hiện tại (2026-10-14) |
+| Thay ảnh nền template `hero-backdrop.jpg` | Chủ quán chọn mẫu “Khói dày cuộn” ngày 26/12/2026, dùng `smoke-backdrop.v1.jpg`. |
 | Cắt ngắn video hero | Khi chủ quán chọn được đoạn |
 | Giữ `.next/cache` qua các lần deploy | Chỉ khi thấy CPU tăng lúc deploy |
 
