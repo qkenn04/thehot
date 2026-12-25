@@ -1,6 +1,7 @@
 import { site } from "../site";
 
-export type MenuItem = { name: string; subtitle?: string; description?: string; price: number; image?: string; en: { name: string; description?: string } };
+export type MenuTag = "spicy" | "filling";
+export type MenuItem = { name: string; subtitle?: string; description?: string; price: number; image?: string; tags?: readonly MenuTag[]; en: { name: string; description?: string } };
 /** `short` is the filter chip's label when the heading is a playful name ("Sục sôi" → "Lẩu"). */
 export type MenuCategory = { id: string; name: string; anchor?: string; short?: string; tagline?: string; items: MenuItem[] };
 export type MenuGroupId = "an_choi" | "premium";
@@ -25,7 +26,7 @@ const anChoi: MenuGroup = {
       items: [
         { name: "Bánh mì bơ tỏi", en: { name: "Garlic butter bread" }, price: 39000 },
         { name: "Khoai lang kén", en: { name: "Crispy sweet potato croquettes" }, price: 39000 },
-        { name: "Bắp sốt bơ cay", en: { name: "Corn in spicy butter sauce" }, price: 69000 },
+        { name: "Bắp sốt bơ cay", tags: ["spicy"], en: { name: "Corn in spicy butter sauce" }, price: 69000 },
         { name: "Đậu hũ lướt ván", en: { name: "Lightly fried tofu" }, price: 59000 },
         { name: "Khoai lang kén lắc phô mai", en: { name: "Crispy sweet potato croquettes with cheese seasoning" }, price: 45000 },
         { name: "Da ếch rang muối", en: { name: "Crispy frog skin with seasoned salt" }, price: 59000 },
@@ -55,12 +56,12 @@ const anChoi: MenuGroup = {
       name: "Mực",
       tagline: "Mực trứng, răng mực. Chọn bơ cay, mắm hay sate?",
       items: [
-        { name: "Răng mực sốt bơ cay", en: { name: "Squid beaks in spicy butter sauce" }, price: 99000 },
+        { name: "Răng mực sốt bơ cay", tags: ["spicy"], en: { name: "Squid beaks in spicy butter sauce" }, price: 99000 },
         { name: "Răng mực chiên mắm", en: { name: "Fried squid beaks with fish sauce" }, price: 89000 },
-        { name: "Răng mực sate", en: { name: "Squid beaks with chili paste" }, price: 89000 },
-        { name: "Mực xào sate", en: { name: "Stir-fried squid with chili paste" }, price: 99000 },
+        { name: "Răng mực sate", tags: ["spicy"], en: { name: "Squid beaks with chili paste" }, price: 89000 },
+        { name: "Mực xào sate", tags: ["spicy"], en: { name: "Stir-fried squid with chili paste" }, price: 99000 },
         { name: "Mực trứng chiên mắm", en: { name: "Fried egg-bearing squid with fish sauce" }, price: 99000 },
-        { name: "Mực trứng xào sate", en: { name: "Stir-fried egg-bearing squid with chili paste" }, price: 99000 },
+        { name: "Mực trứng xào sate", tags: ["spicy"], en: { name: "Stir-fried egg-bearing squid with chili paste" }, price: 99000 },
       ],
     },
     {
@@ -87,10 +88,10 @@ const anChoi: MenuGroup = {
       name: "Cơm & mì",
       tagline: "Hội đang đói? Thêm cơm, mì hoặc miến.",
       items: [
-        { name: "Mì trộn tứ vị", en: { name: "Mixed noodles with four flavors" }, price: 99000 },
-        { name: "Cơm chiên tóp mỡ", en: { name: "Fried rice with pork cracklings" }, price: 89000 },
-        { name: "Miến xào sốt XO", en: { name: "Stir-fried glass noodles with XO sauce" }, price: 99000 },
-        { name: "Cơm chiên muối é", en: { name: "Fried rice with lemon basil salt" }, price: 89000 },
+        { name: "Mì trộn tứ vị", tags: ["filling"], en: { name: "Mixed noodles with four flavors" }, price: 99000 },
+        { name: "Cơm chiên tóp mỡ", tags: ["filling"], en: { name: "Fried rice with pork cracklings" }, price: 89000 },
+        { name: "Miến xào sốt XO", tags: ["filling"], en: { name: "Stir-fried glass noodles with XO sauce" }, price: 99000 },
+        { name: "Cơm chiên muối é", tags: ["filling"], en: { name: "Fried rice with lemon basil salt" }, price: 89000 },
       ],
     },
     {
@@ -131,7 +132,7 @@ const premium: MenuGroup = {
         {
           name: "Kèo tụ hội", en: { name: "Get-together set for 4", description: "Set for 4: mango salad with dried triggerfish, lightly sun-dried squid with green peppercorns, shaking beef, and 6 Tiger beers." },
           subtitle: "Combo for 4",
-          description: "Combo 4 người: gỏi xoài cá khô bò, mực một nắng cháy tiêu xanh, bò xào luklak và 6 bia Tiger.",
+          description: "Combo 4 người: gỏi xoài cá khô bò, mực một nắng cháy tiêu xanh, bò lúc lắc và 6 bia Tiger.",
           price: 756000,
         },
         {
@@ -151,7 +152,7 @@ const premium: MenuGroup = {
           name: "Lật kèo 2", en: { name: "Sharing set 2 for 6", description: "Set for 6: lime-dressed rare beef salad with pickled eggplant, Trieu Khuc pork cracklings, shaking beef, fried chicken feet with fish sauce, Northwest Vietnamese grilled pork jowl, and 8 Tiger beers." },
           subtitle: "Combo for 6",
           description:
-            "Combo 6 người: gỏi bò tái chanh bóp cà pháo, tóp mỡ Triều Khúc, bò xào luklak, chân gà chiên mắm, nọng heo nướng Tây Bắc và 8 bia Tiger.",
+            "Combo 6 người: gỏi bò tái chanh bóp cà pháo, tóp mỡ Triều Khúc, bò lúc lắc, chân gà chiên mắm, nọng heo nướng Tây Bắc và 8 bia Tiger.",
           price: 1159000,
         },
       ],
@@ -168,7 +169,7 @@ const premium: MenuGroup = {
         { name: "Khoai tây chiên lắc phô mai", en: { name: "Fries with cheese seasoning" }, subtitle: "French Fries With Cheese Powder", price: 97000 },
         { name: "Chân gà lắc cóc xoài", en: { name: "Chicken feet with ambarella and mango" }, subtitle: "Chicken Feet With Ambarella and Mango", price: 97000 },
         { name: "Xà lách trộn trái cây Đà Lạt", en: { name: "Da Lat fruit and lettuce salad" }, subtitle: "Dalat Fruit Salad", price: 122000 },
-        { name: "Nem chả trộn chua cay kiểu Huế", en: { name: "Hue-style spicy and sour mixed pork rolls" }, subtitle: "Hue Style Spicy & Sour Mixed Pork Rolls", price: 149000 },
+        { name: "Nem chả trộn chua cay kiểu Huế", tags: ["spicy"], en: { name: "Hue-style spicy and sour mixed pork rolls" }, subtitle: "Hue Style Spicy & Sour Mixed Pork Rolls", price: 149000 },
         { name: "Tai heo bóp gỏi rau răm", en: { name: "Pork ear salad with Vietnamese coriander" }, subtitle: "Pig Ear Salad With Vietnamese Coriander", price: 162000 },
         { name: "Bao tử bóp rau răm", en: { name: "Pork stomach salad with Vietnamese coriander" }, subtitle: "Pork Stomach Salad With Vietnamese Coriander", price: 162000 },
         { name: "Trứng bách thảo tôm khô củ kiệu", en: { name: "Century egg with dried shrimp and pickled scallion bulbs" }, subtitle: "Century Egg With Dried Shrimp and Pickled Leeks", price: 162000 },
@@ -190,12 +191,12 @@ const premium: MenuGroup = {
         { name: "Nem chả tré", en: { name: "Assorted pork rolls with fermented pork" }, subtitle: "Fermented Pork Roll", price: 188000 },
         { name: "Nghêu hấp sả", en: { name: "Clams steamed with lemongrass" }, subtitle: "Steamed Clams With Lemongrass", price: 188000 },
         { name: "Nghêu hấp Thái", en: { name: "Thai-style steamed clams" }, subtitle: "Thai Steamed Clams", price: 188000 },
-        { name: "Chả cá thác lác um măng cay", en: { name: "Spicy braised clown knifefish cakes with bamboo shoots" }, subtitle: "Spicy Braised Clown Knifefish Cake With Bamboo Shoots", price: 213000 },
+        { name: "Chả cá thác lác um măng cay", tags: ["spicy"], en: { name: "Spicy braised clown knifefish cakes with bamboo shoots" }, subtitle: "Spicy Braised Clown Knifefish Cake With Bamboo Shoots", price: 213000 },
         { name: "Cá lóc nướng Hoả Diệm Sơn", en: { name: "Flaming Mountain grilled snakehead" }, subtitle: "Snakehead Fish Grilled Flaming Mountain Style", price: 380000 },
         { name: "Mực khô lắc mắm khoai lang", en: { name: "Dried squid and sweet potato tossed in fish sauce" }, subtitle: "Grilled Dried Squid With Sweet Potato Fish Sauce", price: 188000 },
         { name: "Mực một nắng cháy tỏi", en: { name: "Lightly sun-dried squid with crispy garlic" }, subtitle: "Sun-dried Squid With Crispy Garlic", price: 213000 },
         { name: "Mực một nắng cháy tiêu xanh", en: { name: "Lightly sun-dried squid with green peppercorns" }, subtitle: "Grilled Dried Squid With Green Peppercorns", price: 213000 },
-        { name: "Mực cơm chiên mắm", en: { name: "Fried small squid with fish sauce" }, subtitle: "Fried Rice Field Squid With Fish Sauce", price: 252000 },
+        { name: "Mực cơm chiên mắm", en: { name: "Fried small squid with fish sauce" }, subtitle: "Fried Small Squid With Fish Sauce", price: 252000 },
         { name: "Cá diêu hồng chiên giòn sốt Thái", en: { name: "Crispy red tilapia with Thai-style sauce" }, subtitle: "Crispy Red Tilapia With Thai Sauce", price: 252000 },
       ],
     },
@@ -232,7 +233,7 @@ const premium: MenuGroup = {
         { name: "Phèo non xào dưa cải chua", en: { name: "Stir-fried pork intestines with pickled mustard greens" }, subtitle: "Stir-fried Pork Intestines With Pickled Mustard Greens", price: 162000 },
         { name: "Diềm heo cháy tỏi lá chanh", en: { name: "Pork skirt with crispy garlic and lime leaves" }, subtitle: "Pork Skirt With Crispy Garlic & Kaffir Lime Leaves", price: 188000 },
         { name: "Nọng heo nướng Tây Bắc", en: { name: "Northwest Vietnamese grilled pork jowl" }, subtitle: "Northwest Grilled Pork Jowl", price: 198000 },
-        { name: "Ba chỉ một nắng cuốn lá mơ", en: { name: "Lightly sun-dried pork belly with skunkvine leaves" }, subtitle: "Grilled Dried Pork Belly With Hog Plum Leaves", price: 188000 },
+        { name: "Ba chỉ một nắng cuốn lá mơ", en: { name: "Lightly sun-dried pork belly with skunkvine leaves" }, subtitle: "Grilled Dried Pork Belly With Skunkvine Leaves", price: 188000 },
         { name: "Nọng heo nướng ngũ vị", en: { name: "Five-spice grilled pork jowl" }, subtitle: "Five-spice Grilled Pork Jowl", price: 213000 },
         { name: "Ba chỉ cháy cạnh tiêu xanh", en: { name: "Crispy pork belly with green peppercorns" }, subtitle: "Crispy Pork Belly With Green Pepper", price: 188000 },
         { name: "Sườn nướng cao bồi", en: { name: "Cowboy-style grilled pork ribs" }, subtitle: "Western-style Grilled Pork Ribs", price: 278000 },
@@ -246,12 +247,12 @@ const premium: MenuGroup = {
       short: "Bò",
       tagline: "Từ bò lúc lắc tới bò nướng phiến đá khói lửa.",
       items: [
-        { name: "Lá sách bò tê cay", en: { name: "Numbing and spicy beef tripe" }, subtitle: "Spicy Beef Tripe", price: 213000 },
+        { name: "Lá sách bò tê cay", tags: ["spicy"], en: { name: "Numbing and spicy beef tripe" }, subtitle: "Spicy Beef Tripe", price: 213000 },
         { name: "Bò tương bần", en: { name: "Beef with fermented soybean sauce" }, subtitle: "Beef With Fermented Bean Sauce", price: 252000 },
         { name: "Bò kéo pháo", en: { name: "Beef with pickled eggplant" }, subtitle: "Beef & Pickled Eggplant", price: 252000 },
         { name: "Bò lúc lắc", en: { name: "Shaking beef" }, subtitle: "Shaking Beef", price: 252000 },
         { name: "Bò cuộn lá lốt", en: { name: "Grilled beef wrapped in wild betel leaves" }, subtitle: "Grilled Beef Wrapped in Betel Leaves", price: 248000 },
-        { name: "Gân bò xào sa tế", en: { name: "Stir-fried beef tendon with chili paste" }, subtitle: "Stir-fried Beef Tendon With Satay Sauce", price: 204000 },
+        { name: "Gân bò xào sa tế", tags: ["spicy"], en: { name: "Stir-fried beef tendon with chili paste" }, subtitle: "Stir-fried Beef Tendon With Satay Sauce", price: 204000 },
         { name: "Bắp bò ngâm tương", en: { name: "Soy-marinated beef shank" }, subtitle: "Soy-marinated Beef Shank", price: 293000 },
         { name: "Bò thượng hạng nướng ngũ vị", en: { name: "Five-spice grilled prime beef" }, subtitle: "Five-spice Grilled Prime Beef", price: 406000 },
         { name: "Bò nướng phiến đá khói lửa", en: { name: "Beef grilled on a hot stone" }, subtitle: "Hot Stone Grilled Beef", price: 444000 },
@@ -280,9 +281,9 @@ const premium: MenuGroup = {
       items: [
         { name: "Tôm sú cháy kim chi", en: { name: "Wok-tossed tiger prawns with kimchi" }, subtitle: "Wok-tossed Tiger Prawns With Kimchi", price: 278000 },
         { name: "Tôm sốt Thái", en: { name: "Shrimp in Thai-style sauce" }, subtitle: "Thai Style Shrimp", price: 200000 },
-        { name: "Tôm sú nướng muối ớt", en: { name: "Grilled tiger prawns with chili salt" }, subtitle: "Grilled Prawns With Chili Salt", price: 252000 },
+        { name: "Tôm sú nướng muối ớt", tags: ["spicy"], en: { name: "Grilled tiger prawns with chili salt" }, subtitle: "Grilled Prawns With Chili Salt", price: 252000 },
         { name: "Tôm sú nổ cốm rang", en: { name: "Tiger prawns with toasted young rice" }, subtitle: "Firecracker Prawns With Roasted Young Rice", price: 278000 },
-        { name: "Tôm sú xào sốt bơ cay", en: { name: "Stir-fried tiger prawns in spicy butter sauce" }, subtitle: "Stir-fried Prawns With Spicy Butter Sauce", price: 278000 },
+        { name: "Tôm sú xào sốt bơ cay", tags: ["spicy"], en: { name: "Stir-fried tiger prawns in spicy butter sauce" }, subtitle: "Stir-fried Prawns With Spicy Butter Sauce", price: 278000 },
         { name: "Tôm sú cháy tỏi", en: { name: "Tiger prawns with crispy garlic" }, subtitle: "Prawns With Crispy Garlic", price: 278000 },
       ],
     },
@@ -292,7 +293,7 @@ const premium: MenuGroup = {
       short: "Ếch",
       tagline: "Ếch xào sả ớt hoặc rang lá chanh.",
       items: [
-        { name: "Ếch xào sả ớt", en: { name: "Stir-fried frog with lemongrass and chili" }, subtitle: "Stir-fried Frog With Lemongrass & Chili", price: 188000 },
+        { name: "Ếch xào sả ớt", tags: ["spicy"], en: { name: "Stir-fried frog with lemongrass and chili" }, subtitle: "Stir-fried Frog With Lemongrass & Chili", price: 188000 },
         { name: "Ếch rang lá chanh", en: { name: "Frog with lime leaves" }, subtitle: "Roasted Frog With Kaffir Lime Leaves", price: 188000 },
       ],
     },
@@ -302,10 +303,10 @@ const premium: MenuGroup = {
       short: "Lẩu",
       tagline: "Lẩu sôi giữa bàn cho đêm Đà Lạt se lạnh.",
       items: [
-        { name: "Lẩu bắp bò riêu tôm", en: { name: "Beef shank hot pot with shrimp broth" }, subtitle: "Beef Shank & Shrimp Paste Hotpot", price: 380000 },
-        { name: "Lẩu gà tiềm đại bổ", en: { name: "Herbal chicken hot pot" }, subtitle: "Nutritious Herbal Chicken Hotpot", price: 508000 },
-        { name: "Lẩu ếch măng cay", en: { name: "Spicy frog and bamboo shoot hot pot" }, subtitle: "Spicy Bamboo Shoot Frog Hotpot", price: 213000 },
-        { name: "Lẩu hải sản Tom Yum", en: { name: "Tom Yum seafood hot pot" }, subtitle: "Tom Yum Seafood Hotpot", price: 380000 },
+        { name: "Lẩu bắp bò riêu tôm", tags: ["filling"], en: { name: "Beef shank hot pot with shrimp broth" }, subtitle: "Beef Shank & Shrimp Paste Hotpot", price: 380000 },
+        { name: "Lẩu gà tiềm đại bổ", tags: ["filling"], en: { name: "Herbal chicken hot pot" }, subtitle: "Nutritious Herbal Chicken Hotpot", price: 508000 },
+        { name: "Lẩu ếch măng cay", tags: ["spicy", "filling"], en: { name: "Spicy frog and bamboo shoot hot pot" }, subtitle: "Spicy Bamboo Shoot Frog Hotpot", price: 213000 },
+        { name: "Lẩu hải sản Tom Yum", tags: ["filling"], en: { name: "Tom Yum seafood hot pot" }, subtitle: "Tom Yum Seafood Hotpot", price: 380000 },
       ],
     },
     {
@@ -325,14 +326,14 @@ const premium: MenuGroup = {
       short: "Cơm, mì, cháo",
       tagline: "Ăn no cơm chiên, mì xào, cháo rồi chơi tiếp.",
       items: [
-        { name: "Mì xào hải sản", en: { name: "Stir-fried seafood noodles" }, subtitle: "Stir-fried Seafood Noodles", price: 200000 },
-        { name: "Mì xào bò", en: { name: "Stir-fried beef noodles" }, subtitle: "Stir-fried Beef Noodles", price: 188000 },
-        { name: "Cơm chiên cá mặn", en: { name: "Salted fish fried rice" }, subtitle: "Salted Fish Fried Rice", price: 188000 },
-        { name: "Cơm chiên dưa bò", en: { name: "Beef and pickled mustard greens fried rice" }, subtitle: "Beef & Pickled Cucumber Fried Rice", price: 188000 },
-        { name: "Cơm chiên Hải Hoàng Bào", en: { name: "Imperial seafood fried rice" }, subtitle: "Imperial Seafood Fried Rice", price: 213000 },
-        { name: "Cháo bò băm", en: { name: "Minced beef rice porridge" }, subtitle: "Minced Beef Porridge", price: 162000 },
-        { name: "Cháo hải sản", en: { name: "Seafood rice porridge" }, subtitle: "Seafood Porridge", price: 188000 },
-        { name: "Cơm chiên Bát Bửu", en: { name: "Eight-treasure fried rice" }, subtitle: "Eight-treasure Fried Rice", price: 236000 },
+        { name: "Mì xào hải sản", tags: ["filling"], en: { name: "Stir-fried seafood noodles" }, subtitle: "Stir-fried Seafood Noodles", price: 200000 },
+        { name: "Mì xào bò", tags: ["filling"], en: { name: "Stir-fried beef noodles" }, subtitle: "Stir-fried Beef Noodles", price: 188000 },
+        { name: "Cơm chiên cá mặn", tags: ["filling"], en: { name: "Salted fish fried rice" }, subtitle: "Salted Fish Fried Rice", price: 188000 },
+        { name: "Cơm chiên dưa bò", tags: ["filling"], en: { name: "Beef and pickled mustard greens fried rice" }, subtitle: "Beef & Pickled Mustard Greens Fried Rice", price: 188000 },
+        { name: "Cơm chiên Hải Hoàng Bào", tags: ["filling"], en: { name: "Imperial seafood fried rice" }, subtitle: "Imperial Seafood Fried Rice", price: 213000 },
+        { name: "Cháo bò băm", tags: ["filling"], en: { name: "Minced beef rice porridge" }, subtitle: "Minced Beef Porridge", price: 162000 },
+        { name: "Cháo hải sản", tags: ["filling"], en: { name: "Seafood rice porridge" }, subtitle: "Seafood Porridge", price: 188000 },
+        { name: "Cơm chiên Bát Bửu", tags: ["filling"], en: { name: "Eight-treasure fried rice" }, subtitle: "Eight-treasure Fried Rice", price: 236000 },
       ],
     },
     {

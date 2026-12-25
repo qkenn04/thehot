@@ -58,6 +58,7 @@
       "editorial": "Mồi bén. Bia lạnh. Nhạc lên.",
       "body": "Tan làm hay cuối tuần, kéo hội bạn qua The Hot. Gọi vài món, làm một ly, kể nhau nghe đủ chuyện giữa đêm Đà Lạt.",
       "menu": "Xem menu nhậu",
+      "directions": "Chỉ đường",
       "videoAlt": "Không gian The Hot Beer Garden Đà Lạt"
     },
     "explore": {
@@ -328,6 +329,10 @@
       "title": "Mồi bén. Bia lạnh.",
       "intro": "Từ món lai rai đến món ăn no, gọi theo gu của cả bàn.",
       "filterLabel": "Lọc nhóm món",
+      "search": "Tìm món",
+      "spicy": "Món cay",
+      "filling": "Món no bụng",
+      "noResults": "Không có món phù hợp.",
       "all": "Tất cả",
       "empty": "Chưa có món trong nhóm này.",
       "footnote": "Giá VNĐ, đã gồm VAT. Nhắn The Hot để hỏi món đang có và ưu đãi hôm bạn ghé."
@@ -550,7 +555,9 @@
       "role": "The Hot Đà Lạt",
       "image": "Khách và nhân viên tại The Hot Beer Garden",
       "first": "Đi hai người hay kéo nguyên hội, cứ chọn món mình thích rồi chia nhau cả bàn. Chuyện hôm nay, kế hoạch cuối tuần, cứ ngồi xuống là có thứ để nói.",
-      "second": "Muốn biết tối nay có gì vui? Ghé Facebook The Hot Beer Garden Đà Lạt để xem chương trình và lịch nhạc của quán."
+      "eventsBefore": "Muốn biết tối nay có gì vui? Xem ",
+      "eventsLink": "lịch sự kiện",
+      "eventsAfter": " của quán."
     },
     "hero": {
       "image": "Sân khấu và không khí buổi tối tại The Hot"
@@ -809,7 +816,7 @@
       "description": "Đặt bàn quán nhậu The Hot Beer Garden Đà Lạt: chọn ngày, số khách, giờ rồi gửi, hoặc gọi 0967 539 939 để chốt bàn cho hội bạn."
     },
     "terms": {
-      "title": "Giờ mở cửa & địa chỉ | The Hot Beer Garden Đà Lạt",
+      "title": "Thông tin đặt bàn | The Hot Beer Garden Đà Lạt",
       "description": "The Hot Beer Garden Đà Lạt mở cửa từ 16:30 tại 28 Sương Nguyệt Ánh, P. Lâm Viên. Cách đặt bàn, nhóm đông, giá và ưu đãi bia. Hotline 0967 539 939."
     },
     "privacy": {
@@ -861,7 +868,7 @@
       "beerGarden": "Quán nhậu Đà Lạt",
       "about": "Về The Hot",
       "reservation": "Đặt bàn quán nhậu cho hội bạn",
-      "terms": "Giờ mở cửa & địa chỉ",
+      "terms": "Thông tin đặt bàn",
       "privacy": "Bảo mật thông tin",
       "faq": "Hỏi đáp",
       "events": "Sự kiện"

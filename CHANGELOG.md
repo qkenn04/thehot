@@ -4,6 +4,8 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- The price list lets guests search the menu or filter spicy and filling dishes. The home page links to directions, and the About page links to the event schedule.
+
 - The FAQ now has 13 questions in both languages, with links to the price list, beer garden and event calendar.
 - The home page introduction links to the beer garden page in both languages.
 - The privacy policy explains how the browser remembers when the logo intro last played and describes cookies when Google Analytics is enabled or disabled.

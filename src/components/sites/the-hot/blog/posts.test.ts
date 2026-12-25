@@ -38,7 +38,7 @@ describe("Blog menu prices", () => {
           const item = items.get(name);
           expect(money(price), name).toBe(item?.price);
           const description = `Combo ${people}: ${dishes} và ${beer}.`.toLocaleLowerCase("vi");
-          expect(description, name).toBe(item?.description?.toLocaleLowerCase("vi").replaceAll("bò xào luklak", "bò lúc lắc"));
+          expect(description, name).toBe(item?.description?.toLocaleLowerCase("vi"));
           return money(price);
         }));
       }

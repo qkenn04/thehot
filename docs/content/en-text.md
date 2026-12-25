@@ -59,6 +59,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `home.hero.editorial` | Mồi bén. Bia lạnh. Nhạc lên. | Bar bites. Cold beer. Music. |  |
 | `home.hero.body` | Tan làm hay cuối tuần, kéo hội bạn qua The Hot. Gọi vài món, làm một ly, kể nhau nghe đủ chuyện giữa đêm Đà Lạt. | Come to The Hot with friends after work or on the weekend. Order a few dishes, have a drink, and catch up over a night in Da Lat. |  |
 | `home.hero.menu` | Xem menu nhậu | View the menu |  |
+| `home.hero.directions` | Chỉ đường | Directions |  |
 | `home.hero.videoAlt` | Không gian The Hot Beer Garden Đà Lạt | The venue at The Hot Beer Garden in Da Lat |  |
 | `home.explore.mobile` | Khám phá | Explore |  |
 | `home.explore.desktop` | Gallery & sự kiện | Photos & events |  |
@@ -234,6 +235,10 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `menu.list.filterLabel` | Lọc nhóm món | Filter dishes by category |  |
 | `menu.list.all` | Tất cả | All |  |
 | `menu.list.empty` | Chưa có món trong nhóm này. | No items in this category. |  |
+| `menu.list.search` | Tìm món | Search dishes |  |
+| `menu.list.spicy` | Món cay | Spicy |  |
+| `menu.list.filling` | Món no bụng | Filling |  |
+| `menu.list.noResults` | Không có món phù hợp. | No matching dishes. | Chờ người dùng duyệt. |
 | `menu.list.footnote` | Giá VNĐ, đã gồm VAT. Nhắn The Hot để hỏi món đang có và ưu đãi hôm bạn ghé. | Prices in VND, including VAT. Message The Hot to ask what's available and what's on offer when you visit. |  |
 
 ## Quán nhậu Đà Lạt (/beer-garden)
@@ -307,7 +312,9 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `about.experience.image` | Khách và nhân viên tại The Hot Beer Garden | Guests and staff at The Hot Beer Garden |  |
 | `about.hero.image` | Sân khấu và không khí buổi tối tại The Hot | The stage and evening scene at The Hot |  |
 | `about.experience.first` | Đi hai người hay kéo nguyên hội, cứ chọn món mình thích rồi chia nhau cả bàn. Chuyện hôm nay, kế hoạch cuối tuần, cứ ngồi xuống là có thứ để nói. | Come as a pair or bring the whole group. Pick what you like and share it around the table. Catch up on your day or make weekend plans over dinner. |  |
-| `about.experience.second` | Muốn biết tối nay có gì vui? Ghé Facebook The Hot Beer Garden Đà Lạt để xem chương trình và lịch nhạc của quán. | Check the Facebook page for The Hot Beer Garden Đà Lạt for tonight's events and music schedule. |  |
+| `about.experience.eventsBefore` | Muốn biết tối nay có gì vui? Xem | Want to know what's on tonight? See our | Có một khoảng trắng cuối. |
+| `about.experience.eventsLink` | lịch sự kiện | event schedule |  |
+| `about.experience.eventsAfter` | của quán. | . | VI có một khoảng trắng đầu. |
 | `about.quote.text` | Mồi lên bàn. Hội lên mood. | Food hits the table. Friends get in the mood. |  |
 | `about.quote.attribution` | &#8212; The Hot Beer Garden | The Hot Beer Garden | Dấu đầu dòng trong nguồn được mã hoá ở cột Việt. |
 | `about.gallery.stage.alt` | Biểu diễn trên sân khấu The Hot | A performance on stage at The Hot |  |
@@ -477,7 +484,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `meta.about.description` | The Hot là beer garden cho hội bạn ở Đà Lạt: chỗ ngồi ngoài trời, mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ 16:30. | Meet friends at The Hot for outdoor seating, bar bites, cold beer, and music in Da Lat. Find us at 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30. | 146 ký tự EN. |
 | `meta.reservation.title` | Đặt bàn quán nhậu cho hội bạn \| The Hot Beer Garden Đà Lạt | Book a table \| The Hot Beer Garden Da Lat | 41 ký tự EN. |
 | `meta.reservation.description` | Đặt bàn quán nhậu The Hot Beer Garden Đà Lạt: chọn ngày, số khách, giờ rồi gửi, hoặc gọi 0967 539 939 để chốt bàn cho hội bạn. | Book a table for your group at The Hot Beer Garden in Da Lat. Choose a date, time, and group size, then send your request, or call 0967 539 939. | 144 ký tự EN. |
-| `meta.terms.title` | Giờ mở cửa & địa chỉ \| The Hot Beer Garden Đà Lạt | Hours & address \| The Hot Beer Garden Da Lat | 44 ký tự EN. |
+| `meta.terms.title` | Thông tin đặt bàn \| The Hot Beer Garden Đà Lạt | Booking information \| The Hot Beer Garden Da Lat |  |
 | `meta.terms.description` | The Hot Beer Garden Đà Lạt mở cửa từ 16:30 tại 28 Sương Nguyệt Ánh, P. Lâm Viên. Cách đặt bàn, nhóm đông, giá và ưu đãi bia. Hotline 0967 539 939. | Open from 16:30 at 28 Sương Nguyệt Ánh, Lam Vien Ward. See how to book a table for a group, check prices and beer offers, or call 0967 539 939. | 143 ký tự EN. |
 | `meta.privacy.title` | Bảo mật thông tin \| The Hot Beer Garden Đà Lạt | Privacy policy \| The Hot Beer Garden Da Lat | 43 ký tự EN. |
 | `meta.privacy.description` | Chính sách bảo mật của The Hot Beer Garden Đà Lạt: thông tin trong biểu mẫu đặt bàn, cookie, thống kê truy cập và cách liên hệ hỗ trợ. | Read the privacy policy for The Hot Beer Garden in Da Lat, including how the site uses booking form details, cookies and analytics, and how to contact support. | 159 ký tự EN. |
@@ -501,7 +508,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `schema.breadcrumb.beerGarden` | Quán nhậu Đà Lạt | Beer garden in Da Lat |  |
 | `schema.breadcrumb.about` | Về The Hot | About The Hot |  |
 | `schema.breadcrumb.reservation` | Đặt bàn quán nhậu cho hội bạn | Book a table |  |
-| `schema.breadcrumb.terms` | Giờ mở cửa & địa chỉ | Hours & address |  |
+| `schema.breadcrumb.terms` | Thông tin đặt bàn | Booking information |  |
 | `schema.breadcrumb.privacy` | Bảo mật thông tin | Privacy policy |  |
 
 ## Menu theo nhóm
