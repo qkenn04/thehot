@@ -15,18 +15,36 @@ def notifyDiscord(String title, int color) {
   withCredentials([string(credentialsId: 'discord-webhook', variable: 'WEBHOOK')]) {
     withEnv(["TITLE=${title}", "COLOR=${color}"]) {
       sh '''
+        set +x
         if [ -z "$WEBHOOK" ]; then echo "No Discord webhook configured, skipping notification"; exit 0; fi
         MSG=$(git log -1 --format=%s "$GIT_COMMIT" 2>/dev/null || true)
-        jq -n --arg title "$TITLE" --argjson color "$COLOR" --arg url "$BUILD_URL" \
-              --arg msg "${MSG:-(no commit message)}" --arg sha "$(printf %.7s "$GIT_COMMIT")" \
-              --arg build "#$BUILD_NUMBER" --arg ci "${QKENN_CI_NAME:-qkenn-ci}" \
-          '{embeds: [{title: $title, url: $url, color: $color, description: $msg,
-             fields: [{name: "Repo", value: "qkenn04/thehot", inline: true},
-                      {name: "Commit", value: $sha, inline: true},
-                      {name: "Build", value: $build, inline: true}],
-             footer: {text: ("thehot.vn · Jenkins " + $ci + " · Harbor")},
-             timestamp: (now | todate)}]}' > discord.json
-        curl -sS --fail-with-body -H 'Content-Type: application/json' -d @discord.json "$WEBHOOK" >/dev/null
+        PRS=
+        if [ -n "$GIT_COMMIT" ]; then
+          PRS=$(curl -q --fail --silent --max-time 8 --header 'Accept: application/vnd.github+json' \\
+            "https://api.github.com/repos/qkenn04/thehot/commits/$GIT_COMMIT/pulls") || PRS=
+        fi
+        payload=$(printf '%s' "$PRS" | jq -Rs \\
+          --arg title "$TITLE" --argjson color "$COLOR" --arg url "$BUILD_URL" \\
+          --arg msg "$MSG" --arg sha "$(printf %.7s "$GIT_COMMIT")" \\
+          --arg build "#$BUILD_NUMBER" --arg ci "${QKENN_CI_NAME:-qkenn-ci}" '
+          (try (fromjson | map(objects)) catch []) as $prs
+          | ([$prs[] | select(.merged_at != null)][0] // $prs[0] // {}) as $pr
+          | ($pr.body // "" | split("\\n")) as $lines
+          | ($lines | map(test("^##[ \\t]+Tin deploy[[:space:]]*$")) | index(true)) as $start
+          | (if $start == null then [] else $lines[$start + 1:] end) as $section
+          | ($section | map(test("^#{1,2}[ \\t]")) | index(true)) as $end
+          | ($section[:$end] | map(sub("\\r$"; "") | select(test("^[ \\t]*[-+*][ \\t]+[^[:space:]]"))) | join("\\n")) as $changes
+          | {allowed_mentions: {parse: []}, embeds: [{title: $title, url: $url, color: $color,
+               fields: [{name: "Repo", value: "qkenn04/thehot", inline: true},
+                        {name: "Commit", value: $sha, inline: true},
+                        {name: "Build", value: $build, inline: true},
+                        {name: (if $pr.number then "Thay đổi (PR #\\($pr.number))" else "Thay đổi" end),
+                         value: ([$changes, ($pr.title // ""), $msg, "(no commit message)"]
+                           | map(select(length > 0)) | .[0][:1024])}],
+               footer: {text: ("thehot.vn · Jenkins " + $ci + " · Harbor")},
+               timestamp: (now | todate)}]}')
+        jq -nr '"url = " + (env.WEBHOOK | @json)' |
+          curl -q -K - --fail --silent --max-time 30 --output /dev/null --header 'Content-Type: application/json' --data-binary "$payload"
       '''
     }
   }
@@ -224,9 +242,9 @@ pipeline {
         if (env.SEARCH_NOTIFY_FAILED == 'true') { warnings.add('chưa báo được công cụ tìm kiếm, xem log stage Notify') }
         if (env.DOCS_LINKS_FAILED == 'true') { warnings.add('chưa kiểm được link tài liệu hoặc có link hỏng, xem log stage Docs links') }
         if (warnings) {
-          notifyDiscord('✅ Deploy thành công — thehot.vn (⚠️ ' + warnings.join('; ') + ')', 15105570)
+          notifyDiscord('✅ Deploy thành công: thehot.vn (⚠️ ' + warnings.join('; ') + ')', 15105570)
         } else {
-          notifyDiscord('✅ Deploy thành công — thehot.vn', 3066993)
+          notifyDiscord('✅ Deploy thành công: thehot.vn', 3066993)
         }
       }
     }
@@ -235,9 +253,9 @@ pipeline {
         if (env.DEPLOY_DONE == 'true') {
           notifyDiscord('❌ Deploy xong, chưa xoá được cache Cloudflare: vào dashboard bấm Purge Everything (xem log)', 15158332)
         } else if (env.DEPLOY_STARTED == 'true') {
-          notifyDiscord('❌ Deploy THẤT BẠI — VPS đã tự quay về bản cũ (xem log)', 15158332)
+          notifyDiscord('❌ Deploy THẤT BẠI: VPS đã tự quay về bản cũ (xem log)', 15158332)
         } else {
-          notifyDiscord('❌ Build THẤT BẠI — VPS không bị đụng', 15158332)
+          notifyDiscord('❌ Build THẤT BẠI: VPS không bị đụng', 15158332)
         }
       }
     }

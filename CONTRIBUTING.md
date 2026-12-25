@@ -61,6 +61,7 @@ example), keep that change out of unrelated pull requests.
 5. **Open a pull request against `main`** and fill in the template. It includes
    the documentation Definition of Done checklist: update the matching docs in
    the same pull request, tick what applies and delete what does not.
+   Bullets under "Tin deploy" appear in the Discord deploy notification.
 6. **Review and merge.** A maintainer reviews the change. Merge only after
    `npm run check` passes and the review is approved.
 7. **After the merge,** check the change on https://thehot.vn once Jenkins has
