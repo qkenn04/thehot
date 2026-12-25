@@ -66,7 +66,7 @@ Container tạm luôn bị xoá khi script kết thúc.
 
 ### 3.1 Báo máy tìm kiếm: chạy thử
 
-`ci/notify-search.sh` (stage Sitemap snapshot và Notify search engines, [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)) không có test tự động; kiểm bằng chế độ chạy thử với production. `DRY_RUN=1` chỉ đọc: tải sitemap đang chạy và file khoá IndexNow, có khoá Google thì xin token và đọc trạng thái sitemap trong Search Console, nhưng không gửi lại sitemap và không gửi IndexNow.
+`ci/notify-search.sh` có test tự động cho `report`, dùng sitemap và phản hồi Google giả. Test ngày sitemap dùng lịch sử Git tạm để kiểm khoá theo trang, ngôn ngữ và commit merge. Cả hai chạy với `npm test`. Với `notify`, dùng `DRY_RUN=1` để thử với sitemap đang chạy và file khoá IndexNow. Nếu được cấp khoá Google, lệnh xin token và đọc trạng thái sitemap trong Search Console.
 
 ```bash
 # Bản chụp sitemap production, như stage Sitemap snapshot
@@ -79,9 +79,13 @@ SITEMAP_BEFORE="$(jq -c '.["https://thehot.vn/menu"] = "cũ"' /tmp/before.json)"
 # Có khoá service account (file JSON, chỉ trên máy được giao giữ khoá): thêm GSC_KEY_FILE=<đường dẫn tới file khoá>
 # Trạng thái index trên Google của từng trang trong sitemap (chỉ đọc, URL Inspection API)
 GSC_KEY_FILE=<đường dẫn tới file khoá> bash ci/notify-search.sh status
+
+GSC_KEY_FILE=<đường dẫn tới file khoá> bash ci/notify-search.sh report
 ```
 
 Kết quả mong đợi: dòng `changed pages` liệt kê đúng trang đổi; dòng `IndexNow (dry run): would POST …` có `urlList` chỉ gồm các trang đó; trước lần deploy đầu tiên của file khoá, script báo file khoá chưa có trên production và thoát mã 1. Mã thoát 1 trong Jenkins chỉ làm stage vàng.
+
+`report` in tổng số trang đã index ở dòng đầu, rồi liệt kê trang chưa index kèm lý do và trang đã index theo ngôn ngữ. Trang lỗi kiểm tra khiến lệnh chỉ in một dòng báo lỗi và thoát khác 0. Mẫu đầy đủ nằm trong [Spec 001](../specs/001-sitemap-automation/spec.md#133-báo-cáo-index-google).
 
 ### 3.2 Rich Results Test: script đọc kết quả
 

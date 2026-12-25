@@ -1,6 +1,6 @@
 # Kiến trúc The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Mô hình dữ liệu nội dung](data-model.md), [Sơ đồ](diagrams/README.md), [Mục lục ADR](../adr/README.md), [Triển khai](../ops/deployment.md), [Mô hình đe doạ](../security/threat-model.md)
 
 Tính tới 2026-10-14. Repo công khai: tài liệu này chỉ mô tả hạ tầng ở mức đã thấy trong `Jenkinsfile`. Địa chỉ máy chủ, cổng nội bộ, đường dẫn trên máy chủ, cấu hình nginx và script deploy nằm ở repo riêng tư `qkenn04/infra-qkenn`.
 
@@ -101,7 +101,7 @@ flowchart LR
 | Jenkins | Jenkins Pipeline, agent nhãn `docker` | Chạy `Jenkinsfile`: tính ngày sitemap, kiểm, build, smoke test, push, deploy; sau deploy báo máy tìm kiếm trang nào đổi ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)); báo kết quả lên Discord | Máy CI (nguồn ở `qkenn04/infra-qkenn`) | Lịch sử build | — |
 | Harbor | Harbor | Lưu image `thehot/web:<commit sha>` | Máy CI | Image | — |
 | GitHub | Dịch vụ ngoài | Nguồn code, PR, review | GitHub | Lịch sử git (cũng là nguồn ngày `lastmod`) | [0004](../adr/0004-automate-sitemap-from-page-config-and-git.md) |
-| Google Search Console API, IndexNow | Dịch vụ ngoài | Nhận tin "sitemap đã đổi" (Google, `sitemaps.submit`) và danh sách URL trang vừa đổi (IndexNow: Bing, Yandex, Seznam, Naver…). Chỉ Jenkins gọi, chỉ gửi URL công khai, không có dữ liệu khách | Google, IndexNow | Không | [0009](../adr/0009-notify-search-engines-after-deploy.md) |
+| Google Search Console API, IndexNow | Dịch vụ ngoài | Nhận tin "sitemap đã đổi" (Google, `sitemaps.submit`) và danh sách URL trang vừa đổi (IndexNow: Bing, Yandex, Seznam, Naver…). Lệnh `report` gọi URL Inspection để đọc kết quả index Google của các URL công khai | Google, IndexNow | Không | [0009](../adr/0009-notify-search-engines-after-deploy.md) |
 | Umami | Umami tự cài (hạ tầng ở repo riêng) | Nhận lượt xem và sự kiện từ trình duyệt khách, không cookie. Site chỉ tải tracker khi build có Website ID (Website ID đặt trong `Jenkinsfile` từ 2026-10-15) | Tên miền con của `thehot.vn` | Số liệu truy cập | [0007](../adr/0007-use-umami-and-consent-gated-ga4.md) |
 
 ### 3.1 Ranh giới giữa các phần
@@ -152,7 +152,7 @@ Khi hỏng: container không trả lời thì nginx trả 502 và khách thấy 
 ```mermaid
 flowchart LR
   pr["PR merge vào main<br/>(GitHub)"] --> poll["Jenkins poll<br/>tối đa 5 phút"]
-  poll --> dates["Sitemap dates<br/>ci/sitemap-lastmod.sh<br/>(git log --first-parent)"]
+  poll --> dates["Sitemap dates<br/>ci/sitemap-lastmod.sh<br/>File và khoá chữ trên lịch sử first-parent"]
   dates --> check["Check<br/>docker build --target check<br/>lint, typecheck, check:sitemap"]
   check --> build["Build<br/>docker build --target runner<br/>NEXT_PUBLIC_SITE_URL"]
   build --> smoke["Smoke test<br/>ci/smoke-test.sh"]

@@ -1,6 +1,6 @@
 # Cấu hình
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
 
 Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ được đọc ở server khi xử lý yêu cầu đặt bàn.
 
@@ -65,7 +65,7 @@ Các biến dưới đây đặt trong file cấu hình riêng của user. Xem [
 
 ### 2.5 Script báo máy tìm kiếm (`ci/notify-search.sh`, chạy trên agent Jenkins)
 
-Không vào image. Stage `Sitemap snapshot` và `Notify search engines` trong `Jenkinsfile` đặt các biến này ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)); chạy tay để thử thì xem [Kiểm thử, mục 3.1](testing.md#31-báo-máy-tìm-kiếm-chạy-thử).
+Không vào image. Stage `Sitemap snapshot` và `Notify search engines` trong `Jenkinsfile` đặt các biến này ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)). Chế độ đọc `report` cần đường dẫn khoá service account, dùng cùng property với `status`. Xem [Kiểm thử, mục 3.1](testing.md#31-báo-máy-tìm-kiếm-chạy-thử).
 
 | Biến | Mặc định | Bí mật | Nghĩa |
 |---|---|---|---|
