@@ -734,7 +734,7 @@
       "prices": {
         "title": "Prices and offers",
         "spend": "Guests typically spend around 100,000 ₫ - 300,000 ₫ each.",
-        "body": "Prices in the menu images are in VND and include VAT. {beerOffer} Contact The Hot to check the menu and offers for your visit."
+        "body": "Menu prices are in VND and include VAT. {beerOffer} Contact The Hot to check the menu and offers for your visit."
       }
     }
   },
@@ -790,7 +790,7 @@
   },
   "meta": {
     "home": {
-      "title": "The Hot Beer Garden Da Lat | Cold beer",
+      "title": "The Hot Beer Garden Da Lat | Cold Beer, Food & Live Music",
       "description": "Share bar bites and cold beer with friends over music at The Hot Beer Garden, 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30. Book at 0967 539 939.",
       "socialTitle": "The Hot Beer Garden Da Lat | Da Lat lights up",
       "socialDescription": "Share bar bites and cold beer with friends over music at The Hot Beer Garden, 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30. Book at 0967 539 939."

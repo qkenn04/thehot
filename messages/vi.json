@@ -734,7 +734,7 @@
       "prices": {
         "title": "Giá và ưu đãi",
         "spend": "Mỗi khách thường chi khoảng 100.000 ₫ - 300.000 ₫.",
-        "body": "Giá trong bộ ảnh menu tính bằng VNĐ và đã bao gồm VAT. {beerOffer} Liên hệ The Hot để kiểm tra thực đơn và ưu đãi tại thời điểm ghé quán."
+        "body": "Giá trong thực đơn tính bằng VNĐ và đã bao gồm VAT. {beerOffer} Liên hệ The Hot để kiểm tra thực đơn và ưu đãi tại thời điểm ghé quán."
       }
     }
   },

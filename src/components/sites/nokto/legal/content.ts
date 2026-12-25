@@ -26,7 +26,7 @@ export const terms: LegalDocument = {
     { title: "Thông tin trên website", body: "Thông tin bạn gửi qua biểu mẫu được chuyển vào hộp thư của The Hot. Gửi biểu mẫu chưa phải xác nhận đặt bàn." },
     { title: "Thay đổi cuộc hẹn", body: `Nếu muốn đổi giờ, số khách hoặc hủy cuộc hẹn, vui lòng gọi ${site.phone} hoặc nhắn lại Facebook để The Hot hỗ trợ.` },
     { title: "Nhóm đông và yêu cầu riêng", body: "Liên hệ trực tiếp nếu đi theo nhóm đông, tổ chức dịp đặc biệt hoặc có yêu cầu về món ăn và chỗ ngồi. Báo trước các dị ứng thực phẩm để trao đổi với nhà hàng." },
-    { title: "Giá và ưu đãi", body: `${pendingFacts.priceRange ? `Mỗi khách thường chi khoảng ${pendingFacts.priceRange}. ` : ""}Giá trong bộ ảnh menu tính bằng VNĐ và đã bao gồm VAT. ${site.beerOffer} Liên hệ The Hot để kiểm tra thực đơn và ưu đãi tại thời điểm ghé quán.` },
+    { title: "Giá và ưu đãi", body: `${pendingFacts.priceRange ? `Mỗi khách thường chi khoảng ${pendingFacts.priceRange}. ` : ""}Giá trong thực đơn tính bằng VNĐ và đã bao gồm VAT. ${site.beerOffer} Liên hệ The Hot để kiểm tra thực đơn và ưu đãi tại thời điểm ghé quán.` },
   ],
 };
 
