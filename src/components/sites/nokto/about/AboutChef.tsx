@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import { revealOnView } from "../motion";
 import { Heading, Section, Stack, Text, cx } from "../ui";
 import styles from "./About.module.css";
@@ -51,6 +52,15 @@ export function AboutChef() {
                 </Text>
               </motion.div>
             ))}
+            <motion.div {...revealOnView(reduce, 0.3 + 0.08 * about.experienceBody.length)}>
+              <Text variant="editorial" leading="normal" tone="faded">
+                {about.experienceEvents.before}
+                <Link href="/events" className="text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  {about.experienceEvents.link}
+                </Link>
+                {about.experienceEvents.after}
+              </Text>
+            </motion.div>
           </Stack>
         </div>
       </div>

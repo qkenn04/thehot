@@ -140,7 +140,10 @@
         "src/components/sites/the-hot/events",
         "src/lib/events/archive.ts",
         "src/lib/events/archive-pages.ts",
-        "public/sites/the-hot-beer-garden/images/events-2026-12.jpg"
+        "src/components/sites/the-hot/home/content.ts",
+        "public/sites/the-hot-beer-garden/images/events-2026-12.jpg",
+        "public/sites/the-hot-beer-garden/images/events-2026-12-12.jpg",
+        "public/sites/the-hot-beer-garden/images/events-2026-12-05.jpg"
       ]
     },
     {
@@ -416,7 +419,10 @@
         "src/components/sites/the-hot/events",
         "src/lib/events/archive.ts",
         "src/lib/events/archive-pages.ts",
+        "src/components/sites/the-hot/home/content.ts",
         "public/sites/the-hot-beer-garden/images/events-2026-12.jpg",
+        "public/sites/the-hot-beer-garden/images/events-2026-12-12.jpg",
+        "public/sites/the-hot-beer-garden/images/events-2026-12-05.jpg",
         "messages/en.json"
       ]
     }

@@ -58,6 +58,7 @@
       "editorial": "Bar bites. Cold beer. Music.",
       "body": "Come to The Hot with friends after work or on the weekend. Order a few dishes, have a drink, and catch up over a night in Da Lat.",
       "menu": "View the menu",
+      "directions": "Directions",
       "videoAlt": "The venue at The Hot Beer Garden in Da Lat"
     },
     "explore": {
@@ -328,6 +329,10 @@
       "title": "Bar bites. Cold beer.",
       "intro": "From bar bites to full meals, order what your table feels like.",
       "filterLabel": "Filter dishes by category",
+      "search": "Search dishes",
+      "spicy": "Spicy",
+      "filling": "Filling",
+      "noResults": "No matching dishes.",
       "all": "All",
       "empty": "No items in this category.",
       "footnote": "Prices in VND, including VAT. Message The Hot to ask what's available and what's on offer when you visit."
@@ -550,7 +555,9 @@
       "role": "The Hot Da Lat",
       "image": "Guests and staff at The Hot Beer Garden",
       "first": "Come as a pair or bring the whole group. Pick what you like and share it around the table. Catch up on your day or make weekend plans over dinner.",
-      "second": "Check the Facebook page for The Hot Beer Garden Đà Lạt for tonight's events and music schedule."
+      "eventsBefore": "Want to know what's on tonight? See our ",
+      "eventsLink": "event schedule",
+      "eventsAfter": "."
     },
     "hero": {
       "image": "The stage and evening scene at The Hot"
@@ -809,7 +816,7 @@
       "description": "Book a table for your group at The Hot Beer Garden in Da Lat. Choose a date, time, and group size, then send your request, or call 0967 539 939."
     },
     "terms": {
-      "title": "Hours & address | The Hot Beer Garden Da Lat",
+      "title": "Booking information | The Hot Beer Garden Da Lat",
       "description": "Open from 16:30 at 28 Sương Nguyệt Ánh, Lam Vien Ward. See how to book a table for a group, check prices and beer offers, or call 0967 539 939."
     },
     "privacy": {
@@ -861,7 +868,7 @@
       "beerGarden": "Beer garden in Da Lat",
       "about": "About The Hot",
       "reservation": "Book a table",
-      "terms": "Hours & address",
+      "terms": "Booking information",
       "privacy": "Privacy policy",
       "faq": "FAQ",
       "events": "Events"

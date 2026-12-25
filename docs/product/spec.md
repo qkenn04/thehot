@@ -56,7 +56,7 @@ Tính tới 2026-10-14:
 | Nhóm | Trang hoặc tính năng | Tài liệu |
 |---|---|---|
 | Trang chủ | `/`: video hero, slogan, gallery ảnh quán, dòng sự kiện | [Mô hình dữ liệu](../architecture/data-model.md) |
-| Menu | `/menu` (sách lật, tab "Món ăn chơi" 10 trang và tab "Premium" 12 trang ảnh menu), `/menu/list` (bảng giá theo nhóm món, cùng hai tab; món Premium có tên tiếng Anh); `/the-hot/menu` chuyển hướng 308 về `/menu` | [Mô hình dữ liệu](../architecture/data-model.md#52-menu) |
+| Menu | `/menu` (sách lật, tab "Món ăn chơi" 10 trang và tab "Premium" 12 trang ảnh menu), `/menu/list` (bảng giá theo nhóm món, cùng hai tab; món Premium có tên tiếng Anh, tìm theo tên có dấu hoặc không dấu và lọc món cay hoặc món no bụng); `/the-hot/menu` chuyển hướng 308 về `/menu` | [Mô hình dữ liệu](../architecture/data-model.md#52-menu) |
 | Quán nhậu Đà Lạt | `/beer-garden`: thông tin quán, gallery 7 ảnh, đường đi, món và combo nổi bật, giá bia, sự kiện sắp tới, hỏi đáp và đặt bàn. Có liên kết ở chân trang | [Quy ước route](../dev/frontend.md) |
 | Hỏi đáp | `/faq` (tiếng Việt) và `/en/faq` (tiếng Anh). Cả hai trả 200, có trong sitemap và liên kết qua nút VI/EN. URL tiếng Việt cũ chuyển hướng 301 về `/faq` | [Quy ước route](../dev/frontend.md) |
 | Blog | `/blog` và `/en/blog` có danh sách riêng theo ngôn ngữ, xếp bài mới đăng lên đầu. Bài có ví dụ mức chi dùng giá từ menu. Bài tiếng Anh có nút xem menu và đặt bàn. | G2 |
@@ -97,6 +97,8 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 | AC-14 | Liên kết trong đoạn giới thiệu trang chủ và trong câu trả lời dẫn đến trang cùng ngôn ngữ | Mở `/`, `/en`, `/faq` và `/en/faq`, kiểm các liên kết mới trả 200 và không tràn ngang ở 390, 820 và 1440 px |
 | AC-15 | Trang bảo mật ghi ngày 25 tháng 12, 2026 và giải thích trình duyệt giữ thời điểm phát gần nhất của phần giới thiệu logo và tiếng cụng ly để mỗi thứ chỉ phát một lần trong 24 giờ. Chữ về cookie khớp cấu hình Google Analytics ở cả hai ngôn ngữ | `npm test -- src/components/sites/nokto/legal/content.test.ts` |
 | AC-16 | Khi trình duyệt cho phép, nút Đặt bàn trên hero phát tiếng cụng ly và sủi bọt khi rê chuột hoặc chạm. Nếu lưu được mốc thì chỉ phát một lần mỗi 24 giờ. Chạm vẫn mở trang đặt bàn và tiếng tiếp tục phát. Bật giảm chuyển động thì im tiếng | Kiểm trong Chrome với rê chuột, chạm, tải lại trong 24 giờ và giảm chuyển động |
+| AC-17 | Tìm món theo tiền tố từng từ, hỗ trợ bỏ dấu, tìm cả tên tiếng Việt và tiếng Anh ở bản tiếng Anh. Kết quả có thể dùng chung với bộ lọc món cay hoặc món no bụng | `npm test -- src/components/sites/nokto/menu/menuSearch.test.ts` và kiểm hai bản bảng giá trên trình duyệt |
+| AC-18 | Trang sự kiện khai JSON-LD từ các sự kiện sắp tới hoặc đang diễn ra có giờ hợp lệ và cùng ngôn ngữ với trang | So dữ liệu Event trong HTML của `/events` và `/en/events` với danh sách đang hiển thị |
 
 ## 8. Definition of Done
 

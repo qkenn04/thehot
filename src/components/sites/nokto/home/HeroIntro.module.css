@@ -65,7 +65,9 @@
 
 .letter {
   display: inline-block;
-  transform-origin: 50% 85%;
+  margin: -0.12em -0.25em 0 0;
+  padding: 0.12em 0.25em 0 0;
+  transform-origin: calc(50% - 0.125em) calc(85% + 0.018em);
 }
 
 .wordSpace {
@@ -241,5 +243,33 @@
   .backdrop {
     -webkit-mask-image: linear-gradient(90deg, #0000 0%, #000 14%, #00000080 55%, #0000 95%);
     mask-image: linear-gradient(90deg, #0000 0%, #000 14%, #00000080 55%, #0000 95%);
+  }
+}
+
+@media (width < 40rem) {
+  .action::before {
+    position: absolute;
+    inset: -0.625rem 0;
+    content: "";
+  }
+}
+
+@media (width < 40rem) and (height < 52rem) {
+  .layout {
+    gap: 0.75rem;
+  }
+
+  .copy {
+    gap: 0.75rem;
+    padding-block: 0;
+  }
+
+  .actions {
+    row-gap: 0.75rem;
+    padding-top: 0;
+  }
+
+  .story {
+    order: 1;
   }
 }

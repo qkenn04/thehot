@@ -56,9 +56,11 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `home.slogan.second` | The Hot lên mood. | The Hot comes alive. |  |
 | `home.hero.label` | THE HOT ĐÀ LẠT | THE HOT DA LAT |  |
 | `home.hero.punchline` | lên mood. | comes alive. |  |
+| `home.hero.summary` | Quán nhậu Đà Lạt ngoài trời tại 28 Sương Nguyệt Ánh. Mở 16:30 tới 24:00 mỗi ngày, mồi từ 39.000 ₫. | Outdoor beer garden at 28 Sương Nguyệt Ánh, Da Lat. Open daily 16:30 to 24:00, bar snacks from 39,000 ₫. |  |
 | `home.hero.editorial` | Mồi bén. Bia lạnh. Nhạc lên. | Bar bites. Cold beer. Music. |  |
 | `home.hero.body` | Tan làm hay cuối tuần, kéo hội bạn qua The Hot. Gọi vài món, làm một ly, kể nhau nghe đủ chuyện giữa đêm Đà Lạt. | Come to The Hot with friends after work or on the weekend. Order a few dishes, have a drink, and catch up over a night in Da Lat. |  |
 | `home.hero.menu` | Xem menu nhậu | View the menu |  |
+| `home.hero.directions` | Chỉ đường | Directions |  |
 | `home.hero.videoAlt` | Không gian The Hot Beer Garden Đà Lạt | The venue at The Hot Beer Garden in Da Lat |  |
 | `home.explore.mobile` | Khám phá | Explore |  |
 | `home.explore.desktop` | Gallery & sự kiện | Photos & events |  |
@@ -234,6 +236,10 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `menu.list.filterLabel` | Lọc nhóm món | Filter dishes by category |  |
 | `menu.list.all` | Tất cả | All |  |
 | `menu.list.empty` | Chưa có món trong nhóm này. | No items in this category. |  |
+| `menu.list.search` | Tìm món | Search dishes |  |
+| `menu.list.spicy` | Món cay | Spicy |  |
+| `menu.list.filling` | Món no bụng | Filling |  |
+| `menu.list.noResults` | Không có món phù hợp. | No matching dishes. | Chờ người dùng duyệt. |
 | `menu.list.footnote` | Giá VNĐ, đã gồm VAT. Nhắn The Hot để hỏi món đang có và ưu đãi hôm bạn ghé. | Prices in VND, including VAT. Message The Hot to ask what's available and what's on offer when you visit. |  |
 
 ## Quán nhậu Đà Lạt (/beer-garden)
@@ -307,7 +313,9 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `about.experience.image` | Khách và nhân viên tại The Hot Beer Garden | Guests and staff at The Hot Beer Garden |  |
 | `about.hero.image` | Sân khấu và không khí buổi tối tại The Hot | The stage and evening scene at The Hot |  |
 | `about.experience.first` | Đi hai người hay kéo nguyên hội, cứ chọn món mình thích rồi chia nhau cả bàn. Chuyện hôm nay, kế hoạch cuối tuần, cứ ngồi xuống là có thứ để nói. | Come as a pair or bring the whole group. Pick what you like and share it around the table. Catch up on your day or make weekend plans over dinner. |  |
-| `about.experience.second` | Muốn biết tối nay có gì vui? Ghé Facebook The Hot Beer Garden Đà Lạt để xem chương trình và lịch nhạc của quán. | Check the Facebook page for The Hot Beer Garden Đà Lạt for tonight's events and music schedule. |  |
+| `about.experience.eventsBefore` | Muốn biết tối nay có gì vui? Xem | Want to know what's on tonight? See our | Có một khoảng trắng cuối. |
+| `about.experience.eventsLink` | lịch sự kiện | event schedule |  |
+| `about.experience.eventsAfter` | của quán. | . | VI có một khoảng trắng đầu. |
 | `about.quote.text` | Mồi lên bàn. Hội lên mood. | Food hits the table. Friends get in the mood. |  |
 | `about.quote.attribution` | &#8212; The Hot Beer Garden | The Hot Beer Garden | Dấu đầu dòng trong nguồn được mã hoá ở cột Việt. |
 | `about.gallery.stage.alt` | Biểu diễn trên sân khấu The Hot | A performance on stage at The Hot |  |
@@ -477,7 +485,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `meta.about.description` | The Hot là beer garden cho hội bạn ở Đà Lạt: chỗ ngồi ngoài trời, mồi bén, bia lạnh, nhạc lên. Ghé 28 Sương Nguyệt Ánh, P. Lâm Viên từ 16:30. | Meet friends at The Hot for outdoor seating, bar bites, cold beer, and music in Da Lat. Find us at 28 Sương Nguyệt Ánh, Lam Vien Ward, from 16:30. | 146 ký tự EN. |
 | `meta.reservation.title` | Đặt bàn quán nhậu cho hội bạn \| The Hot Beer Garden Đà Lạt | Book a table \| The Hot Beer Garden Da Lat | 41 ký tự EN. |
 | `meta.reservation.description` | Đặt bàn quán nhậu The Hot Beer Garden Đà Lạt: chọn ngày, số khách, giờ rồi gửi, hoặc gọi 0967 539 939 để chốt bàn cho hội bạn. | Book a table for your group at The Hot Beer Garden in Da Lat. Choose a date, time, and group size, then send your request, or call 0967 539 939. | 144 ký tự EN. |
-| `meta.terms.title` | Giờ mở cửa & địa chỉ \| The Hot Beer Garden Đà Lạt | Hours & address \| The Hot Beer Garden Da Lat | 44 ký tự EN. |
+| `meta.terms.title` | Thông tin đặt bàn \| The Hot Beer Garden Đà Lạt | Booking information \| The Hot Beer Garden Da Lat |  |
 | `meta.terms.description` | The Hot Beer Garden Đà Lạt mở cửa từ 16:30 tại 28 Sương Nguyệt Ánh, P. Lâm Viên. Cách đặt bàn, nhóm đông, giá và ưu đãi bia. Hotline 0967 539 939. | Open from 16:30 at 28 Sương Nguyệt Ánh, Lam Vien Ward. See how to book a table for a group, check prices and beer offers, or call 0967 539 939. | 143 ký tự EN. |
 | `meta.privacy.title` | Bảo mật thông tin \| The Hot Beer Garden Đà Lạt | Privacy policy \| The Hot Beer Garden Da Lat | 43 ký tự EN. |
 | `meta.privacy.description` | Chính sách bảo mật của The Hot Beer Garden Đà Lạt: thông tin trong biểu mẫu đặt bàn, cookie, thống kê truy cập và cách liên hệ hỗ trợ. | Read the privacy policy for The Hot Beer Garden in Da Lat, including how the site uses booking form details, cookies and analytics, and how to contact support. | 159 ký tự EN. |
@@ -501,7 +509,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `schema.breadcrumb.beerGarden` | Quán nhậu Đà Lạt | Beer garden in Da Lat |  |
 | `schema.breadcrumb.about` | Về The Hot | About The Hot |  |
 | `schema.breadcrumb.reservation` | Đặt bàn quán nhậu cho hội bạn | Book a table |  |
-| `schema.breadcrumb.terms` | Giờ mở cửa & địa chỉ | Hours & address |  |
+| `schema.breadcrumb.terms` | Thông tin đặt bàn | Booking information |  |
 | `schema.breadcrumb.privacy` | Bảo mật thông tin | Privacy policy |  |
 
 ## Menu theo nhóm
@@ -569,7 +577,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `menu.items.keo-nhap-cuoc.description` | Combo 4 người: nem chả trộn chua cay, bắp xào tép đồng, nọng heo nướng Tây Bắc và 6 bia Tiger. | Set for 4: spicy and sour mixed pork rolls, stir-fried corn with freshwater shrimp, Northwest Vietnamese grilled pork jowl, and 6 Tiger beers. |  |
 | `menu.items.keo-tu-hoi.name` | Kèo tụ hội | Get-together set for 4 | Giá nguồn 756000 VND. Subtitle hiện tại: Combo for 4. |
 | `menu.items.keo-tu-hoi.subtitle` | Combo for 4 | Set for 4 |  |
-| `menu.items.keo-tu-hoi.description` | Combo 4 người: gỏi xoài cá khô bò, mực một nắng cháy tiêu xanh, bò xào luklak và 6 bia Tiger. | Set for 4: mango salad with dried triggerfish, lightly sun-dried squid with green peppercorns, shaking beef, and 6 Tiger beers. |  |
+| `menu.items.keo-tu-hoi.description` | Combo 4 người: gỏi xoài cá khô bò, mực một nắng cháy tiêu xanh, bò lúc lắc và 6 bia Tiger. | Set for 4: mango salad with dried triggerfish, lightly sun-dried squid with green peppercorns, shaking beef, and 6 Tiger beers. |  |
 | `menu.items.keo-toi-ben.name` | Kèo tới bến | Feast set for 4 | Giá nguồn 756000 VND. Subtitle hiện tại: Combo for 4. |
 | `menu.items.keo-toi-ben.subtitle` | Combo for 4 | Set for 4 |  |
 | `menu.items.keo-toi-ben.description` | Combo 4 người: nem chả tré, bò kéo pháo, tóp mỡ Triều Khúc và 6 bia Tiger. | Set for 4: assorted pork rolls with fermented pork, beef with pickled eggplant, Trieu Khuc pork cracklings, and 6 Tiger beers. |  |
@@ -578,7 +586,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `menu.items.lat-keo-1.description` | Combo 6 người: gỏi tai heo bóp rau răm, mực khô lắc khoai lang, sụn gà chiên mắm, mực một nắng cháy tiêu xanh, nọng heo nướng ngũ vị và 8 bia Tiger. | Set for 6: pork ear salad with Vietnamese coriander, dried squid tossed with sweet potato, fried chicken cartilage with fish sauce, lightly sun-dried squid with green peppercorns, five-spice grilled pork jowl, and 8 Tiger beers. |  |
 | `menu.items.lat-keo-2.name` | Lật kèo 2 | Sharing set 2 for 6 | Giá nguồn 1159000 VND. Subtitle hiện tại: Combo for 6. |
 | `menu.items.lat-keo-2.subtitle` | Combo for 6 | Set for 6 |  |
-| `menu.items.lat-keo-2.description` | Combo 6 người: gỏi bò tái chanh bóp cà pháo, tóp mỡ Triều Khúc, bò xào luklak, chân gà chiên mắm, nọng heo nướng Tây Bắc và 8 bia Tiger. | Set for 6: lime-dressed rare beef salad with pickled eggplant, Trieu Khuc pork cracklings, shaking beef, fried chicken feet with fish sauce, Northwest Vietnamese grilled pork jowl, and 8 Tiger beers. |  |
+| `menu.items.lat-keo-2.description` | Combo 6 người: gỏi bò tái chanh bóp cà pháo, tóp mỡ Triều Khúc, bò lúc lắc, chân gà chiên mắm, nọng heo nướng Tây Bắc và 8 bia Tiger. | Set for 6: lime-dressed rare beef salad with pickled eggplant, Trieu Khuc pork cracklings, shaking beef, fried chicken feet with fish sauce, Northwest Vietnamese grilled pork jowl, and 8 Tiger beers. |  |
 | `menu.groups.premium.categories.mon-an-khai-vi.name` | Món ăn khai vị | Appetizers |  |
 | `menu.groups.premium.categories.mon-an-khai-vi.short` | Khai vị | Appetizers |  |
 | `menu.groups.premium.categories.mon-an-khai-vi.tagline` | Gỏi, trộn, bóp mở màn cho cả bàn. | Tossed salads and other starters for the table. |  |
@@ -610,7 +618,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `menu.items.muc-kho-lac-mam-khoai-lang.name` | Mực khô lắc mắm khoai lang | Dried squid and sweet potato tossed in fish sauce | Giá nguồn 188000 VND. Subtitle hiện tại: Grilled Dried Squid With Sweet Potato Fish Sauce. |
 | `menu.items.muc-mot-nang-chay-toi.name` | Mực một nắng cháy tỏi | Lightly sun-dried squid with crispy garlic | Giá nguồn 213000 VND. Subtitle hiện tại: Sun-dried Squid With Crispy Garlic. |
 | `menu.items.muc-mot-nang-chay-tieu-xanh.name` | Mực một nắng cháy tiêu xanh | Lightly sun-dried squid with green peppercorns | Giá nguồn 213000 VND. Subtitle hiện tại: Grilled Dried Squid With Green Peppercorns. |
-| `menu.items.muc-com-chien-mam.name` | Mực cơm chiên mắm | Fried small squid with fish sauce | Giá nguồn 252000 VND. Subtitle hiện tại: Fried Rice Field Squid With Fish Sauce. Subtitle cũ rice field squid dễ khiến khách hiểu sai. Đề xuất small squid, hỏi bếp nếu cần ghi loài. |
+| `menu.items.muc-com-chien-mam.name` | Mực cơm chiên mắm | Fried small squid with fish sauce | Giá nguồn 252000 VND. Subtitle hiện tại: Fried Small Squid With Fish Sauce. |
 | `menu.items.ca-dieu-hong-chien-gion-sot-thai.name` | Cá diêu hồng chiên giòn sốt Thái | Crispy red tilapia with Thai-style sauce | Giá nguồn 252000 VND. Subtitle hiện tại: Crispy Red Tilapia With Thai Sauce. |
 | `menu.groups.premium.categories.cac-mon-met.name` | Các món mẹt | Sharing platters |  |
 | `menu.groups.premium.categories.cac-mon-met.short` | Mẹt | Platters |  |
@@ -628,7 +636,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `menu.items.pheo-non-xao-dua-cai-chua.name` | Phèo non xào dưa cải chua | Stir-fried pork intestines with pickled mustard greens | Giá nguồn 162000 VND. Subtitle hiện tại: Stir-fried Pork Intestines With Pickled Mustard Greens. |
 | `menu.items.diem-heo-chay-toi-la-chanh.name` | Diềm heo cháy tỏi lá chanh | Pork skirt with crispy garlic and lime leaves | Giá nguồn 188000 VND. Subtitle hiện tại: Pork Skirt With Crispy Garlic & Kaffir Lime Leaves. |
 | `menu.items.nong-heo-nuong-tay-bac.name` | Nọng heo nướng Tây Bắc | Northwest Vietnamese grilled pork jowl | Giá nguồn 198000 VND. Subtitle hiện tại: Northwest Grilled Pork Jowl. |
-| `menu.items.ba-chi-mot-nang-cuon-la-mo.name` | Ba chỉ một nắng cuốn lá mơ | Lightly sun-dried pork belly with skunkvine leaves | Giá nguồn 188000 VND. Subtitle hiện tại: Grilled Dried Pork Belly With Hog Plum Leaves. Subtitle cũ dùng hog plum leaves. Lá mơ có thể là skunkvine; hỏi bếp. |
+| `menu.items.ba-chi-mot-nang-cuon-la-mo.name` | Ba chỉ một nắng cuốn lá mơ | Lightly sun-dried pork belly with skunkvine leaves | Giá nguồn 188000 VND. Subtitle hiện tại: Grilled Dried Pork Belly With Skunkvine Leaves. |
 | `menu.items.nong-heo-nuong-ngu-vi.name` | Nọng heo nướng ngũ vị | Five-spice grilled pork jowl | Giá nguồn 213000 VND. Subtitle hiện tại: Five-spice Grilled Pork Jowl. |
 | `menu.items.ba-chi-chay-canh-tieu-xanh.name` | Ba chỉ cháy cạnh tiêu xanh | Crispy pork belly with green peppercorns | Giá nguồn 188000 VND. Subtitle hiện tại: Crispy Pork Belly With Green Pepper. |
 | `menu.items.suon-nuong-cao-boi.name` | Sườn nướng cao bồi | Cowboy-style grilled pork ribs | Giá nguồn 278000 VND. Subtitle hiện tại: Western-style Grilled Pork Ribs. |
@@ -689,7 +697,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `menu.items.mi-xao-hai-san.name` | Mì xào hải sản | Stir-fried seafood noodles | Giá nguồn 200000 VND. Subtitle hiện tại: Stir-fried Seafood Noodles. |
 | `menu.items.mi-xao-bo.name` | Mì xào bò | Stir-fried beef noodles | Giá nguồn 188000 VND. Subtitle hiện tại: Stir-fried Beef Noodles. |
 | `menu.items.com-chien-ca-man.name` | Cơm chiên cá mặn | Salted fish fried rice | Giá nguồn 188000 VND. Subtitle hiện tại: Salted Fish Fried Rice. |
-| `menu.items.com-chien-dua-bo.name` | Cơm chiên dưa bò | Beef and pickled mustard greens fried rice | Giá nguồn 188000 VND. Subtitle hiện tại: Beef & Pickled Cucumber Fried Rice. Subtitle cũ dùng pickled cucumber. Xác nhận dưa cải hay dưa leo với bếp. |
+| `menu.items.com-chien-dua-bo.name` | Cơm chiên dưa bò | Beef and pickled mustard greens fried rice | Giá nguồn 188000 VND. Subtitle hiện tại: Beef & Pickled Mustard Greens Fried Rice. |
 | `menu.items.com-chien-hai-hoang-bao.name` | Cơm chiên Hải Hoàng Bào | Imperial seafood fried rice | Giá nguồn 213000 VND. Subtitle hiện tại: Imperial Seafood Fried Rice. |
 | `menu.items.chao-bo-bam.name` | Cháo bò băm | Minced beef rice porridge | Giá nguồn 162000 VND. Subtitle hiện tại: Minced Beef Porridge. |
 | `menu.items.chao-hai-san.name` | Cháo hải sản | Seafood rice porridge | Giá nguồn 188000 VND. Subtitle hiện tại: Seafood Porridge. |
@@ -746,5 +754,5 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 - **Mồi bén / món nhậu:** "Bar bites" (đề xuất, ngắn) hoặc "Sharing plates" (nhấn mạnh chia cả bàn). Áp dụng cho các nhãn chung, giữ mô tả món cụ thể ở từng dòng.
 - **Đà Lạt Chill Zone:** "Da Lat Chill Zone" (đề xuất, đồng nhất cách viết thành phố trên EN) hoặc giữ "Đà Lạt Chill Zone" nếu đây là khẩu hiệu cố định của quán.
 - **Răng mực / mực trứng:** "Squid beaks" (đề xuất, rõ bộ phận) hoặc "Squid mouth pieces" (dễ giải thích hơn). "Egg-bearing squid" (đề xuất) hoặc "Squid with roe" nếu bếp xác nhận cách gọi này đúng với món.
-- **Tên món cần hỏi bếp:** `Cơm chiên dưa bò` dùng "Beef and pickled mustard greens fried rice" hoặc "Beef and pickled cucumber fried rice"; `Lẩu bắp bò riêu tôm` dùng "Beef shank hot pot with shrimp broth" hoặc "Beef shank and shrimp paste hot pot"; `Ba chỉ một nắng cuốn lá mơ` dùng "Lightly sun-dried pork belly with skunkvine leaves" hoặc tên cũ "Grilled Dried Pork Belly With Hog Plum Leaves" nếu bếp xác nhận nguyên liệu. Xem thêm ghi chú trực tiếp cạnh các món.
+- **Tên món cần hỏi bếp:** `Lẩu bắp bò riêu tôm` dùng "Beef shank hot pot with shrimp broth" hoặc "Beef shank and shrimp paste hot pot".
 - **Thông tin trong bản in:** giữ ảnh menu gốc kèm bảng giá tiếng Anh hoặc cung cấp ảnh menu tiếng Anh riêng. Xác nhận con số "10 trang menu" ở /about có chỉ tính tập Món ăn chơi hay cần đổi trong một lần cập nhật nội dung riêng.
