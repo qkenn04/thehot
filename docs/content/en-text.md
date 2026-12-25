@@ -143,7 +143,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `home.reviews.title` | Ghé rồi kể lại. | What guests say. |  |
 | `home.reviews.rating` | Đánh giá {rating} trên 5 sao | Rated {rating} out of 5 stars |  |
 | `home.reviews.month` | Tháng {month} | {month} | Với dữ liệu MM/YYYY, ví dụ 11/2026 → Nov 2026. |
-| `home.reviews.more` | Xem thêm trên Google Maps | Read more on Google Maps |  |
+| `home.reviews.more` | 4,6★ · 457 đánh giá trên Google | 4.6★ · 457 Google reviews |  |
 | `home.stamp.friends` | Hội đủ. | Friends are here. |  |
 | `home.stamp.mood` | Mood đầy. | Spirits are high. |  |
 | `home.events.staticMotto` | Good music. Great company. | Good music. Great company. |  |
