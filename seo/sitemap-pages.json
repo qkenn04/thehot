@@ -228,7 +228,8 @@
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/friends.jpg",
         "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
-        "public/sites/the-hot-beer-garden/images/venue-tables.jpg"
+        "public/sites/the-hot-beer-garden/images/venue-tables.jpg",
+        "public/sites/the-hot-beer-garden/images/about-video-poster.jpg"
       ],
       "messages": {
         "vi": [
@@ -314,6 +315,24 @@
         "src/components/sites/the-hot/blog",
         "src/seo/structured-data.ts",
         "public/sites/the-hot-beer-garden/images/venue-tables.jpg",
+        "public/sites/the-hot-beer-garden/images/night.jpg",
+        "public/sites/the-hot-beer-garden/images/space.jpg"
+      ],
+      "messages": {
+        "vi": [
+          "blog"
+        ]
+      }
+    },
+    {
+      "path": "/blog/chill-beer-garden-dalat",
+      "sources": [
+        "src/app/[locale]/blog/chill-beer-garden-dalat/page.tsx",
+        "src/content/blog/index.json",
+        "src/content/blog/chill-beer-garden-dalat.md",
+        "src/components/sites/the-hot/blog",
+        "src/seo/structured-data.ts",
+        "public/sites/the-hot-beer-garden/images/about-video-poster.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/space.jpg"
       ],
