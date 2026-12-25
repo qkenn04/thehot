@@ -133,10 +133,12 @@ export function CheersButton({ href, label, tracking }: { href: string; label: s
     if (document.readyState === "complete") prepare();
     else window.addEventListener("load", prepare, { once: true });
     window.addEventListener("pointerdown", unlockCheersSound);
+    window.addEventListener("pointerup", unlockCheersSound, true);
     window.addEventListener("keydown", unlockCheersSound);
     return () => {
       window.removeEventListener("load", prepare);
       window.removeEventListener("pointerdown", unlockCheersSound);
+      window.removeEventListener("pointerup", unlockCheersSound, true);
       window.removeEventListener("keydown", unlockCheersSound);
       if (idle !== undefined) window.cancelIdleCallback(idle);
       if (timer !== undefined) window.clearTimeout(timer);
