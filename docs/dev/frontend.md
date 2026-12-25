@@ -87,3 +87,10 @@ Bản âm thanh mở chai của màn hình chờ trước V6 ghép từ hai bả
 
 - Kinoton, [Open bottle cap](https://freesound.org/people/Kinoton/sounds/347007/).
 - megashroom, [Fizzy Drink Can Pour into Glass](https://freesound.org/people/megashroom/sounds/390535/).
+
+## 7. Tiếng nút đặt bàn trên trang chủ
+
+`CheersButton` nạp hai bản thu MP3 khi trang đã tải xong, trình duyệt rảnh và lượt phát còn hiệu lực. Âm thanh bắt đầu khi hai ly chạm, bọt vào sau 100 ms và tắt trong 60 ms khi rời nút. Chạm trên điện thoại cho phép âm thanh tiếp tục khi mở trang đặt bàn. Nút im tiếng khi intro còn chạy hoặc khi bật giảm chuyển động. Chỉ lưu mốc `thehot:cheers-sound-at` trong localStorage sau khi Web Audio bắt đầu phát, dùng riêng với mốc màn hình chờ.
+
+- `cheers-clink.v1.mp3`, waheegle, [glasses clinking](https://freesound.org/people/waheegle/sounds/738633/), CC0 1.0. Cắt đoạn dài 0,52 giây từ mốc 0,467 giây.
+- `cheers-fizz.v1.mp3`, megashroom, [Beer Head Fizzing in Glass](https://freesound.org/people/megashroom/sounds/390333/), CC0 1.0. Cắt đoạn từ 0,25 đến 1,80 giây và giảm âm trầm.

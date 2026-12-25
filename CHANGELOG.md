@@ -4,6 +4,8 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- The home page booking button plays a glass clink and beer fizz once every 24 hours when sound is allowed.
+
 - The new 2.6-second opening animation fades into the page and plays the bottle-opening sound when the browser allows it.
 - The FAQ now has 13 questions in both languages, with links to the price list, beer garden and event calendar.
 - The home page introduction links to the beer garden page in both languages.

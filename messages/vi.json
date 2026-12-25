@@ -756,8 +756,8 @@
       },
       "cookies": {
         "title": "Cookie và lưu trữ trên trình duyệt",
-        "withAnalytics": "Website lưu các cookie do Google Analytics tạo để phục vụ thống kê (xem mục Google Analytics). Website cũng lưu trong trình duyệt thời điểm phần giới thiệu logo chạy gần nhất, để phần này chỉ chạy một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở.",
-        "withoutAnalytics": "Website không đặt cookie. Website lưu trong trình duyệt thời điểm phần giới thiệu logo chạy gần nhất, để phần này chỉ chạy một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở."
+        "withAnalytics": "Website lưu các cookie do Google Analytics tạo để phục vụ thống kê (xem mục Google Analytics). Website cũng lưu trong trình duyệt thời điểm phần giới thiệu logo và tiếng cụng ly ở nút đặt bàn phát gần nhất, để mỗi thứ chỉ phát một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở.",
+        "withoutAnalytics": "Website không đặt cookie. Website lưu trong trình duyệt thời điểm phần giới thiệu logo và tiếng cụng ly ở nút đặt bàn phát gần nhất, để mỗi thứ chỉ phát một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở."
       },
       "umami": {
         "title": "Thống kê lượt truy cập",

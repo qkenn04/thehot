@@ -756,8 +756,8 @@
       },
       "cookies": {
         "title": "Cookies and browser storage",
-        "withAnalytics": "The website stores Google Analytics cookies in your browser (see Google Analytics). It also stores the time the logo intro last played, so the intro plays only once every 24 hours. Your form entries stay on the open page.",
-        "withoutAnalytics": "The website sets no cookies. It stores the time the logo intro last played in your browser, so the intro plays only once every 24 hours. Your form entries stay on the open page."
+        "withAnalytics": "The website stores Google Analytics cookies in your browser (see Google Analytics). It also stores the time the logo intro and the booking button's clink sound last played, so each plays only once every 24 hours. Your form entries stay on the open page.",
+        "withoutAnalytics": "The website sets no cookies. It stores the time the logo intro and the booking button's clink sound last played in your browser, so each plays only once every 24 hours. Your form entries stay on the open page."
       },
       "umami": {
         "title": "Website traffic statistics",

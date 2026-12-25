@@ -95,7 +95,8 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 | AC-12 | Trang 404 có đĩa than quay ở số 0, nút Về trang chủ và hai ô Thực đơn, Sự kiện. Thanh nổi có nút Đặt bàn. Đĩa đứng yên khi thiết bị bật chế độ giảm chuyển động | Mở `/xyz` và `/en/xyz`, thử các liên kết và bật chế độ giảm chuyển động |
 | AC-13 | Trang hỏi đáp có 13 câu ở mỗi ngôn ngữ. Giá, số bia, mức chi và giới hạn đặt bàn khớp dữ liệu của website. JSON-LD `FAQPage` dùng cùng nội dung với trang | `npm test` trên phần hỏi đáp |
 | AC-14 | Liên kết trong đoạn giới thiệu trang chủ và trong câu trả lời dẫn đến trang cùng ngôn ngữ | Mở `/`, `/en`, `/faq` và `/en/faq`, kiểm các liên kết mới trả 200 và không tràn ngang ở 390, 820 và 1440 px |
-| AC-15 | Trang bảo mật ghi ngày 25 tháng 12, 2026 và giải thích trình duyệt giữ thời điểm chạy gần nhất của màn giới thiệu logo để giới hạn một lần trong 24 giờ. Chữ về cookie khớp cấu hình Google Analytics ở cả hai ngôn ngữ | `npm test -- src/components/sites/nokto/legal/content.test.ts` |
+| AC-15 | Trang bảo mật ghi ngày 25 tháng 12, 2026 và giải thích trình duyệt giữ thời điểm phát gần nhất của phần giới thiệu logo và tiếng cụng ly để mỗi thứ chỉ phát một lần trong 24 giờ. Chữ về cookie khớp cấu hình Google Analytics ở cả hai ngôn ngữ | `npm test -- src/components/sites/nokto/legal/content.test.ts` |
+| AC-16 | Khi trình duyệt cho phép, nút Đặt bàn trên hero phát tiếng cụng ly và sủi bọt khi rê chuột hoặc chạm. Nếu lưu được mốc thì chỉ phát một lần mỗi 24 giờ. Chạm vẫn mở trang đặt bàn và tiếng tiếp tục phát. Bật giảm chuyển động thì im tiếng | Kiểm trong Chrome với rê chuột, chạm, tải lại trong 24 giờ và giảm chuyển động |
 
 ## 8. Definition of Done
 
