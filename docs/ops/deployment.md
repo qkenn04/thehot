@@ -1,8 +1,8 @@
 # Triển khai
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
 
-Code đi từ một PR tới https://thehot.vn thế nào, kiểm sau deploy ra sao, và lùi lại bằng cách nào. Repo công khai: file này mô tả ở mức `Jenkinsfile` đã thể hiện. Script deploy trên VPS, compose stack, cấu hình nginx, cài đặt Jenkins và Harbor, quy trình quản trị nằm ở repo riêng `qkenn04/infra-qkenn`. Tính tới 2026-10-14.
+Code đi từ một PR tới https://thehot.vn thế nào, kiểm sau deploy ra sao, và lùi lại bằng cách nào. Repo công khai: file này mô tả luồng triển khai và báo cáo của website. Script deploy trên VPS, compose stack, cấu hình nginx, cài đặt Jenkins và Harbor, quy trình quản trị nằm ở repo riêng `qkenn04/infra-qkenn`. Tính tới 2026-10-14.
 
 Trước lần triển khai đặt bàn, cấu hình SMTP theo `stacks/thehot/README.md` trong repo hạ tầng. Sau deploy, gửi thử một yêu cầu, kiểm cả hộp thư đến và thư rác trong một phút. Healthcheck của web không kiểm SMTP.
 
@@ -65,7 +65,7 @@ Worker sự kiện chạy theo lịch riêng trên máy dev và chuyển dữ li
 
 ## 5. CI
 
-Một pipeline duy nhất trong `Jenkinsfile`, chạy trên agent nhãn `docker`. Không chạy song song (`disableConcurrentBuilds`), timeout 30 phút, giữ lịch sử 20 build.
+Pipeline triển khai trong `Jenkinsfile`, chạy trên agent nhãn `docker`. Không chạy song song (`disableConcurrentBuilds`), timeout 30 phút, giữ lịch sử 20 build.
 
 | Stage | Làm gì | Hỏng thì |
 |---|---|---|
@@ -82,6 +82,13 @@ Một pipeline duy nhất trong `Jenkinsfile`, chạy trên agent nhãn `docker`
 | Docs links | `bash ci/check-links.sh`: kiểm link trong mọi file Markdown của commit | Stage vàng, bản deploy vẫn giữ; Discord ghi thêm cảnh báo |
 
 Thông báo Discord: thành công; thành công kèm cảnh báo (stage Notify search engines hoặc Docs links vàng); "Build THẤT BẠI — VPS không bị đụng" khi hỏng trước stage Deploy; "Deploy THẤT BẠI" khi hỏng ở stage Deploy. Nếu deploy xong mà purge lỗi, Discord hướng dẫn bấm Purge Everything.
+
+### Báo cáo Google index hằng tuần
+
+Lúc 08:00 thứ Hai theo giờ Việt Nam, một job Jenkins riêng dùng Google Search Console để kiểm tra
+các trang của `thehot.vn` rồi gửi kết quả qua Discord. Tin nhắn ghi số trang Google đã đưa vào
+chỉ mục tìm kiếm và liệt kê đường dẫn còn thiếu. Nếu lần kiểm tra lỗi, Jenkins đánh dấu build vàng
+(`UNSTABLE`) và gửi lý do khi có kết quả. Cấu hình job và hướng dẫn bật gửi tin nằm trong repo hạ tầng.
 
 ## 6. Deploy
 
