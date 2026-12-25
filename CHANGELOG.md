@@ -4,6 +4,9 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- The FAQ now has 13 questions in both languages, with links to the price list, beer garden and event calendar.
+- The home page introduction links to the beer garden page in both languages.
+- The privacy policy explains how the browser remembers when the logo intro last played and describes cookies when Google Analytics is enabled or disabled.
 - The opening animation plays once every 24 hours across the site when local storage is available.
 - `/llms.txt` uses the website’s opening hours, prices and blog listings, and links to the main pages in Vietnamese and English.
 - Booking requests are emailed to the restaurant, with checks for past times and invalid phone numbers. The form opens on the first screen.

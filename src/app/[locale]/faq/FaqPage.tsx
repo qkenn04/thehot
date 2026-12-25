@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { createTranslator } from "next-intl";
+import type { ReactNode } from "react";
 import en from "../../../../messages/en.json";
 import vi from "../../../../messages/vi.json";
 import { FixedPhoto } from "@/components/sites/nokto/chrome/FixedPhoto";
@@ -6,14 +9,37 @@ import { hotImage } from "@/components/sites/nokto/site";
 import { formatNoBreak } from "@/components/sites/the-hot/blog/noBreak";
 import { ButtonLink, Heading, Section, SplitColumn, Stack, Text } from "@/components/sites/nokto/ui";
 import type { Locale } from "@/i18n/routing";
+import { localizedPath } from "@/seo/alternates";
 import { BreadcrumbJsonLd } from "@/seo/BreadcrumbJsonLd";
 import { faqPageJsonLd } from "@/seo/structured-data";
 
-const faqOrder = ["hours", "location", "booking", "price"] as const;
+const faqOrder = [
+  "hours", "location", "booking", "price", "spend", "combos", "food",
+  "outdoor", "music", "largeGroups", "birthday", "distance", "changes",
+] as const;
+
+const inlineLink =
+  "py-[2px] text-accent underline decoration-1 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+
+const plainText = (text: string) => text;
 
 export function FaqPage({ locale }: { locale: Locale }) {
   const messages = locale === "en" ? en : vi;
-  const items = faqOrder.map((key) => messages.faq.items[key]);
+  const answers = Object.fromEntries(faqOrder.map((key) => [key, formatNoBreak(messages.faq.items[key].answer)]));
+  const t = createTranslator({ locale, messages: answers });
+  const link = (path: string, label: ReactNode) => (
+    <Link href={localizedPath(path, locale)} className={inlineLink}>{label}</Link>
+  );
+  const links = {
+    menu: (label: ReactNode) => link("/menu/list", label),
+    garden: (label: ReactNode) => link("/beer-garden", label),
+    events: (label: ReactNode) => link("/events", label),
+  };
+  const items = faqOrder.map((key) => ({
+    question: messages.faq.items[key].question,
+    answer: t.markup(key, { menu: plainText, garden: plainText, events: plainText }),
+    richAnswer: t.rich(key, links),
+  }));
   const jsonLd = faqPageJsonLd(items, locale);
 
   return (
@@ -44,7 +70,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
                                 {item.question}
                               </Heading>
                               <Text tone="soft" measure="wide">
-                                {formatNoBreak(item.answer)}
+                                {item.richAnswer}
                               </Text>
                             </Stack>
                           </div>

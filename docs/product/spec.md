@@ -1,6 +1,6 @@
 # Đặc tả sản phẩm: The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Yêu cầu phi chức năng](nfr.md), [Thuật ngữ](glossary.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình dữ liệu nội dung](../architecture/data-model.md), [Mục lục ADR](../adr/README.md)
 
 ## 1. Tóm tắt một đoạn
 
@@ -93,6 +93,9 @@ API trả 202 khi SMTP nhận thư, 400 khi dữ liệu sai, 403 khi Origin sai,
 | AC-10 | Hai danh sách blog đưa bài mới nhất lên đầu theo ngày đăng. Bài cùng ngày giữ thứ tự khai báo trong danh mục | `npm test` kiểm URL và thứ tự cho cả hai ngôn ngữ |
 | AC-11 | Trên màn rất rộng, nội dung trang chủ và bố cục chia đôi có giới hạn bề rộng. Từ 2400px, logo trang trong thẳng hàng với logo trang chủ, riêng menu sách lật giữ logo sát mép trái | Đo vị trí ở 3400px, 2400px và 2399px theo [quy ước front-end](../dev/frontend.md) |
 | AC-12 | Trang 404 có đĩa than quay ở số 0, nút Về trang chủ và hai ô Thực đơn, Sự kiện. Thanh nổi có nút Đặt bàn. Đĩa đứng yên khi thiết bị bật chế độ giảm chuyển động | Mở `/xyz` và `/en/xyz`, thử các liên kết và bật chế độ giảm chuyển động |
+| AC-13 | Trang hỏi đáp có 13 câu ở mỗi ngôn ngữ. Giá, số bia, mức chi và giới hạn đặt bàn khớp dữ liệu của website. JSON-LD `FAQPage` dùng cùng nội dung với trang | `npm test` trên phần hỏi đáp |
+| AC-14 | Liên kết trong đoạn giới thiệu trang chủ và trong câu trả lời dẫn đến trang cùng ngôn ngữ | Mở `/`, `/en`, `/faq` và `/en/faq`, kiểm các liên kết mới trả 200 và không tràn ngang ở 390, 820 và 1440 px |
+| AC-15 | Trang bảo mật ghi ngày 25 tháng 12, 2026 và giải thích trình duyệt giữ thời điểm chạy gần nhất của màn giới thiệu logo để giới hạn một lần trong 24 giờ. Chữ về cookie khớp cấu hình Google Analytics ở cả hai ngôn ngữ | `npm test -- src/components/sites/nokto/legal/content.test.ts` |
 
 ## 8. Definition of Done
 
