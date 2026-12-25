@@ -53,7 +53,7 @@ export const pageMeta = {
     description: `Đặt bàn quán nhậu ${brandName}: chọn ngày, số khách, giờ rồi gửi, hoặc gọi ${site.phone} để chốt bàn cho hội bạn.`,
   },
   "/terms": {
-    title: "Giờ mở cửa & địa chỉ",
+    title: "Thông tin đặt bàn",
     description: `The Hot Beer Garden Đà Lạt mở cửa từ ${site.hours.opens} tại ${site.address.street}. Cách đặt bàn, nhóm đông, giá và ưu đãi bia. Hotline ${site.phone}.`,
   },
   "/privacy": {

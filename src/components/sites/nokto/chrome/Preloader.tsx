@@ -1,68 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cx } from "../ui";
-import { Backdrop } from "./Backdrop";
 import styles from "./Preloader.module.css";
-import { startSplashFizz } from "./splashFizz";
 import { SPLASH_LOGO } from "./splashLogo";
 
-// Bubble positions in % of the beer, size in px, rise duration and (negative) phase in seconds.
-const BUBBLES = [
-  { x: 4, y: 12, size: 8, duration: 2.6, delay: -0.3 },
-  { x: 9, y: 34, size: 5, duration: 2.1, delay: -1.2 },
-  { x: 14, y: 20, size: 11, duration: 3.1, delay: -2.2 },
-  { x: 20, y: 46, size: 6, duration: 2.3, delay: -0.8 },
-  { x: 25, y: 8, size: 7, duration: 2.8, delay: -1.7 },
-  { x: 31, y: 28, size: 4, duration: 1.9, delay: -0.4 },
-  { x: 36, y: 52, size: 9, duration: 2.9, delay: -2.6 },
-  { x: 42, y: 16, size: 5, duration: 2.2, delay: -1.5 },
-  { x: 47, y: 38, size: 12, duration: 3.4, delay: -2.9 },
-  { x: 53, y: 40, size: 7, duration: 2.5, delay: -0.1 },
-  { x: 58, y: 10, size: 12, duration: 3.3, delay: -1.9 },
-  { x: 64, y: 30, size: 5, duration: 2, delay: -0.9 },
-  { x: 69, y: 48, size: 8, duration: 2.7, delay: -2.4 },
-  { x: 75, y: 18, size: 6, duration: 2.4, delay: -0.6 },
-  { x: 81, y: 38, size: 10, duration: 3, delay: -1.4 },
-  { x: 86, y: 6, size: 4, duration: 2.1, delay: -2 },
-  { x: 91, y: 26, size: 7, duration: 2.6, delay: -1 },
-  { x: 96, y: 44, size: 5, duration: 2.2, delay: -1.8 },
-] as const;
-
-/** Amber beer rising from the bottom with a drifting foam head; the foam thickens as it fills. */
-function BeerFill() {
-  return (
-    <div className={styles.liquid}>
-      <div className={styles.foam}>
-        <span className={styles.crestBack} />
-        <span className={styles.crest} />
-      </div>
-      <div className={styles.beer}>
-        {BUBBLES.map((bubble, index) => (
-          <span
-            key={index}
-            className={styles.bubble}
-            style={{
-              left: `${bubble.x}%`,
-              bottom: `${bubble.y}%`,
-              width: bubble.size,
-              height: bubble.size,
-              animationDuration: `${bubble.duration}s`,
-              animationDelay: `${bubble.delay}s`,
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Settles once every animation has finished or been cancelled. */
-function settled(animations: Animation[]) {
-  return Promise.allSettled(animations.map((animation) => animation.finished));
-}
-
-/** Resolves when the main thread next has a moment free, so the exit does not start mid-task; at most `timeout` ms. */
 function whenIdle(timeout: number) {
   return new Promise<void>((resolve) => {
     if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(() => resolve(), { timeout });
@@ -70,11 +11,93 @@ function whenIdle(timeout: number) {
   });
 }
 
-/**
- * Beer-fill splash for full page loads eligible under the layout's 24-hour window (see Preloader.module.css).
- * The layout's script sets `data-splash` before first paint. Once hydrated, the splash holds the full glass
- * until the intro has played out and the page is ready, then fades and unmounts.
- */
+export function mountIntro(element: HTMLElement, root: HTMLElement, unmount: () => void) {
+  const preload = document.getElementById("splash-v6-preload");
+  let active = true;
+  let ready = false;
+  let fading = false;
+  let script: HTMLScriptElement | undefined;
+  let canvas: HTMLElement | null;
+  let revealTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function done() {
+    if (!active) return;
+    active = false;
+    root.setAttribute("data-splash", "done");
+    unmount();
+  }
+
+  function fade() {
+    if (fading) return;
+    fading = true;
+    root.setAttribute("data-splash", "exit");
+    void Promise.allSettled(element.getAnimations().map((animation) => animation.finished)).then(done);
+  }
+
+  function update() {
+    if (!active) return;
+    const state = root.getAttribute("data-splash");
+    if (state === "done" || state === null) {
+      active = false;
+      unmount();
+      return;
+    }
+    if (state === "exit" && !canvas) {
+      fade();
+      return;
+    }
+    if (canvas) {
+      if (!canvas.isConnected) done();
+      return;
+    }
+    if (!ready || state !== "play" || script) return;
+    if (!preload || preload.getAttribute("data-result") === "failed") {
+      fade();
+      return;
+    }
+    if (preload.getAttribute("data-result") !== "loaded") return;
+
+    script = document.createElement("script");
+    script.src = preload.getAttribute("href") ?? "";
+    script.dataset.hero = "[data-splash-hero]";
+    script.onerror = fade;
+    script.onload = () => {
+      canvas = document.getElementById("the-hot-v6");
+      if (!canvas) {
+        fade();
+        return;
+      }
+      revealTimer = setTimeout(() => {
+        if (!active || !canvas?.isConnected) return;
+        root.setAttribute("data-splash", "exit");
+        element.style.display = "none";
+      }, 2100);
+    };
+    document.body.append(script);
+  }
+
+  const observer = new MutationObserver(update);
+  observer.observe(root, { attributeFilter: ["data-splash"] });
+  observer.observe(document.body, { childList: true });
+  if (preload) observer.observe(preload, { attributeFilter: ["data-result"] });
+  queueMicrotask(update);
+  void document.fonts.ready.then(() => whenIdle(500)).then(() => {
+    if (!active) return;
+    ready = true;
+    update();
+  });
+  return () => {
+    active = false;
+    observer.disconnect();
+    clearTimeout(revealTimer);
+    if (script) {
+      script.onload = null;
+      script.onerror = null;
+      script.remove();
+    }
+  };
+}
+
 export function Preloader() {
   const overlay = useRef<HTMLDivElement>(null);
   const [finished, setFinished] = useState(false);
@@ -83,99 +106,16 @@ export function Preloader() {
     const element = overlay.current;
     const root = element?.closest<HTMLElement>("[data-splash-root]");
     if (!element || !root) return;
-    let active = true;
-    const state = () => root.getAttribute("data-splash");
-    const unmount = () => {
-      if (active) setFinished(true);
-    };
-    // The fade is a transition on the overlay itself; when none is running it has already ended.
-    const leave = () => {
-      if (!active) return;
-      if (state() === "wait" || state() === "play") root.setAttribute("data-splash", "exit");
-      settled(element.getAnimations()).then(() => {
-        if (!active) return;
-        root.setAttribute("data-splash", "done");
-        unmount();
-      });
-    };
-
-    const current = state();
-    if (current === "done") {
-      queueMicrotask(unmount);
-      return () => { active = false; };
-    }
-    if (current === null) {
-      // The script did not run: the overlay is on its fixed CSS clock, so wait for its own fade.
-      settled(element.getAnimations()).then(unmount);
-    } else if (current === "wait" || current === "play") {
-      // Every one-shot animation inside (the rise, ink and logo; foam and bubbles loop) must play out first, and the
-      // fonts must be in; this effect running means the page has hydrated.
-      const own = new Set(element.getAnimations());
-      const intro = element
-        .getAnimations({ subtree: true })
-        .filter((animation) => !own.has(animation) && animation.effect?.getTiming().iterations !== Infinity);
-      Promise.all([settled(intro), document.fonts.ready])
-        .then(() => whenIdle(500))
-        .then(leave);
-    } else {
-      // The script's 6s cap already started the exit: finish it.
-      leave();
-    }
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sound = startSplashFizz({
-      gestures: window,
-      reducedMotion: motion.matches,
-      state: () => document.hidden ? "done" : state(),
-      createContext: () => new AudioContext(),
-    });
-    const observer = new MutationObserver(sound.update);
-    observer.observe(root, { attributeFilter: ["data-splash"] });
-    const stopIfHidden = () => {
-      if (document.hidden) sound.stop();
-    };
-    const stopIfReduced = () => {
-      if (motion.matches) sound.stop();
-    };
-    document.addEventListener("visibilitychange", stopIfHidden);
-    motion.addEventListener("change", stopIfReduced);
-    return () => {
-      active = false;
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", stopIfHidden);
-      motion.removeEventListener("change", stopIfReduced);
-      sound.stop();
-    };
+    return mountIntro(element, root, () => setFinished(true));
   }, []);
 
   if (finished) return null;
 
   return (
-    <div
-      ref={overlay}
-      aria-hidden
-      className={cx("fixed inset-0 z-[120] items-center justify-center overflow-hidden bg-background", styles.overlay)}
-    >
-      {/*
-        The logo is inline vector geometry, so there is nothing to load. It comes first in the markup (layered above
-        the beer with z-index) so a page still streaming in cannot paint any splash content before it.
-      */}
-      <div className={cx("relative z-[2] flex items-center justify-center", styles.logo)}>
-        <svg viewBox={SPLASH_LOGO.viewBox} className={cx("block h-28 w-auto", styles.logoGold)}>
-          <path id="splash-logo-shape" fillRule="evenodd" d={SPLASH_LOGO.d} />
-        </svg>
-      </div>
-      {/* Dark copy of the logo, revealed in step with the surface (trailing the foam crest) so it stays legible. */}
-      <div className={cx("absolute inset-0 z-[3] overflow-hidden", styles.ink)}>
-        <div className={cx("absolute inset-0 flex items-center justify-center", styles.inkLogo)}>
-          <div className={styles.logo}>
-            <svg viewBox={SPLASH_LOGO.viewBox} className={cx("block h-28 w-auto", styles.logoInk)}>
-              <use href="#splash-logo-shape" />
-            </svg>
-          </div>
-        </div>
-      </div>
-      <Backdrop position="absolute" priority />
-      <BeerFill />
+    <div ref={overlay} aria-hidden className={styles.overlay}>
+      <svg viewBox={SPLASH_LOGO.viewBox} className={styles.logo}>
+        <path fillRule="evenodd" d={SPLASH_LOGO.d} />
+      </svg>
     </div>
   );
 }

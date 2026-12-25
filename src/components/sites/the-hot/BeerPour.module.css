@@ -9,19 +9,6 @@
   pointer-events: none;
 }
 
-.stream {
-  position: absolute;
-  top: 0;
-  left: var(--stream-at);
-  width: 10cqh;
-  height: 100%;
-  margin-left: -5cqh;
-  border-radius: 0 0 5cqh 5cqh;
-  background: linear-gradient(90deg, rgb(196 104 14 / 0.85), #f2a22c 28%, #ffe9b0 46%, #f7b53c 62%, rgb(196 104 14 / 0.85));
-  transform-origin: 50% 0;
-  clip-path: inset(0% 0% 100% 0%);
-}
-
 /* Taller than the parent so the slosh never uncovers a corner; parked fully below it when empty. */
 .liquid {
   position: absolute;
@@ -118,30 +105,22 @@
 }
 
 /*
- * Auto mode: the same pour on CSS keyframes, from first paint. Base styles are the full glass, so reduced motion
+ * Auto mode: the same pour on CSS keyframes from first paint. Base styles are the full glass, so reduced motion
  * (animation: none) shows it statically; `backwards` holds the empty state through the delay.
  */
-.auto {
-  --pour-start: calc(var(--hero-offset, 0s) + var(--pour-delay));
-}
-
 .auto .liquid {
   translate: 0 9%;
   animation:
-    pour-fill var(--pour-duration) cubic-bezier(0.3, 0.62, 0.35, 1) var(--pour-start) backwards,
-    pour-slosh calc(var(--pour-duration) * 0.85) ease-in-out var(--pour-start) backwards;
+    pour-fill var(--pour-duration) cubic-bezier(0.3, 0.62, 0.35, 1) var(--pour-delay) backwards,
+    pour-slosh calc(var(--pour-duration) * 0.85) ease-in-out var(--pour-delay) backwards;
 }
 
 .auto .body {
-  animation: pour-head calc(var(--pour-duration) * 1.25) ease-out var(--pour-start) backwards;
-}
-
-.auto .stream {
-  animation: pour-stream calc(var(--pour-duration) * 0.95) ease-out var(--pour-start) backwards;
+  animation: pour-head calc(var(--pour-duration) * 1.25) ease-out var(--pour-delay) backwards;
 }
 
 .auto .churn {
-  animation: pour-bloom calc(var(--pour-duration) * 0.95) ease-out var(--pour-start) backwards;
+  animation: pour-bloom calc(var(--pour-duration) * 0.95) ease-out var(--pour-delay) backwards;
 }
 
 @keyframes pour-fill {
@@ -177,25 +156,6 @@
   }
   100% {
     translate: 0 0;
-  }
-}
-
-@keyframes pour-stream {
-  0% {
-    clip-path: inset(0% 0% 100% 0%);
-    scale: 0.6 1;
-  }
-  12% {
-    clip-path: inset(0% 0% 0% 0%);
-    scale: 1 1;
-  }
-  72% {
-    clip-path: inset(0% 0% 0% 0%);
-    scale: 0.85 1;
-  }
-  100% {
-    clip-path: inset(100% 0% 0% 0%);
-    scale: 0.3 1;
   }
 }
 
@@ -264,7 +224,6 @@
 
   .auto .liquid,
   .auto .body,
-  .auto .stream,
   .auto .churn {
     animation: none;
   }

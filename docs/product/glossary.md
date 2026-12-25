@@ -1,6 +1,6 @@
 # Thuật ngữ
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Đặc tả sản phẩm](spec.md), [Yêu cầu phi chức năng](nfr.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Đặc tả sản phẩm](spec.md), [Yêu cầu phi chức năng](nfr.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Tài liệu](../README.md)
 
 Chỉ gồm thuật ngữ dùng trong repo và tài liệu này. Dùng thuật ngữ nhất quán trong tài liệu và code; đổi tên thì đổi ở đây trước.
 
@@ -17,7 +17,7 @@ Mục lục: [Miền nghiệp vụ](#miền-nghiệp-vụ) · [Tìm kiếm và c
 | **Menu sách lật** / **bảng giá** | Menu | Hai cách xem menu: lật trang ảnh menu (`/menu`) hoặc danh sách món kèm giá (`/menu/list`) | `menuPages.ts`, `MenuBook.tsx`; `menu/data.ts` |
 | **Món ăn chơi** / **Premium** | Hai tab menu | Hai phần của menu, mỗi phần một tab ở cả sách lật và bảng giá. "Món ăn chơi": mồi 39K–99K, salad, bia (bản PDF gọi là "Menu Luxury"). "Premium": combo, khai vị, mồi, mẹt, món heo, bò, gà, tôm, ếch, lẩu, canh, cơm, rau, rượu, vang, tháp | `MenuGroupId` `an_choi`, `premium` trong `menu/data.ts`; `menuBooks` trong `menuPages.ts`; `MenuTabs.tsx` |
 | **Chương trình minh hoạ** | Sự kiện mẫu | Sự kiện hiện ở trang chủ để minh hoạ không khí, chưa có lịch thật từ quán; trên UI có nhãn "Chương trình minh hoạ" | Cờ `illustrative: true` trong `homeEvents` |
-| **Màn hình chờ** | Splash, preloader | Hiệu ứng rót bia phủ màn hình khi tải trang lần đầu trong 24 giờ nếu dùng được localStorage | `SPLASH_SCRIPT` trong `src/app/[locale]/layout.tsx`, `chrome/Preloader.tsx` |
+| **Màn hình chờ** | Splash, preloader | Intro V6 dài 2,6 giây ở trang đầu tiên khách mở trong 24 giờ nếu dùng được localStorage. Trang hiện ngay khi bật giảm chuyển động | `SPLASH_SCRIPT` trong `src/app/[locale]/layout.tsx`, `chrome/Preloader.tsx` |
 | **Ảnh nền** | Backdrop | Ảnh `hero-backdrop.jpg`, mờ dần sang phải phía sau nội dung; là phần tử LCP trên điện thoại | `chrome/Backdrop.tsx`; [ADR 0003](../adr/0003-allow-search-indexing.md) |
 
 ## Tìm kiếm và chia sẻ

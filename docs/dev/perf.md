@@ -1,6 +1,6 @@
 # Hiệu năng: số đo
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Yêu cầu phi chức năng](../product/nfr.md), [Kiểm thử](testing.md), [ADR 0006](../adr/0006-prioritize-lcp-with-fetchpriority.md), [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Yêu cầu phi chức năng](../product/nfr.md), [Kiểm thử](testing.md), [ADR 0006](../adr/0006-prioritize-lcp-with-fetchpriority.md), [ADR 0008](../adr/0008-compress-hero-video-without-trimming.md)
 
 Chỉ chứa số **đã đo**, kèm cách đo. Ngân sách (mục tiêu) nằm ở [yêu cầu phi chức năng](../product/nfr.md#2-hiệu-năng-core-web-vitals-trên-điện-thoại). Kế hoạch tối ưu chi tiết thuộc spec `003-performance`.
 
@@ -45,7 +45,7 @@ Trace Chrome chậm CPU 4× cho thấy hai lượt upload ảnh JPEG chiếm 78,
 
 Carousel `/beer-garden` dùng DOM và `next/image`. Trình duyệt tải ảnh theo vị trí cuộn và giữ chỗ theo tỷ lệ 3/4. Motion xử lý kéo ngang và đưa thẻ về giữa. Đo lại bằng `tools/score` toàn trang, trung vị 3 lần ở cỡ điện thoại trên bản build production cục bộ: TBT 22 ms, LCP 1.581,182 ms, CLS 0.
 
-### Âm thanh màn hình chờ (2026-12-24)
+### Âm thanh màn hình chờ trước V6 (2026-12-24)
 
 `beer-open.v1.m4a` có 65.305 byte theo `wc -c`. Trình duyệt yêu cầu file với ưu tiên thấp sau khi màn hình chờ gắn vào trang. Chế độ giảm chuyển động và lần tải lại bỏ qua màn hình chờ đều bỏ qua request. Tổng dung lượng tải sau thay đổi chưa được đo lại.
 
@@ -59,6 +59,17 @@ Chrome, production build trên máy dev, mạng 1,6 Mbps với độ trễ 150 m
 | 1440 px | 4,156 → 4,154 s | 4,095 → 1,140 s | 0/3 lượt có màn hình chờ |
 
 CLS trung vị bằng 0 ở cả hai bản. Trong các lượt đo tại 1440 px, mỗi bản có một lượt vào lần đầu với CLS 0,0035. Tải lại và chuyển sang `/menu` hoặc `/en` trong cùng phiên đều bỏ qua yêu cầu âm thanh màn hình chờ.
+
+### Intro V6 (2026-12-25)
+
+Chrome headless, hai bản production cục bộ, màn 390 × 844 px ở DPR 3, CPU chậm 4 lần. Chạy xen kẽ ba lượt mỗi bản. Bật cờ GPU, trình duyệt không trả tên bộ dựng WebGL. FPS tính từ các lần gọi `requestAnimationFrame` trong lúc intro hoạt động.
+
+| Bản | FPS từng lượt | FPS trung vị | LCP trung vị | CLS trung vị |
+|---|---:|---:|---:|---:|
+| Trước V6 (`9e44785`) | 49.65 / 50.21 / 50.26 | 50.21 | 316 ms | 0 |
+| V6, sau sửa chiều rộng | 52.03 / 51.27 / 50.45 | 51.27 | 4328 ms | 0 |
+
+Ảnh nền intro cũ là ứng viên LCP. Canvas V6 không được tính là ứng viên, nên LCP đo trên trang bên dưới. LCP lần đầu ghi nhận muộn hơn trong phép thử này. Đây là số đo cục bộ, chưa có số liệu từ thiết bị thật hay lần tải lại.
 
 Cập nhật cột "Trạng thái" ở [yêu cầu phi chức năng](../product/nfr.md) sau mỗi lần đo.
 
@@ -74,7 +85,7 @@ Tính tới 2026-10-15.
 | Video about và kitchen | about 11,5 MB (H.264) / 8,2 MB (AV1), 53 s; kitchen 9,1 / 5,1 MB, 22 s; đã faststart | `ffprobe` | Đã có bản AV1, chỉ tải trên màn hình lớn và khi không bật giảm chuyển động |
 | Font | Ngoài 5 file được preload, CSS còn tải Be Vietnam Pro 500 và 600 (3 subset) khoảng 110 KiB; subset `latin-ext` tải vì ký tự tiếng Việt nằm ở cả hai unicode-range | PageSpeed | Không đổi ở PR #4 (mục 5) |
 | Cache | Trước 2026-10-15: file trong `public/` trả `Cache-Control: public, max-age=0` nên Cloudflare hỏi lại máy chủ mỗi lần; `/_next/image` không được Cloudflare cache (`DYNAMIC`); bộ nhớ ảnh đã tối ưu mất sau mỗi lần deploy. **Đã sửa 2026-10-15** (mục 4.1) | `curl -sI`, header `cf-cache-status` | Spec `003-performance` phần C, D; header ở nginx thuộc repo infra (PR #7 của `qkenn04/infra-qkenn`); Cloudflare do chủ quán cài |
-| Màn hình chờ | Màn hình chờ chỉ chạy một lần trong 24 giờ khi dùng được localStorage. Giữ thời lượng cũ cho lần đầu | Speed Index 5,6 s ở mốc 2026-10-14 | [Spec hiệu năng](../specs/003-performance/spec.md) |
+| Màn hình chờ | V6 chạy 2,6 s, tối đa một lần trong 24 giờ khi dùng được localStorage. Chỉ nạp script khi cần chạy và bỏ file âm thanh riêng | Speed Index 5,6 s ở mốc trước V6 (2026-10-14) | [Spec hiệu năng](../specs/003-performance/spec.md) |
 
 ### 4.1 Cache đã kiểm (2026-10-15)
 

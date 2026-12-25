@@ -5,15 +5,15 @@ afterEach(() => vi.unstubAllEnvs());
 it.each([
   {
     gaId: "G-TEST123456",
-    viBody: "Website lưu các cookie do Google Analytics tạo để phục vụ thống kê (xem mục Google Analytics). Website cũng lưu trong trình duyệt thời điểm phần giới thiệu logo chạy gần nhất, để phần này chỉ chạy một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở.",
-    enBody: "The website stores Google Analytics cookies in your browser (see Google Analytics). It also stores the time the logo intro last played, so the intro plays only once every 24 hours. Your form entries stay on the open page.",
+    viBody: "Website lưu các cookie do Google Analytics tạo để phục vụ thống kê (xem mục Google Analytics). Website cũng lưu trong trình duyệt thời điểm phần giới thiệu logo và tiếng cụng ly ở nút đặt bàn phát gần nhất, để mỗi thứ chỉ phát một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở.",
+    enBody: "The website stores Google Analytics cookies in your browser (see Google Analytics). It also stores the time the logo intro and the booking button's clink sound last played, so each plays only once every 24 hours. Your form entries stay on the open page.",
   },
   {
     gaId: "",
-    viBody: "Website không đặt cookie. Website lưu trong trình duyệt thời điểm phần giới thiệu logo chạy gần nhất, để phần này chỉ chạy một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở.",
-    enBody: "The website sets no cookies. It stores the time the logo intro last played in your browser, so the intro plays only once every 24 hours. Your form entries stay on the open page.",
+    viBody: "Website không đặt cookie. Website lưu trong trình duyệt thời điểm phần giới thiệu logo và tiếng cụng ly ở nút đặt bàn phát gần nhất, để mỗi thứ chỉ phát một lần trong 24 giờ. Nội dung biểu mẫu chỉ nằm trên trang đang mở.",
+    enBody: "The website sets no cookies. It stores the time the logo intro and the booking button's clink sound last played in your browser, so each plays only once every 24 hours. Your form entries stay on the open page.",
   },
-])("explains cookies and logo storage in both languages with GA ID '$gaId'", async ({ gaId, viBody, enBody }) => {
+])("explains cookies and audio playback storage in both languages with GA ID '$gaId'", async ({ gaId, viBody, enBody }) => {
   vi.stubEnv("NEXT_PUBLIC_GA_ID", gaId);
   vi.resetModules();
   const { legalContent } = await import("./content");

@@ -1,6 +1,6 @@
 # 003: Tốc độ trang, kế hoạch kỹ thuật
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [spec.md](spec.md), [tasks.md](tasks.md), [Hiệu năng: số đo](../../dev/perf.md), [Triển khai](../../ops/deployment.md), [Mục lục ADR](../../adr/README.md) (ADR 0006, ADR 0008)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [spec.md](spec.md), [tasks.md](tasks.md), [Hiệu năng: số đo](../../dev/perf.md), [Triển khai](../../ops/deployment.md), [Mục lục ADR](../../adr/README.md) (ADR 0006, ADR 0008)
 
 ## 1. Tóm tắt cách làm
 
@@ -70,7 +70,9 @@ Xong 2026-10-15. Chính sách ở [spec phần C](spec.md#phần-c-cache-xong-20
 
 ### 2.5 Màn hình chờ và chữ hero (phần E)
 
-`SPLASH_SCRIPT` trong `src/app/[locale]/layout.tsx` đọc mốc trong `localStorage` trước khi trình duyệt vẽ màn hình chờ. Nếu mốc còn trong 24 giờ, script đặt `data-splash="done"` để CSS ẩn màn hình chờ và cho hiệu ứng hero bắt đầu. Script ghi mốc khi hiệu ứng bắt đầu chạy. Khi bỏ qua, `Preloader` gỡ màn hình chờ trước khi khởi tạo âm thanh.
+`SPLASH_SCRIPT` trong `src/app/[locale]/layout.tsx` đọc mốc trong `localStorage` trước khi trình duyệt vẽ màn hình chờ. Nếu mốc còn trong 24 giờ hoặc khách bật giảm chuyển động, script đặt `data-splash="done"` và bỏ qua preload. Lần chạy mới preload file V6, hiện lớp phủ tĩnh ở `wait`, rồi đặt `play` và ghi mốc sau khi lớp phủ đã vẽ.
+
+Sau hydrate, fonts sẵn sàng và luồng chính rảnh, `Preloader` dùng file đã preload nếu vẫn ở `play`. Khi canvas xuất hiện, `Preloader` chờ 2,1 giây rồi gỡ lớp phủ và đặt `exit` để chữ và video hero bắt đầu hiện. Canvas tự gỡ sau 2,6 giây hoặc khi đổi tab, và `Preloader` đặt `done`. Nếu V6 không bắt đầu trong 6 giây, lớp phủ chuyển sang `exit` và mờ dần trong 0,8 giây. CSS có bộ đếm dự phòng nếu script bị kẹt. Tắt JavaScript thì lớp phủ ẩn.
 
 ## 3. Thay đổi kéo theo
 

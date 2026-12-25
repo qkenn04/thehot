@@ -2,12 +2,13 @@
 
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { Link } from "@/i18n/navigation";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { TrackAttrs } from "@/lib/analytics";
 import { EASE_CINEMA } from "../../nokto/motion";
 import { buttonClass, cx } from "../../nokto/ui";
 import { BeerPour } from "../BeerPour";
 import styles from "./CheersButton.module.css";
+import { prepareCheersSound, scheduleCheersSound, unlockCheersSound } from "./cheersSound";
 
 const MotionLink = motion.create(Link);
 
@@ -112,13 +113,65 @@ function Mug() {
 /** Home CTA: the primary button, with beer pouring in and two mugs that clink on hover or focus. */
 export function CheersButton({ href, label, tracking }: { href: string; label: string; tracking?: TrackAttrs }) {
   const reduce = useReducedMotion() ?? false;
+  const hoverSound = useRef<() => void>(undefined);
+  const touchSound = useRef<() => void>(undefined);
+  useEffect(() => {
+    if (reduce) {
+      hoverSound.current?.();
+      touchSound.current?.();
+      return;
+    }
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const prepare = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idle = window.requestIdleCallback(() => { void prepareCheersSound(); });
+      } else {
+        timer = window.setTimeout(() => { void prepareCheersSound(); }, 1000);
+      }
+    };
+    if (document.readyState === "complete") prepare();
+    else window.addEventListener("load", prepare, { once: true });
+    window.addEventListener("pointerdown", unlockCheersSound);
+    window.addEventListener("pointerup", unlockCheersSound, true);
+    window.addEventListener("keydown", unlockCheersSound);
+    return () => {
+      window.removeEventListener("load", prepare);
+      window.removeEventListener("pointerdown", unlockCheersSound);
+      window.removeEventListener("pointerup", unlockCheersSound, true);
+      window.removeEventListener("keydown", unlockCheersSound);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (timer !== undefined) window.clearTimeout(timer);
+      hoverSound.current?.();
+    };
+  }, [reduce]);
   // Reduced motion: no clink or pour; the mugs settle into a static toast and CSS shows a full pint on hover.
   const gestures = reduce
     ? { animate: "still" }
     : { animate: "rest", whileHover: "cheers", whileFocus: "cheers" };
 
   return (
-    <MotionLink href={href} initial="rest" className={buttonClass("primary", "before:hidden")} {...gestures} {...tracking}>
+    <MotionLink
+      href={href}
+      initial="rest"
+      className={buttonClass("primary", "before:hidden")}
+      {...gestures}
+      {...tracking}
+      onHoverStart={() => {
+        if (reduce) return;
+        unlockCheersSound();
+        hoverSound.current?.();
+        hoverSound.current = scheduleCheersSound(Math.round(CLINK * IMPACT * 1000));
+      }}
+      onHoverEnd={() => hoverSound.current?.()}
+      onPointerDown={(event) => {
+        if (reduce || event.pointerType !== "touch") return;
+        unlockCheersSound();
+        touchSound.current?.();
+        touchSound.current = scheduleCheersSound(Math.round(CLINK * IMPACT * 1000));
+      }}
+      onPointerCancel={() => touchSound.current?.()}
+    >
       <BeerPour mode="follow" streamAt={92} />
       <span aria-hidden className={styles.mugs}>
         <motion.span variants={MUG_VARIANTS.left} className={cx(styles.mug, styles.mugLeft)}>

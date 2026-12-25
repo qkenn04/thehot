@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "public/sites/the-hot-beer-garden/intro/the-hot-v6.v1.js",
   ]),
 ]);
 
