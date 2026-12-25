@@ -1,6 +1,6 @@
 # ADR 0009: Báo máy tìm kiếm sau mỗi deploy: gửi lại sitemap cho Google, gửi URL đã đổi qua IndexNow, không dùng Indexing API
 
-> Trạng thái: Đề xuất · Cập nhật: 2026-10-15 · Liên quan: [ADR 0004](0004-automate-sitemap-from-page-config-and-git.md), [Spec 001](../specs/001-sitemap-automation/spec.md), [Triển khai](../ops/deployment.md), [Cấu hình](../dev/configuration.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đề xuất · Cập nhật: 2026-12-25 · Liên quan: [ADR 0004](0004-automate-sitemap-from-page-config-and-git.md), [Spec 001](../specs/001-sitemap-automation/spec.md), [Triển khai](../ops/deployment.md), [Cấu hình](../dev/configuration.md), [Mô hình đe doạ](../security/threat-model.md)
 
 ## Trạng thái
 
@@ -44,6 +44,8 @@ Jenkins báo máy tìm kiếm sau mỗi deploy bằng `ci/notify-search.sh`, ch�
 3. Stage báo không bao giờ làm hỏng deploy: bọc `catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE')`. Thiếu khoá, API lỗi hay quá 5 phút chỉ làm stage vàng; build vẫn xanh và tin Discord ghi "chưa báo được công cụ tìm kiếm".
 4. Request indexing bằng tay chỉ còn dùng cho trang hoàn toàn mới cần lên nhanh hoặc bản sửa gấp.
 
+Lệnh `bash ci/notify-search.sh report [site-url]` đọc sitemap chính và gọi [URL Inspection](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) cho từng trang. Kết quả `PASS` được tính vào tổng đã index. Stdout chứa tiêu đề, danh sách thiếu kèm lý do và các nhóm trang đã index theo ngôn ngữ. Một lỗi sitemap, xác thực hoặc kiểm tra URL làm cả báo cáo in một dòng lỗi và thoát khác 0. Job định kỳ và gửi Discord nằm ở Infra.
+
 Quy tắc rút ra:
 
 1. Không gọi Google Indexing API.
@@ -63,6 +65,7 @@ Quy tắc rút ra:
 
 - Thêm một bí mật trên máy CI. Lộ khoá thì người khác gửi hoặc xoá được sitemap và đọc được số liệu Search Console của `thehot.vn` (không sửa được site, không có quyền Google Cloud). Phải xoay vòng khoá hằng năm.
 - `<lastmod>` vẫn ước lượng dư: `src/seo/page-meta.ts` nằm trong `shared`, nên sửa tiêu đề hay mô tả của một trang làm đổi ngày của mọi trang; `videos.ts` là nguồn của bốn trang. IndexNow sẽ nhận thêm vài URL mà nội dung nhìn thấy không đổi.
+- Khi áp dụng cách tính ngày theo khoá chữ, URL có ngày điều chỉnh lùi vẫn được gửi trong lần deploy đầu nếu ngày khác bản chụp. Lần sau đã có mốc mới.
 - Gửi sitemap không buộc Google crawl ngay.
 - Deploy có thêm tối đa khoảng 1 phút chờ sitemap khớp (chỉ khi sitemap chưa khớp) và vài giây gọi API (ước lượng thô).
 

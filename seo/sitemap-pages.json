@@ -1,12 +1,27 @@
 {
-  "$comment": "Single source of truth for /sitemap.xml. Every page in src/app must be listed in pages, exclude or dynamic (checked by seo/check-sitemap-pages.mjs). sources = the files and public assets that make up a page's visible content; shared = files shown on every page, plus src/seo/page-meta.ts (every page's search title and description, kept in one file, so editing one page's text moves every page's date).",
+  "$comment": "Every app page must appear in pages, exclude or dynamic. sources and shared track files. messages and sharedMessages track dot-separated keys in each locale catalog.",
   "shared": [
     "src/components/sites/nokto/site.ts",
     "src/components/sites/nokto/chrome/SiteFooter.tsx",
     "src/seo/page-meta.ts",
-    "messages/vi.json",
     "src/app/[locale]/layout.tsx"
   ],
+  "sharedMessages": {
+    "vi": [
+      "common",
+      "error",
+      "nav",
+      "notFound"
+    ],
+    "en": [
+      "common",
+      "error",
+      "nav",
+      "notFound",
+      "schema.restaurant",
+      "schema.website"
+    ]
+  },
   "pages": [
     {
       "path": "/",
@@ -30,7 +45,13 @@
         "public/sites/the-hot-beer-garden/images/events-2026-12-12.jpg",
         "public/sites/the-hot-beer-garden/images/events-2026-12-05.jpg",
         "src/components/sites/the-hot/videos.ts"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "gallery",
+          "home"
+        ]
+      }
     },
     {
       "path": "/menu",
@@ -45,7 +66,12 @@
         "public/sites/the-hot-beer-garden/images/facebook-post-menu-2026-09",
         "public/sites/the-hot-beer-garden/images/menu-premium-2026-09",
         "src/components/sites/the-hot/menuPages.ts"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "menu"
+        ]
+      }
     },
     {
       "path": "/menu/list",
@@ -56,7 +82,12 @@
         "public/videos/kitchen.mp4",
         "public/videos/kitchen.av1.mp4",
         "public/sites/the-hot-beer-garden/images/kitchen-video-poster.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "menu"
+        ]
+      }
     },
     {
       "path": "/beer-garden",
@@ -77,7 +108,13 @@
         "public/sites/the-hot-beer-garden/images/kitchen.jpg",
         "public/sites/the-hot-beer-garden/images/kitchen-video-poster.jpg",
         "public/sites/the-hot-beer-garden/images/welcome.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "gallery",
+          "landing"
+        ]
+      }
     },
     {
       "path": "/about",
@@ -94,7 +131,12 @@
         "public/sites/the-hot-beer-garden/images/welcome.jpg",
         "public/sites/nokto/images/path.svg",
         "public/sites/nokto/images/path2.svg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "about.sections"
+        ]
+      }
     },
     {
       "path": "/reservation",
@@ -107,7 +149,12 @@
         "public/sites/the-hot-beer-garden/images/about-video-poster.jpg",
         "public/sites/nokto/images/path-horizontal.svg",
         "public/sites/nokto/images/check.svg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "reservation"
+        ]
+      }
     },
     {
       "path": "/terms",
@@ -115,7 +162,12 @@
         "src/app/[locale]/terms",
         "src/components/sites/nokto/legal",
         "public/sites/the-hot-beer-garden/images/welcome.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "legal"
+        ]
+      }
     },
     {
       "path": "/privacy",
@@ -123,7 +175,12 @@
         "src/app/[locale]/privacy",
         "src/components/sites/nokto/legal",
         "public/sites/the-hot-beer-garden/images/night.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "legal"
+        ]
+      }
     },
     {
       "path": "/faq",
@@ -131,7 +188,14 @@
         "src/app/[locale]/faq/page.tsx",
         "src/app/[locale]/faq/FaqPage.tsx",
         "public/sites/the-hot-beer-garden/images/welcome.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "faq",
+          "legal.home",
+          "terms.image"
+        ]
+      }
     },
     {
       "path": "/events",
@@ -144,7 +208,14 @@
         "public/sites/the-hot-beer-garden/images/events-2026-12.jpg",
         "public/sites/the-hot-beer-garden/images/events-2026-12-12.jpg",
         "public/sites/the-hot-beer-garden/images/events-2026-12-05.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "eventsArchive",
+          "gallery",
+          "home.events"
+        ]
+      }
     },
     {
       "path": "/blog",
@@ -158,7 +229,12 @@
         "public/sites/the-hot-beer-garden/images/friends.jpg",
         "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
         "public/sites/the-hot-beer-garden/images/venue-tables.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "blog"
+        ]
+      }
     },
     {
       "path": "/blog/dinner-with-friends-dalat",
@@ -170,7 +246,12 @@
         "public/sites/the-hot-beer-garden/images/space.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/friends.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "blog"
+        ]
+      }
     },
     {
       "path": "/blog/dalat-beer-guide",
@@ -182,7 +263,12 @@
         "public/sites/the-hot-beer-garden/images/space.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/friends.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "blog"
+        ]
+      }
     },
     {
       "path": "/blog/dalat-group-dining-combos",
@@ -194,7 +280,12 @@
         "public/sites/the-hot-beer-garden/images/space.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/friends.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "blog"
+        ]
+      }
     },
     {
       "path": "/blog/dalat-evening-seating-guide",
@@ -204,11 +295,15 @@
         "src/content/blog/dalat-evening-seating-guide.md",
         "src/components/sites/the-hot/blog",
         "src/seo/structured-data.ts",
-        "messages/vi.json",
         "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/space.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "blog"
+        ]
+      }
     },
     {
       "path": "/blog/late-night-dining-dalat",
@@ -218,11 +313,15 @@
         "src/content/blog/late-night-dining-dalat.md",
         "src/components/sites/the-hot/blog",
         "src/seo/structured-data.ts",
-        "messages/vi.json",
         "public/sites/the-hot-beer-garden/images/venue-tables.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/space.jpg"
-      ]
+      ],
+      "messages": {
+        "vi": [
+          "blog"
+        ]
+      }
     },
     {
       "path": "/en/blog",
@@ -231,14 +330,21 @@
         "src/content/blog/index.json",
         "src/components/sites/the-hot/blog",
         "src/seo/structured-data.ts",
-        "messages/en.json",
         "src/content/blog/da-lat-beer-garden-guide.md",
         "src/content/blog/da-lat-group-dinner-nhau.md",
         "src/content/blog/da-lat-evening-table-guide.md",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/friends.jpg",
         "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg"
-      ]
+      ],
+      "messages": {
+        "en": [
+          "blog",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "schema.breadcrumb.home"
+        ]
+      }
     },
     {
       "path": "/en/blog/da-lat-beer-garden-guide",
@@ -247,10 +353,16 @@
         "src/content/blog/index.json",
         "src/components/sites/the-hot/blog",
         "src/seo/structured-data.ts",
-        "messages/en.json",
         "src/content/blog/da-lat-beer-garden-guide.md",
         "public/sites/the-hot-beer-garden/images/night.jpg"
-      ]
+      ],
+      "messages": {
+        "en": [
+          "blog",
+          "meta.social.locale",
+          "schema.breadcrumb.home"
+        ]
+      }
     },
     {
       "path": "/en/blog/da-lat-group-dinner-nhau",
@@ -259,10 +371,16 @@
         "src/content/blog/index.json",
         "src/components/sites/the-hot/blog",
         "src/seo/structured-data.ts",
-        "messages/en.json",
         "src/content/blog/da-lat-group-dinner-nhau.md",
         "public/sites/the-hot-beer-garden/images/friends.jpg"
-      ]
+      ],
+      "messages": {
+        "en": [
+          "blog",
+          "meta.social.locale",
+          "schema.breadcrumb.home"
+        ]
+      }
     },
     {
       "path": "/en/blog/da-lat-evening-table-guide",
@@ -272,11 +390,17 @@
         "src/content/blog/da-lat-evening-table-guide.md",
         "src/components/sites/the-hot/blog",
         "src/seo/structured-data.ts",
-        "messages/en.json",
         "public/sites/the-hot-beer-garden/images/hero-video-poster.jpg",
         "public/sites/the-hot-beer-garden/images/night.jpg",
         "public/sites/the-hot-beer-garden/images/space.jpg"
-      ]
+      ],
+      "messages": {
+        "en": [
+          "blog",
+          "meta.social.locale",
+          "schema.breadcrumb.home"
+        ]
+      }
     },
     {
       "path": "/en",
@@ -299,9 +423,19 @@
         "public/sites/the-hot-beer-garden/images/events-2026-12.jpg",
         "public/sites/the-hot-beer-garden/images/events-2026-12-12.jpg",
         "public/sites/the-hot-beer-garden/images/events-2026-12-05.jpg",
-        "src/components/sites/the-hot/videos.ts",
-        "messages/en.json"
-      ]
+        "src/components/sites/the-hot/videos.ts"
+      ],
+      "messages": {
+        "en": [
+          "gallery",
+          "home",
+          "meta.home",
+          "meta.share.homeAlt",
+          "meta.social.locale",
+          "schema.breadcrumb.home",
+          "schema.event.description.fallback"
+        ]
+      }
     },
     {
       "path": "/en/menu",
@@ -315,9 +449,18 @@
         "src/components/sites/nokto/menu/data.ts",
         "public/sites/the-hot-beer-garden/images/facebook-post-menu-2026-09",
         "public/sites/the-hot-beer-garden/images/menu-premium-2026-09",
-        "src/components/sites/the-hot/menuPages.ts",
-        "messages/en.json"
-      ]
+        "src/components/sites/the-hot/menuPages.ts"
+      ],
+      "messages": {
+        "en": [
+          "menu",
+          "meta.menu",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "schema.breadcrumb.home",
+          "schema.breadcrumb.menu"
+        ]
+      }
     },
     {
       "path": "/en/menu/list",
@@ -327,9 +470,18 @@
         "src/components/sites/the-hot/videos.ts",
         "public/videos/kitchen.mp4",
         "public/videos/kitchen.av1.mp4",
-        "public/sites/the-hot-beer-garden/images/kitchen-video-poster.jpg",
-        "messages/en.json"
-      ]
+        "public/sites/the-hot-beer-garden/images/kitchen-video-poster.jpg"
+      ],
+      "messages": {
+        "en": [
+          "menu",
+          "meta.menuList",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "schema.breadcrumb.home",
+          "schema.breadcrumb.menuList"
+        ]
+      }
     },
     {
       "path": "/en/beer-garden",
@@ -349,9 +501,20 @@
         "public/sites/the-hot-beer-garden/images/friends.jpg",
         "public/sites/the-hot-beer-garden/images/kitchen.jpg",
         "public/sites/the-hot-beer-garden/images/kitchen-video-poster.jpg",
-        "public/sites/the-hot-beer-garden/images/welcome.jpg",
-        "messages/en.json"
-      ]
+        "public/sites/the-hot-beer-garden/images/welcome.jpg"
+      ],
+      "messages": {
+        "en": [
+          "gallery",
+          "home.events",
+          "landing",
+          "meta.beerGarden",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "schema.breadcrumb.beerGarden",
+          "schema.breadcrumb.home"
+        ]
+      }
     },
     {
       "path": "/en/about",
@@ -367,9 +530,18 @@
         "public/sites/the-hot-beer-garden/images/kitchen.jpg",
         "public/sites/the-hot-beer-garden/images/welcome.jpg",
         "public/sites/nokto/images/path.svg",
-        "public/sites/nokto/images/path2.svg",
-        "messages/en.json"
-      ]
+        "public/sites/nokto/images/path2.svg"
+      ],
+      "messages": {
+        "en": [
+          "about",
+          "meta.about",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "schema.breadcrumb.about",
+          "schema.breadcrumb.home"
+        ]
+      }
     },
     {
       "path": "/en/reservation",
@@ -381,36 +553,76 @@
         "public/videos/about.av1.mp4",
         "public/sites/the-hot-beer-garden/images/about-video-poster.jpg",
         "public/sites/nokto/images/path-horizontal.svg",
-        "public/sites/nokto/images/check.svg",
-        "messages/en.json"
-      ]
+        "public/sites/nokto/images/check.svg"
+      ],
+      "messages": {
+        "en": [
+          "meta.reservation",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "reservation",
+          "schema.breadcrumb.home",
+          "schema.breadcrumb.reservation"
+        ]
+      }
     },
     {
       "path": "/en/terms",
       "sources": [
         "src/app/[locale]/terms",
         "src/components/sites/nokto/legal",
-        "public/sites/the-hot-beer-garden/images/welcome.jpg",
-        "messages/en.json"
-      ]
+        "public/sites/the-hot-beer-garden/images/welcome.jpg"
+      ],
+      "messages": {
+        "en": [
+          "legal",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "meta.terms",
+          "schema.breadcrumb.home",
+          "schema.breadcrumb.terms",
+          "terms"
+        ]
+      }
     },
     {
       "path": "/en/privacy",
       "sources": [
         "src/app/[locale]/privacy",
         "src/components/sites/nokto/legal",
-        "public/sites/the-hot-beer-garden/images/night.jpg",
-        "messages/en.json"
-      ]
+        "public/sites/the-hot-beer-garden/images/night.jpg"
+      ],
+      "messages": {
+        "en": [
+          "legal",
+          "meta.privacy",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "privacy",
+          "schema.breadcrumb.home",
+          "schema.breadcrumb.privacy"
+        ]
+      }
     },
     {
       "path": "/en/faq",
       "sources": [
         "src/app/[locale]/faq/page.tsx",
         "src/app/[locale]/faq/FaqPage.tsx",
-        "public/sites/the-hot-beer-garden/images/welcome.jpg",
-        "messages/en.json"
-      ]
+        "public/sites/the-hot-beer-garden/images/welcome.jpg"
+      ],
+      "messages": {
+        "en": [
+          "faq",
+          "legal.home",
+          "meta.faq",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "schema.breadcrumb.faq",
+          "schema.breadcrumb.home",
+          "terms.image"
+        ]
+      }
     },
     {
       "path": "/en/events",
@@ -422,11 +634,25 @@
         "src/components/sites/the-hot/home/content.ts",
         "public/sites/the-hot-beer-garden/images/events-2026-12.jpg",
         "public/sites/the-hot-beer-garden/images/events-2026-12-12.jpg",
-        "public/sites/the-hot-beer-garden/images/events-2026-12-05.jpg",
-        "messages/en.json"
-      ]
+        "public/sites/the-hot-beer-garden/images/events-2026-12-05.jpg"
+      ],
+      "messages": {
+        "en": [
+          "eventsArchive",
+          "gallery",
+          "home.events",
+          "meta.events",
+          "meta.share.innerAlt",
+          "meta.social.locale",
+          "schema.breadcrumb.events",
+          "schema.breadcrumb.home",
+          "schema.event.description.fallback"
+        ]
+      }
     }
   ],
   "exclude": [],
-  "dynamic": ["/[locale]/events/[month]"]
+  "dynamic": [
+    "/[locale]/events/[month]"
+  ]
 }

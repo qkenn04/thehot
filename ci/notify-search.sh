@@ -42,18 +42,26 @@ warn() {
   status=1
 }
 die() {
+  if [ "$mode" = report ]; then
+    printf 'Không kiểm tra được Google: %s\n' "$*"
+  fi
   printf 'notify-search: %s\n' "$*" >&2
   exit 1
 }
 
-usage="usage: bash ci/notify-search.sh snapshot|notify|status [site-url]"
-case "$mode" in snapshot | notify | status) ;; *) die "$usage" ;; esac
-[[ $site_url =~ ^https?://[^/]+$ ]] || die "site URL must be an origin like https://thehot.vn (got '$site_url')."
+usage="usage: bash ci/notify-search.sh snapshot|notify|status|report [site-url]"
+case "$mode" in snapshot | notify | status | report) ;; *) die "$usage" ;; esac
+if [[ ! $site_url =~ ^https?://[^/]+$ ]]; then
+  [ "$mode" != report ] || die "địa chỉ website không hợp lệ"
+  die "site URL must be an origin like https://thehot.vn (got '$site_url')."
+fi
 host=${site_url#*://}
 gsc_site=${GSC_SITE:-sc-domain:$host}
 indexnow_url=${INDEXNOW_URL:-https://api.indexnow.org/indexnow}
 sitemap_url="$site_url/sitemap.xml"
-cd "$(dirname "${BASH_SOURCE[0]}")/.." || die "cannot cd to the repository root."
+if [ "$mode" != report ]; then
+  cd "$(dirname "${BASH_SOURCE[0]}")/.." || die "cannot cd to the repository root."
+fi
 
 for tool in curl jq awk; do
   command -v "$tool" >/dev/null || die "'$tool' is not installed."
@@ -95,7 +103,7 @@ token=""
 
 # Service-account JWT (RS256) → OAuth access token in $token. $1 = scope.
 google_token() {
-  local scope=$1 now header claims signature response code body
+  local scope=$1 now header claims signature response code body curl_status=0
   command -v openssl >/dev/null || {
     log "'openssl' is not installed; it signs the token request."
     return 1
@@ -111,11 +119,17 @@ google_token() {
     log "cannot sign the token request with the key (is it a valid service-account key?)."
     return 1
   }
-  response=$(curl -sS --max-time 30 -w '\n%{http_code}' https://oauth2.googleapis.com/token \
-    --data-urlencode grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer \
-    --data-urlencode "assertion=$header.$claims.$signature")
+  response=$(printf '%s' "$header.$claims.$signature" |
+    curl -sS --max-time 30 -w '\n%{http_code}' https://oauth2.googleapis.com/token \
+      --data-urlencode grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer \
+      --data-urlencode assertion@-) || curl_status=$?
   code=${response##*$'\n'}
   body=${response%$'\n'*}
+  if [ "$mode" = report ]; then
+    [ "$curl_status" -eq 0 ] && [ "$code" = 200 ] || return 1
+    token=$(jq -ers 'select(length == 1) | .[0].access_token | strings | select(test("^[A-Za-z0-9._~+/-]+=*\\z"))' <<<"$body")
+    return $?
+  fi
   token=$(jq -er '.access_token // empty' <<<"$body" 2>/dev/null) || {
     log "Google token request failed: HTTP ${code:-none} $(jq -r '[.error, .error_description] | map(select(.)) | join(": ")' <<<"$body" 2>/dev/null)"
     return 1
@@ -127,16 +141,17 @@ google_token() {
 api_code=""
 api_body=""
 google_api() {
-  local response
+  local response curl_status=0
   local args=(-sS --max-time 30 -K - -X "$1" -w '\n%{http_code}')
   if [ -n "${3:-}" ]; then
     args+=(-H 'Content-Type: application/json' --data-binary "$3")
   else
     args+=(-H 'Content-Length: 0')
   fi
-  response=$(printf 'header = "Authorization: Bearer %s"\n' "$token" | curl "${args[@]}" "$2")
+  response=$(printf 'header = "Authorization: Bearer %s"\n' "$token" | curl "${args[@]}" "$2") || curl_status=$?
   api_code=${response##*$'\n'}
   api_body=${response%$'\n'*}
+  return "$curl_status"
 }
 
 google_error() {
@@ -321,6 +336,12 @@ notify() {
   log "done: Google $google, IndexNow $indexnow$($dry_run && printf ' (dry run)')."
 }
 
+inspect_url() {
+  local payload
+  payload=$(jq -cn --arg url "$1" --arg site "$gsc_site" '{inspectionUrl: $url, siteUrl: $site}') || return 1
+  google_api POST https://searchconsole.googleapis.com/v1/urlInspection/index:inspect "$payload"
+}
+
 # Read only: Google's view of every page in the live sitemap (URL Inspection API, 2000 calls a day per property).
 inspect() {
   local pages url verdict coverage crawl canonical row='%-30s %-8s %-36s %-26s %s\n'
@@ -330,8 +351,7 @@ inspect() {
   # shellcheck disable=SC2059 # $row is the format
   printf "$row" URL VERDICT COVERAGE LAST_CRAWL GOOGLE_CANONICAL
   while IFS= read -r url; do
-    google_api POST https://searchconsole.googleapis.com/v1/urlInspection/index:inspect \
-      "$(jq -cn --arg url "$url" --arg site "$gsc_site" '{inspectionUrl: $url, siteUrl: $site}')"
+    inspect_url "$url"
     if [ "$api_code" != 200 ]; then
       warn "$url: URL Inspection failed, HTTP ${api_code:-none}. $(google_error)"
       continue
@@ -343,6 +363,62 @@ inspect() {
   done < <(jq -r 'keys[]' <<<"$pages")
 }
 
+report() {
+  local pages urls url reason path total=0 missing_count=0 vi_count=0 en_count=0
+  local missing="" indexed_vi="" indexed_en=""
+  command -v openssl >/dev/null || die "thiếu openssl"
+  have_google_key || die "thiếu khóa Google hoặc khóa không hợp lệ"
+  google_token https://www.googleapis.com/auth/webmasters.readonly 2>/dev/null || die "không lấy được token Google"
+  pages=$(live_pages 2>/dev/null) || die "không đọc được sitemap"
+  urls=$(jq -r 'keys_unsorted[]' <<<"$pages") || die "không đọc được sitemap"
+
+  while IFS= read -r url; do
+    inspect_url "$url" 2>/dev/null || die "không kết nối được URL Inspection API"
+    if [ "$api_code" != 200 ]; then
+      [[ $api_code =~ ^[1-5][0-9]{2}$ ]] || die "Google trả mã HTTP không hợp lệ"
+      die "Google trả HTTP $api_code"
+    fi
+    reason=$(jq -ers 'select(length == 1) | .[0] | select(.error == null)
+      | .inspectionResult.indexStatusResult
+      | if .verdict == "PASS" then ""
+        elif .verdict == "FAIL" or .verdict == "NEUTRAL" then
+          .coverageState | strings | select(length > 0 and (test("[\\r\\n]") | not))
+        else empty end' \
+      <<<"$api_body" 2>/dev/null) || die "Google trả kết quả kiểm tra không hợp lệ"
+    ((total += 1))
+    path=${url#"$site_url"}
+    path=${path:-/}
+    if [ -n "$reason" ]; then
+      case "$reason" in
+        "URL is unknown to Google") reason="Google chưa biết trang này" ;;
+        "Discovered - currently not indexed") reason="Google biết nhưng chưa ghé" ;;
+        "Crawled - currently not indexed") reason="Google đã ghé nhưng chưa đưa vào" ;;
+      esac
+      missing+="- $path: $reason"$'\n'
+      ((missing_count += 1))
+    elif [[ $path == /en || $path == /en/* ]]; then
+      indexed_en+="${indexed_en:+, }$path"
+      ((en_count += 1))
+    else
+      indexed_vi+="${indexed_vi:+, }$path"
+      ((vi_count += 1))
+    fi
+  done <<<"$urls"
+
+  local indexed=$((vi_count + en_count))
+  printf 'Google đã index %d/%d trang\n' "$indexed" "$total"
+  if ((missing_count)); then
+    printf 'Chưa index (%d):\n%s' "$missing_count" "$missing"
+  fi
+  printf 'Đã index (%d):\n' "$indexed"
+  if ((vi_count)); then
+    printf 'Tiếng Việt (%d): %s\n' "$vi_count" "$indexed_vi"
+  fi
+  if ((en_count)); then
+    printf 'Tiếng Anh (%d): %s\n' "$en_count" "$indexed_en"
+  fi
+}
+
 case "$mode" in
   snapshot)
     snapshot
@@ -350,5 +426,6 @@ case "$mode" in
     ;;
   notify) notify ;;
   status) inspect ;;
+  report) report ;;
 esac
 exit "$status"

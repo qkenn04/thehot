@@ -1,6 +1,6 @@
 # 001: Sitemap tự động
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-17 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
 
 `/sitemap.xml` của https://thehot.vn cho Google và Bing biết site có những trang nào, trang nào vừa đổi và mỗi trang có ảnh nào của quán. Trước spec này, sitemap là một mảng 5 URL gõ tay trong `src/app/sitemap.ts`, `lastmod` gõ cứng là `2026-10-12` và thiếu trang `/terms`. Spec này thay bằng sitemap sinh từ một file cấu hình duy nhất, ngày lấy từ lịch sử git, và có bước kiểm làm build thất bại khi cấu hình lệch với trang thật.
 
@@ -44,7 +44,7 @@ Không có giao diện. Đầu ra công khai:
 
 Site không có cơ sở dữ liệu. Nguồn dữ liệu của sitemap:
 
-- `seo/sitemap-pages.json`: nguồn duy nhất về trang. Trường `pages[]` (`path`, `sources[]`), `shared[]` (file hiện trên mọi trang, và `src/seo/page-meta.ts` chứa tiêu đề, mô tả của mọi trang), `exclude[]` (trang cố ý để ngoài), `dynamic[]` (mẫu route động, hiện chưa dùng).
+- `seo/sitemap-pages.json`: nguồn duy nhất về trang. `pages[]` khai URL, file nguồn và khoá chữ của trang. `shared[]` và `sharedMessages` khai file và khoá chữ dùng chung. `exclude[]` chứa trang chủ động để ngoài, `dynamic[]` chứa mẫu route động.
 - `src/generated/sitemap-lastmod.json`: sinh lúc CI, không commit (`.gitignore`). Dạng `{ "<path>": "<ISO 8601 có múi giờ>" }`.
 - Ảnh: đọc từ các module dữ liệu mà trang đang render (`galleryPhotos`, `homeEvents`, `menuPages`, `about`, `terms`, `heroVideo`, `aboutVideo`, `kitchenVideo`).
 
@@ -56,8 +56,8 @@ Sitemap chỉ liệt kê các trang tĩnh ở mục 3, loại API đặt bàn. J
 
 1. Sitemap chỉ chứa các trang trong `pages`. Mọi route có thể truy cập trong `src/app` phải nằm trong đúng một nhóm: `pages`, `exclude` hoặc `dynamic`.
 2. Mỗi trang trong `pages` phải có file `page.*` tương ứng, `sources` không rỗng, mọi đường dẫn nguồn tồn tại, và `sources` phải bao gồm chính file `page.*` của trang.
-3. `lastmod` của một trang = ngày commit (committer date, ISO 8601 có múi giờ) của commit cuối cùng trên lịch sử first-parent của nhánh đang build chạm vào `sources` của trang hoặc file `shared`. Trang đổi qua PR mang ngày merge PR vào `main`.
-4. Commit chỉ sửa tài liệu, CI hay file không nằm trong `sources`/`shared` không làm đổi `lastmod` của trang nào. Thay đổi chưa commit không được tính.
+3. `lastmod` lấy ngày mới hơn giữa lần đổi file nguồn (riêng trang hoặc dùng chung) và lần đổi giá trị của khoá chữ đã khai cho trang. Script so sánh với parent thứ nhất trên lịch sử first-parent, nên nội dung đổi qua PR mang ngày merge PR vào `main` (committer date, ISO 8601 có múi giờ).
+4. Các đường dẫn khoá chữ của trang và layout được kiểm với chuỗi import từ `page.tsx` và layout. Bản tiếng Việt và bản tiếng Anh có ngày riêng theo file chữ mỗi bản đọc. Thay đổi ngoài nguồn đã khai hoặc chưa commit không được tính.
 5. Clone nông (shallow) thì dừng build, không ghi ngày sai. Đường dẫn nguồn chưa từng có commit nào chạm tới thì cũng dừng.
 6. Không có file ngày (build ở máy dev chưa chạy script) thì bỏ trống `<lastmod>`, không bịa ngày.
 7. Ảnh: chỉ ảnh thật của quán mà trang hiển thị; mỗi ảnh một lần trong một trang; cùng một ảnh được phép xuất hiện ở nhiều trang. Không bao giờ khai ảnh nền template `hero-backdrop.jpg`, SVG trang trí, icon, logo, ảnh OG. URL là file tĩnh gốc, không phải `/_next/image?...`.
@@ -73,7 +73,7 @@ Sitemap chỉ liệt kê các trang tĩnh ở mục 3, loại API đặt bàn. J
 | `src/seo/sitemap-images.ts` khai ảnh cho path không có trong cấu hình | Build thất bại (`sitemap.ts` ném lỗi) | Log build |
 | Image build thiếu file ngày | Smoke test thất bại ở kiểm "mỗi `<url>` có `<lastmod>`" | Log Jenkins |
 | Build local không chạy script | Sitemap không có `<lastmod>`, có cảnh báo trên console | Console build |
-| Báo máy tìm kiếm sau deploy lỗi (mục 13.3) | Stage `Notify search engines` vàng, build vẫn xanh, site không bị ảnh hưởng | Log Jenkins, tin Discord |
+| Báo máy tìm kiếm sau deploy lỗi (mục 13.4) | Stage `Notify search engines` vàng, build vẫn xanh, site không bị ảnh hưởng | Log Jenkins, tin Discord |
 
 ## 8. Tiêu chí nghiệm thu
 
@@ -94,6 +94,8 @@ Loại kiểm: xem [mục lục spec, mục 4](../README.md#4-quy-ước).
 | 001-AC-11 | Không trang nào đổi `lastmod` (ví dụ PR chỉ sửa tài liệu) | Stage `Notify search engines` | Log "no page changed … nothing to send"; không request nào tới Google hay IndexNow | M |
 | 001-AC-12 | Thiếu khoá Google, khoá rỗng, API lỗi hoặc quá 5 phút | Stage `Notify search engines` | Stage `UNSTABLE`, build `SUCCESS`, Discord báo chưa báo được; thiếu khoá Google thì IndexNow vẫn được gửi | M |
 | 001-AC-13 | Image production | `GET /<khoá>.txt` | 200, `text/plain`, nội dung đúng bằng khoá; khoá không nằm trong sitemap | I, E |
+| 001-AC-14 | Commit merge chỉ đổi khoá chữ của một trang hoặc của layout dùng chung | `bash ci/sitemap-lastmod.sh` và `npm run check:sitemap` | Ngày đổi theo trang và ngôn ngữ đọc khoá. Khoá dùng chung đổi ngày các trang cùng ngôn ngữ. Thiếu khai báo thì bước kiểm thoát khác 0 | I |
+| 001-AC-15 | Sitemap và phản hồi URL Inspection giả | `bash ci/notify-search.sh report` | Báo cáo đúng mẫu khi đủ và thiếu trang, có đủ bốn nhóm lý do kiểm thử. Lỗi một URL làm cả lệnh in một dòng báo lỗi và thoát khác 0 | I |
 
 ## 9. Ngoài phạm vi
 
@@ -155,8 +157,43 @@ sequenceDiagram
 5. IndexNow: một POST tới `https://api.indexnow.org/indexnow`, `keyLocation` là `https://thehot.vn/<khoá>.txt`; 200 và 202 là thành công. Trước khi gửi, kiểm file khoá đang được phục vụ (không thì IndexNow trả 403).
 6. Không bao giờ làm hỏng deploy: lỗi chỉ làm stage `UNSTABLE`; build giữ `SUCCESS`.
 7. Không in khoá service account hay access token ra log.
+8. Lần deploy đầu sau khi đổi cách tính ngày, ngày cũ hơn vẫn được coi là trang đổi nếu khác ngày trong bản chụp. Lần deploy tiếp theo dùng ngày đã hiệu chỉnh làm mốc so sánh.
 
-### 13.3 Lỗi và cách xử lý
+### 13.3 Báo cáo index Google
+
+`bash ci/notify-search.sh report [site-url]` đọc sitemap chính rồi hỏi Google URL Inspection cho từng URL trang. Chỉ verdict `PASS` được tính là đã index. Báo cáo đi ra stdout, log đi ra stderr. Danh sách trang trong mỗi nhóm giữ thứ tự sitemap.
+
+```mermaid
+sequenceDiagram
+  participant R as Lệnh report
+  participant G as Google Search Console
+  participant S as Sitemap chính
+  participant O as Stdout
+  R->>G: Xin token chỉ đọc
+  R->>S: Đọc URL trang
+  loop mỗi URL trong sitemap
+    R->>G: Hỏi URL Inspection
+    G-->>R: Trả verdict
+  end
+  R->>O: In báo cáo hoặc một dòng lỗi
+```
+
+```text
+Google đã index 3/4 trang
+Chưa index (1):
+- /en/menu/list: Google chưa biết trang này
+Đã index (3):
+Tiếng Việt (2): /, /about
+Tiếng Anh (1): /en
+```
+
+Dòng đầu dùng số trang thật và không có dấu chấm cuối. Nếu đã index đủ, lệnh bỏ mục `Chưa index`. Nhóm ngôn ngữ rỗng được bỏ qua. Trang tiếng Anh có đường dẫn `/en` hoặc bắt đầu bằng `/en/`.
+
+Lý do theo `coverageState`: `URL is unknown to Google` → `Google chưa biết trang này`, `Discovered - currently not indexed` → `Google biết nhưng chưa ghé`, `Crawled - currently not indexed` → `Google đã ghé nhưng chưa đưa vào`. Lý do khác giữ nguyên chữ Google trả.
+
+Lỗi ở bất kỳ bước nào in `Không kiểm tra được Google: <lý do ngắn>` và thoát khác 0. Lịch chạy hằng tuần và gửi Discord thuộc phần vận hành Infra. Infra lấy dòng đầu làm tiêu đề và các dòng sau làm nội dung thẻ.
+
+### 13.4 Lỗi và cách xử lý
 
 | Tình huống | Kết quả |
 |---|---|
@@ -173,3 +210,4 @@ sequenceDiagram
 |---|---|
 | 2026-10-14 | Tạo từ ghi chú kế hoạch sitemap, cập nhật theo bản đã merge (PR #3); trạng thái Đang áp dụng |
 | 2026-10-15 | `src/seo/page-meta.ts` vào `shared` (PR #17 sửa mô tả `/menu`, `/menu/list` mà không đổi `lastmod`); thêm mục 13 báo máy tìm kiếm sau deploy, AC-10 đến AC-13 |
+| 2026-12-25 | Gắn ngày sửa chữ với khoá theo trang và ngôn ngữ, thêm lệnh báo cáo index Google |
