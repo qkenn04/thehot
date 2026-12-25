@@ -747,7 +747,7 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 - **Chữ nằm trong ảnh menu.** `the-hot/menuPages.ts` dùng ảnh từ bài Facebook của quán và menu PDF do quán cung cấp. Bảng đã dịch 22 nhãn trang, 22 alt và dữ liệu 138 món. Phần chữ nằm trong ảnh gốc cần quyết định cung cấp ảnh EN hay tiếp tục dùng ảnh gốc.
 - **Nội dung do khách nhập.** Tên, số điện thoại, email, ghi chú và các giá trị số được điền vào phần kiểm tra đặt bàn từ dữ liệu khách.
 - **Chuỗi chưa dùng.** `site.rootOgDescription` trong `nokto/site.ts` chưa được đọc. Trang chủ hiện lấy `site.rootDescription` cho cả mô tả tìm kiếm và chia sẻ, cả hai có dòng trong bảng.
-- **Ngoài tám trang.** Ba bài blog, danh mục blog và metadata blog giữ tiếng Việt. Email gửi quán trong `src/lib/booking/BookingEmail.tsx` giữ tiếng Việt. Comment, định danh trong code và chuỗi xác nhận định dạng gốc của trình duyệt nằm ngoài bảng.
+- **Ngoài tám trang.** Sáu bài blog tiếng Việt và ba bài tiếng Anh có danh mục và metadata theo ngôn ngữ. Email gửi quán trong `src/lib/booking/BookingEmail.tsx` giữ tiếng Việt. Comment, định danh trong code và chuỗi xác nhận định dạng gốc của trình duyệt nằm ngoài bảng.
 
 ## Cần người duyệt chọn
 
