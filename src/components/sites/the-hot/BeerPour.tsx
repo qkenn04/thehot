@@ -14,7 +14,7 @@ type BeerPourProps = {
   delay?: number;
   /** Seconds for the level to reach the top. */
   duration?: number;
-  /** Where the stream falls, in % of the width. */
+  /** Where the stream falls and foam churns (the stream only shows in "follow" mode), in % of the width. */
   streamAt?: number;
 };
 
@@ -117,7 +117,6 @@ function AutoPour({ delay, duration, streamAt }: { delay: number; duration: numb
 
   return (
     <span aria-hidden className={`${styles.pour} ${styles.auto}`} style={timing as CSSProperties}>
-      <span className={styles.stream} />
       <span className={styles.liquid}>
         <span className={styles.head} />
         <span className={styles.body}>
@@ -129,7 +128,7 @@ function AutoPour({ delay, duration, streamAt }: { delay: number; duration: numb
   );
 }
 
-/** Beer poured into its positioned parent: stream, foam head, glossy liquid and rising carbonation. */
+/** Beer poured into its positioned parent: foam head, glossy liquid and rising carbonation; "follow" mode adds a stream. */
 export function BeerPour({ mode, delay = 0, duration = 0.7, streamAt = 86 }: BeerPourProps) {
   return mode === "auto" ? (
     <AutoPour delay={delay} duration={duration} streamAt={streamAt} />

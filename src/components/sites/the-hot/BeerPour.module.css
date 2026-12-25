@@ -118,7 +118,7 @@
 }
 
 /*
- * Auto mode: the same pour on CSS keyframes, from first paint. Base styles are the full glass, so reduced motion
+ * Auto mode: the same pour without the stream, on CSS keyframes from first paint. Base styles are the full glass, so reduced motion
  * (animation: none) shows it statically; `backwards` holds the empty state through the delay.
  */
 .auto .liquid {
@@ -130,10 +130,6 @@
 
 .auto .body {
   animation: pour-head calc(var(--pour-duration) * 1.25) ease-out var(--pour-delay) backwards;
-}
-
-.auto .stream {
-  animation: pour-stream calc(var(--pour-duration) * 0.95) ease-out var(--pour-delay) backwards;
 }
 
 .auto .churn {
@@ -173,25 +169,6 @@
   }
   100% {
     translate: 0 0;
-  }
-}
-
-@keyframes pour-stream {
-  0% {
-    clip-path: inset(0% 0% 100% 0%);
-    scale: 0.6 1;
-  }
-  12% {
-    clip-path: inset(0% 0% 0% 0%);
-    scale: 1 1;
-  }
-  72% {
-    clip-path: inset(0% 0% 0% 0%);
-    scale: 0.85 1;
-  }
-  100% {
-    clip-path: inset(100% 0% 0% 0%);
-    scale: 0.3 1;
   }
 }
 
@@ -260,7 +237,6 @@
 
   .auto .liquid,
   .auto .body,
-  .auto .stream,
   .auto .churn {
     animation: none;
   }
