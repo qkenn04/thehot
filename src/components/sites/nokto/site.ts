@@ -17,6 +17,7 @@ const pageLinks = {
   landing: { label: "Quán nhậu Đà Lạt", href: "/beer-garden" },
   about: { label: "Về The Hot", href: "/about" },
   events: { label: "Sự kiện", href: "/events" },
+  blog: { label: "Bài viết", href: "/blog" },
   reservation: { label: "Đặt bàn", href: "/reservation" },
   faq: { label: "Hỏi đáp", href: "/faq" },
   terms: { label: "Thông tin đặt bàn", href: "/terms" },
@@ -36,8 +37,8 @@ export const site = {
   label: "BEER GARDEN · ĐÀ LẠT",
   tagline: "Đà Lạt Chill Zone",
   logo: { src: `${THE_HOT_ASSET_BASE}/images/logo.png`, width: 640, height: 479 },
-  nav: [pageLinks.menu, pageLinks.events, pageLinks.about, pageLinks.reservation],
-  footerNav: [pageLinks.menu, pageLinks.menuList, pageLinks.landing, pageLinks.about, pageLinks.events, { label: "Bài viết", href: "/blog" }, pageLinks.reservation, pageLinks.faq, pageLinks.terms, pageLinks.privacy],
+  nav: [pageLinks.menu, pageLinks.events, pageLinks.blog, pageLinks.about, pageLinks.reservation],
+  footerNav: [pageLinks.menu, pageLinks.menuList, pageLinks.landing, pageLinks.about, pageLinks.events, pageLinks.blog, pageLinks.reservation, pageLinks.faq, pageLinks.terms, pageLinks.privacy],
   cta: { label: "Đặt bàn", href: "/reservation" },
   hours,
   address: { street: "28 Sương Nguyệt Ánh, P. Lâm Viên", city: "Đà Lạt", region: "Lâm Đồng", country: "VN", display: "28 Sương Nguyệt Ánh, P. Lâm Viên, Đà Lạt" },
@@ -67,7 +68,7 @@ export const site = {
   amenities: ["Chỗ ngồi ngoài trời"],
   currency: { symbol: "₫", position: "after" },
   beerOffer: "Giá bia trong menu áp dụng từ Chủ nhật đến thứ Năm hằng tuần.",
-  legal: [pageLinks.terms, pageLinks.privacy],
+  menuLinks: [pageLinks.landing, pageLinks.menuList, pageLinks.faq, pageLinks.terms, pageLinks.privacy],
 } as const;
 
 type Weekday = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";

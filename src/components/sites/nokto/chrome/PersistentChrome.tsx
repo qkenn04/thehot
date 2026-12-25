@@ -55,13 +55,13 @@ function NavItem({ label, href, index, isActive, delay, reduce }: NavItemProps) 
         href={href}
         {...(href === site.cta.href ? trackAttrs("booking_cta_click", { location: "nav" }) : {})}
         aria-current={isActive ? "page" : undefined}
-        className={`relative flex w-full items-baseline gap-6 py-[clamp(0.55rem,2.1vh,1.1rem)] transition-colors duration-[var(--duration-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:py-[clamp(0.5rem,1.9vh,1.4rem)] ${
+        className={`relative flex w-full items-baseline gap-6 py-[clamp(0.35rem,1.2vh,1.1rem)] transition-colors duration-[var(--duration-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:py-[clamp(0.35rem,1.2vh,1.4rem)] ${
           isActive ? "text-accent" : "text-foreground hover:text-accent"
         }`}
       >
         <span className="type-label min-w-6 shrink-0 tabular-nums text-muted">{String(index).padStart(2, "0")}</span>
         <span
-          className="flex flex-1 items-center gap-3 font-display text-[clamp(2.25rem,min(6.2vh,10vw),2.75rem)] font-bold uppercase tracking-[-0.02em] leading-[1.15] md:text-[clamp(2.75rem,7vh,4rem)] lg:text-[clamp(2.75rem,8.8vh,5.5rem)]"
+          className="flex flex-1 items-center gap-3 font-display text-[clamp(2.25rem,min(6.2vh,10vw),2.75rem)] font-bold uppercase tracking-[-0.02em] leading-[1.15] md:text-[clamp(2.75rem,7vh,4rem)] lg:text-[clamp(2.75rem,7.8vh,5.5rem)]"
         >
           <span>{label}</span>
           <NavLogo />
@@ -71,8 +71,8 @@ function NavItem({ label, href, index, isActive, delay, reduce }: NavItemProps) 
   );
 }
 
-function LegalBar({ onClose }: { onClose: () => void }) {
-  const t = useTranslations("nav");
+function MenuLinks({ onClose }: { onClose: () => void }) {
+  const t = useTranslations();
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -81,15 +81,15 @@ function LegalBar({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.6, delay: 0.5, ease: EASE_CINEMA }}
       className="section-pad mt-auto shrink-0 border-t border-border-subtle py-2 sm:py-3"
     >
-      <ul className="flex flex-wrap items-center gap-x-8 gap-y-1">
-        {site.legal.map((item) => (
+      <ul className="flex flex-wrap items-center gap-x-8">
+        {site.menuLinks.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
               onClick={onClose}
               className="type-label inline-flex min-h-11 items-center text-muted transition-colors duration-[var(--duration-fast)] hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
-              {t(item.href === "/terms" ? "terms" : "privacy")}
+              {t(navMessage[item.href])}
             </Link>
           </li>
         ))}
@@ -227,8 +227,10 @@ function SiteNavigation() {
                     transition={{ duration: 0.6, delay: 0.45, ease: EASE_CINEMA }}
                     className="self-start lg:pt-[clamp(0.5rem,1.9vh,1.4rem)]"
                   >
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-8 md:gap-y-5 lg:grid-cols-1 lg:gap-[clamp(1rem,2.4vh,1.75rem)]">
-                      <InfoItem label={t("common.addressLabel")} value={addressForLocale(locale)} />
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:gap-4 md:gap-x-8 md:gap-y-5 lg:grid-cols-1 lg:gap-[clamp(1rem,2.4vh,1.75rem)]">
+                      <div className="max-md:col-span-2 lg:col-span-1">
+                        <InfoItem label={t("common.addressLabel")} value={addressForLocale(locale)} />
+                      </div>
                       <InfoItem label={t("common.hoursLabel")} value={site.hours.display} />
                       <InfoItem
                         label={t("common.phoneLabel")}
@@ -236,16 +238,18 @@ function SiteNavigation() {
                         href={site.phoneHref}
                         tracking={trackAttrs("contact_click", { method: "phone", location: "nav" })}
                       />
-                      <InfoItem
-                        label="Facebook"
-                        value={site.social}
-                        href={site.socialHref}
-                        tracking={trackAttrs("contact_click", { method: "facebook", location: "nav" })}
-                      />
+                      <div className="max-md:col-span-2 lg:col-span-1">
+                        <InfoItem
+                          label="Facebook"
+                          value={site.social}
+                          href={site.socialHref}
+                          tracking={trackAttrs("contact_click", { method: "facebook", location: "nav" })}
+                        />
+                      </div>
                     </div>
                   </motion.aside>
                 </div>
-                <LegalBar onClose={() => setOpen(false)} />
+                <MenuLinks onClose={() => setOpen(false)} />
               </div>
             </div>
           </motion.div>
