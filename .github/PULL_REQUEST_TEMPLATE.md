@@ -2,6 +2,10 @@
 
 <!-- What does this PR do and why? -->
 
+## Tin deploy
+
+<!-- Ghi các thay đổi cần báo trên Discord dưới dạng gạch đầu dòng. -->
+
 ## Related Issue
 
 <!-- Link to the issue this addresses, e.g. Closes #123 -->

@@ -81,14 +81,16 @@ Pipeline triển khai trong `Jenkinsfile`, chạy trên agent nhãn `docker`. Kh
 | Notify search engines | `bash ci/notify-search.sh notify` (tối đa 5 phút): đợi sitemap production khớp ngày của build này, so với bản chụp; có trang đổi thì gửi lại sitemap cho Google (Search Console API) và gửi URL đổi qua IndexNow ([ADR 0009](../adr/0009-notify-search-engines-after-deploy.md)) | Chỉ stage này vàng (`UNSTABLE`), build vẫn xanh; Discord báo "Deploy thành công … chưa báo được công cụ tìm kiếm" |
 | Docs links | `bash ci/check-links.sh`: kiểm link trong mọi file Markdown của commit | Stage vàng, bản deploy vẫn giữ; Discord ghi thêm cảnh báo |
 
-Thông báo Discord: thành công; thành công kèm cảnh báo (stage Notify search engines hoặc Docs links vàng); "Build THẤT BẠI — VPS không bị đụng" khi hỏng trước stage Deploy; "Deploy THẤT BẠI" khi hỏng ở stage Deploy. Nếu deploy xong mà purge lỗi, Discord hướng dẫn bấm Purge Everything.
+Tin deploy trên Discord ghi trạng thái, commit, build, thời gian và các thay đổi trong mục “Tin deploy” của PR.
+Khi thiếu danh sách, tin dùng tiêu đề PR hoặc dòng đầu của commit. Nếu purge lỗi, tin hướng dẫn bấm Purge Everything.
 
 ### Báo cáo Google index hằng tuần
 
 Lúc 08:00 thứ Hai theo giờ Việt Nam, một job Jenkins riêng dùng Google Search Console để kiểm tra
-các trang của `thehot.vn` rồi gửi kết quả qua Discord. Tin nhắn ghi số trang Google đã đưa vào
-chỉ mục tìm kiếm và liệt kê đường dẫn còn thiếu. Nếu lần kiểm tra lỗi, Jenkins đánh dấu build vàng
-(`UNSTABLE`) và gửi lý do khi có kết quả. Cấu hình job và hướng dẫn bật gửi tin nằm trong repo hạ tầng.
+các trang của `thehot.vn` rồi gửi kết quả qua Discord. Thẻ Discord ghi số trang Google đã đưa vào
+chỉ mục tìm kiếm và liệt kê đường dẫn còn thiếu. Thẻ màu xanh khi đã đủ, màu cam khi còn thiếu và màu đỏ khi có lỗi.
+Nếu lần kiểm tra lỗi, Jenkins đánh dấu build vàng (`UNSTABLE`) và gửi lý do khi có kết quả. Cấu hình job và hướng dẫn
+bật gửi tin nằm trong repo hạ tầng.
 
 ## 6. Deploy
 
