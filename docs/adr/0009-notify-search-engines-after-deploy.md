@@ -1,6 +1,6 @@
 # ADR 0009: Báo máy tìm kiếm sau mỗi deploy: gửi lại sitemap cho Google, gửi URL đã đổi qua IndexNow, không dùng Indexing API
 
-> Trạng thái: Đề xuất · Cập nhật: 2026-12-25 · Liên quan: [ADR 0004](0004-automate-sitemap-from-page-config-and-git.md), [Spec 001](../specs/001-sitemap-automation/spec.md), [Triển khai](../ops/deployment.md), [Cấu hình](../dev/configuration.md), [Mô hình đe doạ](../security/threat-model.md)
+> Trạng thái: Đề xuất · Cập nhật: 2026-12-26 · Liên quan: [ADR 0004](0004-automate-sitemap-from-page-config-and-git.md), [Spec 001](../specs/001-sitemap-automation/spec.md), [Triển khai](../ops/deployment.md), [Cấu hình](../dev/configuration.md), [Mô hình đe doạ](../security/threat-model.md)
 
 ## Trạng thái
 
@@ -44,7 +44,7 @@ Jenkins báo máy tìm kiếm sau mỗi deploy bằng `ci/notify-search.sh`, ch�
 3. Stage báo không bao giờ làm hỏng deploy: bọc `catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE')`. Thiếu khoá, API lỗi hay quá 5 phút chỉ làm stage vàng; build vẫn xanh và tin Discord ghi "chưa báo được công cụ tìm kiếm".
 4. Request indexing bằng tay chỉ còn dùng cho trang hoàn toàn mới cần lên nhanh hoặc bản sửa gấp.
 
-Lệnh `bash ci/notify-search.sh report [site-url]` đọc sitemap chính và gọi [URL Inspection](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) cho từng trang. Kết quả `PASS` được tính vào tổng đã index. Stdout chứa tiêu đề, danh sách thiếu kèm lý do và các nhóm trang đã index theo ngôn ngữ. Một lỗi sitemap, xác thực hoặc kiểm tra URL làm cả báo cáo in một dòng lỗi và thoát khác 0. Job định kỳ và gửi Discord nằm ở Infra.
+Lệnh `bash ci/notify-search.sh report [site-url]` đọc sitemap chính và gọi [URL Inspection](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) cho từng trang. Kết quả `PASS` được tính vào tổng đã index. Stdout chứa tiêu đề, danh sách thiếu kèm lý do và các nhóm trang đã index theo ngôn ngữ. Một lỗi sitemap, xác thực hoặc kiểm tra URL làm cả báo cáo in một dòng lỗi và thoát khác 0. Job định kỳ và gửi Discord nằm ở Infra. Báo cáo từ khoá dùng chế độ `keywords` và có hợp đồng riêng trong [ADR 0015](0015-report-search-keywords.md).
 
 Quy tắc rút ra:
 

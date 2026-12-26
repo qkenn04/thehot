@@ -1,6 +1,6 @@
 # Triển khai
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [ADR 0009](../adr/0009-notify-search-engines-after-deploy.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Cấu hình](../dev/configuration.md), [Kiểm thử](../dev/testing.md), [Runbook](runbooks/README.md), [Postmortem](postmortems/README.md), [CI/CD core](ci-cd-core.md)
 
 Code đi từ một PR tới https://thehot.vn thế nào, kiểm sau deploy ra sao, và lùi lại bằng cách nào. Repo công khai: file này mô tả luồng triển khai và báo cáo của website. Script deploy trên VPS, compose stack, cấu hình nginx, cài đặt Jenkins và Harbor, quy trình quản trị nằm ở repo riêng `qkenn04/infra-qkenn`. Tính tới 2026-10-14.
 
@@ -91,6 +91,10 @@ các trang của `thehot.vn` rồi gửi kết quả qua Discord. Thẻ Discord 
 chỉ mục tìm kiếm và liệt kê đường dẫn còn thiếu. Thẻ màu xanh khi đã đủ, màu cam khi còn thiếu và màu đỏ khi có lỗi.
 Nếu lần kiểm tra lỗi, Jenkins đánh dấu build vàng (`UNSTABLE`) và gửi lý do khi có kết quả. Cấu hình job và hướng dẫn
 bật gửi tin nằm trong repo hạ tầng.
+
+### Báo cáo từ khoá Google
+
+Job báo cáo ở Infra gọi `bash ci/notify-search.sh keywords https://thehot.vn` từ checkout. Chế độ này cần Python 3.9 trở lên. Dùng thư mục trạng thái cố định để job giữ bản chụp Serper giữa các lần chạy và đọc hạng do máy đo Chrome cung cấp. Stdout là payload JSON có trường embeds để gửi Discord, kể cả khi lệnh thoát 1. Dùng mã thoát để ghi nhận lần chạy có lỗi. [Hợp đồng đầu ra](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
 
 ## 6. Deploy
 

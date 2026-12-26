@@ -11,6 +11,9 @@
 #   bash ci/notify-search.sh notify [site-url]    after the deploy: compare with the snapshot, notify the changed pages
 #   bash ci/notify-search.sh status [site-url]    read only: Google's index status of every sitemap page (URL Inspection
 #                                                 API), for manual checks; needs GSC_KEY_FILE
+#   bash ci/notify-search.sh report [site-url]    read only: sitemap indexing report; needs GSC_KEY_FILE
+#   bash ci/notify-search.sh keywords [site-url]  Discord JSON keyword report; needs GSC_KEY_FILE and Python 3.9+
+#                                                 with optional SERPER_API_KEY and KEYWORD_STATE_DIR
 #
 # site-url defaults to https://thehot.vn. notify reads these environment variables:
 #   SITEMAP_BEFORE    output of `snapshot` from before the deploy. Empty or not valid: every page counts as changed.
@@ -42,6 +45,10 @@ warn() {
   status=1
 }
 die() {
+  if [ "$mode" = keywords ]; then
+    printf '{"embeds":[{"title":"Khách thật, 28 ngày qua","color":3908957,"description":"Không lấy được số từ khoá: %s"}]}\n' "$*"
+    exit 1
+  fi
   if [ "$mode" = report ]; then
     printf 'Không kiểm tra được Google: %s\n' "$*"
   fi
@@ -49,10 +56,10 @@ die() {
   exit 1
 }
 
-usage="usage: bash ci/notify-search.sh snapshot|notify|status|report [site-url]"
-case "$mode" in snapshot | notify | status | report) ;; *) die "$usage" ;; esac
+usage="usage: bash ci/notify-search.sh snapshot|notify|status|report|keywords [site-url]"
+case "$mode" in snapshot | notify | status | report | keywords) ;; *) die "$usage" ;; esac
 if [[ ! $site_url =~ ^https?://[^/]+$ ]]; then
-  [ "$mode" != report ] || die "địa chỉ website không hợp lệ"
+  case "$mode" in report | keywords) die "địa chỉ website không hợp lệ" ;; esac
   die "site URL must be an origin like https://thehot.vn (got '$site_url')."
 fi
 host=${site_url#*://}
@@ -60,11 +67,17 @@ gsc_site=${GSC_SITE:-sc-domain:$host}
 indexnow_url=${INDEXNOW_URL:-https://api.indexnow.org/indexnow}
 sitemap_url="$site_url/sitemap.xml"
 if [ "$mode" != report ]; then
-  cd "$(dirname "${BASH_SOURCE[0]}")/.." || die "cannot cd to the repository root."
+  if ! cd "$(dirname "${BASH_SOURCE[0]}")/.."; then
+    [ "$mode" != keywords ] || die "không mở được thư mục dự án"
+    die "cannot cd to the repository root."
+  fi
 fi
 
 for tool in curl jq awk; do
-  command -v "$tool" >/dev/null || die "'$tool' is not installed."
+  if ! command -v "$tool" >/dev/null; then
+    [ "$mode" != keywords ] || die "thiếu công cụ $tool"
+    die "'$tool' is not installed."
+  fi
 done
 
 # --- Sitemap -----------------------------------------------------------------------------------------------------
@@ -125,7 +138,7 @@ google_token() {
       --data-urlencode assertion@-) || curl_status=$?
   code=${response##*$'\n'}
   body=${response%$'\n'*}
-  if [ "$mode" = report ]; then
+  if [[ $mode == report || $mode == keywords ]]; then
     [ "$curl_status" -eq 0 ] && [ "$code" = 200 ] || return 1
     token=$(jq -ers 'select(length == 1) | .[0].access_token | strings | select(test("^[A-Za-z0-9._~+/-]+=*\\z"))' <<<"$body")
     return $?
@@ -148,7 +161,12 @@ google_api() {
   else
     args+=(-H 'Content-Length: 0')
   fi
-  response=$(printf 'header = "Authorization: Bearer %s"\n' "$token" | curl "${args[@]}" "$2") || curl_status=$?
+  if [ "$mode" = keywords ]; then
+    response=$(printf 'header = "Authorization: Bearer %s"\n' "$token" |
+      curl -q "${args[@]}" "$2" | tr '\000' '\001') || curl_status=$?
+  else
+    response=$(printf 'header = "Authorization: Bearer %s"\n' "$token" | curl "${args[@]}" "$2") || curl_status=$?
+  fi
   api_code=${response##*$'\n'}
   api_body=${response%$'\n'*}
   return "$curl_status"
@@ -419,6 +437,53 @@ report() {
   fi
 }
 
+keyword_rows() {
+  local endpoint=$1 start=$2 end=$3 dimensions=$4 payload
+  if ! payload=$(jq -cn --arg from "$start" --arg to "$end" --argjson dims "$dimensions" \
+    '{startDate: $from, endDate: $to, type: "web", dimensions: $dims, rowLimit: 25000}'); then
+    google_failure="không tạo được truy vấn Google"
+  elif ! google_api POST "$endpoint" "$payload" 2>/dev/null; then
+    google_failure="không kết nối được Google"
+  elif [[ $api_code == 200 ]]; then
+    return 0
+  elif [[ $api_code =~ ^[1-5][0-9]{2}$ ]]; then
+    google_failure="Google trả HTTP $api_code"
+  else
+    google_failure="Google trả mã HTTP không hợp lệ"
+  fi
+  return 1
+}
+
+keywords() {
+  local google_today current_end current_start previous_end previous_start endpoint report_day
+  local google_failure="" current="" previous="" pages=""
+  command -v python3 >/dev/null || die "thiếu Python 3"
+  [ -r ci/keyword_report.py ] || die "không đọc được chương trình báo cáo"
+  have_google_key 2>/dev/null || die "thiếu khóa Google hoặc khóa không hợp lệ"
+  report_day=$(TZ=Asia/Ho_Chi_Minh date +%F) || die "không tính được ngày báo cáo"
+  if ! google_today=$(TZ=America/Los_Angeles date +%F) ||
+    ! current_end=$(date -ud "$google_today 3 days ago" +%F) ||
+    ! current_start=$(date -ud "$google_today 30 days ago" +%F) ||
+    ! previous_end=$(date -ud "$google_today 31 days ago" +%F) ||
+    ! previous_start=$(date -ud "$google_today 58 days ago" +%F); then
+    die "không tính được kỳ báo cáo"
+  fi
+  endpoint="https://www.googleapis.com/webmasters/v3/sites/$(jq -rn --arg s "$gsc_site" '$s | @uri')/searchAnalytics/query"
+  if ! google_token https://www.googleapis.com/auth/webmasters.readonly 2>/dev/null; then
+    google_failure="không lấy được token Google"
+  elif keyword_rows "$endpoint" "$current_start" "$current_end" '["query"]'; then
+    current=$api_body
+    if keyword_rows "$endpoint" "$previous_start" "$previous_end" '["query"]'; then
+      previous=$api_body
+      if keyword_rows "$endpoint" "$current_start" "$current_end" '["query","page"]'; then
+        pages=$api_body
+      fi
+    fi
+  fi
+  printf '%s\0' "$token" "$google_failure" "$current" "$previous" "$pages" |
+    python3 ci/keyword_report.py "$report_day"
+}
+
 case "$mode" in
   snapshot)
     snapshot
@@ -427,5 +492,6 @@ case "$mode" in
   notify) notify ;;
   status) inspect ;;
   report) report ;;
+  keywords) keywords; exit $? ;;
 esac
 exit "$status"

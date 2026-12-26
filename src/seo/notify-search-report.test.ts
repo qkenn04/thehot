@@ -85,9 +85,9 @@ printf '{"inspectionResult":{"indexStatusResult":{"verdict":"%s","coverageState"
 
 afterAll(() => rmSync(fixtureDir, { recursive: true, force: true }));
 
-function report(fixture: string, withKey = true, fromStdin = false) {
+function run(fixture: string, withKey = true, fromStdin = false, mode = "report", before = "") {
   const script = "ci/notify-search.sh";
-  return spawnSync("bash", [...(fromStdin ? ["-s", "--"] : [script]), "report", "https://example.test"], {
+  return spawnSync("bash", [...(fromStdin ? ["-s", "--"] : [script]), mode, "https://example.test"], {
     encoding: "utf8",
     input: fromStdin ? readFileSync(script, "utf8") : undefined,
     cwd: fromStdin ? fixtureDir : undefined,
@@ -97,6 +97,10 @@ function report(fixture: string, withKey = true, fromStdin = false) {
       PATH: fixtureDir + delimiter + process.env.PATH,
       GSC_KEY_FILE: withKey ? join(fixtureDir, "account.json") : "",
       REPORT_FIXTURE: fixture,
+      SITEMAP_BEFORE: before,
+      EXPECTED_LASTMOD: "",
+      GSC_SITE: "",
+      DRY_RUN: "",
     },
   });
 }
@@ -122,13 +126,13 @@ it.each([
     "Tiếng Anh (1): /en",
   ].join("\n") + "\n"],
 ])("reports the sitemap results for %s", (fixture, message) => {
-  const result = report(fixture);
+  const result = run(fixture);
   expect(result.stdout).toBe(message);
   expect(result.status).toBe(0);
 });
 
 it("reports when Bash reads the script from stdin outside the checkout", () => {
-  const result = report("all", true, true);
+  const result = run("all", true, true);
   expect(result.stdout).toBe(allIndexed);
   expect(result.stderr).toBe("");
   expect(result.status).toBe(0);
@@ -144,8 +148,36 @@ it.each([
   ["sitemap-error", "không đọc được sitemap", true],
   ["missing-key", "thiếu khóa Google hoặc khóa không hợp lệ", false],
 ])("reports failure for %s without a partial count", (fixture, reason, withKey) => {
-  const result = report(fixture, withKey);
+  const result = run(fixture, withKey);
   expect(result.stdout).toBe("Không kiểm tra được Google: " + reason + "\n");
   expect(result.status).toBe(1);
   expect(result.stderr).not.toContain("private fixture detail");
+});
+
+it("keeps snapshot JSON and skips notifications when the live sitemap is unchanged", () => {
+  const result = run("all", true, false, "snapshot");
+  const paths = ["", "/events", "/en/reservation", "/en", "/about", "/beer-garden", "/en/menu/list"];
+  const urls = Object.fromEntries(paths.map(path => ["https://example.test" + path, ""]));
+  expect(result.status).toBe(0);
+  expect(result.stdout).toBe(JSON.stringify(urls) + "\n");
+  const notification = run("all", true, false, "notify", result.stdout);
+  expect(notification.status).toBe(0);
+  expect(notification.stdout).toBe("");
+  expect(notification.stderr).toBe(
+    "notify-search: not checking that the live sitemap is this build's (EXPECTED_LASTMOD is empty).\n"
+    + "notify-search: no page changed (7 pages, same <lastmod> as before the deploy); nothing to send.\n",
+  );
+});
+
+it("keeps the status table for sitemap URLs", () => {
+  const result = run("all", true, false, "status");
+  const tableRow = (url: string, verdict: string, coverage: string, crawl: string, canonical: string) =>
+    [url.padEnd(30), verdict.padEnd(8), coverage.padEnd(36), crawl.padEnd(26), canonical].join(" ");
+  const paths = ["", "/about", "/beer-garden", "/en", "/en/menu/list", "/en/reservation", "/events"];
+  expect(result.status).toBe(0);
+  expect(result.stdout).toBe([
+    tableRow("URL", "VERDICT", "COVERAGE", "LAST_CRAWL", "GOOGLE_CANONICAL"),
+    ...paths.map(path => tableRow("https://example.test" + path, "PASS", "Submitted and indexed", "-", "-")),
+    "",
+  ].join("\n"));
 });
