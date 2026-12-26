@@ -1,6 +1,6 @@
 # Tài liệu The Hot Beer Garden (thehot.vn)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-23 · Liên quan: [README repo](../README.md), [AGENTS.md](../AGENTS.md), [Đặc tả sản phẩm](product/spec.md), [Kiến trúc](architecture/ARCHITECTURE.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [README repo](../README.md), [AGENTS.md](../AGENTS.md), [Đặc tả sản phẩm](product/spec.md), [Kiến trúc](architecture/ARCHITECTURE.md)
 
 Bộ tài liệu của website https://thehot.vn, trang chính thức của quán The Hot Beer Garden Đà Lạt. Site là một ứng dụng Next.js 16. Tài liệu theo khung phân tầng của docs-template (hồ sơ STANDARD): mỗi thư mục trả lời một câu hỏi, mỗi loại thông tin có đúng một nơi là nguồn sự thật.
 
@@ -115,6 +115,8 @@ Một mục trong README (hoặc trong file khác) được tách thành file ri
 2. tài liệu khác cần link tới nó.
 
 Khi tách: chép file mẫu từ bộ khuôn (docs-template) để có đủ mục; ở chỗ cũ để lại một câu tóm tắt và link; thêm file vào [Bản đồ tài liệu](#bản-đồ-tài-liệu).
+
+[Lịch sử thay đổi công cụ vận hành](CHANGELOG.md).
 
 ## Cách giữ tài liệu sống
 

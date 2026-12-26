@@ -1,6 +1,6 @@
 # 001: Sitemap tự động
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
 
 `/sitemap.xml` của https://thehot.vn cho Google và Bing biết site có những trang nào, trang nào vừa đổi và mỗi trang có ảnh nào của quán. Trước spec này, sitemap là một mảng 5 URL gõ tay trong `src/app/sitemap.ts`, `lastmod` gõ cứng là `2026-10-12` và thiếu trang `/terms`. Spec này thay bằng sitemap sinh từ một file cấu hình duy nhất, ngày lấy từ lịch sử git, và có bước kiểm làm build thất bại khi cấu hình lệch với trang thật.
 
@@ -211,3 +211,27 @@ Lỗi ở bất kỳ bước nào in `Không kiểm tra được Google: <lý do
 | 2026-10-14 | Tạo từ ghi chú kế hoạch sitemap, cập nhật theo bản đã merge (PR #3); trạng thái Đang áp dụng |
 | 2026-10-15 | `src/seo/page-meta.ts` vào `shared` (PR #17 sửa mô tả `/menu`, `/menu/list` mà không đổi `lastmod`); thêm mục 13 báo máy tìm kiếm sau deploy, AC-10 đến AC-13 |
 | 2026-12-25 | Gắn ngày sửa chữ với khoá theo trang và ngôn ngữ, thêm lệnh báo cáo index Google |
+
+### 13.4 Báo cáo từ khoá Google
+
+`bash ci/notify-search.sh keywords https://thehot.vn` in JSON `{"embeds":[…]}` ra stdout. Mỗi thẻ có `title`, `color`, `description` và thẻ Serper có thêm `footer` khi đọc được số dư. Mỗi description dưới 4.096 ký tự. Toàn bộ payload dưới 6.000 ký tự. [Danh sách 10 từ khoá](../../../seo/keywords.json) là mốc xếp thứ tự khi bằng hạng.
+
+- **Bảng 1: Hạng đo bằng Chrome** đọc `ranks.json`. Xếp hạng nhỏ trước, sau đó đến từ ngoài 10 trang và từ chưa đo. Ngày đo hiện cạnh kết quả, trừ hạng trang 1 đo hôm nay. Nếu khác hạng lần trước và có số cũ, tin hiện ▲ hoặc ▼.
+- **Bảng 2: Trang 1 Google theo Serper** lấy một lô 10 cụm tại Việt Nam bằng tiếng Việt. Chỉ `thehot.vn` và tên miền con được tính là The Hot. Tin xếp theo số dòng và ghi thay đổi so với lần đo cũ. Ba tên miền khác đứng đầu được tính trên toàn bộ kết quả, mỗi tên miền tối đa một lần trên mỗi cụm. Footer hiện số credit còn lại.
+- **Khách thật, 28 ngày qua** hiện vị trí trung bình, số lần hiển thị và lượt bấm kỳ mới, cùng năm cụm có nhiều lượt hiển thị nhất. Search Analytics nhận ba truy vấn dữ liệu web, tối đa 25.000 dòng mỗi truy vấn. Kỳ mới kết thúc ba ngày trước ngày hiện tại ở Los Angeles. Hai truy vấn theo cụm cho hai kỳ liền nhau và một truy vấn theo cụm và URL cho kỳ mới. Phần hiển thị dùng số tổng kỳ mới. Cụm từ được đối chiếu sau khi chuẩn hoá Unicode NFC và chữ thường.
+
+Ngày trong hai bảng hạng theo giờ Việt Nam. Cột hạng dùng inline code có đệm trái bằng khoảng trắng không ngắt dòng. Dấu `–` thể hiện hàng thiếu hạng.
+
+`KEYWORD_STATE_DIR` trỏ đến thư mục chứa hai file JSON. Thiếu thư mục hoặc file, hoặc nội dung file hỏng, thì bỏ phần dữ liệu tương ứng và ghi một dòng cảnh báo ra stderr.
+
+- `ranks.json` do máy đo Chrome ghi. Mỗi từ đã đo có `rank`, `page`, `path` và `measuredAt` (ngày `YYYY-MM-DD`). Ngoài 10 trang thì ba trường đầu là `null`. `previousRank` là số hạng trước đó hoặc `null`. File cũ có thể thiếu trường này. Từ chưa đo không có mục trong file.
+- `page1.json` chứa `date` (ngày `YYYY-MM-DD`) và `lines` (số dòng hoặc `null` theo từ). Tin chỉ ghi số dòng cũ khi khác hiện tại. Nếu mốc cũ khác hôm qua, tin ghi ngày của mốc. Sau mỗi lô Serper hợp lệ, script ghi file tạm trong cùng thư mục, đặt quyền `0660` rồi đổi tên thành `page1.json`. Kiểm số dư thất bại vẫn giữ bản chụp tìm kiếm.
+
+| Điều kiện | Stdout | Mã thoát |
+|---|---|---|
+| Các nguồn có cấu hình đều thành công | Tối đa ba thẻ. Khoá Serper rỗng thì bỏ thẻ Serper | 0 |
+| Lỗi Google sau khi qua bước kiểm đầu vào | Thẻ Google chứa một dòng lỗi. Bảng Chrome và nhánh Serper vẫn chạy | 1 |
+| Lỗi tìm kiếm Serper hoặc đọc số dư | Thẻ Serper chứa một dòng lỗi. Hai thẻ còn lại giữ kết quả riêng | 1 |
+| Thiếu khoá Google hoặc thiếu chương trình cần chạy | Một thẻ lỗi Google | 1 |
+
+Google trả về 0 dòng là phản hồi thành công. [ADR 0015](../../adr/0015-report-search-keywords.md) · [Cách kiểm](../../dev/testing.md#31-báo-máy-tìm-kiếm-chạy-thử).

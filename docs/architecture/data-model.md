@@ -1,6 +1,6 @@
 # Mô hình dữ liệu nội dung
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [Kiến trúc](ARCHITECTURE.md), [Đặc tả sản phẩm](../product/spec.md), [Front-end](../dev/frontend.md), [Kiểm thử](../dev/testing.md), [Mục lục ADR](../adr/README.md)
 
 Site không có cơ sở dữ liệu. "Dữ liệu" là các module TypeScript, file JSON và file trong `public/` mà trang, metadata, JSON-LD và sitemap cùng đọc. Nguồn sự thật là chính các file đó (kiểu TypeScript là schema); file này giải thích điều code không nói: ai đọc gì, bất biến nào không được phá, và đổi dữ liệu thế nào. Tính tới 2026-10-14.
 
@@ -175,6 +175,10 @@ Worker dùng `time[datetime]` của bài để xác định ngày đăng tại V
 ### 5.8 Bài blog
 
 [Danh mục blog](../../src/content/blog/index.json) ánh xạ slug tới `locale` và tên ảnh bìa. Bộ đọc bài lọc theo locale và xếp theo ngày đăng, giữ thứ tự trong danh mục khi trùng ngày. Bộ kiểm sitemap dùng danh mục để xác định URL hợp lệ của từng bài. Cấu hình `sources` của bài theo dõi cả ảnh bìa và ảnh dùng trong thân bài. Tệp Markdown chứa tiêu đề, mô tả, ngày và nội dung, thêm số người cùng giá mỗi người khi bài có ví dụ mức chi cho nhóm. Xem [cách thêm bài](../dev/blog.md).
+
+### 5.9 Cụm từ theo dõi trên Google
+
+[`seo/keywords.json`](../../seo/keywords.json) là mảng 10 chuỗi theo thứ tự hiện trong tin báo. Chế độ `keywords` dùng danh sách này để đối chiếu số liệu Search Console và gửi lô tìm kiếm trang 1 cho Serper khi có khoá. Hai file trạng thái ngoài repo lưu hạng Chrome và lần đọc trang 1 gần nhất. [Đặc tả báo cáo](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
 
 ## 6. Trường dẫn xuất
 

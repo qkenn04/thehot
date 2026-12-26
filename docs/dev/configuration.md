@@ -1,6 +1,6 @@
 # Cấu hình
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [Triển khai](../ops/deployment.md), [Kiểm thử](testing.md), [Kiến trúc](../architecture/ARCHITECTURE.md), [Mô hình đe doạ](../security/threat-model.md), [Tài liệu](../README.md)
 
 Biến công khai được chốt lúc build. Cấu hình gửi mail chỉ được đọc ở server khi xử lý yêu cầu đặt bàn.
 
@@ -75,6 +75,10 @@ Không vào image. Stage `Sitemap snapshot` và `Notify search engines` trong `J
 | `EXPECTED_LASTMOD` | `src/generated/sitemap-lastmod.json` | không | Ngày của build vừa deploy; script chỉ gửi khi sitemap production khớp đúng các ngày này. Đặt rỗng để bỏ bước này khi chạy thử trên máy |
 | `INDEXNOW_URL` | `https://api.indexnow.org/indexnow` | không | Endpoint IndexNow (endpoint của từng máy tìm kiếm cũng nhận) |
 | `DRY_RUN` | không đặt | không | `1`: in ra những gì sẽ gửi, không gửi gì |
+
+`keywords` chạy từ checkout với Bash, GNU date, jq, curl, OpenSSL và Python 3.9 trở lên. Dùng cùng file khoá Google và property với `report`, nhưng truy vấn Search Analytics với quyền chỉ đọc. Khoá Serper là biến môi trường tuỳ chọn do job truyền vào. Nếu rỗng, lệnh bỏ thẻ Serper trong payload JSON. Hai header xác thực được truyền vào stdin của curl. Tên thư mục và mã định danh của bí mật trong Jenkins nằm ở repo hạ tầng.
+
+`KEYWORD_STATE_DIR` là thư mục trạng thái tuỳ chọn của `keywords`. Job cần quyền đọc `ranks.json` và quyền ghi trong thư mục để thay `page1.json`. Dùng lại cùng thư mục qua các lượt chạy để tin có mốc so sánh. [Hợp đồng hai file](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
 
 Khoá IndexNow **không phải bí mật**: IndexNow đọc nó từ `https://thehot.vn/<khoá>.txt`. Khoá là tên file `public/<32 ký tự hex>.txt`, nội dung file đúng bằng khoá; repo chỉ được có một file như vậy. Đổi khoá: tạo file mới bằng `openssl rand -hex 16`, xoá file cũ, cùng một PR.
 
