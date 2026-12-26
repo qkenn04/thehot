@@ -4,6 +4,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- On wide screens the line on the About page now draws itself as you scroll, each point lights up when the line reaches it, and scrolling back reverses it.
 - On wide screens the About video scrolls away after the opening story and the sections below use the full width, and the price list has tighter rows with gold prices. The line joining the three About paragraphs is curved on every desktop width and also appears with reduced motion on.
 - The existing smoke backdrop is now visible on the blog index and event calendar, including monthly archives.
 - The footer now has a solid background, so its address and links no longer sit on top of the pinned photo or video on wide screens.
