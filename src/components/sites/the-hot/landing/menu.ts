@@ -13,6 +13,24 @@ const dishNames = [
   "Cá lóc nướng Hoả Diệm Sơn",
 ];
 
+export const orderGroupDishes = [
+  ["Khoai lang kén lắc phô mai", "Khổ qua chà bông", "Gỏi xoài cá khô bò"],
+  ["Nọng heo nướng Tây Bắc", "Gà nướng ngũ vị kèm xôi gấc", "Sườn nướng cao bồi"],
+  ["Răng mực chiên mắm", "Mực một nắng cháy tỏi", "Tôm sú nướng muối ớt"],
+  ["Cơm chiên tóp mỡ", "Lẩu ếch măng cay", "Lẩu bắp bò riêu tôm"],
+];
+
+const tableOrders: ReadonlyArray<{ people: number; lines: ReadonlyArray<readonly [string, number]> }> = [
+  { people: 2, lines: [["Đậu hũ lướt ván", 1], ["Nọng heo nướng Tây Bắc", 1], ["Cơm chiên tóp mỡ", 1], ["Tiger Crystal", 4]] },
+  {
+    people: 5,
+    lines: [
+      ["Gỏi bò tái chanh bóp cà pháo", 1], ["Bò lúc lắc", 1], ["Mực một nắng cháy tiêu xanh", 1],
+      ["Tôm sốt Thái", 1], ["Lẩu bắp bò riêu tôm", 1], ["Tiger Crystal", 10],
+    ],
+  },
+];
+
 const comboNames = ["Kèo nhập cuộc", "Kèo tụ hội", "Kèo tới bến", "Lật kèo 1", "Lật kèo 2"];
 const drinkNames = ["Heineken", "Tiger Crystal", "Strongbow Dâu"];
 
@@ -20,10 +38,12 @@ export function pickLandingItems(menu: MenuContent, english = false) {
   const numberFormat = new Intl.NumberFormat(english ? "en-GB" : "vi-VN");
   const items = menu.groups.flatMap(({ categories }) => categories.flatMap(({ items }) => items));
 
+  const formatPrice = (value: number) => `${numberFormat.format(value)}\u00A0${site.currency.symbol}`;
+
   function pick(name: string) {
     const item = items.find((item) => item.name === name);
     if (!item) throw new Error(`Missing landing menu item: ${name}`);
-    return { ...item, displayName: english ? item.en.name : item.name, price: `${numberFormat.format(item.price)}\u00A0${site.currency.symbol}` };
+    return { ...item, displayName: english ? item.en.name : item.name, price: formatPrice(item.price), amount: item.price };
   }
 
   return {
@@ -40,5 +60,19 @@ export function pickLandingItems(menu: MenuContent, english = false) {
       };
     }),
     drinks: drinkNames.map(pick),
+    orderGroups: orderGroupDishes.map((names) => names.map(pick)),
+    tables: tableOrders.map(({ people, lines }) => {
+      const rows = lines.map(([name, quantity]) => {
+        const item = pick(name);
+        return { name: item.displayName, quantity, amount: item.amount * quantity };
+      });
+      const total = rows.reduce((sum, row) => sum + row.amount, 0);
+      return {
+        people,
+        rows: rows.map((row) => ({ ...row, amount: formatPrice(row.amount) })),
+        total: formatPrice(total),
+        perPerson: formatPrice(total / people),
+      };
+    }),
   };
 }
