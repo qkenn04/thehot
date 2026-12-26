@@ -76,7 +76,9 @@ export function FixedVideo({ sources, poster, preloadPoster = true, scrollsAway 
         scrollsAway ? "sticky top-0" : "split-panel fixed top-0 hidden lg:block",
       )}
     >
-      <Image src={poster} alt="" fill sizes="(min-width: 2400px) 57rem, 50vw" preload={preloadPoster} className="z-0 object-cover" />
+      <div className="absolute inset-0">
+        <Image src={poster} alt="" fill sizes="(min-width: 2400px) 57rem, 50vw" preload={preloadPoster} className="object-cover" />
+      </div>
       <video
         ref={videoRef}
         muted
