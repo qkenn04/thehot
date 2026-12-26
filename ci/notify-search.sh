@@ -682,6 +682,7 @@ def save_page1():
                 {"date": today.isoformat(), "lines": {query: rank for query, (rank, _) in search.items()}},
                 temporary, ensure_ascii=False,
             )
+        temporary_path.chmod(0o660)
         temporary_path.replace(state_dir / "page1.json")
     except OSError:
         state_warnings.append("ghi page1.json")

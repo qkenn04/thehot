@@ -223,7 +223,7 @@ Khi có khoá Serper, script gửi một lô 10 cụm để đọc kết quả t
 `KEYWORD_STATE_DIR` trỏ đến thư mục chứa hai file JSON. Thiếu thư mục, thiếu hoặc hỏng file thì bỏ phần so sánh tương ứng, ghi một dòng cảnh báo ra stderr và vẫn in tin.
 
 - `ranks.json` do máy đo Chrome ghi, script chỉ đọc. Mỗi từ đã đo có `rank`, `page`, `path` và `measuredAt` (ngày dạng `YYYY-MM-DD`). Nếu nằm ngoài 10 trang, ba trường đầu là `null`. Từ chưa đo không có mục trong file.
-- `page1.json` chứa `date` (ngày dạng `YYYY-MM-DD`) và `lines` (số dòng hoặc `null` theo từng từ). Tin chỉ ghi hạng cũ khi nó khác lần hiện tại. Nếu mốc cũ khác hôm qua, tin ghi ngày của mốc. Sau mỗi lô Serper hợp lệ, script ghi file tạm trong cùng thư mục rồi đổi tên thành `page1.json`. Kiểm số dư thất bại vẫn giữ bản chụp tìm kiếm.
+- `page1.json` chứa `date` (ngày dạng `YYYY-MM-DD`) và `lines` (số dòng hoặc `null` theo từng từ). Tin chỉ ghi hạng cũ khi nó khác lần hiện tại. Nếu mốc cũ khác hôm qua, tin ghi ngày của mốc. Sau mỗi lô Serper hợp lệ, script ghi file tạm trong cùng thư mục đặt quyền 0660 rồi đổi tên thành `page1.json`. Kiểm số dư thất bại vẫn giữ bản chụp tìm kiếm.
 
 | Điều kiện | Stdout | Mã thoát |
 |---|---|---|

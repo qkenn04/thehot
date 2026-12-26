@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { generateKeyPairSync } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { afterAll, beforeAll, expect, it } from "vitest";
@@ -252,6 +252,7 @@ it("reports all three sources and writes the complete current first-page state",
   expect(result.status).toBe(0);
   expect(result.requests).toEqual([...googleRequests, "search", "account"]);
   expect(result.stdout).toBe(sample);
+  expect(statSync(result.pageFile).mode & 0o777).toBe(0o660);
   expect(JSON.parse(readFileSync(result.pageFile, "utf8"))).toEqual({
     date: reportDate,
     lines: Object.fromEntries(targets.map((query, index) => [query, index === 6 ? 7 : index >= 7 && index !== 8 ? 1 : null])),
