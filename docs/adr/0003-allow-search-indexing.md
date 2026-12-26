@@ -1,6 +1,6 @@
 # ADR 0003: Cho máy tìm kiếm index site, tạm giữ ảnh nền của template
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-19 · Liên quan: [ADR 0002](0002-use-thehot-vn-as-primary-domain.md), [ADR 0004](0004-automate-sitemap-from-page-config-and-git.md), [ADR 0006](0006-prioritize-lcp-with-fetchpriority.md), [Mô hình đe doạ](../security/threat-model.md), [Đặc tả sản phẩm](../product/spec.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [ADR 0002](0002-use-thehot-vn-as-primary-domain.md), [ADR 0004](0004-automate-sitemap-from-page-config-and-git.md), [ADR 0006](0006-prioritize-lcp-with-fetchpriority.md), [Mô hình đe doạ](../security/threat-model.md), [Đặc tả sản phẩm](../product/spec.md)
 
 ## Trạng thái
 
@@ -16,7 +16,7 @@ Chấp nhận.
 
 - Tới 2026-10-14, nginx gửi `X-Robots-Tag: noindex` cho mọi response, vì bản deploy ban đầu là bản clone học tập của template NOKTO trong một repo công khai, dùng tài sản (ảnh, font, SVG) thuộc chủ template.
 - Từ 2026-10-13, nội dung site là nội dung thật của The Hot; từ 2026-10-14 site chạy ở domain của quán ([ADR 0002](0002-use-thehot-vn-as-primary-domain.md)). Mục tiêu số một của site là khách tìm thấy quán trên Google (G1 ở [đặc tả](../product/spec.md#4-mục-tiêu)).
-- Tài sản template còn được dùng (2026-10-14): `public/sites/nokto/images/hero-backdrop.jpg` hiện trên mọi trang (ảnh nền trong màn hình chờ, ảnh nền các trang con, ảnh nền phần giới thiệu trang chủ trên màn hình lớn); `path.svg`, `path2.svg` (đường timeline ở `/about`); `path-horizontal.svg` (thanh tiến trình form đặt bàn); `check.svg` (màn hình đặt bàn xong). Các file khác trong `public/sites/nokto/` không còn được tham chiếu nhưng vẫn được phục vụ công khai.
+- Tài sản template còn được dùng (2026-10-14): `public/sites/nokto/images/hero-backdrop.jpg` hiện trên mọi trang (ảnh nền trong màn hình chờ, ảnh nền các trang con, ảnh nền phần giới thiệu trang chủ trên màn hình lớn); `path.svg` (đường timeline ở `/about`; `path2.svg` đã xoá ngày 2026-12-26); `path-horizontal.svg` (thanh tiến trình form đặt bàn); `check.svg` (màn hình đặt bàn xong). Các file khác trong `public/sites/nokto/` không còn được tham chiếu nhưng vẫn được phục vụ công khai.
 - Chưa có ảnh của quán hay phương án gradient được duyệt để thay ảnh nền. Điều khoản sử dụng tài sản template: `[CẦN XÁC NHẬN]`.
 
 ## Các phương án đã cân nhắc

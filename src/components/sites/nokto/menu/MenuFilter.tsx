@@ -14,15 +14,17 @@ export function MenuFilter({
   filters,
   active,
   onChange,
+  priceList = false,
 }: {
   filters: MenuFilterOption[];
   active: string;
   onChange: (value: string) => void;
+  priceList?: boolean;
 }) {
   const t = useTranslations("menu.list");
   return (
     <nav aria-label={t("filterLabel")}>
-      <ul className="flex flex-wrap items-center gap-x-4 gap-y-0 sm:gap-x-8">
+      <ul className={cx("flex flex-wrap items-center gap-x-4 gap-y-0 sm:gap-x-8", priceList && "lg:gap-x-4 xl:gap-x-5")}>
         {filters.map((filter) => {
           const pressed = filter.value === active;
           return (

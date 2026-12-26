@@ -19,8 +19,8 @@ export function MenuFinder({
   const t = useTranslations("menu.list");
 
   return (
-    <div role="search" className="flex flex-col gap-3 sm:flex-row">
-      <label className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-full border border-border px-5 text-muted transition-colors duration-[var(--duration-fast)] focus-within:border-accent">
+    <div role="search" className="flex flex-col gap-3 sm:flex-row lg:flex-wrap">
+      <label className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-full border border-border px-5 text-muted transition-colors duration-[var(--duration-fast)] focus-within:border-accent lg:min-h-11 lg:flex-[1_1_14rem]">
         <SearchIcon aria-hidden="true" size={16} strokeWidth={1.8} className="shrink-0" />
         <input
           type="search"
@@ -30,10 +30,10 @@ export function MenuFinder({
           placeholder={t("search")}
           enterKeyHint="search"
           autoComplete="off"
-          className="h-12 w-full min-w-0 bg-transparent text-[1rem] text-foreground placeholder:text-muted focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+          className="h-12 lg:h-11 w-full min-w-0 bg-transparent text-[1rem] text-foreground placeholder:text-muted focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
         />
       </label>
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 lg:gap-2">
         {TAGS.map((value) => {
           const pressed = tag === value;
           return (
@@ -43,7 +43,7 @@ export function MenuFinder({
               aria-pressed={pressed}
               onClick={() => onTagChange(pressed ? undefined : value)}
               className={cx(
-                "inline-flex min-h-11 items-center justify-center rounded-full border px-5 text-small transition-colors duration-[var(--duration-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                "inline-flex min-h-11 items-center justify-center rounded-full border px-5 lg:px-4 text-small transition-colors duration-[var(--duration-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 pressed ? "border-accent bg-accent font-semibold text-accent-foreground" : "border-border text-foreground hover:border-accent",
               )}
             >

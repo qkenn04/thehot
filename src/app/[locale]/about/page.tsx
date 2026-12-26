@@ -23,16 +23,18 @@ export default async function AboutPage(props: LocaleProps) {
     <>
       <main id="main-content" className="relative w-full">
         <BreadcrumbJsonLd path="/about" locale={locale} />
-        <FixedVideo {...aboutVideo} />
-        <SplitColumn>
-          <AboutOpening />
-          <AboutBody />
-          <AboutChef />
-          <AboutQuote />
-          <AboutGallery />
-          <AboutNumbers />
-          <AboutClosing />
-        </SplitColumn>
+        <div className="relative w-full">
+          <FixedVideo {...aboutVideo} scrollsAway />
+          <SplitColumn>
+            <AboutOpening />
+            <AboutBody />
+          </SplitColumn>
+        </div>
+        <AboutChef />
+        <AboutQuote />
+        <AboutGallery />
+        <AboutNumbers />
+        <AboutClosing />
       </main>
       <SiteFooter />
     </>

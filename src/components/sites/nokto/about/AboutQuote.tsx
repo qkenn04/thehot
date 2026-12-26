@@ -15,8 +15,8 @@ export function AboutQuote() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label={t("quote")} relative padX={false} padY="lg-tight" className={styles.columnSection}>
-      <div className={styles.measure}>
+    <Section aria-label={t("quote")} relative padY="none">
+      <div className="py-10 sm:py-12 lg:border-t lg:border-border-subtle lg:py-22">
         <blockquote>
           <motion.div {...revealOnView(reduce, 0)}>
             <Heading as="p" level="h1" className={styles.quoteHeading}>

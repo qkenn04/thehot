@@ -72,6 +72,46 @@
   width: 100%;
 }
 
+@media (64rem <= width < 96rem) {
+  .timeline {
+    --row: 9.45em;
+    --step: 40px;
+    --curve: calc((var(--row) + var(--step)) * 2.161);
+    --shift: 3.5rem;
+    --text-start: calc(var(--curve) * 0.175 + 30px - var(--shift));
+    display: grid;
+    grid-auto-rows: minmax(var(--row), auto);
+    row-gap: var(--step);
+    font-size: var(--text-editorial);
+  }
+
+  .timelinePath {
+    left: calc(-1 * var(--shift));
+    top: calc(0.675em - var(--curve) * 0.037);
+    height: var(--curve);
+  }
+
+  .bodyItem {
+    margin-left: var(--text-start);
+  }
+
+  .bodyNumber {
+    left: -30px;
+  }
+
+  .bodyMiddleItem {
+    margin-left: calc(var(--text-start) + var(--curve) * 0.284);
+  }
+}
+
+@media (80rem <= width < 96rem) {
+  .timeline {
+    --row: 6.75em;
+    --step: 56px;
+    --shift: 2.5rem;
+  }
+}
+
 @media (width >= 96rem) {
   .bodyItem {
     margin-left: 132px;
@@ -97,11 +137,6 @@
   .bodyMiddleItem .bodyNumber {
     left: -48px;
   }
-}
-
-.mediaFrame {
-  width: 100%;
-  max-width: 720px;
 }
 
 .displayHeading {
@@ -143,18 +178,12 @@
   }
 }
 
-@media (width >= 80rem) {
+@media (width >= 64rem) {
   .numbersGrid {
-    column-gap: 3.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .statValue {
   white-space: nowrap;
-}
-
-@media (width >= 64rem) {
-  .statValue {
-    font-size: min(var(--text-stat), calc((100cqi - 7rem) / 5.5));
-  }
 }
