@@ -30,14 +30,16 @@ export function useMediaQuery(query: string) {
 
 /**
  * Desktop-only muted video loop pinned to the right half of the viewport while the left column scrolls.
+ * With `scrollsAway`, it stays pinned only as long as its parent block and then scrolls off with it.
  * The poster sits underneath as the fallback; sources are only attached on `lg` screens without reduced motion,
  * and the video fades in once it is actually playing. A gradient overlay blends the panel into the content column.
- * Pair it with a `relative z-10 lg:w-1/2` content column inside `<main className="relative w-full">`.
+ * Pair it with a `relative z-10 lg:w-1/2` content column inside a `relative w-full` parent.
  */
-export function FixedVideo({ sources, poster, preloadPoster = true }: {
+export function FixedVideo({ sources, poster, preloadPoster = true, scrollsAway = false }: {
   sources: readonly VideoSource[];
   poster: string;
   preloadPoster?: boolean;
+  scrollsAway?: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
@@ -52,19 +54,27 @@ export function FixedVideo({ sources, poster, preloadPoster = true }: {
     video.muted = true;
     // Re-run source selection now that the <source> children are attached.
     video.load();
-    // Keep the poster visible when browser preferences block autoplay.
-    void video.play().catch(() => {});
+    const observer = new IntersectionObserver(([entry]) => {
+      // Keep the poster visible when browser preferences block autoplay.
+      if (entry.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
     return () => {
+      observer.disconnect();
       // The sources are gone by now; loading the empty element aborts any in-flight download.
       video.pause();
       video.load();
     };
   }, [enabled]);
 
-  return (
+  const panel = (
     <aside
       aria-hidden
-      className="split-panel pointer-events-none fixed top-0 isolate z-0 hidden h-dvh overflow-hidden lg:block"
+      className={cn(
+        "pointer-events-none isolate z-0 h-dvh overflow-hidden",
+        scrollsAway ? "sticky top-0" : "split-panel fixed top-0 hidden lg:block",
+      )}
     >
       <Image src={poster} alt="" fill sizes="(min-width: 2400px) 57rem, 50vw" preload={preloadPoster} className="z-0 object-cover" />
       <video
@@ -87,4 +97,6 @@ export function FixedVideo({ sources, poster, preloadPoster = true }: {
       <div className={styles.overlay} />
     </aside>
   );
+
+  return scrollsAway ? <div className="split-panel pointer-events-none absolute inset-y-0 hidden lg:block">{panel}</div> : panel;
 }
