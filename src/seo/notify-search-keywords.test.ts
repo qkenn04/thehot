@@ -141,8 +141,12 @@ if (url === "https://oauth2.googleapis.com/token") {
           "facebook.com", "www.facebook.com",
         ];
         if (q === tracked) competitors.unshift("nothehot.vn");
-        if (q === beer || q === english) competitors.unshift("events.thehot.vn");
-        if (q === menu) competitors.splice(6, 0, "thehot.vn");
+        if (fixture === "serper-all") {
+          competitors.unshift("thehot.vn");
+        } else if (fixture !== "serper-none") {
+          if (q === beer || q === english) competitors.unshift("events.thehot.vn");
+          if (q === menu && fixture !== "serper-two") competitors.splice(6, 0, "thehot.vn");
+        }
         return {
           credits: 1,
           organic: fixture === "long"
@@ -191,9 +195,14 @@ function run(
   } else if (fixture === "chrome-partial") {
     delete fixtureRanks[targets[9]];
   }
+  const historyByFixture: Record<string, Record<string, number | null>> = {
+    "serper-down": { ...previousLines, [targets[6]]: 5 },
+    "serper-two": { [targets[7]]: 1, [targets[9]]: null },
+    "serper-none": Object.fromEntries(targets.map(query => [query, null])),
+  };
   const oldPage = JSON.stringify({
     date: state === "old" ? "2027-01-02" : "2027-01-04",
-    lines: fixture === "serper-down" ? { ...previousLines, [targets[6]]: 5 } : previousLines,
+    lines: historyByFixture[fixture] ?? previousLines,
   });
   if (state !== "missing") {
     writeFileSync(rankFile, state === "bad-ranks" ? "{ broken" : JSON.stringify(fixtureRanks));
@@ -275,22 +284,21 @@ const chrome = [
   column("–") + " quán nhậu bình dân đà lạt ngoài 10 trang, đo 01/01",
   column("–") + " quán nhậu có nhạc sống đà lạt ngoài 10 trang, đo 04/01",
 ].join("\n");
+const serperCompetitors = [
+  "",
+  "**Ai đang chiếm trang 1**",
+  "facebook.com 10/10 từ, pasgo.vn 5/10, tiktok.com 5/10",
+];
+
 const serper = [
   "05/01/2027: có The Hot ở 3/10 từ",
   "",
   column(1) + " beer garden đà lạt",
   column(1) + " da lat beer garden ▲ hôm qua chưa có",
   column(7) + " thực đơn quán nhậu đà lạt ▲ hôm qua 9",
-  column("–") + " quán nhậu đà lạt",
-  column("–") + " quán nhậu ngon đà lạt",
-  column("–") + " quán nhậu đà lạt về đêm",
   column("–") + " quán nhậu chill đà lạt ▼ hôm qua 7",
-  column("–") + " quán nhậu bình dân đà lạt",
-  column("–") + " quán nhậu có nhạc sống đà lạt",
-  column("–") + " quán bia đà lạt",
-  "",
-  "**Ai đang chiếm trang 1**",
-  "facebook.com 10/10 từ, pasgo.vn 5/10, tiktok.com 5/10",
+  "Không có ở trang 1: 6 từ còn lại",
+  ...serperCompetitors,
 ].join("\n");
 const chromeCard = { title: chromeTitle, color: 4359668, description: chrome };
 const googleCard = { title: googleTitle, color: 3908957, description: google };
@@ -305,6 +313,39 @@ it("matches the approved three cards, counts domains after the first five result
   expect(JSON.parse(readFileSync(result.pageFile, "utf8"))).toEqual({
     date: reportDate,
     lines: Object.fromEntries(targets.map((query, index) => [query, index === 6 ? 7 : index === 7 || index === 9 ? 1 : null])),
+  });
+});
+
+it.each([
+  ["serper-two", 2, [
+    column(1) + " beer garden đà lạt",
+    column(1) + " da lat beer garden ▲ hôm qua chưa có",
+    "Không có ở trang 1: 8 từ còn lại",
+  ]],
+  ["serper-none", 0, ["Không có ở trang 1: cả 10 từ"]],
+  ["serper-all", 10, targets.map(query => {
+    const transition = query === targets[3] ? " ▲ hôm qua 7" :
+      query === targets[6] ? " ▲ hôm qua 9" :
+      query === targets[9] ? " ▲ hôm qua chưa có" : "";
+    return column(1) + " " + query + transition;
+  })],
+] as const)("only lists page-one ranks and recent drops for %s", (fixture, count, rows) => {
+  const result = run(fixture);
+  expect(result.status).toBe(0);
+  expect(result.embeds).toEqual([chromeCard, {
+    ...serperCard,
+    description: [
+      "05/01/2027: có The Hot ở " + count + "/10 từ",
+      "",
+      ...rows,
+      ...serperCompetitors,
+    ].join("\n"),
+  }, googleCard]);
+  expect(JSON.parse(readFileSync(result.pageFile, "utf8"))).toEqual({
+    date: reportDate,
+    lines: Object.fromEntries(targets.map((query, index) => [
+      query, count === 10 || (count === 2 && (index === 7 || index === 9)) ? 1 : null,
+    ])),
   });
 });
 

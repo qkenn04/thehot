@@ -278,8 +278,16 @@ def page_history(page1, today, query, rank):
 def serper_card(search, page1, today, balance, width, secrets):
     count = sum(rank is not None for rank, _ in search.values())
     lines = [f"{today:%d/%m/%Y}: có The Hot ở {count}/{len(search)} từ", ""]
+    remaining = 0
     for query, (rank, _) in sorted(search.items(), key=lambda entry: rank_order(entry[1][0])):
-        lines.append(ranked_line(query, rank, page_history(page1, today, query, rank)))
+        history = page_history(page1, today, query, rank)
+        if rank is None and not history:
+            remaining += 1
+        else:
+            lines.append(ranked_line(query, rank, history))
+    if remaining:
+        summary = f"cả {remaining} từ" if remaining == len(search) else f"{remaining} từ còn lại"
+        lines.append(f"Không có ở trang 1: {summary}")
 
     appearances = Counter()
     for _, domains in search.values():
