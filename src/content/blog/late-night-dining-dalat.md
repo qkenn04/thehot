@@ -41,7 +41,7 @@ Cuối bữa, bạn có thể gọi thêm cháo nóng để lót dạ trước k
 | Tiger Crystal | 8 | 20.000 ₫ | 160.000 ₫ |
 | Tổng cộng | | | 1.115.000 ₫ |
 
-Chia đều cho 4 người, mỗi người hết 278.750 ₫. Toàn bộ giá trên menu tính bằng VNĐ và đã gồm VAT; riêng giá bia trong menu áp dụng từ Chủ nhật đến thứ Năm hằng tuần. Nếu nhóm 4 hoặc 6 người muốn gọi nhanh theo set đã gồm sẵn bia như Kèo nhập cuộc 693.000 ₫, bạn xem thêm bài [combo nhậu cho nhóm 4 và 6 người](/blog/dalat-group-dining-combos). Nhớ sắp xếp phương tiện về an toàn, đã uống rượu bia thì không tự lái xe.
+Chia đều cho 4 người, mỗi người hết 278.750 ₫. Toàn bộ giá trên menu tính bằng VNĐ và đã gồm VAT; riêng giá bia trong menu áp dụng từ Chủ nhật đến thứ Năm hằng tuần. Nếu nhóm 4 hoặc 6 người muốn gọi nhanh theo set đã gồm sẵn bia như Kèo nhập cuộc 693.000 ₫, bạn xem thêm bài [combo nhậu cho nhóm 4 và 6 người](/blog/dalat-group-dining-combos). Nếu nhóm thích ngồi lâu gọi món ăn chơi, xem thêm bài [quán nhậu chill Đà Lạt](/blog/chill-beer-garden-dalat). Nhớ sắp xếp phương tiện về an toàn, đã uống rượu bia thì không tự lái xe.
 
 ## Tối nào có DJ, live show và xem lịch ở đâu
 
