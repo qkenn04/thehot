@@ -94,7 +94,7 @@ bật gửi tin nằm trong repo hạ tầng.
 
 ### Báo cáo từ khoá Google
 
-Job báo cáo ở Infra gọi `bash ci/notify-search.sh keywords https://thehot.vn` từ checkout. Chế độ này cần Python 3.9 trở lên. Dùng thư mục trạng thái cố định để job giữ bản chụp Serper giữa các lần chạy và đọc hạng do máy đo Chrome cung cấp. Khi có lỗi, dùng mã thoát và nội dung stdout để gửi tin. Lỗi Serper vẫn để lại số liệu Google cho người đọc. [Hợp đồng đầu ra](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
+Job báo cáo ở Infra gọi `bash ci/notify-search.sh keywords https://thehot.vn` từ checkout. Chế độ này cần Python 3.9 trở lên. Dùng thư mục trạng thái cố định để job giữ bản chụp Serper giữa các lần chạy và đọc hạng do máy đo Chrome cung cấp. Stdout là payload JSON có trường embeds để gửi Discord, kể cả khi lệnh thoát 1. Dùng mã thoát để ghi nhận lần chạy có lỗi. [Hợp đồng đầu ra](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
 
 ## 6. Deploy
 

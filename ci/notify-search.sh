@@ -12,7 +12,7 @@
 #   bash ci/notify-search.sh status [site-url]    read only: Google's index status of every sitemap page (URL Inspection
 #                                                 API), for manual checks; needs GSC_KEY_FILE
 #   bash ci/notify-search.sh report [site-url]    read only: sitemap indexing report; needs GSC_KEY_FILE
-#   bash ci/notify-search.sh keywords [site-url]  read only: 28-day keyword report; needs GSC_KEY_FILE and Python 3.9+
+#   bash ci/notify-search.sh keywords [site-url]  Discord JSON keyword report; needs GSC_KEY_FILE and Python 3.9+
 #                                                 with optional SERPER_API_KEY and KEYWORD_STATE_DIR
 #
 # site-url defaults to https://thehot.vn. notify reads these environment variables:
@@ -46,7 +46,7 @@ warn() {
 }
 die() {
   if [ "$mode" = keywords ]; then
-    printf 'Không lấy được số từ khoá: %s\n' "$*"
+    printf '{"embeds":[{"title":"Khách thật, 28 ngày qua","color":3908957,"description":"Không lấy được số từ khoá: %s"}]}\n' "$*"
     exit 1
   fi
   if [ "$mode" = report ]; then
@@ -439,20 +439,28 @@ report() {
 
 keyword_rows() {
   local endpoint=$1 start=$2 end=$3 dimensions=$4 payload
-  payload=$(jq -cn --arg from "$start" --arg to "$end" --argjson dims "$dimensions" \
-    '{startDate: $from, endDate: $to, type: "web", dimensions: $dims, rowLimit: 25000}') ||
-    die "không tạo được truy vấn Google"
-  google_api POST "$endpoint" "$payload" 2>/dev/null || die "không kết nối được Google"
-  if [ "$api_code" != 200 ]; then
-    [[ $api_code =~ ^[1-5][0-9]{2}$ ]] || die "Google trả mã HTTP không hợp lệ"
-    die "Google trả HTTP $api_code"
+  if ! payload=$(jq -cn --arg from "$start" --arg to "$end" --argjson dims "$dimensions" \
+    '{startDate: $from, endDate: $to, type: "web", dimensions: $dims, rowLimit: 25000}'); then
+    google_failure="không tạo được truy vấn Google"
+  elif ! google_api POST "$endpoint" "$payload" 2>/dev/null; then
+    google_failure="không kết nối được Google"
+  elif [[ $api_code == 200 ]]; then
+    return 0
+  elif [[ $api_code =~ ^[1-5][0-9]{2}$ ]]; then
+    google_failure="Google trả HTTP $api_code"
+  else
+    google_failure="Google trả mã HTTP không hợp lệ"
   fi
+  return 1
 }
 
 keywords() {
-  local google_today current_end current_start previous_end previous_start endpoint current previous
+  local google_today current_end current_start previous_end previous_start endpoint report_day
+  local google_failure="" current="" previous="" pages=""
   command -v python3 >/dev/null || die "thiếu Python 3"
+  [ -r ci/keyword_report.py ] || die "không đọc được chương trình báo cáo"
   have_google_key 2>/dev/null || die "thiếu khóa Google hoặc khóa không hợp lệ"
+  report_day=$(TZ=Asia/Ho_Chi_Minh date +%F) || die "không tính được ngày báo cáo"
   if ! google_today=$(TZ=America/Los_Angeles date +%F) ||
     ! current_end=$(date -ud "$google_today 3 days ago" +%F) ||
     ! current_start=$(date -ud "$google_today 30 days ago" +%F) ||
@@ -461,376 +469,19 @@ keywords() {
     die "không tính được kỳ báo cáo"
   fi
   endpoint="https://www.googleapis.com/webmasters/v3/sites/$(jq -rn --arg s "$gsc_site" '$s | @uri')/searchAnalytics/query"
-  google_token https://www.googleapis.com/auth/webmasters.readonly 2>/dev/null || die "không lấy được token Google"
-
-  keyword_rows "$endpoint" "$current_start" "$current_end" '["query"]'
-  current=$api_body
-  keyword_rows "$endpoint" "$previous_start" "$previous_end" '["query"]'
-  previous=$api_body
-  keyword_rows "$endpoint" "$current_start" "$current_end" '["query","page"]'
-
-  local report_day
-  report_day=$(TZ=Asia/Ho_Chi_Minh date +%F) || die "không tính được ngày báo cáo"
-  printf '%s\0' "$token" "$current" "$previous" "$api_body" | python3 -c "$(cat <<'PYTHON'
-import json
-import math
-import os
-import re
-import subprocess
-import sys
-from datetime import date, timedelta
-from pathlib import Path
-from tempfile import NamedTemporaryFile
-from unicodedata import normalize
-from urllib.parse import urlsplit
-
-
-def unexpected_error(*_):
-    print("Không lấy được số từ khoá: lỗi khi tạo báo cáo")
-
-
-sys.excepthook = unexpected_error
-
-
-def invalid_json(_):
-    raise ValueError
-
-
-def load_json(data):
-    return json.loads(data, parse_constant=invalid_json)
-
-
-def google_rows(data, dimensions):
-    result = load_json(data)
-    if not isinstance(result, dict) or "error" in result:
-        raise ValueError
-    rows = result.get("rows", [])
-    if not isinstance(rows, list):
-        raise ValueError
-    for row in rows:
-        keys = row["keys"]
-        if (not isinstance(keys, list) or len(keys) != dimensions
-                or not all(isinstance(key, str) and key for key in keys)):
-            raise ValueError
-        for metric in ("position", "impressions", "clicks"):
-            value = row[metric]
-            if type(value) not in (int, float) or not 0 <= value < 2**63:
-                raise ValueError
-    return rows
-
-
-def query_key(query):
-    return normalize("NFC", query.lower())
-
-
-def by_query(rows):
-    queries = {}
-    for row in rows:
-        impressions = row["impressions"]
-        if not impressions:
-            continue
-        query = row["keys"][0]
-        total = queries.setdefault(query_key(query), [query, 0, 0, 0])
-        total[1] += impressions
-        total[2] += row["clicks"]
-        total[3] += row["position"] * impressions
-    return queries
-
-
-def number(value):
-    rounded = value if type(value) is int else math.floor(value + 0.5)
-    return f"{rounded:,}".replace(",", ".")
-
-
-def visible(text, width):
-    text = text.encode("utf-8", "replace").decode("utf-8")
-    for secret in (token, serper_key):
-        if secret:
-            text = text.replace(secret, "…")
-    text = " ".join(text.split())
-    encoded = text.encode("utf-16-le")
-    if width and len(encoded) > width * 2:
-        return encoded[:(width - 1) * 2].decode("utf-16-le", "ignore") + "…"
-    return text
-
-
-def markdown(text, width):
-    text = visible(text, width).replace("@", "@\u200b")
-    return re.sub(r"([\\`*_~|\[\]()<>#])", r"\\\1", text)
-
-
-def serper_api(path, payload=None):
-    args = ["curl", "-q", "-sS", "--max-time", "30", "-K", "-", "-w", "\n%{http_code}"]
-    if payload is not None:
-        args += ["-H", "Content-Type: application/json", "--data-binary", json.dumps(payload)]
-    header = json.dumps(f"X-API-KEY: {serper_key}")
-    try:
-        response = subprocess.run(
-            [*args, f"https://google.serper.dev/{path}"],
-            input=f"header = {header}\n", capture_output=True, encoding="utf-8", check=True,
-        ).stdout
-    except (OSError, UnicodeError, subprocess.CalledProcessError):
-        raise ValueError("không kết nối được Serper") from None
-    body, _, code = response.rpartition("\n")
-    if code != "200":
-        if re.fullmatch(r"[1-5][0-9]{2}", code):
-            raise ValueError(f"Serper trả HTTP {code}")
-        raise ValueError("Serper trả mã HTTP không hợp lệ")
-    try:
-        return load_json(body)
-    except (ValueError, RecursionError):
-        raise ValueError("Serper trả kết quả không hợp lệ") from None
-
-
-def first_page(result):
-    domains = []
-    rank = None
-    organic = result["organic"]
-    if not isinstance(organic, list):
-        raise TypeError
-    for position, entry in enumerate(organic, 1):
-        url = urlsplit(entry["link"])
-        if url.scheme not in ("http", "https") or not url.hostname:
-            raise ValueError
-        domain = url.hostname.rstrip(".").removeprefix("www.")
-        if domain == "thehot.vn" or domain.endswith(".thehot.vn"):
-            if rank is None:
-                rank = position
-        elif domain not in domains and len(domains) < 3:
-            domains.append(domain)
-    return rank, domains
-
-
-def search_pages():
-    results = serper_api("search", [
-        {"q": query, "gl": "vn", "hl": "vi", "location": "Vietnam", "page": 1}
-        for query in targets
-    ])
-    if not isinstance(results, list) or len(results) != len(targets):
-        raise ValueError("Serper trả số kết quả không khớp số từ khoá")
-    try:
-        return [first_page(result) for result in results]
-    except (KeyError, TypeError, ValueError, AttributeError):
-        raise ValueError("Serper trả kết quả không hợp lệ") from None
-
-
-serper_key = os.environ.get("SERPER_API_KEY", "")
-try:
-    token, current_data, previous_data, page_data, _ = sys.stdin.buffer.read().decode("utf-8").split("\0")
-    targets = load_json(Path("seo/keywords.json").read_bytes())
-    if (not isinstance(targets, list) or len(targets) != 10
-            or not all(isinstance(query, str) and query for query in targets)):
-        raise ValueError
-    if len({query_key(query) for query in targets}) != len(targets):
-        raise ValueError
-    current = by_query(google_rows(current_data, 1))
-    previous = by_query(google_rows(previous_data, 1))
-    google_rows(page_data, 2)
-except (OSError, KeyError, TypeError, ValueError, OverflowError, RecursionError):
-    print("Không lấy được số từ khoá: dữ liệu báo cáo không hợp lệ")
-    sys.exit(1)
-
-def read_state(filename, parse):
-    try:
-        return parse(load_json((state_dir / filename).read_bytes()))
-    except (OSError, KeyError, TypeError, ValueError, RecursionError):
-        state_warnings.append(filename)
-        return {}
-
-
-def positive_int(value):
-    return type(value) is int and 0 < value < 2**63
-
-
-def parse_day(value):
-    day = date.fromisoformat(value)
-    if day.isoformat() != value:
-        raise ValueError
-    return day
-
-
-def parse_ranks(data):
-    if not isinstance(data, dict):
-        raise ValueError
-    for entry in data.values():
-        rank, page, path = (entry[field] for field in ("rank", "page", "path"))
-        if (rank, page, path) != (None, None, None) and not (
-            positive_int(rank) and positive_int(page) and page <= 10
-            and isinstance(path, str) and path.startswith("/")
-        ):
-            raise ValueError
-        parse_day(entry["measuredAt"])
-    return data
-
-
-def parse_page1(data):
-    lines = data["lines"]
-    parse_day(data["date"])
-    if not isinstance(lines, dict) or not all(
-        line is None or positive_int(line) for line in lines.values()
-    ):
-        raise ValueError
-    return data
-
-
-def save_page1():
-    temporary_path = None
-    try:
-        with NamedTemporaryFile(mode="w", dir=state_dir, encoding="utf-8", delete=False) as temporary:
-            temporary_path = Path(temporary.name)
-            json.dump(
-                {"date": today.isoformat(), "lines": {query: rank for query, (rank, _) in search.items()}},
-                temporary, ensure_ascii=False,
-            )
-        temporary_path.chmod(0o660)
-        temporary_path.replace(state_dir / "page1.json")
-    except OSError:
-        state_warnings.append("ghi page1.json")
-        if temporary_path is not None:
-            try:
-                temporary_path.unlink(missing_ok=True)
-            except OSError:
-                pass
-
-
-def history(query, rank):
-    old_lines = page1.get("lines", {})
-    if query not in old_lines or old_lines[query] == rank:
-        return ""
-    old_day = parse_day(page1["date"])
-    day = "hôm qua" if old_day == today - timedelta(days=1) else old_day.strftime("%d/%m")
-    old_rank = old_lines[query]
-    old_result = f"dòng {old_rank}" if old_rank is not None else "chưa ở trang 1"
-    return f" ({day} {old_result})"
-
-
-def measured_rank(query):
-    if query not in ranks:
-        return ""
-    entry = ranks[query]
-    rank = entry["rank"]
-    result = f"hạng {rank}, trang {entry['page']}" if rank is not None else "ngoài 10 trang"
-    measured = parse_day(entry["measuredAt"]).strftime("%d/%m")
-    return f"{result} (đo {measured})"
-
-
-def outside_sort(query):
-    entry = ranks.get(query)
-    if entry is None:
-        return 2, 0
-    rank = entry["rank"]
-    return (1, 0) if rank is None else (0, rank)
-
-
-today = parse_day(sys.argv[1])
-state_warnings = []
-state_value = os.environ.get("KEYWORD_STATE_DIR", "")
-state_dir = Path(state_value) if state_value else None
-ranks = {}
-page1 = {}
-try:
-    has_state_dir = state_dir is not None and state_dir.is_dir()
-except OSError:
-    has_state_dir = False
-if has_state_dir:
-    ranks = read_state("ranks.json", parse_ranks)
-    page1 = read_state("page1.json", parse_page1)
-else:
-    state_dir = None
-    state_warnings.append("thư mục trạng thái")
-
-search = {}
-search_error = ""
-serper_line = ""
-exit_code = 0
-if serper_key:
-    try:
-        if not re.fullmatch(r"[!-~]+", serper_key):
-            raise ValueError("khóa Serper không hợp lệ")
-        search = dict(zip(targets, search_pages()))
-    except ValueError as error:
-        search_error = f"Không xem được trang 1 Google: {error}"
-        exit_code = 1
-    if search:
-        if state_dir is not None:
-            save_page1()
-        try:
-            account = serper_api("account")
-            if not isinstance(account, dict) or type(account.get("balance")) is not int or not 0 <= account["balance"] < 2**63:
-                raise ValueError("Serper trả số credit không hợp lệ")
-            serper_line = f"Serper còn {number(account['balance'])} credit"
-        except ValueError as error:
-            serper_line = f"Không xem được trang 1 Google: {error}"
-            exit_code = 1
-
-
-def render(width):
-    sections = [f"Từ khoá Google của The Hot, {today:%d/%m/%Y}"]
-    if search_error:
-        sections.append(search_error)
-    if search:
-        on_page = sorted((query for query in search if search[query][0] is not None), key=lambda query: search[query][0])
-        outside_page = sorted((query for query in search if search[query][0] is None), key=outside_sort)
-        if on_page:
-            lines = [f"**Đang ở trang 1 ({len(on_page)} từ)**"]
-            for query in on_page:
-                rank, _ = search[query]
-                lines.append(f"{query}: dòng {rank}{history(query, rank)}")
-            sections.append("\n".join(lines))
-        if outside_page:
-            lines = [f"**Chưa ở trang 1 ({len(outside_page)} từ), ai đang đứng đó**"]
-            for query in outside_page:
-                _, domains = search[query]
-                measured = measured_rank(query)
-                competitors = ", ".join(visible(domain, width) for domain in domains)
-                if measured and competitors:
-                    details = f"{measured}. Trang 1: {competitors}"
-                else:
-                    details = measured or competitors
-                line = query + (f": {details}" if details else "")
-                lines.append(line + history(query, None))
-            sections.append("\n".join(lines))
-
-    lines = ["**Khách thật thấy The Hot, 28 ngày qua**"]
-    visible_targets = sorted(
-        (query for query in targets if query_key(query) in current),
-        key=lambda query: -current[query_key(query)][1],
-    )
-    for query in visible_targets:
-        key = query_key(query)
-        _, impressions, clicks, positions = current[key]
-        position = number(positions / impressions)
-        if key in previous:
-            _, past_impressions, _, past_positions = previous[key]
-            position += f" (trước {number(past_positions / past_impressions)})"
-        suffix = " (ít dữ liệu)" if impressions < 10 else ""
-        lines.append(f"{query}: vị trí {position}, {number(impressions)} lần hiển thị, {number(clicks)} lượt bấm{suffix}")
-    if unseen := len(targets) - len(visible_targets):
-        lines.append(f"{unseen} từ còn lại: chưa hiển thị lần nào")
-    sections.append("\n".join(lines))
-
-    if current:
-        top = sorted(current.values(), key=lambda row: -row[1])[:5]
-        lines = ["**Khách đang tìm thấy The Hot qua**"]
-        for index, (query, impressions, _, _) in enumerate(top):
-            unit = " lần hiển thị" if index == 0 else ""
-            lines.append(f"{markdown(query, width)} ({number(impressions)}{unit})")
-        sections.append("\n".join(lines))
-    if serper_line:
-        sections.append(serper_line)
-    return "\n\n".join(sections)
-
-message = render(0)
-for width in (64, 32, 16):
-    if len(message.encode("utf-16-le")) // 2 + 1 < 4000:
-        break
-    message = render(width)
-print(message)
-if state_warnings:
-    print("Cảnh báo trạng thái từ khoá: " + ", ".join(state_warnings), file=sys.stderr)
-sys.exit(exit_code)
-PYTHON
-)" "$report_day"
+  if ! google_token https://www.googleapis.com/auth/webmasters.readonly 2>/dev/null; then
+    google_failure="không lấy được token Google"
+  elif keyword_rows "$endpoint" "$current_start" "$current_end" '["query"]'; then
+    current=$api_body
+    if keyword_rows "$endpoint" "$previous_start" "$previous_end" '["query"]'; then
+      previous=$api_body
+      if keyword_rows "$endpoint" "$current_start" "$current_end" '["query","page"]'; then
+        pages=$api_body
+      fi
+    fi
+  fi
+  printf '%s\0' "$token" "$google_failure" "$current" "$previous" "$pages" |
+    python3 ci/keyword_report.py "$report_day"
 }
 
 case "$mode" in

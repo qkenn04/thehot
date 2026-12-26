@@ -4,4 +4,4 @@
 
 ## 2026-12
 
-- Thêm [báo cáo từ khoá Google](specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google) với số liệu Search Console hai kỳ 28 ngày, kết quả trang 1 qua Serper, so sánh với lần trước và hạng đo bằng Chrome khi có dữ liệu.
+- Thêm [báo cáo từ khoá Google](specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google) dưới dạng payload Discord có thẻ hạng Chrome, thẻ trang 1 qua Serper và thẻ lượt hiển thị, lượt bấm 28 ngày từ Search Console.

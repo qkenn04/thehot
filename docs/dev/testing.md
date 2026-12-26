@@ -87,7 +87,7 @@ Kết quả mong đợi: dòng `changed pages` liệt kê đúng trang đổi; d
 
 `report` in tổng số trang đã index ở dòng đầu, rồi liệt kê trang chưa index kèm lý do và trang đã index theo ngôn ngữ. Trang lỗi kiểm tra khiến lệnh chỉ in một dòng báo lỗi và thoát khác 0. Mẫu đầy đủ nằm trong [Spec 001](../specs/001-sitemap-automation/spec.md#133-báo-cáo-index-google).
 
-`npm test -- src/seo/notify-search-keywords.test.ts` kiểm các nhóm tin, hai múi giờ, hạng Chrome, thay đổi so với mốc cũ, trạng thái thiếu hoặc hỏng, lưu bản chụp, lỗi từng nguồn, khoá và giới hạn độ dài. Test dùng khoá và dữ liệu giả, kể cả số credit. Kiểm cú pháp với `bash -n ci/notify-search.sh` và `shellcheck ci/notify-search.sh`. [Hợp đồng báo cáo từ khoá](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
+`npm test -- src/seo/notify-search-keywords.test.ts` kiểm payload Discord, màu từng thẻ, sắp hạng và đổi hạng, hai múi giờ, cách đếm tên miền, quyền 0660 của bản chụp, lỗi riêng từng nguồn và giới hạn độ dài. Test dùng khoá và dữ liệu giả, kể cả số credit. Kiểm cú pháp với `bash -n ci/notify-search.sh` và `shellcheck ci/notify-search.sh`. [Hợp đồng báo cáo từ khoá](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
 
 ### 3.2 Rich Results Test: script đọc kết quả
 

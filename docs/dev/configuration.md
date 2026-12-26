@@ -76,7 +76,7 @@ Không vào image. Stage `Sitemap snapshot` và `Notify search engines` trong `J
 | `INDEXNOW_URL` | `https://api.indexnow.org/indexnow` | không | Endpoint IndexNow (endpoint của từng máy tìm kiếm cũng nhận) |
 | `DRY_RUN` | không đặt | không | `1`: in ra những gì sẽ gửi, không gửi gì |
 
-`keywords` chạy từ checkout với Bash, GNU date, jq, curl, OpenSSL và Python 3.9 trở lên. Dùng cùng file khoá Google và property với `report`, nhưng truy vấn Search Analytics với quyền chỉ đọc. Khoá Serper là biến môi trường tuỳ chọn do job truyền vào. Nếu rỗng, lệnh chỉ báo số liệu Google. Hai header xác thực được truyền vào stdin của curl. Tên thư mục và mã định danh của bí mật trong Jenkins nằm ở repo hạ tầng.
+`keywords` chạy từ checkout với Bash, GNU date, jq, curl, OpenSSL và Python 3.9 trở lên. Dùng cùng file khoá Google và property với `report`, nhưng truy vấn Search Analytics với quyền chỉ đọc. Khoá Serper là biến môi trường tuỳ chọn do job truyền vào. Nếu rỗng, lệnh bỏ thẻ Serper trong payload JSON. Hai header xác thực được truyền vào stdin của curl. Tên thư mục và mã định danh của bí mật trong Jenkins nằm ở repo hạ tầng.
 
 `KEYWORD_STATE_DIR` là thư mục trạng thái tuỳ chọn của `keywords`. Job cần quyền đọc `ranks.json` và quyền ghi trong thư mục để thay `page1.json`. Dùng lại cùng thư mục qua các lượt chạy để tin có mốc so sánh. [Hợp đồng hai file](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
 

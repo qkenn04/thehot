@@ -214,23 +214,24 @@ Lỗi ở bất kỳ bước nào in `Không kiểm tra được Google: <lý do
 
 ### 13.4 Báo cáo từ khoá Google
 
-`bash ci/notify-search.sh keywords https://thehot.vn` in tin tiếng Việt dưới 4.000 ký tự ra stdout. [Danh sách 10 từ khoá](../../../seo/keywords.json) quyết định thứ tự trong tin.
+`bash ci/notify-search.sh keywords https://thehot.vn` in JSON `{"embeds":[…]}` ra stdout. Mỗi thẻ có `title`, `color`, `description` và thẻ Serper có thêm `footer` khi đọc được số dư. Mỗi description dưới 4.096 ký tự. Toàn bộ payload dưới 6.000 ký tự. [Danh sách 10 từ khoá](../../../seo/keywords.json) là mốc xếp thứ tự khi bằng hạng.
 
-Search Analytics đọc ba nhóm số liệu web, tối đa 25.000 dòng mỗi nhóm. Hai lần nhóm theo cụm tìm kiếm để so hai kỳ 28 ngày liền nhau. Kỳ mới kết thúc ba ngày trước ngày hiện tại ở Los Angeles. Lần còn lại vẫn lấy dữ liệu theo cụm và URL theo hợp đồng Search Analytics. Tin chỉ hiển thị số tổng theo cụm. Script chuẩn hoá Unicode NFC và chữ thường trước khi so trọn cụm từ. Tin gom các từ chưa có lần hiển thị thành một dòng, rồi liệt kê năm cụm có nhiều lần hiển thị nhất trong dữ liệu kỳ mới.
+- **Bảng 1: Hạng đo bằng Chrome** đọc `ranks.json`. Xếp hạng nhỏ trước, sau đó đến từ ngoài 10 trang và từ chưa đo. Ngày đo hiện cạnh kết quả, trừ hạng trang 1 đo hôm nay. Nếu khác hạng lần trước và có số cũ, tin hiện ▲ hoặc ▼.
+- **Bảng 2: Trang 1 Google theo Serper** lấy một lô 10 cụm tại Việt Nam bằng tiếng Việt. Chỉ `thehot.vn` và tên miền con được tính là The Hot. Tin xếp theo số dòng và ghi thay đổi so với lần đo cũ. Ba tên miền khác đứng đầu được tính trên toàn bộ kết quả, mỗi tên miền tối đa một lần trên mỗi cụm. Footer hiện số credit còn lại.
+- **Khách thật, 28 ngày qua** hiện vị trí trung bình, số lần hiển thị và lượt bấm kỳ mới, cùng năm cụm có nhiều lượt hiển thị nhất. Search Analytics nhận ba truy vấn dữ liệu web, tối đa 25.000 dòng mỗi truy vấn. Kỳ mới kết thúc ba ngày trước ngày hiện tại ở Los Angeles. Hai truy vấn theo cụm cho hai kỳ liền nhau và một truy vấn theo cụm và URL cho kỳ mới. Phần hiển thị dùng số tổng kỳ mới. Cụm từ được đối chiếu sau khi chuẩn hoá Unicode NFC và chữ thường.
 
-Khi có khoá Serper, script gửi một lô 10 cụm để đọc kết quả tự nhiên trang 1 ở Việt Nam bằng tiếng Việt. Chỉ `thehot.vn` và tên miền con được tính là The Hot. Tin gom hai nhóm đang ở và chưa ở trang 1, bỏ nhóm rỗng. Từ đang ở trang 1 hiện số dòng. Từ chưa ở trang 1 hiện tối đa ba tên miền còn lại và thêm hạng Chrome nếu đã đo. Ngày ở tiêu đề và ngày dùng để tính “hôm qua” theo giờ Việt Nam. Script đọc số credit từ tài khoản sau khi nhận đủ kết quả tìm kiếm.
+Ngày trong hai bảng hạng theo giờ Việt Nam. Cột hạng dùng inline code có đệm trái bằng khoảng trắng không ngắt dòng. Dấu `–` thể hiện hàng thiếu hạng.
 
-`KEYWORD_STATE_DIR` trỏ đến thư mục chứa hai file JSON. Thiếu thư mục, thiếu hoặc hỏng file thì bỏ phần so sánh tương ứng, ghi một dòng cảnh báo ra stderr và vẫn in tin.
+`KEYWORD_STATE_DIR` trỏ đến thư mục chứa hai file JSON. Thiếu thư mục hoặc file, hoặc nội dung file hỏng, thì bỏ phần dữ liệu tương ứng và ghi một dòng cảnh báo ra stderr.
 
-- `ranks.json` do máy đo Chrome ghi, script chỉ đọc. Mỗi từ đã đo có `rank`, `page`, `path` và `measuredAt` (ngày dạng `YYYY-MM-DD`). Nếu nằm ngoài 10 trang, ba trường đầu là `null`. Từ chưa đo không có mục trong file.
-- `page1.json` chứa `date` (ngày dạng `YYYY-MM-DD`) và `lines` (số dòng hoặc `null` theo từng từ). Tin chỉ ghi hạng cũ khi nó khác lần hiện tại. Nếu mốc cũ khác hôm qua, tin ghi ngày của mốc. Sau mỗi lô Serper hợp lệ, script ghi file tạm trong cùng thư mục đặt quyền 0660 rồi đổi tên thành `page1.json`. Kiểm số dư thất bại vẫn giữ bản chụp tìm kiếm.
+- `ranks.json` do máy đo Chrome ghi. Mỗi từ đã đo có `rank`, `page`, `path` và `measuredAt` (ngày `YYYY-MM-DD`). Ngoài 10 trang thì ba trường đầu là `null`. `previousRank` là số hạng trước đó hoặc `null`. File cũ có thể thiếu trường này. Từ chưa đo không có mục trong file.
+- `page1.json` chứa `date` (ngày `YYYY-MM-DD`) và `lines` (số dòng hoặc `null` theo từ). Tin chỉ ghi số dòng cũ khi khác hiện tại. Nếu mốc cũ khác hôm qua, tin ghi ngày của mốc. Sau mỗi lô Serper hợp lệ, script ghi file tạm trong cùng thư mục, đặt quyền `0660` rồi đổi tên thành `page1.json`. Kiểm số dư thất bại vẫn giữ bản chụp tìm kiếm.
 
 | Điều kiện | Stdout | Mã thoát |
 |---|---|---|
-| Google thành công, khoá Serper rỗng | Tin có số liệu Google | 0 |
-| Hai nguồn thành công | Tin có số liệu Google, kết quả trang 1 và credit | 0 |
-| Lỗi Google | Một dòng `Không lấy được số từ khoá: …` | 1 |
-| Lỗi tìm kiếm Serper | Một dòng `Không xem được trang 1 Google: …` thay cho hai nhóm trang 1, các số liệu Google vẫn hiển thị | 1 |
-| Lỗi đọc số credit | Tin giữ hai nhóm trang 1 và số liệu Google, dùng dòng lỗi tại vị trí số credit | 1 |
+| Các nguồn có cấu hình đều thành công | Tối đa ba thẻ. Khoá Serper rỗng thì bỏ thẻ Serper | 0 |
+| Lỗi Google sau khi qua bước kiểm đầu vào | Thẻ Google chứa một dòng lỗi. Bảng Chrome và nhánh Serper vẫn chạy | 1 |
+| Lỗi tìm kiếm Serper hoặc đọc số dư | Thẻ Serper chứa một dòng lỗi. Hai thẻ còn lại giữ kết quả riêng | 1 |
+| Thiếu khoá Google hoặc thiếu chương trình cần chạy | Một thẻ lỗi Google | 1 |
 
-Google trả về 0 dòng là phản hồi thành công. Kiểm tự động dùng cả trường hợp thiếu dữ liệu, lỗi HTTP, JSON sai và đầu ra từ khoá dài. [ADR 0015](../../adr/0015-report-search-keywords.md) · [Cách kiểm](../../dev/testing.md#31-báo-máy-tìm-kiếm-chạy-thử).
+Google trả về 0 dòng là phản hồi thành công. [ADR 0015](../../adr/0015-report-search-keywords.md) · [Cách kiểm](../../dev/testing.md#31-báo-máy-tìm-kiếm-chạy-thử).

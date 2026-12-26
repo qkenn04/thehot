@@ -23,7 +23,7 @@ Báo cáo index cho biết trang đã vào Google. Người phụ trách SEO c�
 
 ## Quyết định
 
-`ci/notify-search.sh keywords` dùng OAuth chỉ đọc của Search Console. Khi có khoá Serper, lệnh gửi một lô từ khoá công khai và đọc số credit sau khi nhận đủ kết quả. Giá trị khoá và token đi vào curl qua stdin. Serper lỗi thì giữ số liệu Search Console, in lý do và thoát 1, không thử lại. Tin so sánh số dòng với bản chụp Serper trước đó và đọc hạng Chrome do máy đo lưu riêng. Báo cáo ghi bản chụp Serper bằng đổi tên file tạm trong cùng thư mục để người đọc chỉ thấy bản cũ hoặc bản mới hoàn chỉnh. Job lên lịch và gửi tin nằm ở Infra.
+`ci/notify-search.sh keywords` dùng OAuth chỉ đọc của Search Console. Khi có khoá Serper, lệnh gửi một lô từ khoá công khai và đọc số credit sau khi nhận đủ kết quả. Giá trị khoá và token đi vào curl qua stdin. Lệnh in JSON Discord với thẻ riêng cho Chrome, Serper và Search Console. Serper hoặc Google lỗi thì thẻ của nguồn đó chứa lý do, các nguồn còn lại vẫn báo kết quả và lệnh thoát 1. Serper không tự thử lại. Tin so sánh số dòng với bản chụp Serper trước đó và đọc hạng Chrome do máy đo lưu riêng. Báo cáo ghi bản chụp Serper bằng đổi tên file tạm trong cùng thư mục để người đọc chỉ thấy bản cũ hoặc bản mới hoàn chỉnh. Job lên lịch và gửi tin nằm ở Infra.
 
 ## Hệ quả
 
