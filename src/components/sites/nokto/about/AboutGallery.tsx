@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { EASE_CINEMA } from "../motion";
-import { Section, Text, cx } from "../ui";
+import { Section, Text } from "../ui";
 import styles from "./About.module.css";
 import { aboutContent } from "./content";
 
@@ -16,9 +16,9 @@ export function AboutGallery() {
   const reduce = !!useReducedMotion();
 
   return (
-    <Section aria-label={locale === "en" ? t("atmosphere") : "Fragments from the counter"} relative padX={false} padY="lg-tight" className={styles.columnSection}>
-      <div className={styles.measure}>
-        <ul className="flex flex-col gap-y-14 lg:gap-y-16">
+    <Section aria-label={locale === "en" ? t("atmosphere") : "Fragments from the counter"} relative padY="none">
+      <div className="py-10 sm:py-12 lg:border-t lg:border-border-subtle lg:py-20">
+        <ul className="flex flex-col gap-y-14 lg:grid lg:grid-cols-3 lg:gap-8 xl:gap-10">
           {about.gallery.map((item, index) => (
             <motion.li
               key={item.src}
@@ -28,13 +28,13 @@ export function AboutGallery() {
               transition={{ duration: 0.6, delay: 0.08 * index, ease: EASE_CINEMA }}
               className="relative"
             >
-              <figure className={cx("flex flex-col gap-4", styles.mediaFrame)}>
+              <figure className="flex w-full max-w-[720px] flex-col gap-4 lg:max-w-none">
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface">
                   <Image
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes="(min-width: 1280px) 720px, (min-width: 1024px) 50vw, 100vw"
+                    sizes="(min-width: 2400px) 600px, (min-width: 1024px) 30vw, 100vw"
                     className="object-cover"
                   />
                 </div>
