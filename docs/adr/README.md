@@ -1,6 +1,6 @@
 # Sổ quyết định kiến trúc (ADR)
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-22 · Liên quan: [Mẫu ADR](0000-template.md), [ADR 0001](0001-record-architecture-decisions.md), [Tài liệu](../README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [Mẫu ADR](0000-template.md), [ADR 0001](0001-record-architecture-decisions.md), [Tài liệu](../README.md)
 
 Thư mục này ghi **vì sao** hệ thống có hình dạng như hiện nay: mỗi quyết định quan trọng là một file ngắn, đánh số, có trạng thái, có các phương án đã bị loại và có bằng chứng. Code cho biết hệ thống làm gì; ADR cho biết vì sao nó làm thế và cái giá phải trả. Lý do dùng ADR và quy tắc gốc: [ADR 0001](0001-record-architecture-decisions.md).
 
@@ -23,6 +23,7 @@ Thư mục này ghi **vì sao** hệ thống có hình dạng như hiện nay: m
 | [0012](0012-send-reservations-by-email.md) | Gửi yêu cầu đặt bàn đến hộp thư của quán | Đề xuất | 2026-12-16 | |
 | [0013](0013-scrape-events-from-instagram.md) | Lấy sự kiện từ Instagram bằng Chrome đã đăng nhập | Đề xuất | 2026-12-22 | |
 | [0014](0014-cache-html-at-cloudflare.md) | Cache HTML tại Cloudflare và xoá cache sau deploy | Đề xuất | | |
+| [0015](0015-report-search-keywords.md) | Báo cáo từ khoá Google bằng Search Console và Serper | Đề xuất | | |
 | [0015](0015-add-english-version-with-next-intl.md) | Bản tiếng Anh với next-intl | Đề xuất | | |
 
 ADR 0002 đến 0006 ghi lại các quyết định đã thực hiện trong ngày 2026-10-14, trước khi có thư mục này; ADR 0007 ghi lại quyết định đã chốt trong kế hoạch cùng ngày, lúc đó chưa triển khai; Umami đã triển khai ngày 2026-10-15, GA4 thì chưa. Tất cả có dòng "Ghi lại" theo quy tắc 5 của [ADR 0001](0001-record-architecture-decisions.md). Tài liệu cho phía máy chủ (nginx, stack, Jenkins) nằm ở repo `qkenn04/infra-qkenn`.

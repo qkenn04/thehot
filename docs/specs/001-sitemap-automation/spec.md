@@ -1,6 +1,6 @@
 # 001: Sitemap tự động
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [Mục lục spec](../README.md), [plan.md](plan.md), [tasks.md](tasks.md), [Mục lục ADR](../../adr/README.md) (ADR 0004, ADR 0009), [Lộ trình M1](../../plan/roadmap.md#m1-nền-tảng-seo)
 
 `/sitemap.xml` của https://thehot.vn cho Google và Bing biết site có những trang nào, trang nào vừa đổi và mỗi trang có ảnh nào của quán. Trước spec này, sitemap là một mảng 5 URL gõ tay trong `src/app/sitemap.ts`, `lastmod` gõ cứng là `2026-10-12` và thiếu trang `/terms`. Spec này thay bằng sitemap sinh từ một file cấu hình duy nhất, ngày lấy từ lịch sử git, và có bước kiểm làm build thất bại khi cấu hình lệch với trang thật.
 
@@ -211,3 +211,26 @@ Lỗi ở bất kỳ bước nào in `Không kiểm tra được Google: <lý do
 | 2026-10-14 | Tạo từ ghi chú kế hoạch sitemap, cập nhật theo bản đã merge (PR #3); trạng thái Đang áp dụng |
 | 2026-10-15 | `src/seo/page-meta.ts` vào `shared` (PR #17 sửa mô tả `/menu`, `/menu/list` mà không đổi `lastmod`); thêm mục 13 báo máy tìm kiếm sau deploy, AC-10 đến AC-13 |
 | 2026-12-25 | Gắn ngày sửa chữ với khoá theo trang và ngôn ngữ, thêm lệnh báo cáo index Google |
+
+### 13.4 Báo cáo từ khoá Google
+
+`bash ci/notify-search.sh keywords https://thehot.vn` in tin tiếng Việt dưới 4.000 ký tự ra stdout. [Danh sách 10 từ khoá](../../../seo/keywords.json) quyết định thứ tự trong tin.
+
+Search Analytics đọc ba nhóm số liệu web, tối đa 25.000 dòng mỗi nhóm. Hai lần nhóm theo cụm tìm kiếm để so hai kỳ 28 ngày liền nhau. Kỳ mới kết thúc ba ngày trước ngày hiện tại ở Los Angeles. Lần còn lại vẫn lấy dữ liệu theo cụm và URL theo hợp đồng Search Analytics. Tin chỉ hiển thị số tổng theo cụm. Script chuẩn hoá Unicode NFC và chữ thường trước khi so trọn cụm từ. Tin gom các từ chưa có lần hiển thị thành một dòng, rồi liệt kê năm cụm có nhiều lần hiển thị nhất trong dữ liệu kỳ mới.
+
+Khi có khoá Serper, script gửi một lô 10 cụm để đọc kết quả tự nhiên trang 1 ở Việt Nam bằng tiếng Việt. Chỉ `thehot.vn` và tên miền con được tính là The Hot. Tin gom hai nhóm đang ở và chưa ở trang 1, bỏ nhóm rỗng. Từ đang ở trang 1 hiện số dòng. Từ chưa ở trang 1 hiện tối đa ba tên miền còn lại và thêm hạng Chrome nếu đã đo. Ngày ở tiêu đề và ngày dùng để tính “hôm qua” theo giờ Việt Nam. Script đọc số credit từ tài khoản sau khi nhận đủ kết quả tìm kiếm.
+
+`KEYWORD_STATE_DIR` trỏ đến thư mục chứa hai file JSON. Thiếu thư mục, thiếu hoặc hỏng file thì bỏ phần so sánh tương ứng, ghi một dòng cảnh báo ra stderr và vẫn in tin.
+
+- `ranks.json` do máy đo Chrome ghi, script chỉ đọc. Mỗi từ đã đo có `rank`, `page`, `path` và `measuredAt` (ngày dạng `YYYY-MM-DD`). Nếu nằm ngoài 10 trang, ba trường đầu là `null`. Từ chưa đo không có mục trong file.
+- `page1.json` chứa `date` (ngày dạng `YYYY-MM-DD`) và `lines` (số dòng hoặc `null` theo từng từ). Tin chỉ ghi hạng cũ khi nó khác lần hiện tại. Nếu mốc cũ khác hôm qua, tin ghi ngày của mốc. Sau mỗi lô Serper hợp lệ, script ghi file tạm trong cùng thư mục rồi đổi tên thành `page1.json`. Kiểm số dư thất bại vẫn giữ bản chụp tìm kiếm.
+
+| Điều kiện | Stdout | Mã thoát |
+|---|---|---|
+| Google thành công, khoá Serper rỗng | Tin có số liệu Google | 0 |
+| Hai nguồn thành công | Tin có số liệu Google, kết quả trang 1 và credit | 0 |
+| Lỗi Google | Một dòng `Không lấy được số từ khoá: …` | 1 |
+| Lỗi tìm kiếm Serper | Một dòng `Không xem được trang 1 Google: …` thay cho hai nhóm trang 1, các số liệu Google vẫn hiển thị | 1 |
+| Lỗi đọc số credit | Tin giữ hai nhóm trang 1 và số liệu Google, dùng dòng lỗi tại vị trí số credit | 1 |
+
+Google trả về 0 dòng là phản hồi thành công. Kiểm tự động dùng cả trường hợp thiếu dữ liệu, lỗi HTTP, JSON sai và đầu ra từ khoá dài. [ADR 0015](../../adr/0015-report-search-keywords.md) · [Cách kiểm](../../dev/testing.md#31-báo-máy-tìm-kiếm-chạy-thử).

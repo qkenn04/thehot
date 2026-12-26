@@ -1,8 +1,10 @@
 # Mô hình đe doạ
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-24 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Triển khai](../ops/deployment.md), [Runbook](../ops/runbooks/README.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [Kiến trúc](../architecture/ARCHITECTURE.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](../dev/configuration.md), [Triển khai](../ops/deployment.md), [Runbook](../ops/runbooks/README.md)
 
 Bản ngắn (tầng T2) cho một site giới thiệu có API đặt bàn công khai. Repo công khai: file này không ghi địa chỉ, tên bí mật hay chi tiết khai thác được; cấu hình bảo vệ phía máy chủ nằm ở `qkenn04/infra-qkenn`. Tính tới 2026-10-15.
+
+Báo cáo từ khoá gửi sang Serper danh sách cụm công khai trong repo. Dữ liệu truy vấn thực tế của Search Console chỉ dùng để tạo tin nội bộ. Script truyền khoá Serper và token Google qua stdin của curl. Lỗi hiển thị lý do cố định hoặc mã HTTP, vì nội dung phản hồi có thể lặp lại khoá. [ADR 0015](../adr/0015-report-search-keywords.md).
 
 ## 0. Tóm tắt một trang
 

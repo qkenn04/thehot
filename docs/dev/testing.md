@@ -1,6 +1,6 @@
 # Kiểm thử
 
-> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-25 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
+> Trạng thái: Đang áp dụng · Cập nhật: 2026-12-26 · Liên quan: [Đặc tả sản phẩm](../product/spec.md), [Yêu cầu phi chức năng](../product/nfr.md), [Cấu hình](configuration.md), [Số đo hiệu năng](perf.md), [Triển khai](../ops/deployment.md)
 
 Chạy `npm test` để kiểm dữ liệu, API với SMTP giả và mẫu thư bằng Vitest. Lớp bảo vệ là các bước kiểm tĩnh (lint, typecheck, guard sitemap), build, và **smoke test trên chính image sẽ được deploy**. Hiệu năng, SEO và giao diện được kiểm tay, có ghi lại. Tính tới 2026-10-14.
 
@@ -66,7 +66,7 @@ Container tạm luôn bị xoá khi script kết thúc.
 
 ### 3.1 Báo máy tìm kiếm: chạy thử
 
-`ci/notify-search.sh` có test tự động cho `report`, dùng sitemap và phản hồi Google giả. Test ngày sitemap dùng lịch sử Git tạm để kiểm khoá theo trang, ngôn ngữ và commit merge. Cả hai chạy với `npm test`. Với `notify`, dùng `DRY_RUN=1` để thử với sitemap đang chạy và file khoá IndexNow. Nếu được cấp khoá Google, lệnh xin token và đọc trạng thái sitemap trong Search Console.
+`ci/notify-search.sh` có test cho năm chế độ, dùng sitemap và phản hồi Google, Serper giả qua `curl` trong `PATH`. Không cần kết nối hai dịch vụ khi chạy test. Test ngày sitemap dùng lịch sử Git tạm để kiểm khoá theo trang, ngôn ngữ và commit merge. Cả hai chạy với `npm test`. Với `notify`, dùng `DRY_RUN=1` để thử với sitemap đang chạy và file khoá IndexNow. Nếu được cấp khoá Google, lệnh xin token và đọc trạng thái sitemap trong Search Console.
 
 ```bash
 # Bản chụp sitemap production, như stage Sitemap snapshot
@@ -86,6 +86,8 @@ GSC_KEY_FILE=<đường dẫn tới file khoá> bash ci/notify-search.sh report
 Kết quả mong đợi: dòng `changed pages` liệt kê đúng trang đổi; dòng `IndexNow (dry run): would POST …` có `urlList` chỉ gồm các trang đó; trước lần deploy đầu tiên của file khoá, script báo file khoá chưa có trên production và thoát mã 1. Mã thoát 1 trong Jenkins chỉ làm stage vàng.
 
 `report` in tổng số trang đã index ở dòng đầu, rồi liệt kê trang chưa index kèm lý do và trang đã index theo ngôn ngữ. Trang lỗi kiểm tra khiến lệnh chỉ in một dòng báo lỗi và thoát khác 0. Mẫu đầy đủ nằm trong [Spec 001](../specs/001-sitemap-automation/spec.md#133-báo-cáo-index-google).
+
+`npm test -- src/seo/notify-search-keywords.test.ts` kiểm các nhóm tin, hai múi giờ, hạng Chrome, thay đổi so với mốc cũ, trạng thái thiếu hoặc hỏng, lưu bản chụp, lỗi từng nguồn, khoá và giới hạn độ dài. Test dùng khoá và dữ liệu giả, kể cả số credit. Kiểm cú pháp với `bash -n ci/notify-search.sh` và `shellcheck ci/notify-search.sh`. [Hợp đồng báo cáo từ khoá](../specs/001-sitemap-automation/spec.md#134-báo-cáo-từ-khoá-google).
 
 ### 3.2 Rich Results Test: script đọc kết quả
 
