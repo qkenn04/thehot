@@ -4,6 +4,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- The existing smoke backdrop is now visible on the blog index and event calendar, including monthly archives.
 - The footer now has a solid background, so its address and links no longer sit on top of the pinned photo or video on wide screens.
 
 - The menu now lists the blog with the main pages and links to the beer garden page, price list and FAQ at the bottom.
