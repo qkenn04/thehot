@@ -17,6 +17,7 @@ export function MenuTabs<T extends string>({
   label,
   idPrefix,
   controls,
+  priceList = false,
 }: {
   tabs: readonly MenuTab<T>[];
   active: T;
@@ -27,6 +28,7 @@ export function MenuTabs<T extends string>({
   idPrefix: string;
   /** Id of the panel a tab shows. */
   controls: (id: T) => string;
+  priceList?: boolean;
 }) {
   const buttons = useRef(new Map<T, HTMLButtonElement>());
 
@@ -67,7 +69,7 @@ export function MenuTabs<T extends string>({
             aria-controls={controls(tab.id)}
             tabIndex={selected ? 0 : -1}
             onClick={() => onSelect(tab.id)}
-            className={cx(tabBase, selected ? "text-accent after:scale-x-100" : "text-muted hover:text-foreground after:scale-x-0")}
+            className={cx(tabBase, priceList && "lg:min-h-12.5 lg:py-2", selected ? "text-accent after:scale-x-100" : "text-muted hover:text-foreground after:scale-x-0")}
           >
             <span className="text-small font-semibold uppercase tracking-[var(--tracking-label)]">{tab.label}</span>
             {tab.summary ? <span className="text-[0.6875rem] leading-snug text-muted">{tab.summary}</span> : null}

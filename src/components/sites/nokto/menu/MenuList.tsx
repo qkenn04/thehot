@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { EASE_CINEMA } from "../motion";
-import { Heading, Section, Stack, Text } from "../ui";
+import { cx, Heading, Section, Stack, Text } from "../ui";
 import { menu, type MenuGroup, type MenuGroupId, type MenuTag } from "./data";
 import { findMenuAnchor } from "./menuAnchor";
 import { MenuFilter, type MenuFilterOption } from "./MenuFilter";
@@ -17,6 +17,7 @@ import { MenuViewSwitcher } from "./MenuViewSwitcher";
 
 const ALL = "all";
 const TAB_ID_PREFIX = "menu-list-tab";
+const lastRowRule = "lg:[&>li]:border-b lg:[&>li]:border-border-subtle";
 const panelId = (id: MenuGroupId) => `menu-list-panel-${id}`;
 
 /**
@@ -28,11 +29,13 @@ export function MenuGroupPanel({
   hidden,
   panelElementId = panelId(group.id),
   labelledBy = `${TAB_ID_PREFIX}-${group.id}`,
+  priceList = false,
 }: {
   group: MenuGroup;
   hidden: boolean;
   panelElementId?: string;
   labelledBy?: string;
+  priceList?: boolean;
 }) {
   const reduce = useReducedMotion();
   const t = useTranslations("menu");
@@ -53,8 +56,8 @@ export function MenuGroupPanel({
   return (
     <div role="tabpanel" id={panelElementId} aria-labelledby={labelledBy} hidden={hidden}>
       <div className="border-b border-border-subtle">
-        <Stack className="py-5">
-          <MenuFilter filters={filters} active={active} onChange={setActive} />
+        <Stack className={cx("py-5", priceList && "lg:py-2")}>
+          <MenuFilter filters={filters} active={active} onChange={setActive} priceList={priceList} />
         </Stack>
       </div>
 
@@ -65,13 +68,13 @@ export function MenuGroupPanel({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: EASE_CINEMA }}
-          className="flex flex-col"
+          className={cx("flex flex-col", priceList && "lg:pt-7")}
         >
-          {categories.map((category) => (
-            <section key={t(`groups.${group.id}.categories.${category.id}.name`)} id={category.anchor} className="scroll-mt-(--anchor-top) border-b border-border-subtle last:border-b-0">
-              <Stack gap={8} className="py-12 lg:py-16">
-                <Stack gap={3}>
-                  <Heading as="h2" level="category" family="display">
+          {categories.map((category, index) => (
+            <section key={t(`groups.${group.id}.categories.${category.id}.name`)} id={category.anchor} className={cx("scroll-mt-(--anchor-top) border-b border-border-subtle last:border-b-0", priceList && "lg:border-b-0")}>
+              <Stack gap={8} className={cx("py-12", priceList ? cx("lg:gap-3 lg:pt-0", index === categories.length - 1 ? "lg:pb-6" : "lg:pb-14") : "lg:py-16")}>
+                <Stack gap={3} className={priceList ? "lg:gap-1.5 lg:border-b lg:border-accent/20 lg:pb-2.5" : undefined}>
+                  <Heading as="h2" level="category" family="display" className={priceList ? "lg:text-[length:clamp(2rem,min(2.75vw,4.4vh),2.5rem)]" : undefined}>
                     {t(`groups.${group.id}.categories.${category.id}.name`)}
                   </Heading>
                   {category.tagline ? (
@@ -81,9 +84,9 @@ export function MenuGroupPanel({
                   ) : null}
                 </Stack>
                 {category.items.length > 0 ? (
-                  <ul className="flex flex-col divide-y divide-border-subtle">
+                  <ul className={cx("flex flex-col divide-y divide-border-subtle", priceList && lastRowRule)}>
                     {category.items.map((item) => (
-                      <MenuItemRow key={`${t(`groups.${group.id}.categories.${category.id}.name`)}-${item.name}`} item={item} />
+                      <MenuItemRow key={`${t(`groups.${group.id}.categories.${category.id}.name`)}-${item.name}`} item={item} priceList={priceList} />
                     ))}
                   </ul>
                 ) : (
@@ -148,13 +151,13 @@ export function MenuList() {
 
   return (
     <Section as="div" padY="none">
-      <Stack gap={0} className="pt-32 sm:pt-40 md:pt-44 lg:pt-48 xl:pt-52">
+      <Stack gap={0} className="pt-32 sm:pt-40 md:pt-44 lg:pt-45 xl:pt-49">
         <motion.header
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE_CINEMA }}
         >
-          <Stack gap={6} className="pb-16">
+          <Stack gap={6} className="pb-16 lg:gap-2.5 lg:pb-3">
             <Text variant="label" tone="muted">
               {t("menu.list.label")}
             </Text>
@@ -164,7 +167,9 @@ export function MenuList() {
             <Text variant="editorial" tone="muted" measure="comfort">
               {t("menu.list.intro")}
             </Text>
-            <MenuViewSwitcher active="list" />
+            <div className="flex lg:mt-1.5">
+              <MenuViewSwitcher active="list" />
+            </div>
           </Stack>
         </motion.header>
 
@@ -172,7 +177,7 @@ export function MenuList() {
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: EASE_CINEMA }}
-          className="pb-6"
+          className="pb-6 lg:pb-4"
         >
           <MenuFinder query={query} onQueryChange={setQuery} tag={tag} onTagChange={setTag} />
         </motion.div>
@@ -182,13 +187,13 @@ export function MenuList() {
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: EASE_CINEMA }}
-            className="mb-4 border-t border-border-subtle"
+            className="mb-4 border-t border-border-subtle lg:mb-0"
           >
-            <MenuTabs label={t("menu.tabs.label")} tabs={groupTabs} active={groupId} onSelect={selectGroup} idPrefix={TAB_ID_PREFIX} controls={panelId} />
+            <MenuTabs label={t("menu.tabs.label")} tabs={groupTabs} active={groupId} onSelect={selectGroup} idPrefix={TAB_ID_PREFIX} controls={panelId} priceList />
           </motion.div>
 
           {menu.groups.map((group) => (
-            <MenuGroupPanel key={`${group.id}-${resetKeys[group.id] ?? 0}`} group={group} hidden={group.id !== groupId} />
+            <MenuGroupPanel key={`${group.id}-${resetKeys[group.id] ?? 0}`} group={group} hidden={group.id !== groupId} priceList />
           ))}
         </div>
 
@@ -199,9 +204,9 @@ export function MenuList() {
                 <Text as="h2" variant="small" tone="accent" weight="semibold" uppercase>
                   {t(`menu.groups.${result.groupId}.label`)}
                 </Text>
-                <ul className="flex flex-col divide-y divide-border-subtle">
+                <ul className={cx("flex flex-col divide-y divide-border-subtle", lastRowRule)}>
                   {result.items.map((item, index) => (
-                    <MenuItemRow key={`${item.name}-${index}`} item={item} />
+                    <MenuItemRow key={`${item.name}-${index}`} item={item} priceList />
                   ))}
                 </ul>
               </Stack>
