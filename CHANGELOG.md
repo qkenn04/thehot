@@ -4,6 +4,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- The beer garden page now describes the outdoor seats and stage, suggests dishes for four kinds of night out, shows estimated bills for tables of two and five, answers three more questions and links to related articles.
 - On wide screens the line on the About page now draws itself as you scroll, each point lights up when the line reaches it, and scrolling back reverses it.
 - On wide screens the About video scrolls away after the opening story and the sections below use the full width, and the price list has tighter rows with gold prices. The line joining the three About paragraphs is curved on every desktop width and also appears with reduced motion on.
 - The existing smoke backdrop is now visible on the blog index and event calendar, including monthly archives.

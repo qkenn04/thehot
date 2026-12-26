@@ -57,7 +57,7 @@ Tính tới 2026-10-14:
 |---|---|---|
 | Trang chủ | `/`: video hero, slogan, gallery ảnh quán, dòng sự kiện | [Mô hình dữ liệu](../architecture/data-model.md) |
 | Menu | `/menu` (sách lật, tab "Món ăn chơi" 10 trang và tab "Premium" 12 trang ảnh menu), `/menu/list` (bảng giá theo nhóm món, cùng hai tab; món Premium có tên tiếng Anh, tìm theo tên có dấu hoặc không dấu và lọc món cay hoặc món no bụng); `/the-hot/menu` chuyển hướng 308 về `/menu` | [Mô hình dữ liệu](../architecture/data-model.md#52-menu) |
-| Quán nhậu Đà Lạt | `/beer-garden`: thông tin quán, gallery 7 ảnh, đường đi, món và combo nổi bật, giá bia, sự kiện sắp tới, hỏi đáp và đặt bàn. Có liên kết ở chân trang | [Quy ước route](../dev/frontend.md) |
+| Quán nhậu Đà Lạt | `/beer-garden`: thông tin quán, gallery 7 ảnh, chỗ ngồi và sân khấu, đường đi, gợi ý gọi món theo nhóm, ước tính tiền bàn (giá lấy từ dữ liệu menu), bài đọc thêm, món và combo nổi bật, giá bia, sự kiện sắp tới, hỏi đáp và đặt bàn. Có liên kết ở chân trang | [Quy ước route](../dev/frontend.md) |
 | Hỏi đáp | `/faq` (tiếng Việt) và `/en/faq` (tiếng Anh). Cả hai trả 200, có trong sitemap và liên kết qua nút VI/EN. URL tiếng Việt cũ chuyển hướng 301 về `/faq` | [Quy ước route](../dev/frontend.md) |
 | Blog | `/blog` và `/en/blog` có danh sách riêng theo ngôn ngữ, xếp bài mới đăng lên đầu. Bài có ví dụ mức chi dùng giá từ menu. Bài tiếng Anh có nút xem menu và đặt bàn. | G2 |
 | Giới thiệu, đặt bàn | `/about`, `/reservation` (form 3 bước, gửi email cho quán), `/terms` ("Thông tin đặt bàn": địa chỉ, giờ, cách đặt), `/privacy` | NG2 |

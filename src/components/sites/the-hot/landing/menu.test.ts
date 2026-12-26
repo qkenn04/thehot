@@ -58,3 +58,21 @@ describe("pickLandingItems", () => {
     expect(() => pickLandingItems(fixture)).toThrow("Cá lóc nướng Hoả Diệm Sơn");
   });
 });
+
+describe("landing table estimates", () => {
+  it("adds up each table from the live menu", () => {
+    const { tables } = pickLandingItems(menu);
+    expect(tables.map(({ people, total, perPerson }) => [people, total, perPerson])).toEqual([
+      [2, "426.000\u00A0₫", "213.000\u00A0₫"],
+      [5, "1.420.000\u00A0₫", "284.000\u00A0₫"],
+    ]);
+  });
+
+  it.each(["Khổ qua chà bông", "Đậu hũ lướt ván"])("fails when %s is missing", (missing) => {
+    const fixture = structuredClone(menu);
+    for (const { categories } of fixture.groups) {
+      for (const category of categories) category.items = category.items.filter(({ name }) => name !== missing);
+    }
+    expect(() => pickLandingItems(fixture)).toThrow(missing);
+  });
+});

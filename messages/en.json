@@ -533,10 +533,73 @@
         "question": "Is there live music?",
         "answer": "Yes. See the performance schedule on the <home></home>.",
         "link": "homepage"
+      },
+      "overnight": {
+        "question": "Are you open all night?",
+        "answer": "No. The Hot is open from 16:30 to 24:00 every day."
+      },
+      "birthday": {
+        "question": "Can I hold a birthday party at The Hot?",
+        "answer": "Yes, let us know in advance so we can arrange seating for your group."
+      },
+      "changes": {
+        "question": "How do I change the time or cancel a table?",
+        "answer": "Call 0967 539 939 or message The Hot on Facebook to change the time or cancel."
       }
     },
     "menuPrices": "View menu prices",
-    "call": "Call {phone}"
+    "call": "Call {phone}",
+    "seating": {
+      "title": "Outdoor seating and the stage",
+      "intro": "The Hot is a beer garden in Da Lat with outdoor seating, a stage and a big screen. There are DJ nights and live show nights, and sometimes the staff get up on stage to dance too.",
+      "booking": "When you book, you can choose the outdoor area or a table near the stage to watch the music. If your group wants to talk, tell us in advance and we will seat you farther from the stage. Check the ",
+      "schedule": "event calendar",
+      "bookingEnd": " first to pick a night with a show that suits your group."
+    },
+    "ordering": {
+      "title": "What to order for each kind of night out",
+      "groups": [
+        {
+          "title": "Snacking while everyone arrives",
+          "text": "While you wait for everyone, you can order a few light dishes to nibble with beer. There are some dishes under 50,000 ₫ and many salads."
+        },
+        {
+          "title": "For grill lovers",
+          "text": "There is grilled pork, chicken and beef. The Northwest Vietnamese grilled pork jowl is skewered, charred on the outside and served on a stone tray with cucumber, green chili and a bowl of dipping sauce."
+        },
+        {
+          "title": "For seafood lovers",
+          "text": "The seafood menu has squid, prawns, clams, oysters and fish, steamed, fried with fish sauce, with crispy garlic or grilled with chili salt. You can start with fried squid beaks with fish sauce, then add sun-dried squid with fried garlic or grilled tiger prawns."
+        },
+        {
+          "title": "Hungry for something filling or a hot pot",
+          "text": "If you arrive hungry, you can order fried rice, stir-fried noodles, congee or hot pot. The beef shank hot pot with shrimp broth comes in an aluminium pot with a chimney in the middle, with a tray of thinly sliced beef shank, shrimp paste balls, herbs and a plate of rice noodles. There is also a frog and bamboo shoot hot pot for groups who like it spicy."
+        }
+      ]
+    },
+    "estimate": {
+      "title": "Estimated bill for each group",
+      "note": "Menu prices are in VND and include VAT. Beer prices apply from Sunday to Thursday every week.",
+      "tableTitle": "Table for {people}",
+      "columns": {
+        "dish": "Dish",
+        "quantity": "Quantity",
+        "amount": "Amount"
+      },
+      "total": "Total",
+      "perPerson": "Split between {people} people, each pays {amount}."
+    },
+    "readMore": {
+      "title": "Read more",
+      "groups": {
+        "before": "For a large group, see ",
+        "label": "Choosing a set for 4 or 6 people at The Hot"
+      },
+      "seating": {
+        "before": "To pick the right place to sit, read ",
+        "label": "How to choose a table outdoors or near the stage"
+      }
+    }
   },
   "about": {
     "chapter": "THE HOT · MEET UP WITH FRIENDS",

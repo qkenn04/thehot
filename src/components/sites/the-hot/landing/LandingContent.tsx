@@ -10,7 +10,9 @@ import { formatNoBreak } from "@/components/sites/the-hot/blog/noBreak";
 import { getEventDate, type HomeEvent } from "@/components/sites/the-hot/home/events";
 import { EventPosterButton } from "./EventPosterButton";
 import { LandingGallery } from "./LandingGallery";
+import { BillEstimates, OrderingGroups, ReadMore, VenueSeating } from "./LandingGuide";
 import { LandingReveal } from "./LandingReveal";
+import { inlineLink } from "./styles";
 import { artists, heroPhoto, landingContent } from "./content";
 import { groupEventsByPoster } from "./events";
 import { pickLandingItems } from "./menu";
@@ -18,7 +20,6 @@ import { pickLandingItems } from "./menu";
 const card = "min-w-0 border border-border bg-surface p-3";
 const dishGrid = "grid gap-3 min-[600px]:grid-cols-2 min-[1000px]:grid-cols-3";
 const textLink = "inline-flex min-h-11 w-fit items-center text-accent underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
-const inlineLink = "text-accent underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const sectionGroupLabel = "text-xs font-semibold uppercase tracking-[var(--tracking-label)]";
 
 
@@ -38,8 +39,8 @@ function EventDateLabel({ event }: { event: HomeEvent }) {
 export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
   const locale = useLocale() === "en" ? "en" : "vi";
   const t = useTranslations();
-  const { title, intro, photos, questions, directions, venueDetails } = landingContent[locale];
-  const { dishes, combos, drinks } = pickLandingItems(menu, locale === "en");
+  const { title, intro, photos, questions, directions, venueDetails, guide } = landingContent[locale];
+  const { dishes, combos, drinks, orderGroups, tables } = pickLandingItems(menu, locale === "en");
   const eventGroups = groupEventsByPoster(events.map((event) => localizeHomeEvent(event, locale)));
 
   const primaryDetails = venueDetails.slice(1, 3);
@@ -126,6 +127,8 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
 
         <div className="mx-auto flex w-full max-w-[61rem] flex-col gap-14 px-8 sm:px-12 md:px-16 lg:gap-20 lg:px-6">
 
+        <VenueSeating {...guide.seating} />
+
         <LandingReveal as="section">
           <Stack gap={3}>
             <Heading as="h2" level="h2">{t("landing.directions.title")}</Heading>
@@ -141,6 +144,8 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
             <a className={textLink} href={site.mapHref}>{t("landing.directions.map")}</a>
           </Stack>
         </LandingReveal>
+
+        <OrderingGroups {...guide.ordering} dishes={orderGroups} />
 
         <LandingReveal as="section">
           <Stack gap={3}>
@@ -205,6 +210,8 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
             <Text tone="faded">{t("common.beerOffer")}</Text>
           </Stack>
         </LandingReveal>
+
+        <BillEstimates {...guide.estimate} tables={tables} />
 
         <LandingReveal>
           <Stack gap={3}>
@@ -308,6 +315,8 @@ export function LandingContent({ events }: { events: readonly HomeEvent[] }) {
             </dl>
           </Stack>
         </LandingReveal>
+
+        <ReadMore {...guide.readMore} />
 
         <LandingReveal>
           <Stack gap={2}>
