@@ -2,6 +2,7 @@ import openGraphCard from "../../public/opengraph-image.png";
 import twitterCard from "../../public/twitter-image.png";
 import en from "../../messages/en.json";
 import type { Locale } from "@/i18n/routing";
+import { eventMonthDescription } from "./event-month-description";
 import { isLocalizedPage, localizedPages, pageAlternates } from "./alternates";
 import type { Metadata } from "next";
 import type { BlogArticle } from "@/components/sites/the-hot/blog/posts";
@@ -147,13 +148,11 @@ export function blogPostMetadata(post: BlogArticle): Metadata {
   };
 }
 
-export function eventMonthMetadata(slug: string, label: string, locale: Locale = "vi"): Metadata {
+export function eventMonthMetadata(slug: string, label: string, titles: readonly string[], locale: Locale = "vi"): Metadata {
   const path = `/events/${slug}`;
   const alternates = pageAlternates(path, locale);
   const title = locale === "en" ? `${label} events` : `Sự kiện ${label.toLowerCase()}`;
-  const description = locale === "en"
-    ? `Events at ${site.name} Da Lat in ${label}.`
-    : `Các sự kiện tại ${brandName} trong ${label.toLowerCase()}.`;
+  const description = eventMonthDescription(label, titles, locale);
   return {
     title,
     description,

@@ -3,14 +3,16 @@ import type { HomeEvent } from "@/components/sites/the-hot/home/events";
 import type { ParsedEvent } from "./schema";
 import { vietnamDay } from "./parse";
 import { readArchiveMonth } from "./archive-store";
+import { withoutContactFooter } from "./caption";
 import { getEventsDataDir } from "./config";
 import { readEvents } from "./store";
 
 function toHomeEvent(event: ParsedEvent): HomeEvent {
+  const captionBody = withoutContactFooter(event.captionBody);
   return {
     id: event.id,
     title: event.title,
-    ...(event.captionBody && { captionBody: event.captionBody }),
+    ...(captionBody && { captionBody }),
     poster: `/api/event-image/${event.imageFile}`,
     posterAlt: `Poster ${event.title}`,
     tags: [],

@@ -2,6 +2,7 @@ import { homeEvents } from "@/components/sites/the-hot/home/content";
 import type { HomeEvent } from "@/components/sites/the-hot/home/events";
 import type { ArchiveMonth } from "./archive";
 import { listArchiveMonths, readArchive, readArchiveMonth } from "./archive-store";
+import { withoutContactFooter } from "./caption";
 import { getEventsDataDir } from "./config";
 import { vietnamDay } from "./parse";
 import { archiveSlugPattern, type ArchiveEvent } from "./schema";
@@ -37,7 +38,7 @@ function visibleEvents(slug: string, stored: readonly ArchiveEvent[]): HomeEvent
       id: event.id,
       title,
       subtitle: event.subtitle ?? curated?.subtitle,
-      captionBody: event.captionBody ?? curated?.captionBody,
+      captionBody: withoutContactFooter(event.captionBody) ?? curated?.captionBody,
       poster: `/api/event-image/${year}/${month}/${event.imageFile}`,
       posterAlt: `Poster ${title}`,
       tags: curated?.tags ?? [],

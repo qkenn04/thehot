@@ -23,7 +23,7 @@ export const about = {
     "Đi hai người hay kéo nguyên hội, cứ chọn món mình thích rồi chia nhau cả bàn. Chuyện hôm nay, kế hoạch cuối tuần, cứ ngồi xuống là có thứ để nói.",
   ],
   experienceEvents: { before: "Muốn biết tối nay có gì vui? Xem ", link: "lịch sự kiện", after: " của quán." },
-  quote: { text: "Mồi lên bàn. Hội lên mood.", attribution: "— The Hot Beer Garden" },
+  quote: { text: "Mồi lên bàn. Hội lên mood.", attribution: "The Hot Beer Garden" },
   gallery: [
     { src: hotImage("space.jpg"), alt: "Biểu diễn trên sân khấu The Hot", caption: "/ nhạc lên" },
     { src: hotImage("kitchen.jpg"), alt: "Món ăn được phục vụ tại The Hot", caption: "/ mồi bén" },
