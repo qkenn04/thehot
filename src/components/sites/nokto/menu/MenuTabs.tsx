@@ -72,7 +72,7 @@ export function MenuTabs<T extends string>({
             className={cx(tabBase, priceList && "lg:min-h-12.5 lg:py-2", selected ? "text-accent after:scale-x-100" : "text-muted hover:text-foreground after:scale-x-0")}
           >
             <span className="text-small font-semibold uppercase tracking-[var(--tracking-label)]">{tab.label}</span>
-            {tab.summary ? <span className="text-[0.6875rem] leading-snug text-muted">{tab.summary}</span> : null}
+            {tab.summary ? <span className="text-[0.8125rem] leading-snug text-muted">{tab.summary}</span> : null}
           </button>
         );
       })}

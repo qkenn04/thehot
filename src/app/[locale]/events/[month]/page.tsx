@@ -17,7 +17,9 @@ type MonthProps = { params: Promise<{ locale: string; month: string }> };
 export async function generateMetadata({ params }: MonthProps) {
   const locale = await pageLocale({ params });
   const { month: slug } = await params;
-  return eventMonthMetadata(slug, formatArchiveMonthLabel(slug, locale), locale);
+  const month = await getArchiveMonth(slug, true);
+  const titles = month ? localizeArchiveMonth(month, locale).events.map(({ title }) => title) : [];
+  return eventMonthMetadata(slug, formatArchiveMonthLabel(slug, locale), titles, locale);
 }
 
 export default async function EventsMonthPage({ params }: MonthProps) {
