@@ -143,7 +143,7 @@ export function EventsIndexView({
                       <div className={styles.upcomingContent}>
                         <div className={styles.upcomingInfo}>
                           <Heading
-                            as="h3"
+                            as="h2"
                             level="h3"
                             family="display"
                             italic
