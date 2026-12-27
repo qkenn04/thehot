@@ -25,11 +25,10 @@ export function MenuItemRow({ item, priceList = false }: { item: MenuItem; price
         </div>
       ) : null}
       <div className="flex min-w-0 flex-col gap-1.5">
-        <div className={priceList ? "lg:flex lg:items-baseline lg:gap-2.5" : undefined}>
+        <div className={priceList ? "lg:flex lg:items-baseline lg:gap-2.5 lg:after:min-w-7 lg:after:flex-1 lg:after:-translate-y-1 lg:after:border-b lg:after:border-dotted lg:after:border-muted/40" : undefined}>
           <Heading as="h3" level="h3" family="sans" className={priceList ? "lg:text-[1.0625rem] lg:font-normal lg:leading-[1.35] lg:tracking-[-0.005em] lg:text-pretty" : undefined}>
             {english ? item.en.name : item.name}
           </Heading>
-          {priceList ? <span aria-hidden="true" className="hidden min-w-7 flex-1 -translate-y-1 border-b border-dotted border-muted/40 lg:block" /> : null}
         </div>
         {!english && item.subtitle ? <Text variant="small" tone="muted" lang="en">{item.subtitle}</Text> : null}
         {english && <Text variant="small" tone="muted" lang="vi">{item.name}</Text>}
