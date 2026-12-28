@@ -28,7 +28,7 @@ export function HomeReviews() {
         if (window.matchMedia("(min-width: 64rem)").matches) return;
         for (const entry of entries) if (entry.isIntersecting) setActive(items.indexOf(entry.target));
       },
-      { rootMargin: "-48% 0px -48% 0px" },
+      { rootMargin: "-50% 0px -50% 0px" },
     );
     for (const item of items) observer.observe(item);
     return () => observer.disconnect();
