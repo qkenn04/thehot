@@ -27,7 +27,7 @@ export function FixedPhoto({
         src={src}
         alt={alt}
         fill
-        sizes="(min-width: 2400px) 57rem, 50vw"
+        sizes="(min-width: 2048px) 57rem, 50vw"
         preload={priority ? undefined : true}
         loading={priority ? "eager" : undefined}
         fetchPriority={priority ? "high" : undefined}

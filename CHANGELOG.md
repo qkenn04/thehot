@@ -4,6 +4,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- The logo, page content and footer now line up on screens from 2048px wide, on the blog and event pages too. On phones the next event shows its whole poster.
 - Trang chủ: mục sự kiện thành trục dọc các đêm, sáng dần khi cuộn, khối đặt bàn thành ly bia rót đầy khi cuộn tới.
 - Guest quotes on the home page are slanted panels that light up like an LED screen: hover or tap one, or scroll past them on a phone.
 - The venue photos on the home page are five slanted panels: the wide view of the garden opens first, hovering or focusing opens another, and phones swipe through them. They rise into view as you scroll and stay still with reduced motion.
