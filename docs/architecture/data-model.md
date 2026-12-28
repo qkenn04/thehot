@@ -139,7 +139,7 @@ Worker dùng `time[datetime]` của bài để xác định ngày đăng tại V
 
 | Module | Nội dung |
 |---|---|
-| `home/content.ts` → `galleryPhotos` | 5 ảnh quán (`id`, `src`, `alt`, `title`, `caption`, `category`: `space` \| `friends` \| `food`), cắt từ video quán cung cấp |
+| `home/content.ts` → `galleryPhotos` | 5 ảnh quán theo thứ tự hiện (`id`, `src`, `alt`, `title`, `caption`, `category`: `space` \| `friends` \| `food`): ảnh toàn cảnh quán và 4 khung cắt từ video quán cung cấp |
 | `landing/content.ts` → `photos`, `heroPhoto` | 7 ảnh gallery của `/beer-garden`, mỗi thẻ có `src` và `alt`. `heroPhoto` dùng riêng cho phần đầu trang |
 | `nokto/about/content.ts` → `about` | Nội dung `/about`: đoạn văn, ảnh, gallery 3 ảnh, số liệu nổi bật |
 | `the-hot/videos.ts` | `heroVideo` (AV1 trước, H.264 720p dự phòng; bản AV1 kèm thông số luồng hình cho `mediaCapabilities`; ảnh poster), `aboutVideo` và `kitchenVideo` (AV1 trước, H.264 dự phòng) |

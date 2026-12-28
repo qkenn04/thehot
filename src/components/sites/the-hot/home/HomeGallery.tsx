@@ -1,26 +1,35 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight, Camera, Maximize2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Camera } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { useState } from "react";
-import { EASE_CINEMA } from "../../nokto/motion";
+import { useState, type PointerEvent } from "react";
 import { Heading, Section, Text, cx } from "../../nokto/ui";
-import { galleryCategories, galleryContent, type GalleryCategory } from "./content";
+import { galleryContent } from "./content";
+import galleryStyles from "./HomeGallery.module.css";
 import { ImageLightbox } from "./ImageLightbox";
 import { MoodStamp } from "./MoodStamp";
 import { revealOnScroll } from "./motion";
+import { useRevealOnce } from "./useRevealOnce";
 import styles from "./HomeContent.module.css";
 
 export function HomeGallery() {
   const english = useLocale() === "en";
   const t = useTranslations("home.gallery");
   const reduce = useReducedMotion() ?? false;
-  const [category, setCategory] = useState<GalleryCategory | "all">("all");
+  const row = useRevealOnce<HTMLDivElement>(1800);
+  const [expanded, setExpanded] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const galleryPhotos = galleryContent[english ? "en" : "vi"];
-  const photos = galleryPhotos.filter(photo => category === "all" || photo.category === category);
+  const photos = galleryContent[english ? "en" : "vi"];
+
+  const expandOnHover = (event: PointerEvent, index: number) => {
+    if (event.pointerType === "mouse") setExpanded(index);
+  };
+  const select = (index: number) => {
+    if (window.matchMedia("(min-width: 64rem)").matches && index !== expanded) setExpanded(index);
+    else setOpenIndex(index);
+  };
 
   return (
     <Section id="gallery" padY="lg-tight" tone="background" relative isolate className={cx(styles.contentSection, styles.gallerySection)} aria-labelledby="home-gallery-title">
@@ -38,56 +47,45 @@ export function HomeGallery() {
         </div>
       </motion.header>
 
-      <motion.nav {...revealOnScroll(reduce, 0.06)} className={styles.filters} aria-label={t("filterLabel")}>
-        {galleryCategories.map(item => (
-          <button key={item.value} type="button" onClick={() => setCategory(item.value)} aria-pressed={category === item.value} className={cx(styles.filter, category === item.value && styles.filterActive)}>
-            {category === item.value && <motion.span layoutId="gallery-filter" className={styles.filterIndicator} transition={{ duration: reduce ? 0 : 0.28, ease: EASE_CINEMA }} />}
-            <span className={styles.filterLabel}>{t(item.value)}</span>
-          </button>
-        ))}
-      </motion.nav>
+      <div ref={row} className={galleryStyles.row}>
+        {photos.map((photo, index) => {
+          const categoryLabel = t(photo.category);
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={category} className={cx(styles.galleryGrid, category !== "all" && styles.galleryFiltered)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.16 }}>
-          {photos.map((photo, index) => {
-            const featured = category === "all" && index === 0;
-            const categoryLabel = t(photo.category);
-            const photoNumber = String(galleryPhotos.indexOf(photo) + 1).padStart(2, "0");
-
-            return (
-              <motion.div key={photo.id} {...revealOnScroll(reduce, index * 0.07, index % 2 === 0 ? -3 : 3)} className={cx(styles.galleryFrame, featured && styles.galleryFeatured)}>
-                <button type="button" onClick={() => setOpenIndex(index)} aria-haspopup="dialog" className={styles.galleryPhoto}>
-                  <span className={styles.photoWindow}>
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      aria-hidden
-                      fill
-                      sizes={
-                        featured
-                          ? "(min-width: 110rem) 54rem, (max-width: 1023px) 85vw, 50vw"
-                          : category === "all"
-                            ? "(min-width: 110rem) 27rem, (max-width: 1023px) 45vw, 25vw"
-                            : "(min-width: 110rem) 36rem, (max-width: 1023px) 45vw, 33vw"
-                      }
-                      className={styles.galleryImage}
-                    />
-                    <span className={styles.photoShade} aria-hidden />
-                    <span className={styles.photoExpand} aria-hidden><Maximize2 size={16} strokeWidth={1.5} /></span>
-                    {featured && <span className={styles.photoSticker}>{english ? t("sticker") : <>Đêm nay<br />phải vui!</>}</span>}
-                  </span>
-                  <span className={styles.photoCaption}>
-                    <span className={styles.photoCategory}>{categoryLabel}</span>
-                    <span className={styles.photoTitle}>{photo.title}</span>
-                    <span className={styles.photoNumber}>{photoNumber}</span>
-                  </span>
-                </button>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-      </AnimatePresence>
-      {/* <p className={styles.galleryNote} aria-live="polite">{photos.length} khoảnh khắc · Chạm vào ảnh để xem trọn khung hình</p> */}
+          return (
+            <button
+              key={photo.id}
+              type="button"
+              className={galleryStyles.panel}
+              data-open={index === expanded}
+              aria-label={`${categoryLabel} ${photo.title}`}
+              aria-haspopup="dialog"
+              onPointerMove={(event) => expandOnHover(event, index)}
+              onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setExpanded(index); }}
+              onClick={() => select(index)}
+            >
+              <span className={galleryStyles.frame}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 1023px) min(90vw, 28rem), (min-width: 110rem) 56rem, 52vw"
+                  className={galleryStyles.image}
+                />
+                <span className={galleryStyles.shade} />
+                <span className={galleryStyles.number}>{String(index + 1).padStart(2, "0")}</span>
+                <span className={galleryStyles.vertical}>{photo.title}</span>
+                <span className={galleryStyles.caption}>
+                  <span className={galleryStyles.category}>{categoryLabel}</span>
+                  <span className={galleryStyles.mask}><span className={galleryStyles.title}>{photo.title}</span></span>
+                  <span className={galleryStyles.text}>{photo.caption}</span>
+                </span>
+                <span className={galleryStyles.ring} />
+              </span>
+              {index === 0 && <span className={galleryStyles.sticker}>{english ? t("sticker") : <>Đêm nay<br />phải vui!</>}</span>}
+            </button>
+          );
+        })}
+      </div>
       <ImageLightbox images={photos} index={openIndex} onIndexChange={setOpenIndex} onClose={() => setOpenIndex(null)} />
     </Section>
   );

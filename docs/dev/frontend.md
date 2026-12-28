@@ -72,6 +72,8 @@ Chưa có lint rule nào chặn các luật trên; giữ bằng review. Quy tắ
 12. **Dải ảnh `/beer-garden` (`LandingGallery`):** giữ đúng số thẻ gốc trong DOM, tính vị trí ngang theo `wrappedOffset` trong `[-count/2, count/2)` quanh `virtualIndex` để dải chạy vòng tròn liên tục và cân giữa ngay từ HTML máy chủ. Khung `.viewport` giới hạn `count * stepPx`, gồm cả `padding-block` trên dưới để mask hai mép không cắt thẻ đang nổi, viền focus hay hiệu ứng nghiêng.
 
 13. **Nền trang danh sách:** trang danh sách blog và các trang lịch sự kiện dùng nền từ `PersistentChrome`. Vùng nội dung chính của các trang này để trong suốt để lớp nền chung hiện phía sau.
+14. **Ảnh quán (`HomeGallery`):** 5 khung là 5 nút. Từ `lg` chúng nằm cạnh nhau, cắt xéo bằng `clip-path`; khung mở nhận `flex-grow` lớn, còn ảnh giữ bề ngang `56cqw` nên khi mở chỉ lộ thêm ảnh. Vùng nhận chuột là hộp flex liền nhau, lớp xéo bên trong tắt `pointer-events`. Rê chuột hoặc focus bàn phím thì mở và giữ nguyên; bấm khung đang mở thì hiện `ImageLightbox`. Dưới `lg` là hàng vuốt ngang `scroll-snap`, thẻ giữa sáng đủ màu bằng `animation-timeline: view(inline)` (trình duyệt chưa hỗ trợ thì mọi thẻ đủ màu). Cả hàng trồi lên một lần qua `useRevealOnce`: HTML máy chủ không mang `data-reveal`, nên không có JavaScript hoặc bật giảm chuyển động thì ảnh hiện sẵn.
+15. **Đánh giá (`HomeReviews`):** từ `lg` 6 ô xếp hai hàng trên lưới 315 cột (mỗi ô chiếm số cột theo tỉ lệ bề ngang), cắt xéo bằng `clip-path`, chiều cao theo nội dung; dưới `lg` xếp dọc. Một state `active` giữ ô đang sáng: rê chuột hoặc chạm thì đổi, dưới `lg` ô ở giữa màn hình tự sáng bằng `IntersectionObserver`. Các ô trồi lên một lần qua `useRevealOnce`.
 
 ## 4. Quy ước code
 

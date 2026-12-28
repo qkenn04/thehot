@@ -4,6 +4,8 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- Guest quotes on the home page are slanted panels that light up like an LED screen: hover or tap one, or scroll past them on a phone.
+- The venue photos on the home page are five slanted panels: the wide view of the garden opens first, hovering or focusing opens another, and phones swipe through them. They rise into view as you scroll and stay still with reduced motion.
 - Event posts no longer repeat the contact lines copied from Instagram, which gave an old opening time; monthly event pages name their nights in search results, and small text on the menu page is larger.
 - On wide screens the line on the About page now draws itself as you scroll, each point lights up when the line reaches it, and scrolling back reverses it.
 - On wide screens the About video scrolls away after the opening story and the sections below use the full width, and the price list has tighter rows with gold prices. The line joining the three About paragraphs is curved on every desktop width and also appears with reduced motion on.
