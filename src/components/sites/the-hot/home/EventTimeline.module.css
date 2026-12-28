@@ -44,7 +44,7 @@
   margin: 0 0 0 -3px;
   color: var(--gold);
   font-family: var(--font-display);
-  font-size: 92px;
+  font-size: 76px;
   font-style: italic;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -236,7 +236,7 @@
   display: -webkit-box;
   overflow: hidden;
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.35;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -270,11 +270,15 @@
 }
 
 @media (width >= 64rem) {
-  .board {
+  .board,
+  .row {
     --u: min(100cqi / 712, 1.72px);
+  }
+
+  .board {
     --s: calc(40 * var(--u));
-    --pw: min(43cqi + 15px, 32rem);
-    height: calc(372 * var(--u));
+    --pw: min(40cqi, 28rem);
+    height: calc(320 * var(--u));
   }
 
   .info {
@@ -290,17 +294,17 @@
 
   .date {
     margin-left: -6px;
-    font-size: calc(160 * var(--u));
+    font-size: calc(96 * var(--u));
     line-height: 0.98;
   }
 
   .dateLong {
-    font-size: calc(128 * var(--u));
-    line-height: 1.2;
+    font-size: calc(84 * var(--u));
+    line-height: 1.1;
   }
 
   .dateText {
-    font-size: calc(52 * var(--u));
+    font-size: calc(40 * var(--u));
     line-height: 1.15;
   }
 
@@ -309,7 +313,7 @@
   }
 
   .name {
-    font-size: calc(35 * var(--u));
+    font-size: calc(28 * var(--u));
   }
 
   .line,
@@ -332,7 +336,7 @@
   }
 
   .row {
-    height: calc(88 * var(--u));
+    height: calc(76 * var(--u));
     margin-inline: 0;
     padding-inline: 0;
   }
@@ -346,11 +350,11 @@
   }
 
   .face b {
-    font-size: calc(27 * var(--u));
+    font-size: calc(22 * var(--u));
   }
 
   .face span {
-    font-size: max(11px, calc(11 * var(--u)));
+    font-size: max(12px, calc(10 * var(--u)));
   }
 }
 
