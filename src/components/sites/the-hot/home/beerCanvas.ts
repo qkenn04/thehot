@@ -1,6 +1,6 @@
 import { beerLevel, buttonCenter } from "./beerLevel";
 
-const HEADROOM = 64;
+const HEADROOM = 104;
 const SMALL_SCREEN = "(max-width: 760px)";
 const FOAM_ROWS = [[11, 13, 21, 2], [13, 11, 19, 11], [17, 8, 16, 20]] as const;
 const FOAM_COLORS = ["#fbe3ae", "#fff0cf", "#fffaf0"];
@@ -65,6 +65,7 @@ export function pourBeer(glass: HTMLElement, canvas: HTMLCanvasElement, button: 
   if (!context?.roundRect) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const narrow = window.matchMedia(SMALL_SCREEN);
+  const touch = window.matchMedia("(hover: none)").matches;
   let width = 0;
   let height = 0;
   let foam: Foam[] = [];
@@ -73,6 +74,12 @@ export function pourBeer(glass: HTMLElement, canvas: HTMLCanvasElement, button: 
   let level = still ? 1 : 0;
   let heat = 0;
   let hovered = 0;
+  let swell = 0;
+  let spilling = false;
+  let pointed = false;
+  let spilled = false;
+  let spillUntil = 0;
+  let last = 0;
   let near = false;
   let frame = 0;
 
@@ -148,12 +155,15 @@ export function pourBeer(glass: HTMLElement, canvas: HTMLCanvasElement, button: 
   };
 
   const drawFoam = (top: number, time: number) => {
-    const grow = Math.min(1, level * 2.2) * (0.86 + heat * 0.3);
-    const place = (puff: Foam) => [
-      puff.x + Math.sin(time * 0.5 + puff.phase) * 2,
-      top + wave(puff.x, time) + puff.y * grow + Math.sin(time * 1.1 + puff.phase) * 1.1 + 4,
-      puff.radius * grow,
-    ] as const;
+    const grow = Math.min(1, level * 2.2) * (0.86 + heat * 0.22 + swell * 0.42);
+    const place = (puff: Foam) => {
+      const radius = puff.radius * grow;
+      return [
+        Math.max(radius, Math.min(width - radius, puff.x + Math.sin(time * 0.5 + puff.phase) * 2)),
+        top + wave(puff.x, time) + puff.y * grow + swell * (puff.row === 0 ? 7 : -7) + Math.sin(time * (1.1 + swell * 3) + puff.phase) * (1.1 + swell * 1.6) + 4,
+        radius,
+      ] as const;
+    };
     context.save();
     context.beginPath();
     context.rect(0, -HEADROOM, width, height + HEADROOM);
@@ -232,16 +242,32 @@ export function pourBeer(glass: HTMLElement, canvas: HTMLCanvasElement, button: 
     drawRim();
     floatButton(time);
     glass.style.setProperty("--l", level.toFixed(3));
+    glass.style.setProperty("--spill", swell.toFixed(3));
   };
 
   const target = () => {
     const box = glass.getBoundingClientRect();
     return beerLevel(box.top, box.height, window.innerHeight);
   };
+  const flow = (time: number) => {
+    const step = Math.min(0.05, time - (last || time));
+    last = time;
+    spilling = level > 0.9 && (pointed || time < spillUntil);
+    if (touch) {
+      if (level > 0.985 && !spilled) {
+        spilled = true;
+        spillUntil = time + 2.2;
+      }
+      if (level < 0.4) spilled = false;
+    }
+    swell += ((spilling ? 1 : 0) - swell) * Math.min(1, step * (spilling ? 3.2 : 2.4));
+  };
   const tick = (now: number) => {
+    const time = now / 1000;
     level += (target() - level) * 0.09;
-    heat += (hovered - heat) * 0.06;
-    draw(now / 1000);
+    heat += (Math.max(hovered * 0.35, spilling ? 1 : 0) - heat) * 0.06;
+    flow(time);
+    draw(time);
     frame = requestAnimationFrame(tick);
   };
   const run = () => {
@@ -254,6 +280,9 @@ export function pourBeer(glass: HTMLElement, canvas: HTMLCanvasElement, button: 
   };
   const warm = () => { hovered = 1; };
   const cool = () => { hovered = 0; };
+  const point = () => { pointed = true; };
+  const unpoint = () => { pointed = false; };
+  const focus = () => { pointed = glass.matches(":focus-visible"); };
 
   const sizes = new ResizeObserver(() => {
     resize();
@@ -277,6 +306,10 @@ export function pourBeer(glass: HTMLElement, canvas: HTMLCanvasElement, button: 
   sight.observe(glass);
   glass.addEventListener("pointerenter", warm);
   glass.addEventListener("pointerleave", cool);
+  button.addEventListener("pointerenter", point);
+  button.addEventListener("pointerleave", unpoint);
+  glass.addEventListener("focus", focus);
+  glass.addEventListener("blur", unpoint);
   document.addEventListener("visibilitychange", run);
 
   return () => {
@@ -285,6 +318,10 @@ export function pourBeer(glass: HTMLElement, canvas: HTMLCanvasElement, button: 
     cancelAnimationFrame(frame);
     glass.removeEventListener("pointerenter", warm);
     glass.removeEventListener("pointerleave", cool);
+    button.removeEventListener("pointerenter", point);
+    button.removeEventListener("pointerleave", unpoint);
+    glass.removeEventListener("focus", focus);
+    glass.removeEventListener("blur", unpoint);
     document.removeEventListener("visibilitychange", run);
     glass.removeAttribute("data-poured");
     button.style.transform = "";

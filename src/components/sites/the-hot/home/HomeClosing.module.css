@@ -1,6 +1,6 @@
 .frame {
   container-type: inline-size;
-  margin-top: 92px;
+  margin-top: 112px;
 }
 
 .closing {
@@ -41,7 +41,7 @@
 
 .canvas {
   position: absolute;
-  top: -64px;
+  top: -104px;
   left: 0;
   pointer-events: none;
 }
@@ -122,12 +122,14 @@
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.closing:is(:hover, :focus-visible) .button {
+.button:hover,
+.closing:focus-visible .button {
   background: #ff6f47;
   color: #170d09;
 }
 
-.closing:is(:hover, :focus-visible) .button svg {
+.button:hover svg,
+.closing:focus-visible .button svg {
   transform: translate(5px, -5px);
 }
 
