@@ -162,7 +162,9 @@
   right: 0;
   left: 0;
   height: 1.5rem;
+  padding-inline: inherit;
   background: repeating-linear-gradient(-45deg, transparent 0 1rem, var(--hot-coral) 1rem 2rem);
+  background-clip: content-box;
   content: "";
   opacity: 0.6;
 }
