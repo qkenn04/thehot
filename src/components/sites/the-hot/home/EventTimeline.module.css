@@ -272,18 +272,23 @@
 @media (width >= 64rem) {
   .board,
   .row {
-    --u: min(100cqi / 712, 1.72px);
+    --u: min(100cqi / 712, 1.3px);
   }
 
   .board {
-    --s: calc(40 * var(--u));
-    --pw: min(40cqi, 28rem);
-    height: calc(320 * var(--u));
+    --s: calc(36 * var(--u));
+    --pw: calc(224 * var(--u));
+    height: calc(268 * var(--u));
   }
 
   .info {
-    inset: 0 calc(var(--pw) - 32px) 0 0;
-    padding: calc(16 * var(--u)) calc(56 * var(--u)) calc(16 * var(--u)) calc(22 * var(--u));
+    display: grid;
+    grid-template-columns: fit-content(50%) minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    column-gap: calc(28 * var(--u));
+    inset: 0 calc(var(--pw) - var(--s) + 8px) 0 0;
+    padding: calc(16 * var(--u)) calc(48 * var(--u)) calc(16 * var(--u)) calc(24 * var(--u));
     clip-path: polygon(0 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
   }
 
@@ -293,8 +298,11 @@
   }
 
   .date {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    min-width: 0;
     margin-left: -6px;
-    font-size: calc(96 * var(--u));
+    font-size: calc(112 * var(--u));
     line-height: 0.98;
   }
 
@@ -304,24 +312,29 @@
   }
 
   .dateText {
-    font-size: calc(40 * var(--u));
+    font-size: calc(36 * var(--u));
     line-height: 1.15;
   }
 
   .copy {
-    margin-top: auto;
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
   }
 
   .name {
-    font-size: calc(28 * var(--u));
+    font-size: calc(30 * var(--u));
+    -webkit-line-clamp: 3;
   }
 
   .line,
   .description {
-    font-size: max(0.875rem, calc(13 * var(--u)));
+    font-size: max(0.875rem, calc(12 * var(--u)));
   }
 
   .actions {
+    grid-column: 2;
+    grid-row: 2;
     margin-top: calc(10 * var(--u));
     padding-top: 0;
   }
@@ -336,7 +349,7 @@
   }
 
   .row {
-    height: calc(76 * var(--u));
+    height: calc(68 * var(--u));
     margin-inline: 0;
     padding-inline: 0;
   }
@@ -349,11 +362,16 @@
     flex: 0 0 calc(112 * var(--u));
   }
 
+  .face {
+    justify-content: center;
+  }
+
   .face b {
-    font-size: calc(22 * var(--u));
+    font-size: calc(21 * var(--u));
   }
 
   .face span {
+    margin-top: 4px;
     font-size: max(12px, calc(10 * var(--u)));
   }
 }

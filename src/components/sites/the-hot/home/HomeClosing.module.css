@@ -88,19 +88,21 @@
 
 @media (width >= 64rem) {
   .frame {
-    margin-top: 5rem;
+    margin-top: 3.5rem;
   }
 
   .closing {
-    --u: min(100cqi / 712, 1.75px);
-    --s: calc(30 * var(--u));
+    --u: min(100cqi / 712, 1.3px);
+    --s: calc(22 * var(--u));
     display: flex;
-    min-height: calc(156 * var(--u));
+    min-height: calc(116 * var(--u));
   }
 
   .lead {
     flex: 1;
-    padding: calc(18 * var(--u)) calc(44 * var(--u)) calc(16 * var(--u)) calc(24 * var(--u));
+    justify-content: center;
+    gap: calc(6 * var(--u));
+    padding: calc(18 * var(--u)) calc(36 * var(--u)) calc(18 * var(--u)) calc(24 * var(--u));
     clip-path: polygon(0 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
   }
 
@@ -108,12 +110,16 @@
     font-size: calc(42 * var(--u));
   }
 
+  .title span {
+    display: inline;
+  }
+
   .note {
-    font-size: max(0.875rem, calc(11 * var(--u)));
+    font-size: max(0.875rem, calc(12 * var(--u)));
   }
 
   .action {
-    min-width: calc(170 * var(--u));
+    min-width: calc(160 * var(--u));
     flex: 0 0 auto;
     margin: 0 0 0 calc(8px - var(--s));
     padding: 0 calc(16 * var(--u)) 0 var(--s);
@@ -122,11 +128,11 @@
   }
 
   .closing:is(:hover, :focus-visible) .action {
-    min-width: calc(204 * var(--u));
+    min-width: calc(190 * var(--u));
   }
 
   .label {
-    font-size: calc(28 * var(--u));
+    font-size: calc(26 * var(--u));
   }
 }
 
