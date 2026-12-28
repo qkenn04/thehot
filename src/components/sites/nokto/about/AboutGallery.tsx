@@ -34,7 +34,7 @@ export function AboutGallery() {
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes="(min-width: 2400px) 600px, (min-width: 1024px) 30vw, 100vw"
+                    sizes="(min-width: 2048px) 600px, (min-width: 1024px) 30vw, 100vw"
                     className="object-cover"
                   />
                 </div>

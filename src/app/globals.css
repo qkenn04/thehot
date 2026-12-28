@@ -106,9 +106,9 @@
     }
   }
 
-  @media (width >= 2400px) {
+  @media (width >= 2048px) {
     html {
-      --wide-inset: calc((100% - 116rem) / 2);
+      --wide-inset: max(0px, (100% - 116rem) / 2);
     }
 
     html:has([data-full-bleed]):not(:has(#primary-menu)) {
@@ -202,8 +202,8 @@
   @media (width >= 80rem) {
     padding-inline: 6rem;
   }
-  @media (width >= 2400px) {
-    padding-inline: max(6rem, var(--wide-inset) + 6rem);
+  @media (width >= 2048px) {
+    padding-inline: calc(var(--wide-inset) + 6rem);
   }
 }
 
@@ -264,15 +264,6 @@
   }
 }
 
-@utility content-frame {
-  margin-inline: auto;
-  max-width: 80rem;
-
-  @media (width >= 2400px) {
-    max-width: none;
-  }
-}
-
 @utility split-column {
   position: relative;
   z-index: 10;
@@ -280,7 +271,7 @@
   @media (width >= 64rem) {
     width: 50%;
   }
-  @media (width >= 2400px) {
+  @media (width >= 2048px) {
     width: 58rem;
     margin-left: var(--wide-inset);
   }
@@ -290,7 +281,7 @@
   right: 0;
   width: 50%;
 
-  @media (width >= 2400px) {
+  @media (width >= 2048px) {
     right: var(--wide-inset);
     width: 50rem;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
