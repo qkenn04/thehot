@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { homeEvents } from "./content";
-import { filterEvents, getEventDate, getEventStatus, getEventTimeRange, pickDefaultEvent, type HomeEvent } from "./events";
+import { filterEvents, getEventDate, getEventStatus, getEventTimeRange, pickFeaturedEvent, type HomeEvent } from "./events";
 
 it("contains all six confirmed December 2026 date-only events", () => {
   expect(homeEvents.map((event) => ({
@@ -191,17 +191,17 @@ it("places live timed events with upcoming before past", () => {
   ]);
 });
 
-it("picks the ongoing night, then the next one, then the latest past one", () => {
+it("features the ongoing night, then the next one, and none once the month is over", () => {
   const night = (id: string, day: string): HomeEvent => ({
     id, title: id, poster: "", posterAlt: id, tags: [],
     timing: { kind: "scheduled", startsAt: `2026-12-${day}T19:00:00+07:00`, endsAt: `2026-12-${day}T23:00:00+07:00` },
   });
   const events = [night("c", "24"), night("a", "12"), night("b", "19")];
-  const at = (value: string) => pickDefaultEvent(events, Date.parse(value))?.id;
+  const at = (value: string) => pickFeaturedEvent(events, Date.parse(value))?.id;
   expect(at("2026-12-19T20:00:00+07:00")).toBe("b");
   expect(at("2026-12-13T12:00:00+07:00")).toBe("b");
-  expect(at("2026-12-30T12:00:00+07:00")).toBe("c");
-  expect(pickDefaultEvent([], Date.parse("2026-12-30T12:00:00+07:00"))).toBeUndefined();
+  expect(at("2026-12-30T12:00:00+07:00")).toBeUndefined();
+  expect(pickFeaturedEvent([], Date.parse("2026-12-30T12:00:00+07:00"))).toBeUndefined();
 });
 
 it("treats a date-only event as ongoing on its day", () => {
@@ -210,5 +210,5 @@ it("treats a date-only event as ongoing on its day", () => {
     timing: { kind: "scheduled", dateOnly: true, startsAt: "2026-12-19T00:00:00+07:00", endsAt: "2026-12-20T00:00:00+07:00" },
   };
   const later: HomeEvent = { ...today, id: "later", timing: { kind: "scheduled", startsAt: "2026-12-25T19:00:00+07:00" } };
-  expect(pickDefaultEvent([later, today], Date.parse("2026-12-19T12:00:00+07:00"))?.id).toBe("today");
+  expect(pickFeaturedEvent([later, today], Date.parse("2026-12-19T12:00:00+07:00"))?.id).toBe("today");
 });

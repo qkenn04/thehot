@@ -111,11 +111,8 @@ export function isEventOn(event: HomeEvent, now: number) {
   return now >= start && now < end;
 }
 
-export function pickDefaultEvent(events: HomeEvent[], now: number | null): HomeEvent | undefined {
+export function pickFeaturedEvent(events: HomeEvent[], now: number) {
   const ordered = orderEventsByDate(events);
-  if (now === null) return ordered[0];
   return ordered.find(event => isEventOn(event, now))
-    ?? ordered.find(event => getEventStatus(event, now) === "upcoming")
-    ?? ordered.findLast(event => getEventStatus(event, now) === "past")
-    ?? ordered[0];
+    ?? ordered.find(event => getEventStatus(event, now) === "upcoming");
 }
