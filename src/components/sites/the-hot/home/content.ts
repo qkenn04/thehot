@@ -12,20 +12,13 @@ export type GalleryPhoto = {
   category: GalleryCategory;
 };
 
-export const galleryCategories = [
-  { value: "all", label: "Tất cả" },
-  { value: "space", label: "Không gian & nhạc" },
-  { value: "friends", label: "Hội mình" },
-  { value: "food", label: "Mồi bén" },
-] as const;
-
-// Actual frames from the restaurant's supplied video.
+// Actual photos and video frames supplied by the restaurant.
 export const galleryPhotos: GalleryPhoto[] = [
+  { id: "night", src: hotImage("reservation-venue.jpg"), alt: "Không khí buổi tối tại sân khấu The Hot Beer Garden", title: "Đà Lạt lên đèn.", caption: "Một đêm ở The Hot, nhìn từ giữa hội bạn.", category: "space" },
   { id: "stage", src: hotImage("space.jpg"), alt: "Biểu diễn trên sân khấu The Hot Beer Garden", title: "Nhạc lên. Mood lên.", caption: "Một góc sân khấu, cả đêm lên mood.", category: "space" },
   { id: "friends", src: hotImage("friends.jpg"), alt: "Khách và nhân viên tại The Hot Beer Garden", title: "Hội mình ở đây.", caption: "Có bạn cùng bàn, câu chuyện cứ thế nối dài.", category: "friends" },
   { id: "food", src: hotImage("kitchen.jpg"), alt: "Món ăn được phục vụ tại The Hot Beer Garden", title: "Mồi bén lên bàn.", caption: "Chọn vài món hợp gu, chia nhau cả bàn.", category: "food" },
   { id: "bar", src: hotImage("welcome.jpg"), alt: "Nhân viên tại quầy The Hot Beer Garden", title: "Hẹn nhau ở The Hot.", caption: "Từ quầy đến bàn, sẵn sàng cho kèo tối nay.", category: "friends" },
-  { id: "night", src: hotImage("night.jpg"), alt: "Không khí buổi tối tại sân khấu The Hot Beer Garden", title: "Đà Lạt lên đèn.", caption: "Một đêm ở The Hot, nhìn từ giữa hội bạn.", category: "space" },
 ];
 
 export const galleryContent = {

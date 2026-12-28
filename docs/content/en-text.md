@@ -76,8 +76,6 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `home.gallery.title` | Hội mình ở đây. | Friends at The Hot. |  |
 | `home.gallery.description` | Nhạc lên, mồi lên bàn, hội bạn lên mood. Nhìn một vòng The Hot trước khi chốt kèo. | Music, sharing plates, and friends around the table. Take a look around The Hot before making plans. |  |
 | `home.gallery.eventsLink` | Xem lịch lên mood | See upcoming events |  |
-| `home.gallery.filterLabel` | Lọc ảnh gallery | Filter gallery photos |  |
-| `home.gallery.all` | Tất cả | All |  |
 | `home.gallery.space` | Không gian & nhạc | Venue & music |  |
 | `home.gallery.friends` | Hội mình | Friends |  |
 | `home.gallery.food` | Mồi bén | Bar bites |  |
