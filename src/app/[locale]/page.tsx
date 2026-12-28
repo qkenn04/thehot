@@ -62,7 +62,8 @@ export default async function HomePage(props: LocaleProps) {
         <HomeIntro />
         <HomeGallery />
         <Suspense fallback={
-          <div aria-hidden inert className="invisible">
+          <div data-events-fallback className="invisible">
+            <noscript><style>{"[data-events-fallback]{visibility:visible}"}</style></noscript>
             <EventTimeline events={homeEvents.map((event) => localizeHomeEvent(event, locale))} />
           </div>
         }>

@@ -100,30 +100,20 @@ Các dấu ngoặc nhọn chỉ dữ liệu điền từ nguồn, ví dụ `{add
 | `gallery.previous` | Ảnh trước | Previous photo |  |
 | `gallery.next` | Ảnh sau | Next photo |  |
 | `gallery.fallback` | The Hot Beer Garden · Đà Lạt | The Hot Beer Garden · Da Lat |  |
-| `home.events.filter.all` | Tất cả | All |  |
 | `home.events.status.upcoming` | Sắp diễn ra | Upcoming |  |
 | `home.events.status.live` | Đang diễn ra | Happening now |  |
 | `home.events.status.past` | Đã diễn ra | Past |  |
 | `home.events.empty.all.title` | Kèo mới đang lên lịch. | New events are being planned. |  |
 | `home.events.empty.all.body` | Ghé Facebook The Hot để xem chương trình mới nhất và hẹn hội bạn. | Check The Hot on Facebook for the latest events and make plans with friends. |  |
-| `home.events.empty.upcoming.title` | Kèo tiếp theo, hẹn sớm nhé. | More events coming soon. |  |
-| `home.events.empty.upcoming.body` | Lịch sắp tới sẽ có ở đây khi được công bố. Theo dõi Facebook The Hot để bắt kèo cùng hội mình. | Upcoming events will appear here once announced. Follow The Hot on Facebook to plan a night with friends. |  |
-| `home.events.empty.live.title` | Chưa có sự kiện đang diễn ra. | No events are on right now. |  |
-| `home.events.empty.live.body` | Muốn biết tối nay ở The Hot có gì vui? Nhắn quán để hỏi lịch nhạc và chốt bàn. | Message The Hot for tonight's music schedule and to book a table. |  |
-| `home.events.empty.past.title` | Những đêm đáng nhớ. | Nights to remember. |  |
-| `home.events.empty.past.body` | Các chương trình đã diễn ra sẽ được lưu lại ở đây. Ghé gallery để xem không khí The Hot. | Past events will be listed here. See the photo gallery for a look at The Hot. |  |
 | `home.events.sample` | Chương trình minh hoạ | Example event |  |
 | `home.events.label` | 02 / Đừng lỡ kèo vui | 02 / What's on |  |
 | `home.events.title` | Lịch lên mood. | Events at The Hot. |  |
 | `home.events.description` | Kèo cũ để nhớ. Kèo mới để hẹn. Mỗi đêm ở The Hot là một câu chuyện của hội mình. | Look back at past events and make plans for the next one. Every night at The Hot is a story to share with friends. | Câu cuối mang tính khẩu hiệu trong bản Việt. |
 | `home.events.facebookSchedule` | Lịch trên Facebook | Schedule on Facebook |  |
-| `home.events.filterLabel` | Lọc trạng thái sự kiện | Filter events by status |  |
-| `home.events.count` | {count} sự kiện trong mục {filter}. | {count, plural, one {# event} other {# events}} in {filter}. | Câu thông báo cho trình đọc màn hình. |
 | `home.events.openImage` | Xem ảnh sự kiện: {title} | View event photo: {title} |  |
 | `home.events.openPoster` | Xem poster: {title} | View poster: {title} |  |
 | `home.events.announcement` | Thông báo sự kiện | Event announcement |  |
 | `home.events.localTime` | {hours} · Giờ Đà Lạt | {hours} · Da Lat time |  |
-| `home.events.tags` | Trong chương trình | Event highlights |  |
 | `home.events.viewImage` | Xem ảnh | View photo |  |
 | `home.events.viewPoster` | Xem poster | View poster |  |
 | `home.events.source` | Bài sự kiện | Event post |  |
