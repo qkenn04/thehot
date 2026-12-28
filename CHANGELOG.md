@@ -4,6 +4,7 @@ Changes that visitors can notice on https://thehot.vn, newest first. Every merge
 
 ## 2026-12
 
+- Trang chủ: mục sự kiện thành bảng lớn kèm hàng ngày, khối đặt bàn thành một liên kết hai mảng xéo.
 - Guest quotes on the home page are slanted panels that light up like an LED screen: hover or tap one, or scroll past them on a phone.
 - The venue photos on the home page are five slanted panels: the wide view of the garden opens first, hovering or focusing opens another, and phones swipe through them. They rise into view as you scroll and stay still with reduced motion.
 - Event posts no longer repeat the contact lines copied from Instagram, which gave an old opening time; monthly event pages name their nights in search results, and small text on the menu page is larger.

@@ -93,3 +93,29 @@ export function filterEvents(events: HomeEvent[], filter: EventFilter, now: numb
       return aPast ? -delta : delta;
     });
 }
+
+export function orderEventsByDate(events: HomeEvent[]) {
+  const startOf = (event: HomeEvent) => {
+    const start = event.timing.kind === "scheduled" ? Date.parse(event.timing.startsAt) : Number.NaN;
+    return Number.isFinite(start) ? start : Number.MAX_SAFE_INTEGER;
+  };
+  return events.toSorted((a, b) => startOf(a) - startOf(b));
+}
+
+export function isEventOn(event: HomeEvent, now: number) {
+  const status = getEventStatus(event, now);
+  if (status) return status === "live";
+  if (event.timing.kind !== "scheduled") return false;
+  const start = Date.parse(event.timing.startsAt);
+  const end = event.timing.endsAt ? Date.parse(event.timing.endsAt) : Number.POSITIVE_INFINITY;
+  return now >= start && now < end;
+}
+
+export function pickDefaultEvent(events: HomeEvent[], now: number | null): HomeEvent | undefined {
+  const ordered = orderEventsByDate(events);
+  if (now === null) return ordered[0];
+  return ordered.find(event => isEventOn(event, now))
+    ?? ordered.find(event => getEventStatus(event, now) === "upcoming")
+    ?? ordered.findLast(event => getEventStatus(event, now) === "past")
+    ?? ordered[0];
+}
